@@ -1,0 +1,156 @@
+\documentclass{article}
+\input{common}
+\newtheorem{proposition}{Proposition}
+\icmltitlerunning{Closed-Loop Forgetting in Continual World Models}
+
+\begin{document}
+\twocolumn[
+\icmltitle{What Continual World Models Forget in Closed-Loop Control}
+\begin{icmlauthorlist}\icmlauthor{Anonymous Author}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{continual learning, world models, model predictive control, viability}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A continual update to an action-conditioned world model can remove a controller's last opportunity to recover on an earlier task. We characterize this event using finite-horizon viability and distinguish it from failure of an open-loop plan and failure under a reference continuation. A matched takeover experiment locates the effect of learning along the deployed trajectory, while verified continuations and necessary reachability conditions bound the loss of physical options when exact tests are unavailable. In visual CartPole, 69 of 73 initially viable trials that fail after adaptation lose every successful continuation at least two steps before crossing the failure boundary. A directional derivative through the recurrent model predicts harmful first-action switches with AUROC $0.990$ in a fixed bank and $0.903$ after replanning in an independently sampled boundary study. The evidence for a training intervention remains specific to state-based experiments, and the visual benchmark extension establishes where the diagnosis can be evaluated at larger scale.
+\end{abstract}
+
+\section{Introduction}
+
+A world model learns from observations and actions, then evaluates hypothetical actions for a controller. Continued training can improve prediction in a new environment while changing which actions the controller selects on its return to an earlier environment. Replanning can repair the suffix of a poor proposed trajectory. Once an executed prefix leaves the set of states from which success remains physically possible, more replanning cannot repair it within the task budget. We study when a model update makes this transition happen.
+
+Consider an agent that must remain upright until a deadline. Two updated plans can both predict a failure. The first starts with an action from which a different continuation would keep the system upright. The second starts with an action after which every physical continuation fails. A ranking change under a model, a failure under a particular continuation policy, and a loss of all viable continuations therefore answer different questions about the impact of learning. We measure all three on paired initial conditions and fix the deadline throughout the comparison.
+
+The contribution has three parts. First, we define a decision-level target for continual control and derive its exact relationship to failure timing. Second, we give a matched takeover and action-splitting protocol, together with bounds for continuous settings and a prospective score for a candidate update. Third, we test the distinction in state and visual control, compare the score in fixed and adaptive search, and report where the effect fails to transfer. The focus is on old tasks that still recur and remain valid.
+
+\section{Related Work}
+
+Value-aware model learning weights transition errors by their effects on planning or value \citep{farahmand17value}. Continual world-model work studies retention through replay \citep{alyahya26arrow} and measures the utility of an update with matched deploy-versus-hold branches \citep{li26utility}. We use these branches to ask which executed decision eliminates the option to recover. Analysis of search versus scoring in visual world models \citep{jia26diagnosing} motivates swapping those components across an update. The takeover identity is a finite-horizon performance difference \citep{kakade02approximately}. Physical viability is grounded in reachability \citep{mitchell05reachability}. COLA motivates tracing a local perturbation across a recurrent dynamical system \citep{wang26criticality}. Here the perturbation is a world-model parameter update, and the output of interest is a decision gap at a control query.
+
+\section{A Decision-Level Target}
+\label{sec:definition}
+
+Let $s_t$ be a physical state in a deterministic old task, $a_t$ an admissible action, and $s_{t+1}=f(s_t,a_t)$. The deployed controller acts from observation history. Physical feasibility uses the underlying state as an audit label. We encode early failure as an absorbing state and early success as an absorbing goal. Let $\K_0=G$ be the terminal successful set, and let
+\begin{equation}
+\K_h=\{s:\exists a\in\A(s),\ f(s,a)\in\K_{h-1}\}.
+\label{eq:backward}
+\end{equation}
+The viability label for a first action at remaining horizon $h\geq1$ is $V_h(s,a)=\ind\{f(s,a)\in\K_{h-1}\}$. Let $a_0$ and $a_1$ be the first actions before and after learning, evaluated on the same history. A harmful switch is
+\begin{equation}
+H_h(s;a_0,a_1)=V_h(s,a_0)\bigl(1-V_h(s,a_1)\bigr).
+\label{eq:harm}
+\end{equation}
+The reverse switch is a rescue. Reporting both avoids hiding large offsetting effects behind a small net change.
+
+\begin{proposition}[First Exit]
+For a fixed deadline $T$, the sequence $\ind\{s_t\in\K_{T-t}\}$ is nonincreasing along any trajectory. Every terminal failure starts outside $\K_T$ or has a unique first exit from the remaining-horizon viable set.
+\end{proposition}
+\begin{proof}
+If $s_{t+1}\in\K_{T-t-1}$, the executed action certifies $s_t\in\K_{T-t}$ by Eq.~\eqref{eq:backward}. Taking the contrapositive gives monotonicity. At the deadline, membership in $\K_0$ is success. Every initially viable failure therefore has precisely one transition from membership to nonmembership.
+\end{proof}
+
+An open-loop plan that succeeds supplies a witness for its first action. Failure of the plan tests a single suffix. A fixed takeover policy tests a second suffix choice and can supply another witness. With only images, access to a viable action under the true state also need not imply that an observation-based policy can find it. For two equally likely hidden modes with a common history, let each mode's set of successful first actions already account for later information. The value of knowing the mode before acting is half the indicator that both sets are nonempty and disjoint. This follows by comparing the best common action with independently optimal actions. Active information gathering can change those sets \citep{arcari20dual}.
+
+\section{Auditing a Continual Update}
+
+\subsection{Matched Takeovers and Physical Bounds}
+
+Let $J(k)$ be the expected failure indicator when the updated controller acts for $k$ decisions and the held controller takes over for the rest of the episode. With the same environment starts and time-indexed planning randomness, the protocol evaluates the two extreme policies and intermediate takeovers:
+\begin{equation}
+J(T)-J(0)=\sum_{k=0}^{T-1}\bigl[J(k+1)-J(k)\bigr].
+\label{eq:telescoping}
+\end{equation}
+A term compares one changed decision after a shared prefix, with an identical reference policy thereafter. If the planner keeps a warm start, its cache is part of the controller state. A planned sequence is also evaluated in isolation when we measure open-loop completion. In a separate intervention we exchange the model used to generate the final candidate bank and the model used to score it. Both factors operate with matched budgets and random numbers.
+
+For an action with an unknown physical label, let $L(a),U(a)\in\{0,1\}$ bound $V_h(s,a)$. A real successful suffix sets $L(a)=1$. A necessary condition that fails sets $U(a)=0$. For the old and new actions the pointwise bounds are
+\begin{equation}
+L(a_0)(1-U(a_1))\leq H_h\leq U(a_0)(1-L(a_1)).
+\label{eq:partial}
+\end{equation}
+The inequalities follow by monotonicity of the two factors. Averaging over all queries, including unclassified ones, yields an identification interval for the harm rate. The same logic brackets first exit between the last verified viable state and the first ruled-out state. In continuous tasks a success-free bank alone yields the upper bound $U=1$.
+
+\subsection{Directional Ranking Before Replanning}
+
+Suppose a fixed candidate bank contains verified viable and nonviable first actions. Let $\T_+$ and $\T_-$ be the candidates in each class, and $c_\theta(p)$ the model-based cost of a candidate sequence $p$. The gap is
+\begin{equation}
+m(\theta)=\min_{p\in\T_-}c_\theta(p)-\min_{p\in\T_+}c_\theta(p).
+\label{eq:margin}
+\end{equation}
+With a strict positive gap an old winner is viable. For a proposed update $\delta$, linearize each candidate cost and take the minima of the two linearized sets to obtain $\widehat m(\theta,\delta)$. Allowing the within-class winner to change distinguishes this estimator from differentiating the two incumbent winners alone.
+
+Write the rollout as $z_{t+1}=F_\theta(z_t,a_t)$, using a state that includes any model history. The directional state perturbation obeys
+\begin{equation}
+u_{t+1}=D_z F_\theta(z_t,a_t)u_t+D_\theta F_\theta(z_t,a_t)\delta.
+\label{eq:direction}
+\end{equation}
+We hold the visual encoder fixed, so $u_0=0$. The first term propagates earlier changes to the goal cost. This propagation depends on the update, the action sequence and the cost direction. A scalar amplification measure alone cannot determine the sign of the gap change.
+
+\begin{proposition}[Fixed-Bank Sign]
+If every candidate cost in each class has a Taylor remainder bounded by $r_\pm$ along $\delta$, then $|m(\theta+\delta)-\widehat m(\theta,\delta)|\leq r_++r_-$. The predicted sign is correct when $|\widehat m|>r_++r_-$.
+\end{proposition}
+\begin{proof}
+The minimum of a finite set changes by no more than the largest absolute pointwise perturbation. Apply this fact within each class and use the triangle inequality on their difference.
+\end{proof}
+This result assumes labelled support in the bank. An adaptive proposal distribution can expose other actions or alter coverage. The empirical audit evaluates both search conditions separately.
+
+\section{Experiments}
+
+\paragraph{Design.} We test an observed-state world model on MuJoCo InvertedPendulum and visual dynamics models on CartPole and InvertedPendulum. The ordinary update learns from several new dynamics regimes. Held models are evaluated on the same old starts. We distinguish protocols with a supplied dynamics cue from visual protocols with camera frames and commanded actions alone. Exact CartPole viability uses both physical action signs with a short remaining horizon. Standard deviations and bootstrap intervals use seeds as the resampling unit unless a result is an aggregate count.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{recovery_en.pdf}
+\caption{Closed-loop effects of a continual update and the loss of recovery options. Left: full-state InvertedPendulum with a dynamics cue. The first model generates proposals and the second scores the final bank. Intervals use six paired streams. Right: visual CartPole after ordinary adaptation. Among 73 initially viable trials that fail, 69 have at least two control steps between loss of the last viable continuation and physical failure.}
+\label{fig:recovery}
+\end{figure*}
+
+\paragraph{A poor reference may fail to recover even when recovery is possible.} On 1,475 visual CartPole histories, the old controller used as a fixed continuation marks 23 switches as newly harmful. Sixteen of those have a successful 12-step continuation under exhaustive physical actions. In a separate 480-start study, 43 starts are already impossible. After ordinary adaptation, there are 73 failures among the remaining starts. The first exit precedes the physical limit by at least two steps in 69 of these trials (Fig.~\ref{fig:recovery}). On that remaining-horizon protocol, 768 of 4,661 chosen first actions with a feasible continuation are followed by a failing suffix in the selected open-loop plan. An independently calibrated partial-identification test bounds harm at $0.28$--$2.01\%$ in a sample with exact harm $0.83\%$.
+
+\paragraph{Scoring dominates one large observed-state effect.} With full state and a known gain cue, old-task failure in InvertedPendulum rises from $2.08\%$ to $66.25\%$. Replacing only the scoring model yields $64.17\%$ failure, and replacing only the proposal model yields $7.29\%$. Symmetric averaging over both substitution orders assigns $60.52$ percentage points to scoring and $3.65$ to search. Replacing the first decision alone explains $4.17$ points in the matched takeover path. Under no-cue vision, ordinary adaptation in the initial pilot yields little aggregate loss despite individual harmful and rescued starts.
+
+\begin{table}[t]
+\centering
+\caption{Seed-mean AUROC on physical boundary histories at the full update. Fixed and adaptive search have different outcome labels.}
+\label{tab:direction}
+\begin{tabular}{lrr}
+\toprule
+Predictor & Fixed & Adaptive \\
+\midrule
+Recurrent directional score & .990 & .903 \\
+Two incumbent winners & .978 & .897 \\
+Without state propagation & .825 & .824 \\
+Current gap & .835 & .833 \\
+Local prediction error & .527 & .417 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{An update direction is informative within known support.} An initial fixed-bank study has 22 harmful switches in 111 eligible queries and seed-mean AUROC $.989$. An independent study enriches for states with precisely one viable first-action sign. Of 2,048 queries across eight seeds, 583 have both classes represented and an initially viable winner. Exact evaluation after the update finds 22 harmful switches in the fixed bank and 28 after rerunning CEM with the same noise. Table~\ref{tab:direction} averages over the five and six seeds, respectively, with both classes. Relative to using only the incumbent pair, the mean gain is $.012$ for fixed search and $.006$ for adaptive search. The adaptive paired interval is $[-.007,.025]$. These samples characterize discrimination near the chosen boundary. They cannot estimate a natural prevalence of harmful switches.
+
+\paragraph{A retention intervention and its limits.} In state-based InvertedPendulum, constraining predicted absolute trajectory margins through the training step reduces failures by $18.55$ percentage points relative to uniform replay at essentially equal held-out new-domain prediction error ($.25580$ versus $.25581$). The paired interval is $[4.74,31.63]$ points. The same initial constraint yields a $0.23$-point reduction relative to matched shrinkage on visual InvertedPendulum and a $2.43$-point increase on visual CartPole. With an independently tested longer visual horizon, uniform and interference-based replay remain stronger than the trajectory guard. The directional audit uses true action labels. It cannot establish that a deployable learner can acquire or preserve those labels.
+
+\paragraph{Standard visual environments.} We load the authors' released LeWorldModel checkpoints \citep{maes26lewm} and test on custom witnessed goals in the released environments. Each goal is reachable by a stored simulator trajectory. Within a 50-step budget and equal randomized starts, the frozen model succeeds on 14 of 24 DM Control Reacher goals and a random controller succeeds on one. The frozen PushT model solves only three of 24, below the study's predeclared competence gate. These custom goals and locally estimated action normalization differ from the original benchmark protocol.
+
+Across four independent Reacher update streams with three hidden actuator-gain changes, the new-domain latent prediction error falls from $.09427$ to $.01459$, and old-domain error rises from $.00923$ to $.08361$. The frozen controller succeeds on 35 of 80 paired old goals, and the updated one on 37. Seventeen goals become failures and 19 become successes. Uniform replay succeeds on 32 and a budget-matched old-only update on 31. The observed net change does not meet the predeclared criterion of a ten-point reduction in old-goal success. The per-goal switches and the dissociation between prediction error and net control performance remain observable.
+
+\section{Discussion and Limitations}
+
+The best-supported distinction is between a return loss under a given controller and the disappearance of physically feasible recovery options. It changes how one should interpret a bad rollout, choose training targets, and estimate when an update causes failure. The exact visual evidence comes from a binary-action simulator with a finite deadline. Continuous-task bounds depend on simulator witnesses and validated necessary conditions. The first-order result is local in parameter space and does not cover candidates that the updated search introduces. The intervention evidence from a state and cue cannot establish a general advantage under unobserved dynamics. A stronger test requires independently replicated retention degradation in a competent no-cue visual controller, with gains on new dynamics and control under the old ones reported jointly.
+
+\section*{Impact Statement}
+This work studies failure analysis in simulated continual control. A finite test of recovery can guide model debugging, while wider deployment would require plant-specific validation and credible action feasibility bounds. Measurements using a simulator or an audit controller do not constitute an execution safety guarantee.
+
+\section*{AI Disclosure Statement}
+OpenAI Codex assisted with research question development, literature search, derivations, experimental design and implementation, analysis, figures, drafting and translation. Experimental outputs were generated by the documented simulation and learning programs. Archived configurations, source checksums, seed-level metrics, simulator replay checks, and paired or exhaustive comparisons support verification of the reported results. Author review of the full manuscript, proofs, citations, and code remains pending for this research draft.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\appendix
+\section{Reporting and Reproduction}
+The audit stores the old and updated actions at the same physical start, the remaining budget, which continuation supplied a witness, and the random seed assigned to each decision. A successful learned reference may be used for the lower bound. Reference failure remains unlabelled unless a necessary test rules the action out. The boundary study selects queries using exactly one viable action sign and checks candidate coverage before looking at the updated outcomes. It reports the fixed-bank and adaptive labels with their own denominators and keeps the seed as the unit of replication. The archive contains predeclared protocols, source hashes and raw per-seed outputs.
+
+\end{document}

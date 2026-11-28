@@ -1,0 +1,11 @@
+{
+  "seed": 1423,
+  "task": "pusht",
+  "mpc_samples": 96,
+  "mpc_rounds": 8,
+  "trials": 12,
+  "block": 5,
+  "horizon": 5,
+  "budget": 50,
+  "weights_sha256": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607"
+}

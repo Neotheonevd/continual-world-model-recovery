@@ -15,6 +15,7 @@ __pycache__/
 /env*/
 /exports/
 /gl_local/
+/paper/build/
 /runs/**
 !/runs/*/
 !/runs/*/*.py

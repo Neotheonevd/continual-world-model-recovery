@@ -1,0 +1,11 @@
+{
+  "seed": 1427,
+  "task": "reacher",
+  "mpc_samples": 96,
+  "mpc_rounds": 8,
+  "trials": 12,
+  "block": 5,
+  "horizon": 5,
+  "budget": 50,
+  "weights_sha256": "eb70b1fd5409f8f81875d62f5ee5a20dd220a3128a477de66b5760f475f0f469"
+}

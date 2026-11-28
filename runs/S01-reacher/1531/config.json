@@ -1,0 +1,26 @@
+{
+  "seed": 1531,
+  "task": "reacher",
+  "update_repeats": 180,
+  "trajectory_count": 128,
+  "batch": 24,
+  "lr": 0.00035,
+  "mpc_samples": 128,
+  "mpc_rounds": 10,
+  "trials": 20,
+  "drifts": [
+    [
+      0.55,
+      0.9
+    ],
+    [
+      1.25,
+      0.45
+    ],
+    [
+      0.45,
+      1.35
+    ]
+  ],
+  "weights_sha256": "eb70b1fd5409f8f81875d62f5ee5a20dd220a3128a477de66b5760f475f0f469"
+}

@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 from summarize import read_experiment, seed_summary
 
 
@@ -10,6 +12,8 @@ RUNS = {
     "Q00": "Q00-closed-loop-recovery", "Q01": "Q01-physical-reachability",
     "Q02": "Q02-state-recovery", "Q03": "Q03-time-to-irreversibility",
     "Q04": "Q04-reachability-bounds",
+    "Q05": "Q05-directional-recoverability",
+    "Q06": "Q06-directional-frontier",
 }
 EFFECTS = (
     "search_effect", "scorer_effect", "interaction", "newly_failed", "newly_rescued",
@@ -82,6 +86,40 @@ def bounds(rows):
             "bound_rates": {k: [n / totals["queries"] for n in pair] for k, pair in values.items()}}
 
 
+def classify(labels, score):
+    labels = np.asarray(labels, dtype=bool)
+    score = np.asarray(score)
+    pos, neg = score[labels], score[~labels]
+    if not len(pos) or not len(neg):
+        return None
+    ordering = pos[:, None] - neg[None]
+    return float((ordering > 0).mean() + 0.5 * (ordering == 0).mean())
+
+
+def direction(rows, label="harm"):
+    levels = sorted({k for r in rows for k in r["scores"]})
+    report = {"all_queries": sum(r["queries"] for r in rows), "scales": {}}
+    for level in levels:
+        groups = [r["scores"][level] for r in rows if level in r["scores"]]
+        methods = [key for key in groups[0] if key not in ("harm", "adaptive_harm")]
+        auc = {m: [classify(r[label], r[m]) for r in groups] for m in methods}
+        report["scales"][level] = {"eligible": sum(len(r[label]) for r in groups),
+                                  "harm": int(sum(sum(r[label]) for r in groups)),
+                                  "auc": {m: seed_summary([x for x in values if x is not None])
+                                          for m, values in auc.items()},
+                                  "paired_tangent_minus": {m: seed_summary([a - b for a, b in zip(auc["tangent"], series)
+                                                                             if a is not None and b is not None])
+                                                           for m, series in auc.items() if m != "tangent"},
+                                  "class_flip_error": {m: seed_summary([float(np.mean((np.asarray(r[m]) > 0) != r[label]))
+                                                                         for r in groups])
+                                                       for m in ("tangent", "direct_only", "old_winners")}}
+    return report
+
+
+def direction_frontier(rows):
+    return {"fixed_bank": direction(rows), "adaptive_search": direction(rows, "adaptive_harm")}
+
+
 def main():
     here = Path(__file__).resolve().parent
     output = {}
@@ -90,7 +128,8 @@ def main():
         for config, meta, metric in read_experiment(here.parent / "runs" / folder):
             if meta["status"] == "ok":
                 groups.setdefault(config["family"], []).append(metric)
-        summary = {"Q01": count_reachability, "Q03": timing, "Q04": bounds}.get(name, summarize_audits)
+        summary = {"Q01": count_reachability, "Q03": timing, "Q04": bounds,
+                   "Q05": direction, "Q06": direction_frontier}.get(name, summarize_audits)
         output[name] = {k: summary(rows) for k, rows in groups.items()}
     (here / "recovery.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
 

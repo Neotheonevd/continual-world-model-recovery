@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "standard_visual.py": "47994a988c4757cb2cd5bbf170b5ac443a6edb99f9a3bc04ad02e7d16becbfa1",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "started": "2026-11-28T13:04:07.826205+00:00",
+  "torch": "2.8.0+cu128",
+  "command": [
+    "src/standard_visual.py",
+    "--task",
+    "reacher",
+    "--name",
+    "S00-reacher"
+  ],
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T13:04:17.640113+00:00"
+}

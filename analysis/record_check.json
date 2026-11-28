@@ -78,6 +78,21 @@
   "Q04-reachability-bounds": {
     "ok": 4
   },
+  "Q05-directional-recoverability": {
+    "ok": 8
+  },
+  "Q06-directional-frontier": {
+    "ok": 8
+  },
+  "S00-pusht": {
+    "ok": 2
+  },
+  "S00-reacher": {
+    "ok": 2
+  },
+  "S01-reacher": {
+    "ok": 4
+  },
   "V00-visual-pilot": {
     "ok": 4
   },

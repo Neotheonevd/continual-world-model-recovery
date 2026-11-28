@@ -1,0 +1,19 @@
+# ICML 2027 双语工作稿
+
+两版共享参考文献、模板和图表数据。中文版使用 XeLaTeX、CTeX 和 Fandol 字体。
+
+- [中文 LaTeX](paper-zh.tex)
+- [English LaTeX](paper-en.tex)
+
+## 编译
+
+在此目录下运行以下命令。Tectonic 会执行交叉引用和 BibTeX 所需的编译轮次。也可用 `latexmk -xelatex` 编译。
+
+```sh
+tectonic --outdir . paper-en.tex
+tectonic --outdir . paper-zh.tex
+```
+
+主图是从实验存档绘制的矢量图。在仓库根目录运行 `python analysis/summarize_recovery.py` 更新图的输入，再运行 `python analysis/recovery_figure.py --paper-font <支持简体中文的字体文件>`。
+
+`icml2027.sty` 和 `icml2027.bst` 来自会议官方样式包。两份工作稿使用匿名版式，页脚说明为私密研究稿。 [作者指南](https://icml.cc/Conferences/2027/AuthorInstructions) · [样式包](https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip)
