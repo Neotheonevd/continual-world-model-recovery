@@ -1,0 +1,18 @@
+{
+  "name": "S18-tworoom-certificate",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "device": "cuda",
+  "trials": 12,
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "steps": 180,
+  "budget": 30,
+  "task": "tworoom",
+  "seed": 2213
+}

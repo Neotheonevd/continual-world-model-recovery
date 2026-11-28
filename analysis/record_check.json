@@ -150,6 +150,19 @@
   "S11-tworoom-recovery": {
     "ok": 4
   },
+  "S11b-tworoom-near": {
+    "error": 1
+  },
+  "S11c-tworoom-door": {
+    "ok": 4
+  },
+  "S11d-tworoom-replay": {
+    "ok": 3,
+    "interrupted": 1
+  },
+  "S11e-tworoom-replay-finish": {
+    "ok": 1
+  },
   "S12-pusht-history": {
     "ok": 4
   },
@@ -160,6 +173,60 @@
     "ok": 4
   },
   "S12b-reacher-history": {
+    "ok": 4
+  },
+  "S14-pusht-timing": {
+    "ok": 4
+  },
+  "S14-reacher-timing": {
+    "ok": 4
+  },
+  "S15-pusht-switch": {
+    "ok": 4
+  },
+  "S15-reacher-switch": {
+    "ok": 4
+  },
+  "S16-cube-qualification": {
+    "error": 1
+  },
+  "S16b-cube-gate": {
+    "error": 1
+  },
+  "S17-pusht-residual": {
+    "ok": 2
+  },
+  "S17-reacher-residual": {
+    "ok": 2
+  },
+  "S18-tworoom-certificate": {
+    "ok": 4
+  },
+  "S19-tworoom-recovery-update": {
+    "ok": 2
+  },
+  "S20-tworoom-suite": {
+    "error": 1
+  },
+  "S20b-tworoom-suite": {
+    "ok": 2
+  },
+  "S21-cartpole-actor-recovery": {
+    "ok": 8
+  },
+  "S22-away": {
+    "ok": 2
+  },
+  "S22-planner": {
+    "error": 1
+  },
+  "S23-cartpole-scarce-memory": {
+    "ok": 4
+  },
+  "S24-cartpole-memory-confirm": {
+    "ok": 8
+  },
+  "S25-tworoom-directed": {
     "ok": 4
   },
   "V00-visual-pilot": {

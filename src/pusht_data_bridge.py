@@ -69,7 +69,7 @@ def step(env, commands, gain=None):
 
 
 @torch.no_grad()
-def cem(model, observed, goal, n, rounds, rng, mean=None, *, horizon=sv.HORIZON, draws=None):
+def cem(model, observed, goal, n, rounds, rng, mean=None, *, horizon=sv.HORIZON, draws=None, return_elites=False):
     batch = len(observed)
     if mean is None:
         mean = observed.new_zeros((batch, horizon, sv.BLOCK, 2))
@@ -84,6 +84,8 @@ def cem(model, observed, goal, n, rounds, rng, mean=None, *, horizon=sv.HORIZON,
         loss = (forecast - goal[:, None]).square().sum(-1)
         elites = candidates[rows, loss.topk(max(4, n // 10), largest=False).indices]
         mean, deviation = elites.mean(1), elites.std(1)
+    if return_elites:
+        return torch.cat((mean[:, None], elites), dim=1)
     return mean
 
 

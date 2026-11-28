@@ -1,0 +1,19 @@
+{
+  "task": "pusht",
+  "name": "S15-pusht-switch",
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027
+  ],
+  "device": "cuda",
+  "samples": 104,
+  "rounds": 9,
+  "parallel": 8,
+  "steps": 90,
+  "seed": 2017,
+  "switch_step": 15,
+  "training_sha256": "aba5f5b5cd5e3ee37214724c171b96622ee507cc3e94f039edede43478758a07",
+  "eval_sha256": "4ec833ee7f8592762991e8522a2791eb469d29adb5381582138ba74c3f6220ca"
+}

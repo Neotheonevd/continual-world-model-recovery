@@ -164,7 +164,7 @@ def continue_from(base, models, data, args, seed, gain, commands, finished, goal
             env.close()
 
 
-def control(base, models, data, args, seed, gain, truth, threshold, probe="planned", tolerance=0.):
+def control(base, models, data, args, seed, gain, truth, threshold, probe="planned", tolerance=0., *, extra_models=None):
     command, done, before, after, goal, normalized, probe_metrics = prepare_starts(
         base, models, data, args, seed, gain, probe, tolerance)
     scores = evidence(models, before, after, normalized)
@@ -173,10 +173,16 @@ def control(base, models, data, args, seed, gain, truth, threshold, probe="plann
     prediction = torch.where(improvement > threshold, candidate, 0).cpu().numpy()
     methods = {"nominal": np.zeros(len(command), dtype=int), "latest": np.full(len(command), len(models) - 1),
                "inferred": prediction, "identified": np.full(len(command), truth)}
-    finished = np.zeros((len(command), len(models)), dtype=np.int8)
+    planners = list(models)
+    for name, model in (extra_models or {}).items():
+        if name in methods:
+            raise ValueError(f"Duplicate control method {name}")
+        methods[name] = np.full(len(command), len(planners))
+        planners.append(model)
+    finished = np.zeros((len(command), len(planners)), dtype=np.int8)
     for label in np.unique(np.concatenate(tuple(methods.values()))):
         route = np.full(len(command), label)
-        finished[:, label] = continue_from(base, models, data, args, seed, gain, command, done, goal, route)
+        finished[:, label] = continue_from(base, planners, data, args, seed, gain, command, done, goal, route)
     return {"methods": {name: finished[np.arange(len(command)), selection].tolist()
                         for name, selection in methods.items()},
             "selected": prediction.tolist(), "source_index": truth, "probe_success": sum(done), "probe_metrics": probe_metrics}

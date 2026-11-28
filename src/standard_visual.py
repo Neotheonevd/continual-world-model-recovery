@@ -85,13 +85,13 @@ def rollout(model, state, controls):
 def plan(model, state, goal, stats, n, rounds, rng, initial=None):
     mean, scale = stats
     n_worlds = state.shape[0]
-    loc = state.new_zeros((n_worlds, HORIZON, BLOCK, 2)) if initial is None else initial
+    loc = state.new_zeros((n_worlds, HORIZON, BLOCK, mean.numel())) if initial is None else initial
     spread = torch.ones_like(loc)
     elite_count = max(4, n // 10)
     lo = (-1 - mean) / scale
     hi = (1 - mean) / scale
     for _ in range(rounds):
-        noise = torch.randn((n_worlds, n, HORIZON, BLOCK, 2), generator=rng, device=state.device)
+        noise = torch.randn((n_worlds, n, HORIZON, BLOCK, mean.numel()), generator=rng, device=state.device)
         bank = (loc[:, None] + noise * spread[:, None]).clamp(lo, hi)
         bank[:, 0] = loc.clamp(lo, hi)
         forecast = rollout(model, state, bank.flatten(-2))
@@ -123,7 +123,11 @@ def make_env(task):
     import stable_worldmodel.envs  # Registers the authors' evaluation worlds.
 
     kwargs = {"task": "qpos_match"} if task == "reacher" else {}
-    env_id = "swm/TwoRoom-v1" if task == "tworoom" else ENV_IDS[task]
+    extra_ids = {"tworoom": "swm/TwoRoom-v1", "cube": "swm/OGBCube-v0"}
+    if task == "cube":
+        kwargs.update(env_type="single", ob_type="states", multiview=False, width=224, height=224,
+                      visualize_info=False, terminate_at_goal=False, mode="data_collection")
+    env_id = extra_ids[task] if task in extra_ids else ENV_IDS[task]
     return gym.make(env_id, disable_env_checker=True, **kwargs).unwrapped
 
 

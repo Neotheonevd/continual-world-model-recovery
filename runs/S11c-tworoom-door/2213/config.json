@@ -1,0 +1,22 @@
+{
+  "name": "S11c-tworoom-door",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "device": "cuda",
+  "samples": 300,
+  "rounds": 30,
+  "parallel": 8,
+  "steps": 180,
+  "trials": 12,
+  "distance": [
+    38.0,
+    77.0
+  ],
+  "near_door": true,
+  "task": "tworoom",
+  "seed": 2213
+}

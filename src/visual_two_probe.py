@@ -109,13 +109,16 @@ def evaluate(base, models, data, args, seed, gain, truth, cutoffs, router=None):
                                   history_features(at5, at10, second_normalized)), dim=1)
             with torch.no_grad():
                 choices["history_mlp"] = model((recent - mean) / spread).mean(1).argmax(-1).cpu().numpy()
+        if args.delay_control:
+            choices["defer_to_30"] = route10
         for name, route in choices.items():
             done = replay(envs, data, args, history, gain)
             if done != done10:
                 raise RuntimeError("Shared ten-step prefix replay differed")
             for t in (10, 30):
                 current = sv.encode(base, [sv.shown_frame(env) for env in envs], args.device)
-                moves = plan(models, current, goal, route, args, seed, t, 4).flatten(1, 2).cpu().numpy()
+                chosen = route5 if name == "defer_to_30" and t == 10 else route
+                moves = plan(models, current, goal, chosen, args, seed, t, 4).flatten(1, 2).cpu().numpy()
                 for i, (env, action) in enumerate(zip(envs, moves)):
                     if not done[i]:
                         done[i] = bridge.step(env, action, gain)
@@ -164,6 +167,7 @@ def main():
     parser.add_argument("--parallel", type=int, default=8)
     parser.add_argument("--steps", type=int, default=90)
     parser.add_argument("--history-baseline", action="store_true")
+    parser.add_argument("--delay-control", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -179,6 +183,8 @@ def main():
         (root / name).write_bytes(raw)
         hashes[name] = hashlib.sha256(raw).hexdigest()
     plan = "visual_history_router" if args.history_baseline else "visual_two_probe"
+    if args.delay_control:
+        plan = "visual_delayed_reconsideration"
     (root / "plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         evaluation, training = (args.bundle / args.task / f"novel_{k}" / f"{seed}.npz" for k in ("eval", "train"))

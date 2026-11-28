@@ -1,0 +1,16 @@
+{
+  "status": "error",
+  "sources": {
+    "cube_gate.py": "d48e25f777a9d95f2af723810a4d6469e3909a8135a283d89e2a1b826f10f17f",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/cube_gate.py"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T17:26:22.939951+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "error": "TypeError(\"'bool' object is not callable\")",
+  "ended": "2026-11-28T17:26:24.999094+00:00"
+}

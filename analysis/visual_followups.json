@@ -3026,6 +3026,1695 @@
     "peak_cuda_bytes": 294753280,
     "completed_seeds": 4
   },
+  "S11c-tworoom-door": {
+    "old": {
+      "outcomes": {
+        "nominal": {
+          "successes": 45,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9375,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302816,
+            "bootstrap_ci95": [
+              0.875,
+              1.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 44,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.06804138174397716,
+            "bootstrap_ci95": [
+              0.8541666666666667,
+              0.9791666666666666
+            ]
+          }
+        },
+        "identified": {
+          "successes": 45,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9375,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302816,
+            "bootstrap_ci95": [
+              0.875,
+              1.0
+            ]
+          }
+        },
+        "random": {
+          "successes": 1,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.020833333333333332,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.08333333333333333
+            ],
+            "sd": 0.041666666666666664,
+            "bootstrap_ci95": [
+              0.0,
+              0.0625
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 44,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.75
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.8125,
+              1.0
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 43,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.8958333333333333,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0,
+              0.75
+            ],
+            "sd": 0.10485881160098263,
+            "bootstrap_ci95": [
+              0.7916666666666666,
+              0.9791666666666666
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.020833333333333332,
+            "values": [
+              0.0,
+              -0.08333333333333333,
+              0.0,
+              0.0
+            ],
+            "sd": 0.041666666666666664,
+            "bootstrap_ci95": [
+              -0.0625,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "new": {
+      "outcomes": {
+        "nominal": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 37,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7708333333333334,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.6666666666666666
+            ],
+            "sd": 0.07978559231302822,
+            "bootstrap_ci95": [
+              0.7083333333333333,
+              0.8333333333333334
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 36,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "identified": {
+          "successes": 37,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7708333333333334,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.6666666666666666
+            ],
+            "sd": 0.07978559231302822,
+            "bootstrap_ci95": [
+              0.7083333333333333,
+              0.8333333333333334
+            ]
+          }
+        },
+        "random": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 36,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 36,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        }
+      }
+    },
+    "wall_seconds": 204.950315291062,
+    "peak_cuda_bytes": 316252672,
+    "completed_seeds": 4
+  },
+  "S11d-tworoom-replay": {
+    "old": {
+      "outcomes": {
+        "nominal": {
+          "successes": 35,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.9722222222222222,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 0,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 34,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.9444444444444443,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "identified": {
+          "successes": 35,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.9722222222222222,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "ft": {
+          "successes": 0,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "er": {
+          "successes": 7,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.19444444444444445,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0
+            ],
+            "sd": 0.26787918780535985,
+            "bootstrap_ci95": [
+              0.0,
+              0.5
+            ]
+          }
+        },
+        "mir": {
+          "successes": 11,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.3055555555555555,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666
+            ],
+            "sd": 0.2405626121623441,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.5833333333333334
+            ]
+          }
+        },
+        "random": {
+          "successes": 0,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 35,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.9722222222222222,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 7,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.19444444444444445,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0
+            ],
+            "sd": 0.26787918780535985,
+            "bootstrap_ci95": [
+              0.0,
+              0.5
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 11,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.3055555555555555,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666
+            ],
+            "sd": 0.2405626121623441,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.5833333333333334
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 34,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.9444444444444443,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 35,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.9722222222222222,
+            "values": [
+              -0.9166666666666666,
+              -1.0,
+              -1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              -1.0,
+              -0.9166666666666666
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 28,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.7777777777777777,
+            "values": [
+              -0.4166666666666667,
+              -0.9166666666666666,
+              -1.0
+            ],
+            "sd": 0.3154949081000152,
+            "bootstrap_ci95": [
+              -1.0,
+              -0.4166666666666667
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 24,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.6666666666666666,
+            "values": [
+              -0.75,
+              -0.4166666666666667,
+              -0.8333333333333334
+            ],
+            "sd": 0.22047927592204922,
+            "bootstrap_ci95": [
+              -0.8333333333333334,
+              -0.4166666666666667
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.027777777777777776,
+            "values": [
+              0.0,
+              -0.08333333333333333,
+              0.0
+            ],
+            "sd": 0.04811252243246881,
+            "bootstrap_ci95": [
+              -0.08333333333333333,
+              0.0
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 7,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.19444444444444445,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0
+            ],
+            "sd": 0.26787918780535985,
+            "bootstrap_ci95": [
+              0.0,
+              0.5
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 11,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.3055555555555555,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666
+            ],
+            "sd": 0.2405626121623441,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.5833333333333334
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 34,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.9444444444444443,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.9166666666666666,
+              1.0
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 9,
+          "newly_failed": 5,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.11111111111111112,
+            "values": [
+              -0.3333333333333333,
+              0.5,
+              0.16666666666666666
+            ],
+            "sd": 0.41943524640393054,
+            "bootstrap_ci95": [
+              -0.3333333333333333,
+              0.5
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 27,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.75,
+            "values": [
+              0.4166666666666667,
+              0.8333333333333334,
+              1.0
+            ],
+            "sd": 0.3004626062886658,
+            "bootstrap_ci95": [
+              0.4166666666666667,
+              1.0
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 23,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.6388888888888888,
+            "values": [
+              0.75,
+              0.3333333333333333,
+              0.8333333333333334
+            ],
+            "sd": 0.2678791878053599,
+            "bootstrap_ci95": [
+              0.3333333333333333,
+              0.8333333333333334
+            ]
+          }
+        }
+      }
+    },
+    "new": {
+      "outcomes": {
+        "nominal": {
+          "successes": 0,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 29,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.8055555555555557,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.75,
+              0.8333333333333334
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 29,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.8055555555555557,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.75,
+              0.8333333333333334
+            ]
+          }
+        },
+        "identified": {
+          "successes": 29,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.8055555555555557,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.75,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ft": {
+          "successes": 33,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.08333333333333331,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              1.0
+            ]
+          }
+        },
+        "er": {
+          "successes": 6,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir": {
+          "successes": 8,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.2222222222222222,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5
+            ],
+            "sd": 0.24056261216234406,
+            "bootstrap_ci95": [
+              0.08333333333333333,
+              0.5
+            ]
+          }
+        },
+        "random": {
+          "successes": 0,
+          "trials": 36,
+          "success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 33,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.08333333333333331,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              1.0
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 6,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.2222222222222222,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5
+            ],
+            "sd": 0.24056261216234406,
+            "bootstrap_ci95": [
+              0.08333333333333333,
+              0.5
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 29,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.8055555555555557,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.75,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 33,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0
+            ],
+            "sd": 0.08333333333333331,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              1.0
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 6,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.2222222222222222,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5
+            ],
+            "sd": 0.24056261216234406,
+            "bootstrap_ci95": [
+              0.08333333333333333,
+              0.5
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 29,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.8055555555555557,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75
+            ],
+            "sd": 0.048112522432468836,
+            "bootstrap_ci95": [
+              0.75,
+              0.8333333333333334
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 28,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.75,
+            "values": [
+              -0.6666666666666666,
+              -0.75,
+              -0.8333333333333334
+            ],
+            "sd": 0.08333333333333337,
+            "bootstrap_ci95": [
+              -0.8333333333333334,
+              -0.6666666666666666
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 26,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.6944444444444445,
+            "values": [
+              -0.75,
+              -0.8333333333333334,
+              -0.5
+            ],
+            "sd": 0.17347216662217774,
+            "bootstrap_ci95": [
+              -0.8333333333333334,
+              -0.5
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 2,
+          "newly_failed": 6,
+          "delta_success": {
+            "n": 3,
+            "mean": -0.1111111111111111,
+            "values": [
+              0.0,
+              -0.08333333333333333,
+              -0.25
+            ],
+            "sd": 0.1272937693043289,
+            "bootstrap_ci95": [
+              -0.25,
+              0.0
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 5,
+          "newly_failed": 3,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.05555555555555555,
+            "values": [
+              -0.08333333333333333,
+              -0.08333333333333333,
+              0.3333333333333333
+            ],
+            "sd": 0.24056261216234406,
+            "bootstrap_ci95": [
+              -0.08333333333333333,
+              0.3333333333333333
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 25,
+          "newly_failed": 2,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.6388888888888888,
+            "values": [
+              0.6666666666666666,
+              0.6666666666666666,
+              0.5833333333333334
+            ],
+            "sd": 0.048112522432468774,
+            "bootstrap_ci95": [
+              0.5833333333333334,
+              0.6666666666666666
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 24,
+          "newly_failed": 3,
+          "delta_success": {
+            "n": 3,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.75,
+              0.75,
+              0.25
+            ],
+            "sd": 0.28867513459481287,
+            "bootstrap_ci95": [
+              0.25,
+              0.75
+            ]
+          }
+        }
+      }
+    },
+    "wall_seconds": 464.22038671188056,
+    "peak_cuda_bytes": 545167872,
+    "completed_seeds": 3
+  },
+  "S11e-tworoom-replay-finish": {
+    "old": {
+      "outcomes": {
+        "nominal": {
+          "successes": 10,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "latest": {
+          "successes": 0,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 10,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "identified": {
+          "successes": 10,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "ft": {
+          "successes": 1,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.08333333333333333,
+            "values": [
+              0.08333333333333333
+            ]
+          }
+        },
+        "er": {
+          "successes": 1,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.08333333333333333,
+            "values": [
+              0.08333333333333333
+            ]
+          }
+        },
+        "mir": {
+          "successes": 5,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.4166666666666667,
+            "values": [
+              0.4166666666666667
+            ]
+          }
+        },
+        "random": {
+          "successes": 1,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.08333333333333333,
+            "values": [
+              0.08333333333333333
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 9,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.75,
+            "values": [
+              0.75
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 1,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 1,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 4,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.3333333333333333,
+            "values": [
+              0.3333333333333333
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 9,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.75,
+            "values": [
+              0.75
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 9,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.75,
+            "values": [
+              -0.75
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 9,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.75,
+            "values": [
+              -0.75
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 5,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.4166666666666667,
+            "values": [
+              -0.4166666666666667
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 5,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.3333333333333333,
+            "values": [
+              0.3333333333333333
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 9,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.75,
+            "values": [
+              0.75
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 5,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.3333333333333333,
+            "values": [
+              0.3333333333333333
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 9,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.75,
+            "values": [
+              0.75
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 5,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.4166666666666667,
+            "values": [
+              0.4166666666666667
+            ]
+          }
+        }
+      }
+    },
+    "new": {
+      "outcomes": {
+        "nominal": {
+          "successes": 0,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 8,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.6666666666666666,
+            "values": [
+              0.6666666666666666
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 7,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.5833333333333334
+            ]
+          }
+        },
+        "identified": {
+          "successes": 8,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.6666666666666666,
+            "values": [
+              0.6666666666666666
+            ]
+          }
+        },
+        "ft": {
+          "successes": 10,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "er": {
+          "successes": 2,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir": {
+          "successes": 0,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "random": {
+          "successes": 0,
+          "trials": 12,
+          "success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 10,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 2,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 7,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.5833333333333334
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 10,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.8333333333333334,
+            "values": [
+              0.8333333333333334
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 2,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.0,
+            "values": [
+              0.0
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 7,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.5833333333333334
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 0,
+          "newly_failed": 8,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.6666666666666666,
+            "values": [
+              -0.6666666666666666
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 0,
+          "newly_failed": 10,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.8333333333333334,
+            "values": [
+              -0.8333333333333334
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 4,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.25,
+            "values": [
+              -0.25
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 0,
+          "newly_failed": 2,
+          "delta_success": {
+            "n": 1,
+            "mean": -0.16666666666666666,
+            "values": [
+              -0.16666666666666666
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 5,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.4166666666666667,
+            "values": [
+              0.4166666666666667
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 7,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 1,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.5833333333333334
+            ]
+          }
+        }
+      }
+    },
+    "wall_seconds": 180.6824635034427,
+    "peak_cuda_bytes": 545167872,
+    "completed_seeds": 1
+  },
   "S12-pusht-history": {
     "old": {
       "outcomes": {
@@ -4733,5 +6422,1618 @@
         0.41173742059618235
       ]
     }
+  },
+  "S14-pusht-timing": {
+    "old": {
+      "outcomes": {
+        "single": {
+          "successes": 65,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.8125,
+            "values": [
+              0.95,
+              0.7,
+              0.75,
+              0.85
+            ],
+            "sd": 0.11086778913041725,
+            "bootstrap_ci95": [
+              0.725,
+              0.9
+            ]
+          }
+        },
+        "reconsider": {
+          "successes": 65,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.8125,
+            "values": [
+              1.0,
+              0.7,
+              0.7,
+              0.85
+            ],
+            "sd": 0.14361406616345074,
+            "bootstrap_ci95": [
+              0.7,
+              0.925
+            ]
+          }
+        },
+        "known_at_10": {
+          "successes": 68,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.85,
+            "values": [
+              1.0,
+              0.7,
+              0.8,
+              0.9
+            ],
+            "sd": 0.12909944487358058,
+            "bootstrap_ci95": [
+              0.75,
+              0.95
+            ]
+          }
+        },
+        "defer_to_30": {
+          "successes": 64,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.8,
+            "values": [
+              0.95,
+              0.7,
+              0.75,
+              0.8
+            ],
+            "sd": 0.10801234497346433,
+            "bootstrap_ci95": [
+              0.725,
+              0.8999999999999999
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "defer_to_30_vs_single": {
+          "newly_succeeded": 0,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.0125,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              -0.05
+            ],
+            "sd": 0.025,
+            "bootstrap_ci95": [
+              -0.037500000000000006,
+              0.0
+            ]
+          }
+        },
+        "reconsider_vs_single": {
+          "newly_succeeded": 3,
+          "newly_failed": 3,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.05,
+              0.0,
+              -0.05,
+              0.0
+            ],
+            "sd": 0.040824829046386304,
+            "bootstrap_ci95": [
+              -0.037500000000000006,
+              0.037500000000000006
+            ]
+          }
+        },
+        "reconsider_vs_defer_to_30": {
+          "newly_succeeded": 4,
+          "newly_failed": 3,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0125,
+            "values": [
+              0.05,
+              0.0,
+              -0.05,
+              0.05
+            ],
+            "sd": 0.04787135538781691,
+            "bootstrap_ci95": [
+              -0.025000000000000005,
+              0.05
+            ]
+          }
+        }
+      },
+      "route5_accuracy": {
+        "successes": 75,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.9374999999999999,
+          "values": [
+            0.95,
+            0.95,
+            0.95,
+            0.9
+          ],
+          "sd": 0.024999999999999967,
+          "bootstrap_ci95": [
+            0.9125,
+            0.95
+          ]
+        }
+      },
+      "route10_accuracy": {
+        "successes": 73,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.9125,
+          "values": [
+            1.0,
+            0.9,
+            0.85,
+            0.9
+          ],
+          "sd": 0.06291528696058958,
+          "bootstrap_ci95": [
+            0.8625,
+            0.975
+          ]
+        }
+      },
+      "revised_routes": 10
+    },
+    "new": {
+      "outcomes": {
+        "single": {
+          "successes": 53,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.6625,
+            "values": [
+              0.75,
+              0.65,
+              0.65,
+              0.6
+            ],
+            "sd": 0.06291528696058958,
+            "bootstrap_ci95": [
+              0.6125,
+              0.725
+            ]
+          }
+        },
+        "reconsider": {
+          "successes": 60,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.75,
+            "values": [
+              0.85,
+              0.65,
+              0.75,
+              0.75
+            ],
+            "sd": 0.08164965809277258,
+            "bootstrap_ci95": [
+              0.6749999999999999,
+              0.8250000000000001
+            ]
+          }
+        },
+        "known_at_10": {
+          "successes": 66,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.825,
+            "values": [
+              0.9,
+              0.7,
+              0.9,
+              0.8
+            ],
+            "sd": 0.09574271077563384,
+            "bootstrap_ci95": [
+              0.7499999999999999,
+              0.9
+            ]
+          }
+        },
+        "defer_to_30": {
+          "successes": 57,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.7124999999999999,
+            "values": [
+              0.85,
+              0.65,
+              0.65,
+              0.7
+            ],
+            "sd": 0.09464847243000454,
+            "bootstrap_ci95": [
+              0.65,
+              0.8
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "defer_to_30_vs_single": {
+          "newly_succeeded": 5,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.05,
+            "values": [
+              0.1,
+              0.0,
+              0.0,
+              0.1
+            ],
+            "sd": 0.05773502691896258,
+            "bootstrap_ci95": [
+              0.0,
+              0.1
+            ]
+          }
+        },
+        "reconsider_vs_single": {
+          "newly_succeeded": 8,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0875,
+            "values": [
+              0.1,
+              0.0,
+              0.1,
+              0.15
+            ],
+            "sd": 0.06291528696058958,
+            "bootstrap_ci95": [
+              0.025,
+              0.1375
+            ]
+          }
+        },
+        "reconsider_vs_defer_to_30": {
+          "newly_succeeded": 5,
+          "newly_failed": 2,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.037500000000000006,
+            "values": [
+              0.0,
+              0.0,
+              0.1,
+              0.05
+            ],
+            "sd": 0.04787135538781691,
+            "bootstrap_ci95": [
+              0.0,
+              0.07500000000000001
+            ]
+          }
+        }
+      },
+      "route5_accuracy": {
+        "successes": 33,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.4125,
+          "values": [
+            0.3,
+            0.55,
+            0.45,
+            0.35
+          ],
+          "sd": 0.11086778913041728,
+          "bootstrap_ci95": [
+            0.32499999999999996,
+            0.5
+          ]
+        }
+      },
+      "route10_accuracy": {
+        "successes": 56,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.7,
+          "values": [
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "sd": 0.0,
+          "bootstrap_ci95": [
+            0.7,
+            0.7
+          ]
+        }
+      },
+      "revised_routes": 29
+    },
+    "wall_seconds": 342.70510606467724,
+    "peak_cuda_bytes": 296024576,
+    "completed_seeds": 4
+  },
+  "S14-reacher-timing": {
+    "old": {
+      "outcomes": {
+        "single": {
+          "successes": 69,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.8625,
+            "values": [
+              0.9,
+              0.9,
+              0.8,
+              0.85
+            ],
+            "sd": 0.0478713553878169,
+            "bootstrap_ci95": [
+              0.825,
+              0.9
+            ]
+          }
+        },
+        "reconsider": {
+          "successes": 70,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.8750000000000001,
+            "values": [
+              0.9,
+              0.95,
+              0.8,
+              0.85
+            ],
+            "sd": 0.06454972243679025,
+            "bootstrap_ci95": [
+              0.825,
+              0.925
+            ]
+          }
+        },
+        "known_at_10": {
+          "successes": 72,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.9,
+            "values": [
+              0.9,
+              1.0,
+              0.85,
+              0.85
+            ],
+            "sd": 0.07071067811865477,
+            "bootstrap_ci95": [
+              0.85,
+              0.9625
+            ]
+          }
+        },
+        "defer_to_30": {
+          "successes": 68,
+          "trials": 80,
+          "success": {
+            "n": 4,
+            "mean": 0.85,
+            "values": [
+              0.9,
+              0.85,
+              0.8,
+              0.85
+            ],
+            "sd": 0.04082482904638629,
+            "bootstrap_ci95": [
+              0.8125,
+              0.8875
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "defer_to_30_vs_single": {
+          "newly_succeeded": 0,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.0125,
+            "values": [
+              0.0,
+              -0.05,
+              0.0,
+              0.0
+            ],
+            "sd": 0.025,
+            "bootstrap_ci95": [
+              -0.037500000000000006,
+              0.0
+            ]
+          }
+        },
+        "reconsider_vs_single": {
+          "newly_succeeded": 2,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0125,
+            "values": [
+              0.0,
+              0.05,
+              0.0,
+              0.0
+            ],
+            "sd": 0.025,
+            "bootstrap_ci95": [
+              0.0,
+              0.037500000000000006
+            ]
+          }
+        },
+        "reconsider_vs_defer_to_30": {
+          "newly_succeeded": 2,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.025,
+            "values": [
+              0.0,
+              0.1,
+              0.0,
+              0.0
+            ],
+            "sd": 0.05,
+            "bootstrap_ci95": [
+              0.0,
+              0.07500000000000001
+            ]
+          }
+        }
+      },
+      "route5_accuracy": {
+        "successes": 75,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.9375,
+          "values": [
+            0.95,
+            0.85,
+            0.95,
+            1.0
+          ],
+          "sd": 0.06291528696058958,
+          "bootstrap_ci95": [
+            0.875,
+            0.9875
+          ]
+        }
+      },
+      "route10_accuracy": {
+        "successes": 76,
+        "trials": 80,
+        "success": {
+          "n": 4,
+          "mean": 0.95,
+          "values": [
+            0.95,
+            0.95,
+            0.95,
+            0.95
+          ],
+          "sd": 0.0,
+          "bootstrap_ci95": [
+            0.95,
+            0.95
+          ]
+        }
+      },
+      "revised_routes": 5
+    },
+    "new": {
+      "outcomes": {
+        "single": {
+          "successes": 49,
+          "trials": 79,
+          "success": {
+            "n": 4,
+            "mean": 0.618421052631579,
+            "values": [
+              0.75,
+              0.65,
+              0.6,
+              0.47368421052631576
+            ],
+            "sd": 0.11488884185759514,
+            "bootstrap_ci95": [
+              0.5177631578947368,
+              0.7125
+            ]
+          }
+        },
+        "reconsider": {
+          "successes": 65,
+          "trials": 79,
+          "success": {
+            "n": 4,
+            "mean": 0.8223684210526316,
+            "values": [
+              0.8,
+              0.85,
+              0.85,
+              0.7894736842105263
+            ],
+            "sd": 0.03219429702368869,
+            "bootstrap_ci95": [
+              0.7947368421052632,
+              0.85
+            ]
+          }
+        },
+        "known_at_10": {
+          "successes": 67,
+          "trials": 79,
+          "success": {
+            "n": 4,
+            "mean": 0.8480263157894736,
+            "values": [
+              0.85,
+              0.85,
+              0.85,
+              0.8421052631578947
+            ],
+            "sd": 0.003947368421052644,
+            "bootstrap_ci95": [
+              0.844078947368421,
+              0.85
+            ]
+          }
+        },
+        "defer_to_30": {
+          "successes": 54,
+          "trials": 79,
+          "success": {
+            "n": 4,
+            "mean": 0.6822368421052631,
+            "values": [
+              0.8,
+              0.7,
+              0.65,
+              0.5789473684210527
+            ],
+            "sd": 0.09290070056896765,
+            "bootstrap_ci95": [
+              0.6092105263157894,
+              0.7625
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "defer_to_30_vs_single": {
+          "newly_succeeded": 5,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.06381578947368421,
+            "values": [
+              0.05,
+              0.05,
+              0.05,
+              0.10526315789473684
+            ],
+            "sd": 0.027631578947368417,
+            "bootstrap_ci95": [
+              0.05,
+              0.09144736842105262
+            ]
+          }
+        },
+        "reconsider_vs_single": {
+          "newly_succeeded": 17,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.20394736842105263,
+            "values": [
+              0.05,
+              0.2,
+              0.25,
+              0.3157894736842105
+            ],
+            "sd": 0.11305584954092436,
+            "bootstrap_ci95": [
+              0.09999999999999999,
+              0.2868421052631579
+            ]
+          }
+        },
+        "reconsider_vs_defer_to_30": {
+          "newly_succeeded": 13,
+          "newly_failed": 2,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.1401315789473684,
+            "values": [
+              0.0,
+              0.15,
+              0.2,
+              0.21052631578947367
+            ],
+            "sd": 0.09708053695559339,
+            "bootstrap_ci95": [
+              0.05,
+              0.20526315789473684
+            ]
+          }
+        }
+      },
+      "route5_accuracy": {
+        "successes": 53,
+        "trials": 79,
+        "success": {
+          "n": 4,
+          "mean": 0.6697368421052632,
+          "values": [
+            0.9,
+            0.65,
+            0.55,
+            0.5789473684210527
+          ],
+          "sd": 0.15915433255087263,
+          "bootstrap_ci95": [
+            0.5644736842105263,
+            0.8197368421052632
+          ]
+        }
+      },
+      "route10_accuracy": {
+        "successes": 75,
+        "trials": 79,
+        "success": {
+          "n": 4,
+          "mean": 0.9493421052631578,
+          "values": [
+            0.95,
+            0.95,
+            0.95,
+            0.9473684210526315
+          ],
+          "sd": 0.0013157894736842146,
+          "bootstrap_ci95": [
+            0.9480263157894736,
+            0.95
+          ]
+        }
+      },
+      "revised_routes": 24
+    },
+    "wall_seconds": 371.37597128003836,
+    "peak_cuda_bytes": 295932416,
+    "completed_seeds": 4
+  },
+  "S11-tworoom-replay-combined": {
+    "old": {
+      "outcomes": {
+        "nominal": {
+          "successes": 45,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9375,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302816,
+            "bootstrap_ci95": [
+              0.875,
+              1.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 44,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.06804138174397716,
+            "bootstrap_ci95": [
+              0.8541666666666667,
+              0.9791666666666666
+            ]
+          }
+        },
+        "identified": {
+          "successes": 45,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.9375,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302816,
+            "bootstrap_ci95": [
+              0.875,
+              1.0
+            ]
+          }
+        },
+        "ft": {
+          "successes": 1,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.020833333333333332,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.08333333333333333
+            ],
+            "sd": 0.041666666666666664,
+            "bootstrap_ci95": [
+              0.0,
+              0.0625
+            ]
+          }
+        },
+        "er": {
+          "successes": 8,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.16666666666666669,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0,
+              0.08333333333333333
+            ],
+            "sd": 0.22566773346211,
+            "bootstrap_ci95": [
+              0.020833333333333332,
+              0.3958333333333333
+            ]
+          }
+        },
+        "mir": {
+          "successes": 16,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.3333333333333333,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666,
+              0.4166666666666667
+            ],
+            "sd": 0.20412414523193154,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.5
+            ]
+          }
+        },
+        "random": {
+          "successes": 1,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.020833333333333332,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.08333333333333333
+            ],
+            "sd": 0.041666666666666664,
+            "bootstrap_ci95": [
+              0.0,
+              0.0625
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 44,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.9166666666666666,
+            "values": [
+              0.9166666666666666,
+              1.0,
+              1.0,
+              0.75
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.8125,
+              1.0
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 1,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 8,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.14583333333333334,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0,
+              0.0
+            ],
+            "sd": 0.23935677693908453,
+            "bootstrap_ci95": [
+              0.0,
+              0.375
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 15,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.3125,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666,
+              0.3333333333333333
+            ],
+            "sd": 0.19690898442719204,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.47916666666666674
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 43,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.8958333333333333,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0,
+              0.75
+            ],
+            "sd": 0.10485881160098263,
+            "bootstrap_ci95": [
+              0.7916666666666666,
+              0.9791666666666666
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 44,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.9166666666666666,
+            "values": [
+              -0.9166666666666666,
+              -1.0,
+              -1.0,
+              -0.75
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              -1.0,
+              -0.8125
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 37,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.7708333333333333,
+            "values": [
+              -0.4166666666666667,
+              -0.9166666666666666,
+              -1.0,
+              -0.75
+            ],
+            "sd": 0.25797466140287095,
+            "bootstrap_ci95": [
+              -0.9583333333333333,
+              -0.5416666666666666
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 29,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.6041666666666666,
+            "values": [
+              -0.75,
+              -0.4166666666666667,
+              -0.8333333333333334,
+              -0.4166666666666667
+            ],
+            "sd": 0.21916296997304863,
+            "bootstrap_ci95": [
+              -0.7916666666666667,
+              -0.4166666666666667
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 0,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.020833333333333332,
+            "values": [
+              0.0,
+              -0.08333333333333333,
+              0.0,
+              0.0
+            ],
+            "sd": 0.041666666666666664,
+            "bootstrap_ci95": [
+              -0.0625,
+              0.0
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 8,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.14583333333333334,
+            "values": [
+              0.5,
+              0.08333333333333333,
+              0.0,
+              0.0
+            ],
+            "sd": 0.23935677693908453,
+            "bootstrap_ci95": [
+              0.0,
+              0.375
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 16,
+          "newly_failed": 1,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.3125,
+            "values": [
+              0.16666666666666666,
+              0.5833333333333334,
+              0.16666666666666666,
+              0.3333333333333333
+            ],
+            "sd": 0.19690898442719204,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.47916666666666674
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 43,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.8958333333333333,
+            "values": [
+              0.9166666666666666,
+              0.9166666666666666,
+              1.0,
+              0.75
+            ],
+            "sd": 0.10485881160098263,
+            "bootstrap_ci95": [
+              0.7916666666666666,
+              0.9791666666666666
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 14,
+          "newly_failed": 6,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.16666666666666669,
+            "values": [
+              -0.3333333333333333,
+              0.5,
+              0.16666666666666666,
+              0.3333333333333333
+            ],
+            "sd": 0.3600411499115478,
+            "bootstrap_ci95": [
+              -0.16666666666666666,
+              0.4166666666666667
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 36,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.75,
+            "values": [
+              0.4166666666666667,
+              0.8333333333333334,
+              1.0,
+              0.75
+            ],
+            "sd": 0.24532669073132907,
+            "bootstrap_ci95": [
+              0.5208333333333334,
+              0.9375
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 28,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.5833333333333333,
+            "values": [
+              0.75,
+              0.3333333333333333,
+              0.8333333333333334,
+              0.4166666666666667
+            ],
+            "sd": 0.2453266907313291,
+            "bootstrap_ci95": [
+              0.375,
+              0.7916666666666667
+            ]
+          }
+        }
+      }
+    },
+    "new": {
+      "outcomes": {
+        "nominal": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "latest": {
+          "successes": 37,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7708333333333334,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.6666666666666666
+            ],
+            "sd": 0.07978559231302822,
+            "bootstrap_ci95": [
+              0.7083333333333333,
+              0.8333333333333334
+            ]
+          }
+        },
+        "inferred": {
+          "successes": 36,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "identified": {
+          "successes": 37,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.7708333333333334,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.6666666666666666
+            ],
+            "sd": 0.07978559231302822,
+            "bootstrap_ci95": [
+              0.7083333333333333,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ft": {
+          "successes": 43,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.8958333333333334,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302815,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              0.9583333333333334
+            ]
+          }
+        },
+        "er": {
+          "successes": 8,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir": {
+          "successes": 8,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5,
+              0.0
+            ],
+            "sd": 0.22566773346211,
+            "bootstrap_ci95": [
+              0.020833333333333332,
+              0.3958333333333333
+            ]
+          }
+        },
+        "random": {
+          "successes": 0,
+          "trials": 48,
+          "success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_differences": {
+        "nominal_vs_random": {
+          "newly_succeeded": 0,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ft_vs_random": {
+          "newly_succeeded": 43,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.8958333333333334,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302815,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              0.9583333333333334
+            ]
+          }
+        },
+        "er_vs_random": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_random": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5,
+              0.0
+            ],
+            "sd": 0.22566773346211,
+            "bootstrap_ci95": [
+              0.020833333333333332,
+              0.3958333333333333
+            ]
+          }
+        },
+        "inferred_vs_random": {
+          "newly_succeeded": 36,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ft_vs_nominal": {
+          "newly_succeeded": 43,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.8958333333333334,
+            "values": [
+              0.8333333333333334,
+              0.9166666666666666,
+              1.0,
+              0.8333333333333334
+            ],
+            "sd": 0.07978559231302815,
+            "bootstrap_ci95": [
+              0.8333333333333334,
+              0.9583333333333334
+            ]
+          }
+        },
+        "er_vs_nominal": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666,
+              0.16666666666666666
+            ],
+            "sd": 0.0,
+            "bootstrap_ci95": [
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mir_vs_nominal": {
+          "newly_succeeded": 8,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.16666666666666666,
+            "values": [
+              0.08333333333333333,
+              0.08333333333333333,
+              0.5,
+              0.0
+            ],
+            "sd": 0.22566773346211,
+            "bootstrap_ci95": [
+              0.020833333333333332,
+              0.3958333333333333
+            ]
+          }
+        },
+        "inferred_vs_nominal": {
+          "newly_succeeded": 36,
+          "newly_failed": 0,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.7500000000000001,
+            "values": [
+              0.8333333333333334,
+              0.8333333333333334,
+              0.75,
+              0.5833333333333334
+            ],
+            "sd": 0.11785113019775792,
+            "bootstrap_ci95": [
+              0.6458333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "er_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 36,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.7291666666666666,
+            "values": [
+              -0.6666666666666666,
+              -0.75,
+              -0.8333333333333334,
+              -0.6666666666666666
+            ],
+            "sd": 0.07978559231302822,
+            "bootstrap_ci95": [
+              -0.7916666666666667,
+              -0.6666666666666666
+            ]
+          }
+        },
+        "mir_vs_ft": {
+          "newly_succeeded": 1,
+          "newly_failed": 36,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.7291666666666667,
+            "values": [
+              -0.75,
+              -0.8333333333333334,
+              -0.5,
+              -0.8333333333333334
+            ],
+            "sd": 0.15774745405000762,
+            "bootstrap_ci95": [
+              -0.8333333333333334,
+              -0.5833333333333334
+            ]
+          }
+        },
+        "inferred_vs_ft": {
+          "newly_succeeded": 3,
+          "newly_failed": 10,
+          "delta_success": {
+            "n": 4,
+            "mean": -0.14583333333333331,
+            "values": [
+              0.0,
+              -0.08333333333333333,
+              -0.25,
+              -0.25
+            ],
+            "sd": 0.125,
+            "bootstrap_ci95": [
+              -0.25,
+              -0.041666666666666664
+            ]
+          }
+        },
+        "mir_vs_er": {
+          "newly_succeeded": 5,
+          "newly_failed": 5,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.0,
+            "values": [
+              -0.08333333333333333,
+              -0.08333333333333333,
+              0.3333333333333333,
+              -0.16666666666666666
+            ],
+            "sd": 0.22566773346211,
+            "bootstrap_ci95": [
+              -0.14583333333333331,
+              0.22916666666666663
+            ]
+          }
+        },
+        "inferred_vs_er": {
+          "newly_succeeded": 30,
+          "newly_failed": 2,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.5833333333333333,
+            "values": [
+              0.6666666666666666,
+              0.6666666666666666,
+              0.5833333333333334,
+              0.4166666666666667
+            ],
+            "sd": 0.11785113019775789,
+            "bootstrap_ci95": [
+              0.47916666666666663,
+              0.6666666666666666
+            ]
+          }
+        },
+        "inferred_vs_mir": {
+          "newly_succeeded": 31,
+          "newly_failed": 3,
+          "delta_success": {
+            "n": 4,
+            "mean": 0.5833333333333334,
+            "values": [
+              0.75,
+              0.75,
+              0.25,
+              0.5833333333333334
+            ],
+            "sd": 0.23570226039551584,
+            "bootstrap_ci95": [
+              0.375,
+              0.75
+            ]
+          }
+        }
+      }
+    },
+    "wall_seconds": 644.9028502153233,
+    "peak_cuda_bytes": 545167872,
+    "completed_seeds": 4
   }
 }

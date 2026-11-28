@@ -73,3 +73,25 @@
 | L50 | [Approximately Optimal Approximate Reinforcement Learning](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/KakadeLangford-icml2002.pdf) | 论文条目和摘要。Q00 的闭环时间归因是经典性能差分的有限时域应用。 |
 | L51 | [On reachability and minimum cost optimal control](https://www.sciencedirect.com/science/article/pii/S0005109804000263) | 正式摘要。可达性和可行核是控制理论的既有概念。本项目用真实可行性来拆分学习步导致的能力损失。 |
 | L52 | [PROWL](https://arxiv.org/abs/2605.18803) | arXiv v2 摘要。用主动寻找难轨迹和按误差、动作保真度及学习进度选样，在 MineRL 中改善世界模型。此处使用旧环境回放见证评估新训练对具体成功后续的损害。 |
+
+2026-11-29 核查旧动力学回访与辨识延迟的直接先例。
+
+| 一手来源 | 已经覆盖 | 当前实验的具体差异 |
+| --- | --- | --- |
+| [Continual Predictive Learning From Videos](https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_Continual_Predictive_Learning_From_Videos_CVPR_2022_paper.pdf) | 非平稳物理的视觉世界模型遗忘，混合动力学、回放和测试时任务推断。§4 用 RoboNet/KTH 的 PSNR 和 SSIM | S03、S10 观察同一目标的真实控制并配对干预预测器。视频迁移时应复用该论文的预测指标 |
+| [Life-Long World Model](https://arxiv.org/html/2303.06572v2) | 深度世界模型保留旧视觉控制，在 DMC 改变坡度和执行器，在 Meta-World 切换任务。§4.1 的测试有任务标签 | 这里不输入动力学标签，用相同动作前缀和时限比较不同介入时刻。当前适配器与 LLWM 并无正面对比 |
+| [Minimum-Delay Adaptation](https://www.ifaamas.org/Proceedings/aamas2021/pdfs/p97.pdf) | 似然序列检测、延迟与误报分析。§5 的旧模式再次出现时能够复用旧模型 | S14 在相同已获得辨识证据下操纵切换时机，分离识别是否正确和改变后续动作是否还来得及。S15 加入 CUSUM 式直接对照 |
+| [Diagnose, Recover, Certify](https://arxiv.org/html/2609.20304v1) | 隐藏故障、有限诊断与恢复预算、按实际控制表现量化任务准备度。§5.1 测诊断机会和任务揭晓截止 | 该协议先诊断再揭晓任务。S14 的同一个视觉目标全程已知，且以同一模型选择生效的时点作为干预 |
+| [Changepoint-Aware World Models](https://arxiv.org/abs/2609.18950) | 摘要描述 DreamerV3 预测误差 CUSUM 和舍弃过时回放加速突变后的恢复 | 对于可回访的旧条件保留相应模式，比较何时重新启用 |
+
+这些先例覆盖遗忘、条件模型、回访复用、检测延迟和恢复预算。可检验的区别是世界模型更新后，同一目标还剩多少可以执行的补救机会，以及在相同辨识信息下改变干预时点的闭环后果。是否形成完整的方法贡献，还取决于是否在更强先例下保持优势。
+
+2026-11-29 核查 Actor 归因、学习恢复策略和持续评测的边界。
+
+| 一手来源 | 已核对范围 | 对本文的要求 |
+| --- | --- | --- |
+| [The World Model Remembers, the Actor Forgets](https://arxiv.org/html/2607.19749v1) | 引言、§3–6。17M Dreamer 类模型，MiniGrid 链，3 个种子。在保留完整回放的条件下，测得奖励、价值和终止知识保留，Actor 行为退化。用物理隔离和共享想象轨迹对比训练通道 | 本文将学习更新作为干预单位。对有 Actor 的系统分别冻结组件，对视觉 MPC 记录搜索和评分的变化。S21 检验只动 Actor 的短时机制，尚未复现 Dreamer 的 Actor/世界模型交叉实验 |
+| [Towards Safe World Models](https://arxiv.org/html/2610.13372v1) | §4 及总结表。更新后行为回归和训练代理与实际安全的证据存在缺口。综述口径限于作者选取的文献 | 可支持持续安全评测的动机。本文的有截止目标可达性只测所选目标和动力学，不推断人身或设备安全 |
+| [Rethinking World Models for Safety-Critical Embodied Systems](https://arxiv.org/abs/2609.03774) | 摘要。把干预、后果、认识不确定性和可恢复性作为决策模型的重要维度。属于概念框架 | 用组件级持续更新、明确截止和证据区间补充实测。仍需检索做过同类评测的工作 |
+| [Recovery RL](https://arxiv.org/abs/2010.15920) · [Reachability Constrained RL](https://proceedings.mlr.press/v162/yu22d.html) | 正式摘要。学习可恢复区域和保护策略，以及用可达性刻画可行集，均已有直接先例 | 贡献候选集中于持续更新前后的配对改变、失去最后一条可执行后续的时刻以及按已验证决策分配回放位，不以引入可达性的概念作创新 |
+| [The Effectiveness of World Models for Continual Reinforcement Learning](https://proceedings.mlr.press/v232/kessler23a.html) | 正式摘要。已经系统比较不同的选择性回放策略和持续世界模型遗忘 | 选样的增量必须来自有行动后果的恢复证据，与同存储、同输入且只依据误差、干扰和旧 Actor 分数的强基线比较 |

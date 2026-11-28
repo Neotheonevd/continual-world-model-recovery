@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "tworoom_recovery.py": "7203b8228efe07b42a3437bed6a2d43c007e65623dfdc94ea52ff154f828631b",
+    "visual_actuator_context.py": "93cced45c5db06e75d4014e3f23e716c8d940c6a232d78e6549bc9b8f1b878cb",
+    "visual_recovery_pipeline.py": "3d2a9148f3d742511384d5ac67adcbd799b35a2b443d41ea27592e2a2f23f6bf",
+    "pusht_continual.py": "8c50a93838b78a02c7ab50c4323d1992a9a9430866a16a978a2f22f7a7de5443",
+    "pusht_data_bridge.py": "9825397bad0f6f5071856e8875ef2afabb0f8d2352e2468c286e8ddd5112fe9c",
+    "standard_visual.py": "8fee85bea2aad84826c8f64e79216fe4718703a6bf0491d6d8f9cd4cb11ba50b",
+    "pusht_witness.py": "6b4b8f1fa96b5f0824f4d8f857f0359ec3c4f35a289e6ee436e4cc992b181a32",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "command": [
+    "src/tworoom_recovery.py",
+    "--name",
+    "S11d-tworoom-replay",
+    "--distance",
+    "38",
+    "77",
+    "--trials",
+    "12",
+    "--samples",
+    "300",
+    "--rounds",
+    "30",
+    "--near-door",
+    "--replay-baselines"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T17:02:43.638576+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T17:04:55.748121+00:00"
+}

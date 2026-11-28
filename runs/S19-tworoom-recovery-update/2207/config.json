@@ -1,0 +1,21 @@
+{
+  "name": "S19-tworoom-recovery-update",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "device": "cuda",
+  "trials": 12,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "budget": 30,
+  "updates": 90,
+  "batch": 24,
+  "pair_batch": 4,
+  "lr": 0.00035,
+  "weight": 0.75,
+  "margin": 0.008,
+  "task": "tworoom",
+  "seed": 2207
+}

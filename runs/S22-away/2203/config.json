@@ -1,0 +1,25 @@
+{
+  "name": "S22-away",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "device": "cuda",
+  "trials": 12,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "budget": 30,
+  "updates": 90,
+  "batch": 24,
+  "pair_batch": 4,
+  "lr": 0.00035,
+  "weight": 0.75,
+  "margin": 0.008,
+  "degrees": 35.0,
+  "speed_multiplier": 0.85,
+  "archive_source": "away",
+  "evaluation_seed_offset": 130000,
+  "task": "tworoom",
+  "seed": 2203
+}

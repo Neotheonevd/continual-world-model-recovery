@@ -1,0 +1,12 @@
+{
+  "name": "S16-cube-qualification",
+  "device": "cuda",
+  "seeds": [
+    2411,
+    2417
+  ],
+  "trials": 12,
+  "samples": 300,
+  "rounds": 30,
+  "seed": 2411
+}

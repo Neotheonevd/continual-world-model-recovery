@@ -1,0 +1,25 @@
+{
+  "name": "S23-cartpole-scarce-memory",
+  "seeds": [
+    2381,
+    2383,
+    2389,
+    2393
+  ],
+  "device": "cpu",
+  "examples": 3400,
+  "trials": 240,
+  "memory": 16,
+  "warmup": 600,
+  "updates": 500,
+  "batch": 48,
+  "lr": 0.001,
+  "replay": 0.5,
+  "weight": 0.25,
+  "margin": 0.8,
+  "ewc": 60.0,
+  "observation_noise": 0.28,
+  "allocation_test": true,
+  "seed": 2389,
+  "deadline": 12
+}

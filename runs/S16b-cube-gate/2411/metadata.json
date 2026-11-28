@@ -1,0 +1,18 @@
+{
+  "status": "error",
+  "sources": {
+    "cube_gate.py": "fe67b3bdbc8941c03d4c167f25b0a612d5580e0d5d5bb40010ef6d050e4fe157",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/cube_gate.py",
+    "--name",
+    "S16b-cube-gate"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T17:29:26.655172+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "error": "RuntimeError('The scripted Cube policy did not give enough witnessed distinct goals')",
+  "ended": "2026-11-28T17:32:57.049614+00:00"
+}

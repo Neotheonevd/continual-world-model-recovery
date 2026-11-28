@@ -107,3 +107,21 @@ python src/visual_recovery_pipeline.py --task reacher --name S05-reacher-pipelin
 ```
 
 PushT 的 S04 和 S05 逐种子目录记录测试轨迹抽样、序列预算、学习率和修正规则。数据处理阶段按协议用 `--exclude-evaluation` 排除已分配给早期组的整条轨迹。报告时采用各条件相同的起点、目标、规划随机数和真实执行步数。
+
+## 恢复 Benchmark 与更新算法
+
+TwoRoom 使用同系列作者权重，在 `bench/lewm/tworoom` 放置 `config.json` 和 `weights.pt`。S20b、S25 的物理资格验证无需权重。CartPole 的 Actor 对照只需 CPU 和同版本 Gymnasium。每次试验自动保存源码、种子和结果。用唯一的 `--name` 运行复现副本。复现表内现有版本时可直接从相应存档目录运行相应脚本。
+
+```bash
+python src/tworoom_certificate.py --name R18-timing
+python src/recovery_preserving_update.py --name R19-update
+python src/tworoom_recovery_suite.py --name R20-suite
+python src/actor_recovery_update.py --name R21-actor
+python src/actor_recovery_update.py --name R24-memory --seeds 2411 2417 2423 2437 2441 2447 2459 2467 --memory 16 --observation-noise .28 --allocation-test
+python src/tworoom_recovery_suite.py --name R25-directed --seeds 2203 2207 2213 2221 --trials 24 --directed
+python src/visual_recovery_memory.py --name R26-visual-memory
+python analysis/summarize_recovery_suite.py
+python analysis/check_records.py
+```
+
+S20b 和 S25 保存每个物理配置和期限的初始标签、实际可重复的布局、执行五步反事实分支后的证书、真实成功见证和未知标签。S24 的统计按训练种子配对重采样。公开数据与检查点入口见 [LeWorldModel TwoRoom](https://huggingface.co/collections/quentinll/lewm)，证书与评测约定见 [闭环恢复协议](BENCHMARK-UPDATE.md)。

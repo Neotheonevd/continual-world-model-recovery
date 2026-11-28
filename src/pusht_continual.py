@@ -74,7 +74,7 @@ def loss_on(model, data):
     return float(DynamicsLoss(model)(*data).mean())
 
 
-def train(model, fresh, memory, method, args, seed):
+def train(model, fresh, memory, method, args, seed, *, additional_loss=None):
     criterion = DynamicsLoss(model)
     model.action_encoder.requires_grad_(True)
     model.pred_proj.requires_grad_(True)
@@ -94,8 +94,10 @@ def train(model, fresh, memory, method, args, seed):
                 trial = {name: p - args.lr * g for (name, p), g in zip(params.items(), gradients)}
                 with torch.no_grad():
                     increase = functional_call(criterion, trial, candidates) - criterion(*candidates)
-                order = probe[increase.topk(args.batch).indices]
+                order = probe[increase.topk(min(args.batch,len(probe))).indices]
             loss = loss + .5 * criterion(*(x[order[:args.batch]] for x in memory)).mean()
+        if additional_loss is not None:
+            loss = loss + additional_loss(model)
         if not torch.isfinite(loss):
             raise FloatingPointError("Adaptation loss is nonfinite")
         optimizer.zero_grad(set_to_none=True)

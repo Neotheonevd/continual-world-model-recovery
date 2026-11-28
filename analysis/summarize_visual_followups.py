@@ -13,8 +13,9 @@ BASELINES = {
     "S08": ("original", "discrete", "interpolated"),
     "S09": ("frozen", "ft", "er", "mir", "selected"),
     "S10": ("single", "reconsider"),
-    "S11": ("random", "nominal", "inferred"),
+    "S11": ("random", "nominal", "ft", "er", "mir", "inferred"),
     "S12": ("single", "reconsider", "history_mlp"),
+    "S14": ("single", "defer_to_30", "reconsider"),
 }
 
 
@@ -34,6 +35,11 @@ def summarize(rows, stage):
             result[direction]["fit"] = {
                 m: {k: seed_summary([float(np.mean(c["fit"][m][k])) for c in cases])
                     for k in ("matrix_rms", "probe_mse")} for m in cases[0]["fit"]}
+        if "defer_to_30" in groups:
+            revised = [np.asarray(c["route5"]) != np.asarray(c["route10"]) for c in cases]
+            immediate, deferred = ([np.asarray(y) for y in groups[m]] for m in ("reconsider", "defer_to_30"))
+            assert all(np.array_equal(a[~mask], b[~mask]) for a, b, mask in zip(immediate, deferred, revised))
+            result[direction]["revised_routes"] = sum(int(mask.sum()) for mask in revised)
     result["wall_seconds"] = sum(r["seconds"] for r in rows)
     result["peak_cuda_bytes"] = max(r["peak_cuda_bytes"] or 0 for r in rows)
     result["completed_seeds"] = len(rows)
@@ -52,4 +58,7 @@ if __name__ == "__main__":
             rows = list(read(folder))
             if rows:
                 report[folder.name] = summarize(rows, stage)
+    resumed = [list(read(root / "runs" / folder)) for folder in ("S11d-tworoom-replay", "S11e-tworoom-replay-finish")]
+    if [len(part) for part in resumed] == [3, 1]:
+        report["S11-tworoom-replay-combined"] = summarize(resumed[0]+resumed[1], "S11")
     (root / "analysis" / "visual_followups.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

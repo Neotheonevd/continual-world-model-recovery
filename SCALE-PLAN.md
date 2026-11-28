@@ -11,11 +11,23 @@
 | LeWorldModel TwoRoom | 目标图像导航，先验收跨房间的可达路径和冻结模型，再改变执行器或通行条件 | 检查导航、绕路及延迟失去补救机会 |
 | Visual OGBench Cube | 三维单立方体操作，目标状态由公开模拟器判定 | 更换动作维度和操作类型后的外部验证 |
 
-前两项已执行。后两项需要单独验收，不能引用公开排名替代持续更新实验。TwoRoom 的公开权重与数据可独立取得，Cube 大文件优先用可核查的公开子集或模拟器重放完成基线校准。 [作者权重和环境](https://github.com/lucas-maes/le-wm#pretrained-checkpoints) · [TwoRoom 发布数据](https://huggingface.co/datasets/quentinll/lewm-tworooms) · [OGBench](https://github.com/seohongpark/ogbench)
+前三项已执行结构化漂移试验。TwoRoom 的近门位置通过基线，长距离跨门版本仍未过门槛。Cube 需要单独验收。TwoRoom 的公开权重与数据可独立取得，Cube 原始数据大文件优先用可核查的公开子集或模拟器重放完成基线校准。 [作者权重和环境](https://github.com/lucas-maes/le-wm#pretrained-checkpoints) · [TwoRoom 发布数据](https://huggingface.co/datasets/quentinll/lewm-tworooms) · [OGBench](https://github.com/seohongpark/ogbench)
 
 必须比较三类方法。第一类是冻结、普通微调、均匀回放和 MIR 式干扰回放，测相同更新预算下的遗忘与适应。第二类是共享权重的历史条件模型，包括以最近动作和画面为输入的上下文编码器，以及被动误差门控的同容量模型库，测收益是否仅来自保留多套权重或能看到历史。第三类是固定原模型、固定最近模型和告知动力学身份，分别标出保留、适应和给定模型库的识别差距。可扩展一条在线小步适配基线，按可见轨迹数量和实测墙钟匹配。对最强单模型再扫旧样本存储预算。CaDM 提供上下文模型比较路线，Online World Models 提供不同持续学习机制的参考。 [CaDM](https://proceedings.mlr.press/v119/lee20g.html) · [Online World Models](https://proceedings.mlr.press/v267/liu25p.html) · [预测充分性与历史上下文](https://arxiv.org/abs/2610.06651)
 
 主指标是旧域和新域的物理任务完成率，分别报告，附可观测切换延迟、误选造成的配对失败、单场景规划耗时、参数与回放字节。前置编排目标为旧域离冻结模型不超过 5 个百分点，新域比冻结模型提高至少 10 个百分点。论文方法层面的目标还包括同新域成功率下改善旧域，或在旧新折中上稳定胜过重点上下文基线。至少三种物理任务、两种漂移类型和新训练种子有支持时，才主张跨任务收益。范围更广的结论要再换视觉世界模型骨干。
+
+## 要验证的主张与完成标准
+
+| 主张 | 实验与数据 | 预定完成标准 |
+|---|---|---|
+| 更新造成可复现的闭环遗忘 | PushT、Reacher、TwoRoom 各以整条轨迹分割，顺序学习并回访旧环境。在真正可行的起点上比较冻结和微调 | 至少三个有合格冻结基线的设定。冻结超过随机至少 20 个百分点。新域适配有改善，旧域真实成功的配对损失在独立种子中可重复。并报旧域预测误差、失去可继续执行的时刻及来源 |
+| 正确判断何时采取行动有额外价值 | 在相同十步探测和相同判断证据下比较即时、延迟和始终保持首次选择。在同一局中测试新转旧、旧转新 | 主要结论看真实成功和置信区间。在相同后续规划预算下至少两个环境有同向配对收益。重访旧任务的恢复时间和误切换均报告。若结果依赖只在某档时限成立，量化该范围 |
+| 方法在适应和保留的折中上有价值 | 固定模型、普通微调、ER、MIR、同库历史 MLP、CUSUM 式辨识、容量匹配的上下文动力学 | 旧域离冻结模型至多 5 个百分点，新域比冻结模型至少高 10 个百分点。同新域表现时，旧域相对最强固定或回放基线目标提升 10 个百分点，或在匹配资源后的折中曲线上获益。确认阶段每任务优先 8 个独立训练种子和每种子 24–40 个配对场景 |
+| 能推广到较复杂的操作或另一骨干 | Visual OGBench Cube 的状态重放作为三维操作试验，或者用公开 DINO-WM 类模型更换表征及动力学预测器并复用一个已通过环境 | 先通过未经更新基线与见证核查。随后在未用于选参的新轨迹上检查旧、新成功目标。未达则保留限定的三任务结论 |
+| 能推广到动作条件视频模型 | 用 RoboNet 检测序列学习后的预测保留。再选择有真实环境及可执行动作接口的控制任务，用该生成式模型给候选动作评分 | RoboNet 报 SSIM、PSNR 与每阶段旧域漂移。闭环阶段还要同起点、随机数和环境调度比较成功。只有后者也复现，才把结论推广到视频世界模型的控制。纯文本生成的视觉保真度作为独立问题 |
+
+训练数据按轨迹划分，驱动参数拟议值、干预时刻、评估门槛在确认前锁定。针对旧域复用，用已学环境回访。针对未见扰动，另设插值和改变物理机制的预留测试。CPL 的 RoboNet/KTH 报预测 PSNR/SSIM，LLWM 在 DM Control 和 Meta-World 报回报且测试提供任务标签，MBCD 报延迟和回报。World-In-World 对候选动作进行模拟和真实执行并按任务评估，提供生成模型转入闭环时的直接参考。 [CPL](https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_Continual_Predictive_Learning_From_Videos_CVPR_2022_paper.pdf) · [LLWM](https://arxiv.org/html/2303.06572v2) · [MBCD](https://www.ifaamas.org/Proceedings/aamas2021/pdfs/p97.pdf) · [World-In-World](https://world-in-world.github.io/)
 
 ## 早期状态实验与扩展记录
 

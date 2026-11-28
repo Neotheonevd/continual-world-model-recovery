@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "sources": {
+    "tworoom_recovery_suite.py": "449ba56d21bd91985f903b05a6e599a47986b4ed91b060e257da11c583ea006b",
+    "tworoom_certificate.py": "96fed6740cf7f1126443bcaef35397fd185605607615f07525686b2ec415de59",
+    "tworoom_recovery.py": "73218d808590fdcf4350565d1539175627cbc5416384f5b2dcb4fbb175bf424b",
+    "visual_two_probe.py": "a84c35545b913b8b1eb00e483d86ee1db8a8db56dee742f3734767bbb7d34529",
+    "visual_actuator_context.py": "93cced45c5db06e75d4014e3f23e716c8d940c6a232d78e6549bc9b8f1b878cb",
+    "visual_recovery_pipeline.py": "3d2a9148f3d742511384d5ac67adcbd799b35a2b443d41ea27592e2a2f23f6bf",
+    "unseen_actuator.py": "5240e78e40cfd7984094ffb853ec409dc2e85b40e88582369dfef5c47a07d813",
+    "pusht_continual.py": "f31fa6bf1a1596e7143f230f6b66888672620d968575f926a8bb8b97e33ea272",
+    "pusht_data_bridge.py": "ba0c227f378d50ae0f300a4c8d4d0359c7c41d08e65c870bc7f4069fbc227b2d",
+    "pusht_witness.py": "6b4b8f1fa96b5f0824f4d8f857f0359ec3c4f35a289e6ee436e4cc992b181a32",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/tworoom_recovery_suite.py",
+    "--name",
+    "S25-tworoom-directed",
+    "--trials",
+    "24",
+    "--seeds",
+    "2203",
+    "2207",
+    "2213",
+    "2221",
+    "--directed"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T18:07:38.236626+00:00",
+  "hardware": "CPU",
+  "ended": "2026-11-28T18:07:45.143085+00:00"
+}

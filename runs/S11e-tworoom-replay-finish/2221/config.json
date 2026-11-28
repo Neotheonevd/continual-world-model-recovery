@@ -1,0 +1,23 @@
+{
+  "name": "S11e-tworoom-replay-finish",
+  "seeds": [
+    2221
+  ],
+  "device": "cuda",
+  "samples": 300,
+  "rounds": 30,
+  "parallel": 8,
+  "steps": 180,
+  "trials": 12,
+  "distance": [
+    38.0,
+    77.0
+  ],
+  "near_door": true,
+  "replay_baselines": true,
+  "updates": 140,
+  "batch": 24,
+  "lr": 0.00035,
+  "task": "tworoom",
+  "seed": 2221
+}

@@ -11,7 +11,7 @@
 
 第一次读可以先看摘要和图 1。图 1 用真实重放画面演示同一个目标，只替换前 25 步使用的模型，后半段的原控制器就可能再也补不回来。
 
-[打开英文方法流程图 PDF](analysis/visual_method_compact.pdf) · [图像来源](analysis/method_replay/PROVENANCE.md)
+[打开英文方法流程图 PDF](analysis/visual_method_paper.pdf) · [图注](analysis/method_replay/CAPTION.md) · [图像来源](analysis/method_replay/PROVENANCE.md)
 
 ## 当前证据
 
@@ -27,6 +27,7 @@
 ## 实验与复现
 
 - [闭环与物理可行性实验](RECOVERY-RESULTS.md) · [无提示视觉实验](VISUAL-RESULTS.md) · [标准视觉模型](STANDARD-VISUAL-RESULTS.md)
+- [持续更新后的闭环恢复 Benchmark 和算法](BENCHMARK-UPDATE.md) · [分组数据和配对差](analysis/recovery_suite.json)
 - [见证约束方法](WITNESS-METHOD.md) · [新颖性与投稿判断](PUBLICATION.md) · [文献地图](LITERATURE.md) · [当前研究状态](STATE.md) · [实验日志](LOG.md)
 - [复现入口](REPRODUCE.md) · [存档完整性](analysis/record_check.json)
 

@@ -1,0 +1,27 @@
+{
+  "name": "S21-cartpole-actor-recovery",
+  "seeds": [
+    2309,
+    2311,
+    2333,
+    2339,
+    2341,
+    2347,
+    2351,
+    2357
+  ],
+  "device": "cpu",
+  "examples": 3400,
+  "trials": 240,
+  "memory": 384,
+  "warmup": 600,
+  "updates": 500,
+  "batch": 48,
+  "lr": 0.001,
+  "replay": 0.5,
+  "weight": 0.25,
+  "margin": 0.8,
+  "ewc": 60.0,
+  "seed": 2339,
+  "deadline": 12
+}
