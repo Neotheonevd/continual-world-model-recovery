@@ -1,0 +1,10 @@
+{
+  "seed": 1901,
+  "task": "pusht",
+  "samples": 160,
+  "rounds": 16,
+  "training_steps": 90,
+  "n": 20,
+  "training_sha256": "4be1c1c8440c995923ae6a33c21b7ac9c2e8a57a8abcc6c22cd3a6338187fb18",
+  "evaluation_sha256": "d9ac438a14b9d8709d26cd5b876281db1defeed178ef20a09768540d8bff7d06"
+}

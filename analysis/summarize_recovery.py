@@ -15,6 +15,7 @@ RUNS = {
     "Q05": "Q05-directional-recoverability",
     "Q06": "Q06-directional-frontier",
     "Q07": "Q07-witness-update",
+    "Q08": "Q08-search-shift",
 }
 EFFECTS = (
     "search_effect", "scorer_effect", "interaction", "newly_failed", "newly_rescued",
@@ -133,6 +134,36 @@ def witness_update(rows):
     return results
 
 
+def search_shift(rows):
+    result = {}
+    for scale in ("0.25", "0.5", "1.0"):
+        groups = [[c[scale] for c in r["labels"]] for r in rows]
+        counts = ("old_query_count", "eligible_both", "missing_viable", "missing_nonviable", "all_adaptive_harm")
+        summary = {key: sum(x[key] for group in groups for x in group) for key in counts}
+        separations = {"linearization": [], "candidate_set": []}
+        linear_flips = search_flips = direct_flips = only_linear = only_search = 0
+        for group in groups:
+            values = np.asarray([line for entry in group for line in entry["gaps"]])
+            if not len(values):
+                continue
+            forecast, fixed, moved, _old = values.T
+            errors = (fixed - forecast, moved - fixed)
+            for key, error in zip(separations, errors):
+                separations[key].append(float(np.mean(np.abs(error))))
+            same_support_flip = (forecast < 0) != (fixed < 0)
+            moved_support_flip = (fixed < 0) != (moved < 0)
+            linear_flips += int(same_support_flip.sum())
+            search_flips += int(moved_support_flip.sum())
+            direct_flips += int(((forecast < 0) != (moved < 0)).sum())
+            only_linear += int((same_support_flip & ~moved_support_flip).sum())
+            only_search += int((moved_support_flip & ~same_support_flip).sum())
+        summary.update(mean_absolute_gap={key: seed_summary(v) for key, v in separations.items()},
+                       linear_flips=linear_flips, search_flips=search_flips, forecast_disagreements=direct_flips,
+                       solely_linear=only_linear, solely_search=only_search)
+        result[scale] = summary
+    return result
+
+
 def main():
     here = Path(__file__).resolve().parent
     output = {}
@@ -142,7 +173,7 @@ def main():
             if meta["status"] == "ok":
                 groups.setdefault(config["family"], []).append(metric)
         summary = {"Q01": count_reachability, "Q03": timing, "Q04": bounds, "Q05": direction,
-                   "Q06": direction_frontier, "Q07": witness_update}.get(name, summarize_audits)
+                   "Q06": direction_frontier, "Q07": witness_update, "Q08": search_shift}.get(name, summarize_audits)
         output[name] = {k: summary(rows) for k, rows in groups.items()}
     (here / "recovery.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
 

@@ -50,7 +50,7 @@
 | L37 | [What Should World Models Forget?](https://arxiv.org/html/2610.03713v1), 2026 | 已读原文 §2–5。提出按不变量持续时间组织保留，区分遗忘与旧事实过时。本研究只保护会再次出现且仍然有效的旧环境。 |
 | L38 | [STABLE](https://arxiv.org/html/2611.10655v1), 2026 | 已读 §2、§3 和 §5.2。将分类间隔侵蚀与参数漂移相连，并用原始–对偶训练控制参数球。原文覆盖广义“用间隔理解遗忘”。本研究差异是参数方向经物理预测传播后的整段绝对间隔，以及学新动力学后的真实闭环失败。下一阶段应加入这类漂移预算的直接对照。 |
 | L39 | [Safe Policy Learning for Continuous Control](https://proceedings.mlr.press/v155/chow21a.html), CoRL 2020 | 出版方摘要。Lyapunov 线性约束上的策略或动作投影已有直接控制先例。本项目在固定模型预测控制器下约束世界模型的学习更新，随后验证旧环境回访。 |
-| L40 | [Continual Reinforcement Learning by Planning with Online World Models](https://arxiv.org/abs/2507.09177), 2025 | arXiv 摘要。用 Follow-The-Leader 浅动力学模型和 MPC 跨任务复用。将其与神经世界模型同任务比较，能检验简单动力学是否已经足够。 |
+| L40 | [Continual Reinforcement Learning by Planning with Online World Models](https://proceedings.mlr.press/v267/liu25p.html), ICML 2025 | PMLR 摘要。用 Follow-The-Leader 浅动力学模型和 MPC 跨任务复用，有模型遗憾界并对照持续深度模型。 |
 | L41 | [Benchmarking World Models for Continual Learning on Compositional Tasks](https://arxiv.org/abs/2609.22055), 2026 | arXiv 摘要。拆开学习新组成和保留复用成分。更复杂控制的覆盖目标及数据拆分参考该工作，未复现。 |
 
 查新路径包括“虚拟更新与历史干扰”“动作反事实与候选排序”“动力学瞬态放大”“连续控制中的世界模型参数更新”。当前缺口是预测哪些已正确的旧选择会在下一阶段受损，并分离误差信号的来源、时间传播和候选比较三者。适用性与新颖性都需随着方法收窄复查。

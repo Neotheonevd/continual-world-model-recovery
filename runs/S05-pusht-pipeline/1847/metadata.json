@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "visual_recovery_pipeline.py": "1b5595dcbbcacb1e9e2a173f001e6ce3487c96570d70e2ce654a7c774158ff2d",
+    "pusht_continual.py": "b3f59716ecca79ea2e0a5d4a9568a40a2b2a10c06fab50080fd7a27a10fc52e9",
+    "pusht_witness.py": "6b4b8f1fa96b5f0824f4d8f857f0359ec3c4f35a289e6ee436e4cc992b181a32",
+    "pusht_data_bridge.py": "90f96e3173b3d354e04a25f8b49ae22a0b29a15e4e3ddda09b7f62dcb752a480",
+    "standard_visual.py": "47994a988c4757cb2cd5bbf170b5ac443a6edb99f9a3bc04ad02e7d16becbfa1",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "started": "2026-11-28T14:34:32.461278+00:00",
+  "command": [
+    "src/visual_recovery_pipeline.py",
+    "--task",
+    "pusht",
+    "--name",
+    "S05-pusht-pipeline"
+  ],
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T14:38:51.371334+00:00"
+}

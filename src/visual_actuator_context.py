@@ -69,8 +69,42 @@ def calibrate(models, observations):
     return max(0., float(sorted_score[rank-1]))
 
 
+def candidate_probe(models, before, goal, plans, seed, strategy, tolerance):
+    rng = torch.Generator(device=before.device).manual_seed(seed + 515911)
+    n, horizon, steps, width = plans.shape
+    probes, suffixes = 12, 6
+    perturb = torch.randn((n, probes, steps, width), generator=rng, device=before.device) * .32
+    perturb[:, 0] = 0
+    first = plans[:, :1] + perturb
+    responses = torch.stack([sv.rollout(m, before, first.flatten(-2)[:, :, None])[:, :, 0] for m in models])
+    differences = [(responses[i] - responses[j]).square().mean(-1)
+                   for i in range(len(models)) for j in range(i)]
+    information = torch.stack(differences).mean(0)
+    alternatives = torch.randn((n, suffixes, horizon - 1, steps, width), generator=rng, device=before.device) * .28
+    alternatives[:, 0] = 0
+    tails = plans[:, None, 1:] + alternatives
+    joint = torch.cat((first[:, :, None, None].expand(-1, -1, suffixes, 1, -1, -1),
+                       tails[:, None].expand(-1, probes, -1, -1, -1, -1)), dim=3)
+    joint = joint.reshape(n, probes * suffixes, horizon, steps * width)
+    costs = []
+    for model in models:
+        final = sv.rollout(model, before, joint)[:, :, -1]
+        cost = (final - goal[:, None]).square().mean(-1).reshape(n, probes, suffixes).min(-1).values
+        costs.append(cost)
+    costs = torch.stack(costs)
+    baseline = costs[:, :, :1]
+    permitted = (costs <= 1.12 * baseline + tolerance).all(dim=0)
+    score = information if strategy == "information" else information.masked_fill(~permitted, -torch.inf)
+    selection = score.argmax(dim=-1)
+    selected = first[torch.arange(n, device=before.device), selection]
+    return selected, {"changed_probe": int((selection != 0).sum()), "avg_candidates_allowed": float(permitted.float().sum(-1).mean()),
+                      "information_ratio": float((information.gather(1, selection[:, None]).mean() /
+                                                  information[:, 0].mean().clamp_min(1e-9)))}
+
+
 @torch.no_grad()
-def prepare_starts(base, nominal, data, args, seed, gain):
+def prepare_starts(base, models, data, args, seed, gain, probe, tolerance):
+    nominal = models[0]
     count = len(data["episode"])
     envs = [sv.make_env(args.task) for _ in range(count)]
     try:
@@ -81,11 +115,15 @@ def prepare_starts(base, nominal, data, args, seed, gain):
         rng = torch.Generator(device=args.device).manual_seed(seed)
         planned = torch.cat([bridge.cem(nominal, x, g, args.samples, args.rounds, rng)
                              for x, g in zip(before.split(args.parallel), goal.split(args.parallel))])
-        command = sv.decode_actions(planned[:, 0], nominal.mean, nominal.scale)
+        initial = planned[:, 0]
+        probe_metrics = {}
+        if probe != "planned":
+            initial, probe_metrics = candidate_probe(models, before, goal, planned, seed, probe, tolerance)
+        command = sv.decode_actions(initial, nominal.mean, nominal.scale)
         done = [bridge.step(e, a, gain) for e, a in zip(envs, command.cpu().numpy())]
         states = sv.encode(base, [sv.shown_frame(env) for env in envs], args.device)
         normalized = ((command - nominal.mean) / nominal.scale).flatten(1)
-        return command.cpu().numpy(), done, before, states, goal, normalized
+        return command.cpu().numpy(), done, before, states, goal, normalized, probe_metrics
     finally:
         for env in envs:
             env.close()
@@ -126,8 +164,9 @@ def continue_from(base, models, data, args, seed, gain, commands, finished, goal
             env.close()
 
 
-def control(base, models, data, args, seed, gain, truth, threshold):
-    command, done, before, after, goal, normalized = prepare_starts(base, models[0], data, args, seed, gain)
+def control(base, models, data, args, seed, gain, truth, threshold, probe="planned", tolerance=0.):
+    command, done, before, after, goal, normalized, probe_metrics = prepare_starts(
+        base, models, data, args, seed, gain, probe, tolerance)
     scores = evidence(models, before, after, normalized)
     candidate = scores[:, 1:].argmin(-1) + 1
     improvement = scores[:, 0] - scores.gather(1, candidate[:, None])[:, 0]
@@ -140,7 +179,7 @@ def control(base, models, data, args, seed, gain, truth, threshold):
         finished[:, label] = continue_from(base, models, data, args, seed, gain, command, done, goal, route)
     return {"methods": {name: finished[np.arange(len(command)), selection].tolist()
                         for name, selection in methods.items()},
-            "selected": prediction.tolist(), "source_index": truth, "probe_success": sum(done)}
+            "selected": prediction.tolist(), "source_index": truth, "probe_success": sum(done), "probe_metrics": probe_metrics}
 
 
 def run(base, args, scene, training, seed):
@@ -163,7 +202,16 @@ def run(base, args, scene, training, seed):
     new, indices = pc.shifted_goals(scene, final_gain, args.task)
     old_tests = control(base, models, scene, args, seed, None, 0, tolerance)
     new_tests = control(base, models, new, args, seed + 2563, final_gain, len(models) - 1, tolerance)
-    return {"old": old_tests, "new": new_tests, "calibration_threshold": tolerance, "training": fitted,
+    extra = {}
+    if args.probe_comparison:
+        score = evidence(models, old[0][:, 0], old[0][:, 1], old[1][:, 0])
+        reserve = float(score[:, 0].median())
+        for probe in ("information", "guarded"):
+            t0 = time.perf_counter()
+            extra[probe] = {"old": control(base, models, scene, args, seed, None, 0, tolerance, probe, reserve),
+                            "new": control(base, models, new, args, seed + 2563, final_gain, len(models) - 1,
+                                           tolerance, probe, reserve), "seconds": time.perf_counter() - t0}
+    return {"old": old_tests, "new": new_tests, "calibration_threshold": tolerance, "training": fitted, "probe_variants": extra,
             "training_seconds": fit_seconds, "new_scene_indices": indices,
             "adapter_bytes": sum(m.matrix.numel() * m.matrix.element_size() for m in models)}
 
@@ -180,6 +228,8 @@ def main():
     parser.add_argument("--rounds", type=int, default=16)
     parser.add_argument("--parallel", type=int, default=8)
     parser.add_argument("--trials", type=int, default=20)
+    parser.add_argument("--probe-comparison", action="store_true")
+    parser.add_argument("--dataset-prefix", default="pipeline")
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -193,11 +243,12 @@ def main():
         data = Path(__file__).with_name(file).read_bytes()
         (name / file).write_bytes(data)
         sources[file] = hashlib.sha256(data).hexdigest()
-    (name / "plan.md").write_bytes(Path("configs/visual_actuator_context.md").read_bytes())
+    plan = "visual_active_recovery" if args.probe_comparison else "visual_actuator_context"
+    (name / "plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         base = args.bundle / args.task
-        evaluation = base / "pipeline_eval" / f"{seed}.npz"
-        learning = base / "pipeline_train" / f"{seed}.npz"
+        evaluation = base / f"{args.dataset_prefix}_eval" / f"{seed}.npz"
+        learning = base / f"{args.dataset_prefix}_train" / f"{seed}.npz"
         scene = bridge.load_windows(evaluation)
         for k in ("episode", "start", "goal", "commands", "frames"):
             scene[k] = scene[k][:args.trials]

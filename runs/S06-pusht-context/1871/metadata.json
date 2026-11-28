@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "sources": {
+    "visual_actuator_context.py": "235492430d7007481ab3b2c6ebb4da12689685f5559ece301a83c75a1570f3f7",
+    "visual_recovery_pipeline.py": "3d2a9148f3d742511384d5ac67adcbd799b35a2b443d41ea27592e2a2f23f6bf",
+    "pusht_continual.py": "b3f59716ecca79ea2e0a5d4a9568a40a2b2a10c06fab50080fd7a27a10fc52e9",
+    "pusht_data_bridge.py": "6c6bcdb843dbd9a98e4edccd690eab9177aa24aa4fa44ca0c945dcb8f67e8dbe",
+    "pusht_witness.py": "6b4b8f1fa96b5f0824f4d8f857f0359ec3c4f35a289e6ee436e4cc992b181a32",
+    "standard_visual.py": "47994a988c4757cb2cd5bbf170b5ac443a6edb99f9a3bc04ad02e7d16becbfa1",
+    "reacher_lance_windows.py": "f80e8797435792a8f0b9cde02b0461268b57e04dd6ce13ad8974d00b6d8120c2",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/visual_actuator_context.py",
+    "--task",
+    "pusht",
+    "--name",
+    "S06-pusht-context"
+  ],
+  "started": "2026-11-28T14:53:53.666048+00:00",
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T14:55:00.743152+00:00"
+}

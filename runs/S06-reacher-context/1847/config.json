@@ -1,0 +1,10 @@
+{
+  "seed": 1847,
+  "task": "reacher",
+  "samples": 160,
+  "rounds": 16,
+  "training_steps": 90,
+  "n": 20,
+  "training_sha256": "225b70cf9cf8143a81ae4c5e49c9c2a680084c84c3212b558b119b9982f2f4d0",
+  "evaluation_sha256": "1a70b67c635216731552c8a358eb9ca7bff5c3f010a5a2437c3fbd023fcb625a"
+}

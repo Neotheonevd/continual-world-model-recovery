@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "pusht_witness.py": "be5ac3a6422b608ff916292bc594d42c09cf13994e623c148839e8ccf77c563b",
+    "pusht_continual.py": "af2d812619080a95431ed41f9001fdd6267e0f6ed0b966d3ee1e3a55cf767664",
+    "pusht_data_bridge.py": "2998ab5871d82aba3865c5e5fee14371afea718c728f1a0f65ca4993caa6cb3f",
+    "pusht_lance_windows.py": "95468f4589ac1cc84a80dcf42ce226c686bc0c40e062c116db7f24b9703cf742",
+    "pusht_adaptation_windows.py": "46ee91f97b9497503a617cf8b3b180f8b9de4ab08d489fa6b43591a05223bb1e",
+    "standard_visual.py": "47994a988c4757cb2cd5bbf170b5ac443a6edb99f9a3bc04ad02e7d16becbfa1",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "started": "2026-11-28T14:34:19.187068+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "torch": "2.8.0+cu128",
+  "command": [
+    "src/pusht_witness.py"
+  ],
+  "ended": "2026-11-28T14:42:09.495971+00:00"
+}

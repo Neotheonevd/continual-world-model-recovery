@@ -1,0 +1,2466 @@
+{
+  "S06-pusht-context": {
+    "seeds": 4,
+    "probe_choices": {
+      "planned": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 65,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8125,
+                "values": [
+                  0.75,
+                  0.85,
+                  0.85,
+                  0.8
+                ],
+                "sd": 0.04787135538781689,
+                "bootstrap_ci95": [
+                  0.7749999999999999,
+                  0.85
+                ]
+              }
+            },
+            "latest": {
+              "successes": 20,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.25,
+                "values": [
+                  0.35,
+                  0.4,
+                  0.15,
+                  0.1
+                ],
+                "sd": 0.14719601443879746,
+                "bootstrap_ci95": [
+                  0.125,
+                  0.375
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 61,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7625,
+                "values": [
+                  0.75,
+                  0.75,
+                  0.8,
+                  0.75
+                ],
+                "sd": 0.025000000000000022,
+                "bootstrap_ci95": [
+                  0.75,
+                  0.7875000000000001
+                ]
+              }
+            },
+            "identified": {
+              "successes": 65,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8125,
+                "values": [
+                  0.75,
+                  0.85,
+                  0.85,
+                  0.8
+                ],
+                "sd": 0.04787135538781689,
+                "bootstrap_ci95": [
+                  0.7749999999999999,
+                  0.85
+                ]
+              }
+            }
+          },
+          "correct_routes": 71,
+          "scenes": 80,
+          "wrong_route_lost": 4,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 4,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.05,
+              "values": [
+                0.0,
+                -0.1,
+                -0.05,
+                -0.05
+              ],
+              "sd": 0.040824829046386304,
+              "bootstrap_ci95": [
+                -0.0875,
+                -0.0125
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 43,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.5125,
+              "values": [
+                0.4,
+                0.35,
+                0.65,
+                0.65
+              ],
+              "sd": 0.16007810593582122,
+              "bootstrap_ci95": [
+                0.375,
+                0.65
+              ]
+            }
+          },
+          "probe_metrics": []
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 34,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.42500000000000004,
+                "values": [
+                  0.35,
+                  0.45,
+                  0.5,
+                  0.4
+                ],
+                "sd": 0.06454972243679029,
+                "bootstrap_ci95": [
+                  0.375,
+                  0.475
+                ]
+              }
+            },
+            "latest": {
+              "successes": 63,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7875,
+                "values": [
+                  0.7,
+                  0.7,
+                  0.85,
+                  0.9
+                ],
+                "sd": 0.10307764064044155,
+                "bootstrap_ci95": [
+                  0.7,
+                  0.875
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 49,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.6125,
+                "values": [
+                  0.6,
+                  0.6,
+                  0.65,
+                  0.6
+                ],
+                "sd": 0.025000000000000022,
+                "bootstrap_ci95": [
+                  0.6,
+                  0.6375
+                ]
+              }
+            },
+            "identified": {
+              "successes": 63,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7875,
+                "values": [
+                  0.7,
+                  0.7,
+                  0.85,
+                  0.9
+                ],
+                "sd": 0.10307764064044155,
+                "bootstrap_ci95": [
+                  0.7,
+                  0.875
+                ]
+              }
+            }
+          },
+          "correct_routes": 33,
+          "scenes": 80,
+          "wrong_route_lost": 15,
+          "wrong_route_gained": 1,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 17,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.1875,
+              "values": [
+                0.25,
+                0.15,
+                0.15,
+                0.2
+              ],
+              "sd": 0.04787135538781691,
+              "bootstrap_ci95": [
+                0.15,
+                0.225
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 1,
+            "newly_failed": 15,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.175,
+              "values": [
+                -0.1,
+                -0.1,
+                -0.2,
+                -0.3
+              ],
+              "sd": 0.0957427107756338,
+              "bootstrap_ci95": [
+                -0.25,
+                -0.1
+              ]
+            }
+          },
+          "probe_metrics": []
+        }
+      }
+    },
+    "adapter_bytes": 64,
+    "train_seconds": {
+      "n": 4,
+      "mean": 27.43623805581592,
+      "values": [
+        28.78757941350341,
+        26.398007119074464,
+        27.350739801302552,
+        27.208625889383256
+      ],
+      "sd": 0.9938417367026987,
+      "bootstrap_ci95": [
+        26.636190289631486,
+        28.39284103247337
+      ]
+    },
+    "seconds": 259.2443417981267,
+    "peak_cuda_bytes": 295486464
+  },
+  "S06-reacher-context": {
+    "seeds": 4,
+    "probe_choices": {
+      "planned": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 68,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8499999999999999,
+                "values": [
+                  0.85,
+                  0.95,
+                  0.9,
+                  0.7
+                ],
+                "sd": 0.10801234497346435,
+                "bootstrap_ci95": [
+                  0.75,
+                  0.925
+                ]
+              }
+            },
+            "latest": {
+              "successes": 10,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.12499999999999999,
+                "values": [
+                  0.25,
+                  0.1,
+                  0.1,
+                  0.05
+                ],
+                "sd": 0.08660254037844387,
+                "bootstrap_ci95": [
+                  0.0625,
+                  0.2125
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 64,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7999999999999999,
+                "values": [
+                  0.85,
+                  0.85,
+                  0.85,
+                  0.65
+                ],
+                "sd": 0.09999999999999998,
+                "bootstrap_ci95": [
+                  0.7,
+                  0.85
+                ]
+              }
+            },
+            "identified": {
+              "successes": 68,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8499999999999999,
+                "values": [
+                  0.85,
+                  0.95,
+                  0.9,
+                  0.7
+                ],
+                "sd": 0.10801234497346435,
+                "bootstrap_ci95": [
+                  0.75,
+                  0.925
+                ]
+              }
+            }
+          },
+          "correct_routes": 76,
+          "scenes": 80,
+          "wrong_route_lost": 4,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 4,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.05,
+              "values": [
+                0.0,
+                -0.1,
+                -0.05,
+                -0.05
+              ],
+              "sd": 0.040824829046386304,
+              "bootstrap_ci95": [
+                -0.0875,
+                -0.0125
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 55,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.675,
+              "values": [
+                0.6,
+                0.75,
+                0.75,
+                0.6
+              ],
+              "sd": 0.08660254037844388,
+              "bootstrap_ci95": [
+                0.6,
+                0.75
+              ]
+            }
+          },
+          "probe_metrics": []
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 5,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.0625,
+                "values": [
+                  0.05,
+                  0.0,
+                  0.1,
+                  0.1
+                ],
+                "sd": 0.04787135538781691,
+                "bootstrap_ci95": [
+                  0.025,
+                  0.1
+                ]
+              }
+            },
+            "latest": {
+              "successes": 67,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8374999999999999,
+                "values": [
+                  0.9,
+                  0.9,
+                  0.75,
+                  0.8
+                ],
+                "sd": 0.07500000000000001,
+                "bootstrap_ci95": [
+                  0.7749999999999999,
+                  0.9
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 46,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.575,
+                "values": [
+                  0.55,
+                  0.7,
+                  0.5,
+                  0.55
+                ],
+                "sd": 0.08660254037844384,
+                "bootstrap_ci95": [
+                  0.5125,
+                  0.6625
+                ]
+              }
+            },
+            "identified": {
+              "successes": 67,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8374999999999999,
+                "values": [
+                  0.9,
+                  0.9,
+                  0.75,
+                  0.8
+                ],
+                "sd": 0.07500000000000001,
+                "bootstrap_ci95": [
+                  0.7749999999999999,
+                  0.9
+                ]
+              }
+            }
+          },
+          "correct_routes": 53,
+          "scenes": 80,
+          "wrong_route_lost": 21,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 42,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.5125000000000001,
+              "values": [
+                0.5,
+                0.7,
+                0.4,
+                0.45
+              ],
+              "sd": 0.13149778198382914,
+              "bootstrap_ci95": [
+                0.425,
+                0.6375
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 0,
+            "newly_failed": 21,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.2625,
+              "values": [
+                -0.35,
+                -0.2,
+                -0.25,
+                -0.25
+              ],
+              "sd": 0.06291528696058957,
+              "bootstrap_ci95": [
+                -0.32499999999999996,
+                -0.21250000000000002
+              ]
+            }
+          },
+          "probe_metrics": []
+        }
+      }
+    },
+    "adapter_bytes": 64,
+    "train_seconds": {
+      "n": 4,
+      "mean": 27.709800958400592,
+      "values": [
+        27.85562356095761,
+        27.763932518661022,
+        27.698009299114347,
+        27.52163845486939
+      ],
+      "sd": 0.14111299042089578,
+      "bootstrap_ci95": [
+        27.582211970817298,
+        27.816219995496795
+      ]
+    },
+    "seconds": 422.83547666855156,
+    "peak_cuda_bytes": 295406592
+  },
+  "S07-pusht-active": {
+    "seeds": 4,
+    "probe_choices": {
+      "planned": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 60,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.75,
+                "values": [
+                  0.65,
+                  0.8,
+                  0.75,
+                  0.8
+                ],
+                "sd": 0.07071067811865477,
+                "bootstrap_ci95": [
+                  0.6875,
+                  0.8
+                ]
+              }
+            },
+            "latest": {
+              "successes": 21,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.26249999999999996,
+                "values": [
+                  0.25,
+                  0.35,
+                  0.3,
+                  0.15
+                ],
+                "sd": 0.08539125638299665,
+                "bootstrap_ci95": [
+                  0.1875,
+                  0.32499999999999996
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7250000000000001,
+                "values": [
+                  0.6,
+                  0.75,
+                  0.75,
+                  0.8
+                ],
+                "sd": 0.08660254037844389,
+                "bootstrap_ci95": [
+                  0.6375000000000001,
+                  0.7875000000000001
+                ]
+              }
+            },
+            "identified": {
+              "successes": 60,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.75,
+                "values": [
+                  0.65,
+                  0.8,
+                  0.75,
+                  0.8
+                ],
+                "sd": 0.07071067811865477,
+                "bootstrap_ci95": [
+                  0.6875,
+                  0.8
+                ]
+              }
+            }
+          },
+          "correct_routes": 74,
+          "scenes": 80,
+          "wrong_route_lost": 2,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.025,
+              "values": [
+                -0.05,
+                -0.05,
+                0.0,
+                0.0
+              ],
+              "sd": 0.02886751345948129,
+              "bootstrap_ci95": [
+                -0.05,
+                0.0
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 42,
+            "newly_failed": 5,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.4625,
+              "values": [
+                0.35,
+                0.4,
+                0.45,
+                0.65
+              ],
+              "sd": 0.1314977819838292,
+              "bootstrap_ci95": [
+                0.375,
+                0.5875
+              ]
+            }
+          },
+          "probe_metrics": []
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 31,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.3875,
+                "values": [
+                  0.35,
+                  0.25,
+                  0.5,
+                  0.45
+                ],
+                "sd": 0.11086778913041725,
+                "bootstrap_ci95": [
+                  0.3,
+                  0.475
+                ]
+              }
+            },
+            "latest": {
+              "successes": 60,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.75,
+                "values": [
+                  0.75,
+                  0.75,
+                  0.8,
+                  0.7
+                ],
+                "sd": 0.04082482904638634,
+                "bootstrap_ci95": [
+                  0.7124999999999999,
+                  0.7875000000000001
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 49,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.6124999999999999,
+                "values": [
+                  0.55,
+                  0.6,
+                  0.7,
+                  0.6
+                ],
+                "sd": 0.06291528696058955,
+                "bootstrap_ci95": [
+                  0.5625,
+                  0.6749999999999999
+                ]
+              }
+            },
+            "identified": {
+              "successes": 60,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.75,
+                "values": [
+                  0.75,
+                  0.75,
+                  0.8,
+                  0.7
+                ],
+                "sd": 0.04082482904638634,
+                "bootstrap_ci95": [
+                  0.7124999999999999,
+                  0.7875000000000001
+                ]
+              }
+            }
+          },
+          "correct_routes": 35,
+          "scenes": 80,
+          "wrong_route_lost": 13,
+          "wrong_route_gained": 2,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 19,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.225,
+              "values": [
+                0.2,
+                0.35,
+                0.2,
+                0.15
+              ],
+              "sd": 0.08660254037844385,
+              "bootstrap_ci95": [
+                0.1625,
+                0.3125
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 2,
+            "newly_failed": 13,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.13749999999999998,
+              "values": [
+                -0.2,
+                -0.15,
+                -0.1,
+                -0.1
+              ],
+              "sd": 0.04787135538781691,
+              "bootstrap_ci95": [
+                -0.17500000000000002,
+                -0.1
+              ]
+            }
+          },
+          "probe_metrics": []
+        }
+      },
+      "information": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.725,
+                "values": [
+                  0.75,
+                  0.8,
+                  0.7,
+                  0.65
+                ],
+                "sd": 0.0645497224367903,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.775
+                ]
+              }
+            },
+            "latest": {
+              "successes": 26,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.325,
+                "values": [
+                  0.25,
+                  0.4,
+                  0.35,
+                  0.3
+                ],
+                "sd": 0.06454972243679029,
+                "bootstrap_ci95": [
+                  0.275,
+                  0.375
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 57,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7125,
+                "values": [
+                  0.75,
+                  0.8,
+                  0.7,
+                  0.6
+                ],
+                "sd": 0.08539125638299667,
+                "bootstrap_ci95": [
+                  0.6375,
+                  0.775
+                ]
+              }
+            },
+            "identified": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.725,
+                "values": [
+                  0.75,
+                  0.8,
+                  0.7,
+                  0.65
+                ],
+                "sd": 0.0645497224367903,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.775
+                ]
+              }
+            }
+          },
+          "correct_routes": 77,
+          "scenes": 80,
+          "wrong_route_lost": 1,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.0125,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                -0.05
+              ],
+              "sd": 0.025,
+              "bootstrap_ci95": [
+                -0.037500000000000006,
+                0.0
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 36,
+            "newly_failed": 5,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.3875,
+              "values": [
+                0.5,
+                0.4,
+                0.35,
+                0.3
+              ],
+              "sd": 0.08539125638299666,
+              "bootstrap_ci95": [
+                0.32499999999999996,
+                0.4625
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 8.199999809265137,
+              "information_ratio": 1.4532111883163452
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 5.5,
+              "information_ratio": 1.5120890140533447
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 5.75,
+              "information_ratio": 1.3238415718078613
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.849999904632568,
+              "information_ratio": 1.4286633729934692
+            }
+          ]
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 32,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.4,
+                "values": [
+                  0.3,
+                  0.3,
+                  0.5,
+                  0.5
+                ],
+                "sd": 0.11547005383792516,
+                "bootstrap_ci95": [
+                  0.3,
+                  0.5
+                ]
+              }
+            },
+            "latest": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.725,
+                "values": [
+                  0.75,
+                  0.7,
+                  0.85,
+                  0.6
+                ],
+                "sd": 0.10408329997330663,
+                "bootstrap_ci95": [
+                  0.6375,
+                  0.8125
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 47,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.5875,
+                "values": [
+                  0.5,
+                  0.55,
+                  0.75,
+                  0.55
+                ],
+                "sd": 0.11086778913041724,
+                "bootstrap_ci95": [
+                  0.5125,
+                  0.7
+                ]
+              }
+            },
+            "identified": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.725,
+                "values": [
+                  0.75,
+                  0.7,
+                  0.85,
+                  0.6
+                ],
+                "sd": 0.10408329997330663,
+                "bootstrap_ci95": [
+                  0.6375,
+                  0.8125
+                ]
+              }
+            }
+          },
+          "correct_routes": 39,
+          "scenes": 80,
+          "wrong_route_lost": 12,
+          "wrong_route_gained": 1,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 18,
+            "newly_failed": 3,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.1875,
+              "values": [
+                0.2,
+                0.25,
+                0.25,
+                0.05
+              ],
+              "sd": 0.09464847243000456,
+              "bootstrap_ci95": [
+                0.09999999999999999,
+                0.25
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 1,
+            "newly_failed": 12,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.1375,
+              "values": [
+                -0.25,
+                -0.15,
+                -0.1,
+                -0.05
+              ],
+              "sd": 0.08539125638299665,
+              "bootstrap_ci95": [
+                -0.2125,
+                -0.075
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 8.5,
+              "information_ratio": 1.4573405981063843
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.599999904632568,
+              "information_ratio": 1.4035708904266357
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 7.300000190734863,
+              "information_ratio": 1.5987471342086792
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.75,
+              "information_ratio": 1.670102834701538
+            }
+          ]
+        },
+        "seconds": {
+          "n": 4,
+          "mean": 25.316928220447153,
+          "values": [
+            20.487053620629013,
+            24.282884682528675,
+            28.1673478288576,
+            28.330426749773324
+          ],
+          "sd": 3.7239316149530803,
+          "bootstrap_ci95": [
+            22.384969151578844,
+            28.248887289315462
+          ]
+        },
+        "versus_planned": {
+          "old": {
+            "newly_succeeded": 8,
+            "newly_failed": 9,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.012499999999999997,
+              "values": [
+                0.15,
+                0.05,
+                -0.05,
+                -0.2
+              ],
+              "sd": 0.14930394055974097,
+              "bootstrap_ci95": [
+                -0.1375,
+                0.1
+              ]
+            }
+          },
+          "new": {
+            "newly_succeeded": 4,
+            "newly_failed": 6,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.025,
+              "values": [
+                -0.05,
+                -0.05,
+                0.05,
+                -0.05
+              ],
+              "sd": 0.05,
+              "bootstrap_ci95": [
+                -0.05,
+                0.025
+              ]
+            }
+          }
+        }
+      },
+      "guarded": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7250000000000001,
+                "values": [
+                  0.75,
+                  0.8,
+                  0.65,
+                  0.7
+                ],
+                "sd": 0.0645497224367903,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.775
+                ]
+              }
+            },
+            "latest": {
+              "successes": 22,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.27499999999999997,
+                "values": [
+                  0.3,
+                  0.3,
+                  0.35,
+                  0.15
+                ],
+                "sd": 0.08660254037844387,
+                "bootstrap_ci95": [
+                  0.1875,
+                  0.33749999999999997
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 55,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.6875,
+                "values": [
+                  0.7,
+                  0.75,
+                  0.65,
+                  0.65
+                ],
+                "sd": 0.04787135538781689,
+                "bootstrap_ci95": [
+                  0.65,
+                  0.7250000000000001
+                ]
+              }
+            },
+            "identified": {
+              "successes": 58,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7250000000000001,
+                "values": [
+                  0.75,
+                  0.8,
+                  0.65,
+                  0.7
+                ],
+                "sd": 0.0645497224367903,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.775
+                ]
+              }
+            }
+          },
+          "correct_routes": 74,
+          "scenes": 80,
+          "wrong_route_lost": 3,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 3,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.037500000000000006,
+              "values": [
+                -0.05,
+                -0.05,
+                0.0,
+                -0.05
+              ],
+              "sd": 0.025,
+              "bootstrap_ci95": [
+                -0.05,
+                -0.0125
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 39,
+            "newly_failed": 6,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.41250000000000003,
+              "values": [
+                0.4,
+                0.45,
+                0.3,
+                0.5
+              ],
+              "sd": 0.08539125638299666,
+              "bootstrap_ci95": [
+                0.3375,
+                0.475
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 8.199999809265137,
+              "information_ratio": 1.2578269243240356
+            },
+            {
+              "changed_probe": 18,
+              "avg_candidates_allowed": 5.5,
+              "information_ratio": 1.1579145193099976
+            },
+            {
+              "changed_probe": 16,
+              "avg_candidates_allowed": 5.75,
+              "information_ratio": 1.1298189163208008
+            },
+            {
+              "changed_probe": 16,
+              "avg_candidates_allowed": 6.849999904632568,
+              "information_ratio": 1.1167149543762207
+            }
+          ]
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 32,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.39999999999999997,
+                "values": [
+                  0.3,
+                  0.25,
+                  0.6,
+                  0.45
+                ],
+                "sd": 0.15811388300841897,
+                "bootstrap_ci95": [
+                  0.275,
+                  0.525
+                ]
+              }
+            },
+            "latest": {
+              "successes": 62,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7749999999999999,
+                "values": [
+                  0.8,
+                  0.7,
+                  0.9,
+                  0.7
+                ],
+                "sd": 0.09574271077563384,
+                "bootstrap_ci95": [
+                  0.7,
+                  0.8500000000000001
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 51,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.6375000000000001,
+                "values": [
+                  0.55,
+                  0.55,
+                  0.8,
+                  0.65
+                ],
+                "sd": 0.11814539065631521,
+                "bootstrap_ci95": [
+                  0.55,
+                  0.7375
+                ]
+              }
+            },
+            "identified": {
+              "successes": 62,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7749999999999999,
+                "values": [
+                  0.8,
+                  0.7,
+                  0.9,
+                  0.7
+                ],
+                "sd": 0.09574271077563384,
+                "bootstrap_ci95": [
+                  0.7,
+                  0.8500000000000001
+                ]
+              }
+            }
+          },
+          "correct_routes": 36,
+          "scenes": 80,
+          "wrong_route_lost": 13,
+          "wrong_route_gained": 2,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 21,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.2375,
+              "values": [
+                0.25,
+                0.3,
+                0.2,
+                0.2
+              ],
+              "sd": 0.047871355387816894,
+              "bootstrap_ci95": [
+                0.2,
+                0.275
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 2,
+            "newly_failed": 13,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.1375,
+              "values": [
+                -0.25,
+                -0.15,
+                -0.1,
+                -0.05
+              ],
+              "sd": 0.08539125638299665,
+              "bootstrap_ci95": [
+                -0.2125,
+                -0.075
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 8.5,
+              "information_ratio": 1.2273728847503662
+            },
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 6.599999904632568,
+              "information_ratio": 1.1917451620101929
+            },
+            {
+              "changed_probe": 17,
+              "avg_candidates_allowed": 7.300000190734863,
+              "information_ratio": 1.24663507938385
+            },
+            {
+              "changed_probe": 18,
+              "avg_candidates_allowed": 6.75,
+              "information_ratio": 1.1672601699829102
+            }
+          ]
+        },
+        "seconds": {
+          "n": 4,
+          "mean": 27.46434222231619,
+          "values": [
+            24.26073013059795,
+            28.03602931741625,
+            29.359441973268986,
+            28.201167467981577
+          ],
+          "sd": 2.2154210342971283,
+          "bootstrap_ci95": [
+            25.245839464943856,
+            29.028588809305802
+          ]
+        },
+        "versus_planned": {
+          "old": {
+            "newly_succeeded": 4,
+            "newly_failed": 7,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.0375,
+              "values": [
+                0.1,
+                0.0,
+                -0.1,
+                -0.15
+              ],
+              "sd": 0.11086778913041725,
+              "bootstrap_ci95": [
+                -0.125,
+                0.05
+              ]
+            }
+          },
+          "new": {
+            "newly_succeeded": 7,
+            "newly_failed": 5,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.025,
+              "values": [
+                0.0,
+                -0.05,
+                0.1,
+                0.05
+              ],
+              "sd": 0.06454972243679029,
+              "bootstrap_ci95": [
+                -0.025,
+                0.07500000000000001
+              ]
+            }
+          }
+        }
+      }
+    },
+    "adapter_bytes": 64,
+    "train_seconds": {
+      "n": 4,
+      "mean": 27.795190213713795,
+      "values": [
+        28.71066411677748,
+        27.57403527200222,
+        27.28208456374705,
+        27.61397690232843
+      ],
+      "sd": 0.6279908830774411,
+      "bootstrap_ci95": [
+        27.365057648392394,
+        28.426506905583665
+      ]
+    },
+    "seconds": 443.63037579040974,
+    "peak_cuda_bytes": 295486464
+  },
+  "S07-reacher-active": {
+    "seeds": 4,
+    "probe_choices": {
+      "planned": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 66,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.825,
+                "values": [
+                  0.8,
+                  0.85,
+                  0.85,
+                  0.8
+                ],
+                "sd": 0.02886751345948125,
+                "bootstrap_ci95": [
+                  0.8,
+                  0.85
+                ]
+              }
+            },
+            "latest": {
+              "successes": 5,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.0625,
+                "values": [
+                  0.1,
+                  0.0,
+                  0.1,
+                  0.05
+                ],
+                "sd": 0.04787135538781691,
+                "bootstrap_ci95": [
+                  0.025,
+                  0.1
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 66,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.825,
+                "values": [
+                  0.8,
+                  0.85,
+                  0.85,
+                  0.8
+                ],
+                "sd": 0.02886751345948125,
+                "bootstrap_ci95": [
+                  0.8,
+                  0.85
+                ]
+              }
+            },
+            "identified": {
+              "successes": 66,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.825,
+                "values": [
+                  0.8,
+                  0.85,
+                  0.85,
+                  0.8
+                ],
+                "sd": 0.02886751345948125,
+                "bootstrap_ci95": [
+                  0.8,
+                  0.85
+                ]
+              }
+            }
+          },
+          "correct_routes": 79,
+          "scenes": 80,
+          "wrong_route_lost": 0,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 0,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sd": 0.0,
+              "bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 61,
+            "newly_failed": 0,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.7625,
+              "values": [
+                0.7,
+                0.85,
+                0.75,
+                0.75
+              ],
+              "sd": 0.06291528696058958,
+              "bootstrap_ci95": [
+                0.7124999999999999,
+                0.8250000000000001
+              ]
+            }
+          },
+          "probe_metrics": []
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 9,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.1138157894736842,
+                "values": [
+                  0.15,
+                  0.05,
+                  0.10526315789473684,
+                  0.15
+                ],
+                "sd": 0.04748402073645504,
+                "bootstrap_ci95": [
+                  0.075,
+                  0.15
+                ]
+              }
+            },
+            "latest": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8730263157894737,
+                "values": [
+                  1.0,
+                  0.8,
+                  0.8421052631578947,
+                  0.85
+                ],
+                "sd": 0.0874480455174382,
+                "bootstrap_ci95": [
+                  0.8125,
+                  0.9605263157894737
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 46,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.5835526315789474,
+                "values": [
+                  0.6,
+                  0.45,
+                  0.6842105263157895,
+                  0.6
+                ],
+                "sd": 0.0974839286420603,
+                "bootstrap_ci95": [
+                  0.4875,
+                  0.6631578947368421
+                ]
+              }
+            },
+            "identified": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8730263157894737,
+                "values": [
+                  1.0,
+                  0.8,
+                  0.8421052631578947,
+                  0.85
+                ],
+                "sd": 0.0874480455174382,
+                "bootstrap_ci95": [
+                  0.8125,
+                  0.9605263157894737
+                ]
+              }
+            }
+          },
+          "correct_routes": 52,
+          "scenes": 79,
+          "wrong_route_lost": 23,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 37,
+            "newly_failed": 0,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.4697368421052632,
+              "values": [
+                0.45,
+                0.4,
+                0.5789473684210527,
+                0.45
+              ],
+              "sd": 0.07652723279452513,
+              "bootstrap_ci95": [
+                0.4125,
+                0.5467105263157894
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 0,
+            "newly_failed": 23,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.2894736842105263,
+              "values": [
+                -0.4,
+                -0.35,
+                -0.15789473684210525,
+                -0.25
+              ],
+              "sd": 0.1076269676874336,
+              "bootstrap_ci95": [
+                -0.375,
+                -0.20394736842105263
+              ]
+            }
+          },
+          "probe_metrics": []
+        }
+      },
+      "information": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 61,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7625,
+                "values": [
+                  0.7,
+                  0.8,
+                  0.65,
+                  0.9
+                ],
+                "sd": 0.11086778913041727,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.8500000000000001
+                ]
+              }
+            },
+            "latest": {
+              "successes": 10,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.125,
+                "values": [
+                  0.25,
+                  0.05,
+                  0.1,
+                  0.1
+                ],
+                "sd": 0.08660254037844387,
+                "bootstrap_ci95": [
+                  0.0625,
+                  0.2125
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 59,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7375,
+                "values": [
+                  0.7,
+                  0.8,
+                  0.6,
+                  0.85
+                ],
+                "sd": 0.11086778913041727,
+                "bootstrap_ci95": [
+                  0.6499999999999999,
+                  0.8250000000000001
+                ]
+              }
+            },
+            "identified": {
+              "successes": 61,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.7625,
+                "values": [
+                  0.7,
+                  0.8,
+                  0.65,
+                  0.9
+                ],
+                "sd": 0.11086778913041727,
+                "bootstrap_ci95": [
+                  0.6749999999999999,
+                  0.8500000000000001
+                ]
+              }
+            }
+          },
+          "correct_routes": 78,
+          "scenes": 80,
+          "wrong_route_lost": 2,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.025,
+              "values": [
+                0.0,
+                0.0,
+                -0.05,
+                -0.05
+              ],
+              "sd": 0.02886751345948129,
+              "bootstrap_ci95": [
+                -0.05,
+                0.0
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 52,
+            "newly_failed": 3,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.6125,
+              "values": [
+                0.45,
+                0.75,
+                0.5,
+                0.75
+              ],
+              "sd": 0.16007810593582122,
+              "bootstrap_ci95": [
+                0.475,
+                0.75
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.75,
+              "information_ratio": 1.93632972240448
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 5.849999904632568,
+              "information_ratio": 1.7163825035095215
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 7.550000190734863,
+              "information_ratio": 1.9999439716339111
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.099999904632568,
+              "information_ratio": 2.109055995941162
+            }
+          ]
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 5,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.0625,
+                "values": [
+                  0.1,
+                  0.1,
+                  0.0,
+                  0.05
+                ],
+                "sd": 0.04787135538781691,
+                "bootstrap_ci95": [
+                  0.025,
+                  0.1
+                ]
+              }
+            },
+            "latest": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8736842105263157,
+                "values": [
+                  0.85,
+                  0.85,
+                  0.8947368421052632,
+                  0.9
+                ],
+                "sd": 0.02743244872124895,
+                "bootstrap_ci95": [
+                  0.85,
+                  0.8973684210526316
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 61,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.7730263157894737,
+                "values": [
+                  0.75,
+                  0.75,
+                  0.8421052631578947,
+                  0.75
+                ],
+                "sd": 0.046052631578947345,
+                "bootstrap_ci95": [
+                  0.75,
+                  0.819078947368421
+                ]
+              }
+            },
+            "identified": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8736842105263157,
+                "values": [
+                  0.85,
+                  0.85,
+                  0.8947368421052632,
+                  0.9
+                ],
+                "sd": 0.02743244872124895,
+                "bootstrap_ci95": [
+                  0.85,
+                  0.8973684210526316
+                ]
+              }
+            }
+          },
+          "correct_routes": 69,
+          "scenes": 79,
+          "wrong_route_lost": 8,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 57,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.7105263157894737,
+              "values": [
+                0.65,
+                0.65,
+                0.8421052631578947,
+                0.7
+              ],
+              "sd": 0.09083078134783679,
+              "bootstrap_ci95": [
+                0.65,
+                0.794078947368421
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 0,
+            "newly_failed": 8,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.10065789473684211,
+              "values": [
+                -0.1,
+                -0.1,
+                -0.05263157894736842,
+                -0.15
+              ],
+              "sd": 0.039757749815100336,
+              "bootstrap_ci95": [
+                -0.1375,
+                -0.06447368421052632
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.550000190734863,
+              "information_ratio": 1.9483492374420166
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 4.650000095367432,
+              "information_ratio": 2.0882980823516846
+            },
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 7.263157844543457,
+              "information_ratio": 1.7286192178726196
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 6.400000095367432,
+              "information_ratio": 1.6223200559616089
+            }
+          ]
+        },
+        "seconds": {
+          "n": 4,
+          "mean": 58.85389014380053,
+          "values": [
+            59.55729140993208,
+            51.597973212599754,
+            57.633730051107705,
+            66.62656590156257
+          ],
+          "sd": 6.192640334590285,
+          "bootstrap_ci95": [
+            53.587802761932835,
+            64.37835693894885
+          ]
+        },
+        "versus_planned": {
+          "old": {
+            "newly_succeeded": 11,
+            "newly_failed": 18,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.08750000000000001,
+              "values": [
+                -0.1,
+                -0.05,
+                -0.25,
+                0.05
+              ],
+              "sd": 0.125,
+              "bootstrap_ci95": [
+                -0.2,
+                0.0125
+              ]
+            }
+          },
+          "new": {
+            "newly_succeeded": 23,
+            "newly_failed": 8,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.18947368421052632,
+              "values": [
+                0.15,
+                0.3,
+                0.15789473684210525,
+                0.15
+              ],
+              "sd": 0.07377813562566414,
+              "bootstrap_ci95": [
+                0.15,
+                0.2625
+              ]
+            }
+          }
+        }
+      },
+      "guarded": {
+        "old": {
+          "methods": {
+            "nominal": {
+              "successes": 68,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8500000000000001,
+                "values": [
+                  0.8,
+                  0.9,
+                  0.85,
+                  0.85
+                ],
+                "sd": 0.04082482904638629,
+                "bootstrap_ci95": [
+                  0.8125,
+                  0.8875
+                ]
+              }
+            },
+            "latest": {
+              "successes": 9,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.11249999999999999,
+                "values": [
+                  0.25,
+                  0.05,
+                  0.05,
+                  0.1
+                ],
+                "sd": 0.09464847243000456,
+                "bootstrap_ci95": [
+                  0.05,
+                  0.2
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 68,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8500000000000001,
+                "values": [
+                  0.8,
+                  0.9,
+                  0.85,
+                  0.85
+                ],
+                "sd": 0.04082482904638629,
+                "bootstrap_ci95": [
+                  0.8125,
+                  0.8875
+                ]
+              }
+            },
+            "identified": {
+              "successes": 68,
+              "trials": 80,
+              "success": {
+                "n": 4,
+                "mean": 0.8500000000000001,
+                "values": [
+                  0.8,
+                  0.9,
+                  0.85,
+                  0.85
+                ],
+                "sd": 0.04082482904638629,
+                "bootstrap_ci95": [
+                  0.8125,
+                  0.8875
+                ]
+              }
+            }
+          },
+          "correct_routes": 79,
+          "scenes": 80,
+          "wrong_route_lost": 0,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 0,
+            "newly_failed": 0,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sd": 0.0,
+              "bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 61,
+            "newly_failed": 2,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.7375,
+              "values": [
+                0.55,
+                0.85,
+                0.8,
+                0.75
+              ],
+              "sd": 0.13149778198382914,
+              "bootstrap_ci95": [
+                0.6125,
+                0.8250000000000001
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 18,
+              "avg_candidates_allowed": 6.75,
+              "information_ratio": 1.587898850440979
+            },
+            {
+              "changed_probe": 18,
+              "avg_candidates_allowed": 5.849999904632568,
+              "information_ratio": 1.3834681510925293
+            },
+            {
+              "changed_probe": 20,
+              "avg_candidates_allowed": 7.550000190734863,
+              "information_ratio": 1.6184495687484741
+            },
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 6.099999904632568,
+              "information_ratio": 1.5836738348007202
+            }
+          ]
+        },
+        "new": {
+          "methods": {
+            "nominal": {
+              "successes": 7,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.0881578947368421,
+                "values": [
+                  0.15,
+                  0.0,
+                  0.05263157894736842,
+                  0.15
+                ],
+                "sd": 0.07457172271213028,
+                "bootstrap_ci95": [
+                  0.02631578947368421,
+                  0.15
+                ]
+              }
+            },
+            "latest": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8730263157894737,
+                "values": [
+                  0.85,
+                  0.9,
+                  0.8421052631578947,
+                  0.9
+                ],
+                "sd": 0.03131284078702027,
+                "bootstrap_ci95": [
+                  0.8460526315789474,
+                  0.9
+                ]
+              }
+            },
+            "inferred": {
+              "successes": 56,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.7092105263157894,
+                "values": [
+                  0.7,
+                  0.75,
+                  0.7368421052631579,
+                  0.65
+                ],
+                "sd": 0.04478841196919207,
+                "bootstrap_ci95": [
+                  0.6717105263157894,
+                  0.743421052631579
+                ]
+              }
+            },
+            "identified": {
+              "successes": 69,
+              "trials": 79,
+              "success": {
+                "n": 4,
+                "mean": 0.8730263157894737,
+                "values": [
+                  0.85,
+                  0.9,
+                  0.8421052631578947,
+                  0.9
+                ],
+                "sd": 0.03131284078702027,
+                "bootstrap_ci95": [
+                  0.8460526315789474,
+                  0.9
+                ]
+              }
+            }
+          },
+          "correct_routes": 64,
+          "scenes": 79,
+          "wrong_route_lost": 13,
+          "wrong_route_gained": 0,
+          "inferred_vs_nominal": {
+            "newly_succeeded": 50,
+            "newly_failed": 1,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.6210526315789474,
+              "values": [
+                0.55,
+                0.75,
+                0.6842105263157895,
+                0.5
+              ],
+              "sd": 0.11592894311716222,
+              "bootstrap_ci95": [
+                0.525,
+                0.7171052631578947
+              ]
+            }
+          },
+          "inferred_vs_latest": {
+            "newly_succeeded": 0,
+            "newly_failed": 13,
+            "delta_success": {
+              "n": 4,
+              "mean": -0.1638157894736842,
+              "values": [
+                -0.15,
+                -0.15,
+                -0.10526315789473684,
+                -0.25
+              ],
+              "sd": 0.06120425063241548,
+              "bootstrap_ci95": [
+                -0.225,
+                -0.11644736842105263
+              ]
+            }
+          },
+          "probe_metrics": [
+            {
+              "changed_probe": 19,
+              "avg_candidates_allowed": 6.550000190734863,
+              "information_ratio": 1.4525601863861084
+            },
+            {
+              "changed_probe": 14,
+              "avg_candidates_allowed": 4.650000095367432,
+              "information_ratio": 1.3012359142303467
+            },
+            {
+              "changed_probe": 18,
+              "avg_candidates_allowed": 7.263157844543457,
+              "information_ratio": 1.4225186109542847
+            },
+            {
+              "changed_probe": 17,
+              "avg_candidates_allowed": 6.400000095367432,
+              "information_ratio": 1.2164543867111206
+            }
+          ]
+        },
+        "seconds": {
+          "n": 4,
+          "mean": 61.056806955020875,
+          "values": [
+            57.645498311147094,
+            59.90224068425596,
+            67.3663288904354,
+            59.31315993424505
+          ],
+          "sd": 4.313560861743401,
+          "bootstrap_ci95": [
+            58.20968390442431,
+            65.35303665138781
+          ]
+        },
+        "versus_planned": {
+          "old": {
+            "newly_succeeded": 11,
+            "newly_failed": 9,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.025,
+              "values": [
+                0.0,
+                0.05,
+                0.0,
+                0.05
+              ],
+              "sd": 0.02886751345948129,
+              "bootstrap_ci95": [
+                0.0,
+                0.05
+              ]
+            }
+          },
+          "new": {
+            "newly_succeeded": 16,
+            "newly_failed": 6,
+            "delta_success": {
+              "n": 4,
+              "mean": 0.1256578947368421,
+              "values": [
+                0.1,
+                0.3,
+                0.05263157894736842,
+                0.05
+              ],
+              "sd": 0.11847708226166485,
+              "bootstrap_ci95": [
+                0.051315789473684204,
+                0.23815789473684212
+              ]
+            }
+          }
+        }
+      }
+    },
+    "adapter_bytes": 64,
+    "train_seconds": {
+      "n": 4,
+      "mean": 27.239546376047656,
+      "values": [
+        27.440620278939605,
+        27.080001792870462,
+        26.88553912937641,
+        27.552024303004146
+      ],
+      "sd": 0.3102948995048453,
+      "bootstrap_ci95": [
+        26.982770461123437,
+        27.496322290971875
+      ]
+    },
+    "seconds": 843.186478744261,
+    "peak_cuda_bytes": 295406592
+  }
+}

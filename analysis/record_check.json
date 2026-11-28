@@ -87,6 +87,9 @@
   "Q07-witness-update": {
     "ok": 8
   },
+  "Q08-search-shift": {
+    "ok": 8
+  },
   "S00-pusht": {
     "ok": 2
   },
@@ -102,7 +105,28 @@
   "S03-pusht-continual": {
     "ok": 8
   },
+  "S04-pusht-witness": {
+    "ok": 4
+  },
+  "S05-pusht-pipeline": {
+    "ok": 4
+  },
+  "S05-reacher-pipeline": {
+    "ok": 4
+  },
   "S05-reacher-qualification": {
+    "ok": 4
+  },
+  "S06-pusht-context": {
+    "ok": 4
+  },
+  "S06-reacher-context": {
+    "ok": 4
+  },
+  "S07-pusht-active": {
+    "ok": 4
+  },
+  "S07-reacher-active": {
     "ok": 4
   },
   "V00-visual-pilot": {

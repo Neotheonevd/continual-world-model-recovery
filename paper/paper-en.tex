@@ -1,186 +1,143 @@
 \documentclass{article}
 \input{common}
 \newtheorem{proposition}{Proposition}
-\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{Closed-Loop Forgetting}}
+\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{World Model Updates and Recovery}}
 
 \begin{document}
 \twocolumn[
-\icmltitle{What Continual World Models Forget in Closed-Loop Control}
+\icmltitle{When Do World Model Updates Take Away the Chance to Recover?}
 \begin{icmlauthorlist}\icmlauthor{Anonymous Author}{anon}\end{icmlauthorlist}
 \icmlaffiliation{anon}{Anonymous Institution}
 \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
-\icmlkeywords{continual learning, world models, model predictive control, viability}
+\icmlkeywords{world models, continual learning, control, recoverability}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A continual update to an action-conditioned world model can remove a controller's last opportunity to recover on an earlier task. We distinguish finite-horizon viability from failure of an open-loop plan and failure under a reference continuation, then use matched model takeovers and physical bounds to locate the losses caused by adaptation. In visual CartPole, 69 of 73 initially viable trials that fail after adaptation lose every successful continuation at least two steps before crossing the failure boundary, and a directional score predicts harmful first-action switches with AUROC $0.990$ in a fixed bank and $0.903$ after replanning. In vision-only PushT with hidden actuator shifts, fine-tuning raises new-task success from $35.9\%$ to $54.7\%$ while reducing old-task success from $75.0\%$ to $16.1\%$, with most loss arising from early decisions. A witness-based correction reduces some harmful switches, while stronger aggregate retention than interference replay is still open.
+A robot can learn to control a changed motor and then struggle when its original motor returns. We ask when an update to its predictive model makes it take an action that leaves too little room to recover. In an image-based pushing task, fine-tuning raises success under new motor dynamics from 36\% to 55\%, while success under the original dynamics falls from 75\% to 16\%. Swapping the updated and original models partway through the same task locates most of the loss in the first half. In visual CartPole, where we can enumerate every remaining action sequence, 69 of 73 initially solvable trials that fail after the update have already lost their last successful continuation at least two steps before the pole crosses the failure limit. We use this distinction to design a repair based on previously successful actions and show where it helps and where ordinary replay remains stronger.
 \end{abstract}
 
-\section{Introduction}
+\section{The Problem in One Example}
 
-A world model learns from observations and actions, then evaluates hypothetical actions for a controller. Continued training can improve prediction in a new environment while changing which actions the controller selects on its return to an earlier environment. Replanning can repair the suffix of a poor proposed trajectory. Once an executed prefix leaves the set of states from which success remains physically possible, more replanning cannot repair it within the task budget. We study when a model update makes this transition happen.
+Imagine a robot pushing a T-shaped block into a target pose shown in a picture. Before moving, the robot uses a world model to predict what several possible moves will do. It takes part of the plan, looks at the scene again, and can change the rest. If its first push is a little off, it may still have time to line up another push. If it sends the block too far away, it may already be impossible to reach the target before time runs out. In both cases the same proposed plan can fail, but only one leaves the next planner something it can save.
 
-Consider an agent that must remain upright until a deadline. Two updated plans can both predict a failure. The first starts with an action from which a different continuation would keep the system upright. The second starts with an action after which every physical continuation fails. A ranking change under a model, a failure under a particular continuation policy, and a loss of all viable continuations therefore answer different questions about the impact of learning. We measure all three on paired initial conditions and fix the deadline throughout the comparison.
-
-The contribution has three parts. First, we define a decision-level target for continual control and derive its exact relationship to failure timing. Second, we give a matched takeover and action-splitting protocol, together with bounds for continuous settings and a prospective score for a candidate update. Third, we test the distinction in state and visual control, compare the score in fixed and adaptive search, and report where the effect fails to transfer. The focus is on old tasks that still recur and remain valid.
-
-\section{Related Work}
-
-Value-aware model learning weights transition errors by their effects on planning or value \citep{farahmand17value}. Continual world-model work studies retention through replay \citep{alyahya26arrow} and measures the utility of an update with matched deploy-versus-hold branches \citep{li26utility}. We use these branches to ask which executed decision eliminates the option to recover. Analysis of search versus scoring in visual world models \citep{jia26diagnosing} motivates swapping those components across an update. The takeover identity is a finite-horizon performance difference \citep{kakade02approximately}. Physical viability is grounded in reachability \citep{mitchell05reachability}. COLA motivates tracing a local perturbation across a recurrent dynamical system \citep{wang26criticality}. Here the perturbation is a world-model parameter update, and the output of interest is a decision gap at a control query.
-
-\section{A Decision-Level Target}
-\label{sec:definition}
-
-Let $s_t$ be a physical state in a deterministic old task, $a_t$ an admissible action, and $s_{t+1}=f(s_t,a_t)$. The deployed controller acts from observation history. Physical feasibility uses the underlying state as an audit label. We encode early failure as an absorbing state and early success as an absorbing goal. Let $\K_0=G$ be the terminal successful set, and let
-\begin{equation}
-\K_h=\{s:\exists a\in\A(s),\ f(s,a)\in\K_{h-1}\}.
-\label{eq:backward}
-\end{equation}
-The viability label for a first action at remaining horizon $h\geq1$ is $V_h(s,a)=\ind\{f(s,a)\in\K_{h-1}\}$. Let $a_0$ and $a_1$ be the first actions before and after learning, evaluated on the same history. A harmful switch is
-\begin{equation}
-H_h(s;a_0,a_1)=V_h(s,a_0)\bigl(1-V_h(s,a_1)\bigr).
-\label{eq:harm}
-\end{equation}
-The reverse switch is a rescue. Reporting both avoids hiding large offsetting effects behind a small net change.
-
-\begin{proposition}[First Exit]
-For a fixed deadline $T$, the sequence $\ind\{s_t\in\K_{T-t}\}$ is nonincreasing along any trajectory. Every terminal failure starts outside $\K_T$ or has a unique first exit from the remaining-horizon viable set.
-\end{proposition}
-\begin{proof}
-If $s_{t+1}\in\K_{T-t-1}$, the executed action certifies $s_t\in\K_{T-t}$ by Eq.~\eqref{eq:backward}. Taking the contrapositive gives monotonicity. At the deadline, membership in $\K_0$ is success. Every initially viable failure therefore has precisely one transition from membership to nonmembership.
-\end{proof}
-
-An open-loop plan that succeeds supplies a witness for its first action. Failure of the plan tests a single suffix. A fixed takeover policy tests a second suffix choice and can supply another witness. Physical viability uses a true-state continuation, while a visual controller must use an observation-based policy. For two equally likely deterministic hidden modes with the same observed history, consider the sets of observation-based policies that succeed separately in each mode. The value of revealing the mode at the start is one half when these sets are both nonempty and disjoint, and zero otherwise. This follows by comparing the best common policy with mode-specific policies. If the mode is revealed immediately after the first action in both arms, the same identity applies to the sets of successful first actions with a mode-specific continuation. When ambiguity persists, agreement on the first action alone need not suffice \citep{arcari20dual}.
-
-\section{Auditing a Continual Update}
-
-\subsection{Matched Takeovers and Physical Bounds}
-
-Let $J(k)$ be the expected failure indicator when the updated controller acts for $k$ decisions and the held controller takes over for the rest of the episode. With the same environment starts and time-indexed planning randomness, the protocol evaluates the two extreme policies and intermediate takeovers:
-\begin{equation}
-J(T)-J(0)=\sum_{k=0}^{T-1}\bigl[J(k+1)-J(k)\bigr].
-\label{eq:telescoping}
-\end{equation}
-A term compares one changed decision after a shared prefix, with an identical reference policy thereafter. If the planner keeps a warm start, its cache is part of the controller state. A planned sequence is also evaluated in isolation when we measure open-loop completion. In a separate intervention we exchange the model used to generate the final candidate bank and the model used to score it. Both factors operate with matched budgets and random numbers.
-
-For an action with an unknown physical label, let $L(a),U(a)\in\{0,1\}$ bound $V_h(s,a)$. A real successful suffix sets $L(a)=1$. A necessary condition that fails sets $U(a)=0$. For the old and new actions the pointwise bounds are
-\begin{equation}
-L(a_0)(1-U(a_1))\leq H_h\leq U(a_0)(1-L(a_1)).
-\label{eq:partial}
-\end{equation}
-The inequalities follow by monotonicity of the two factors. Averaging over all queries, including unclassified ones, yields an identification interval for the harm rate. The same logic brackets first exit between the last verified viable state and the first ruled-out state. In continuous tasks a success-free bank alone yields the upper bound $U=1$.
-
-\subsection{Directional Ranking Before Replanning}
-
-Suppose a fixed candidate bank contains verified viable and nonviable first actions. Let $\T_+$ and $\T_-$ be the candidates in each class, and $c_\theta(p)$ the model-based cost of a candidate sequence $p$. The gap is
-\begin{equation}
-m(\theta)=\min_{p\in\T_-}c_\theta(p)-\min_{p\in\T_+}c_\theta(p).
-\label{eq:margin}
-\end{equation}
-With a strict positive gap an old winner is viable. For a proposed update $\delta$, linearize each candidate cost and take the minima of the two linearized sets to obtain $\widehat m(\theta,\delta)$. Allowing the within-class winner to change distinguishes this estimator from differentiating the two incumbent winners alone.
-
-Write the rollout as $z_{t+1}=F_\theta(z_t,a_t)$, using a state that includes any model history. The directional state perturbation obeys
-\begin{equation}
-u_{t+1}=D_z F_\theta(z_t,a_t)u_t+D_\theta F_\theta(z_t,a_t)\delta.
-\label{eq:direction}
-\end{equation}
-We hold the visual encoder fixed, so $u_0=0$. The first term propagates earlier changes to the goal cost. This propagation depends on the update, the action sequence and the cost direction. A scalar amplification measure alone cannot determine the sign of the gap change.
-
-\begin{proposition}[Fixed-Bank Sign]
-If every candidate cost in each class has a Taylor remainder bounded by $r_\pm$ along $\delta$, then $|m(\theta+\delta)-\widehat m(\theta,\delta)|\leq r_++r_-$. The predicted sign is correct when $|\widehat m|>r_++r_-$.
-\end{proposition}
-\begin{proof}
-The minimum of a finite set changes by no more than the largest absolute pointwise perturbation. Apply this fact within each class and use the triangle inequality on their difference.
-\end{proof}
-This result assumes labelled support in the bank. An adaptive proposal distribution can expose other actions or alter coverage. The empirical audit evaluates both search conditions separately.
-
-\subsection{Repairing an Update Using Verified Continuations}
-An archive can store a query with one action witnessed to succeed and another ruled out by a necessary physical condition. At the proposed endpoint $\theta'=\theta+\delta$, we select the best predicted candidate in each action class and differentiate their margin $m_i$. Let $b_i$ be a fraction of the previously positive gap. We project a local correction $\eta$ to satisfy $m_i(\theta')+\nabla m_i(\theta')^\top\eta\ge b_i$ at the most threatened queries. An additional affine constraint limits the rise in calibration error on the new dynamics. We cap the correction norm and test actual margins and calibration loss before accepting a correction. The correction uses a finite archive. Unknown feasibility remains a label of its own, and we test a proxy variant that treats failure to find a witness as a negative example.
-
-\section{Experiments}
-
-\paragraph{Design.} We test an observed-state world model on MuJoCo InvertedPendulum and visual dynamics models on CartPole and InvertedPendulum. The ordinary update learns from several new dynamics regimes. Held models are evaluated on the same old starts. We distinguish protocols with a supplied dynamics cue from visual protocols with camera frames and commanded actions alone. Exact CartPole viability uses both physical action signs with a short remaining horizon. Standard deviations and bootstrap intervals use seeds as the resampling unit unless a result is an aggregate count.
+Now update the model using experience with a different motor response. When the original robot returns, it sees a familiar scene but may choose a different first push. We want to know \emph{which decision changed, and which possible recoveries disappeared after that decision}. This is the kind of forgetting that matters when the job is to act. A larger prediction error can be harmless if the robot still takes a good route. A small change in prediction can matter if it changes a push at a time when few alternatives remain.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.96\textwidth]{recovery_en.pdf}
-\caption{Closed-loop effects of a continual update and the loss of recovery options. Left: full-state InvertedPendulum with a dynamics cue. The first model generates proposals and the second scores the final bank. Intervals use six paired streams. Right: visual CartPole after ordinary adaptation. Among 73 initially viable trials that fail, 69 have at least two control steps between loss of the last viable continuation and physical failure.}
-\label{fig:recovery}
+\includegraphics[width=.83\textwidth]{takeover_story_en.pdf}
+\caption{One recorded PushT trial. The two paths have the same starting scene and target picture, shown on the left. The blue disk pushes the gray block. The center shows the scene after the first 25 actions. From there the original controller takes over in both rows. It succeeds from the upper state and falls short from the lower one. This example illustrates recovery under the tested controller.}
+\label{fig:story}
 \end{figure*}
 
-\paragraph{A poor reference may fail to recover even when recovery is possible.} On 1,475 visual CartPole histories, the old controller used as a fixed continuation marks 23 switches as newly harmful. Sixteen of those have a successful 12-step continuation under exhaustive physical actions. In a separate 480-start study, 43 starts are already impossible. After ordinary adaptation, there are 73 failures among the remaining starts. The first exit precedes the physical limit by at least two steps in 69 of these trials (Fig.~\ref{fig:recovery}). On that remaining-horizon protocol, 768 of 4,661 chosen first actions with a feasible continuation are followed by a failing suffix in the selected open-loop plan. An independently calibrated partial-identification test bounds harm at $0.28$--$2.01\%$ in a sample with exact harm $0.83\%$.
+Figure~\ref{fig:story} shows what this looks like in an actual test. We use LeWorldModel, a predictor trained on images and actions \citep{maes26lewm}. The motor change is invisible in the camera frame and is kept out of the model input. We save the model before learning, then compare the original and updated copies using the same planner, random draws, and deadlines. In the figure they differ only in who controls the first half.
 
-\paragraph{Scoring dominates one large observed-state effect.} With full state and a known gain cue, old-task failure in InvertedPendulum rises from $2.08\%$ to $66.25\%$. Replacing only the scoring model yields $64.17\%$ failure, and replacing only the proposal model yields $7.29\%$. Symmetric averaging over both substitution orders assigns $60.52$ percentage points to scoring and $3.65$ to search. Replacing the first decision alone explains $4.17$ points in the matched takeover path. Under no-cue vision, ordinary adaptation in the initial pilot yields little aggregate loss despite individual harmful and rescued starts.
+\section{How to Tell What Was Lost}
+
+We run the two models on the same episode and ask three questions. Each uses the same goal and time budget.
+
+\paragraph{Would the planned moves have worked?} We run the original sequence as it was proposed, without another planning call. If the sequence succeeds, its first move had a successful continuation. If the sequence fails, another continuation might still work.
+
+\paragraph{Can the old controller still finish the job?} We execute an initial part of the new plan and let the old controller take over. By moving the takeover earlier or later, we can see which part caused most of the observed loss. A failed takeover tells us what this old controller could do from the new position. It leaves open what a different controller could do.
+
+\paragraph{Does any successful continuation remain?} In a small task with two possible moves at each step, we run every possible continuation. The first step at which there are none is the point of no return within that deadline. In a continuous task, a real successful run confirms that recovery is possible. Ruling recovery out requires more, such as a necessary physical condition the state cannot satisfy.
+
+The third question gives a simple check on the previous two. In CartPole, the controller balances a pole by moving left or right. When we compared first moves on 1,475 camera histories, the old controller failed to finish after 23 moves that replaced a recoverable move. We found a successful continuation for 16 of those 23 by testing all remaining choices. Calling every one of the 23 physically impossible would have substantially overstated the damage.
+
+\section{What the Experiments Show}
+
+\subsection{PushT: Most of the Damage Is Already Done in the First Half}
+
+We evaluate 192 old pushing goals and 192 goals that a recorded sequence can reach under the final motor change. We perform three rounds of learning with altered motor response. Only the part of LeWorldModel that encodes the actions and the output projection are trained. The camera, goal rule and planning budget stay fixed. We repeat this with eight independently trained models and paired goals.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{continual_pusht_en.pdf}
+\caption{One update helps with the changed motors and damages control with the original motors. Left: farther right keeps more of the old skill and higher learns more of the new skill. Right: the labels show which model plans the first and second half for 192 old goals. Error bars use eight paired training runs.}
+\label{fig:main}
+\end{figure*}
 
 \begin{table}[t]
 \centering
-\caption{Seed-mean AUROC on physical boundary histories at the full update. Fixed and adaptive search have different outcome labels.}
-\label{tab:direction}
-\begin{tabular}{lrr}
+\caption{PushT goals completed out of 192 in each column. Replay means training again on stored old examples during the update. Interference replay chooses the old examples whose prediction error would increase most after a tentative step.}
+\label{tab:pusht}
+\begin{tabular}{@{}p{.55\columnwidth}rr@{}}
 \toprule
-Predictor & Fixed & Adaptive \\
+Learning rule & Original & Changed \\
 \midrule
-Recurrent directional score & .990 & .903 \\
-Two incumbent winners & .978 & .897 \\
-Without state propagation & .825 & .824 \\
-Current gap & .835 & .833 \\
-Local prediction error & .527 & .417 \\
+Keep the original model & 144 & 69 \\
+Train on the changed motors & 31 & 105 \\
+Replay random old examples & 73 & 101 \\
+Replay examples most affected by the update & 76 & 96 \\
+Continue training on the original motors & 127 & 64 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{An update direction is informative within known support.} An initial fixed-bank study has 22 harmful switches in 111 eligible queries and seed-mean AUROC $.989$. An independent study enriches for states with precisely one viable first-action sign. Of 2,048 queries across eight seeds, 583 have both classes represented and an initially viable winner. Exact evaluation after the update finds 22 harmful switches in the fixed bank and 28 after rerunning CEM with the same noise. Table~\ref{tab:direction} averages over the five and six seeds, respectively, with both classes. Relative to using only the incumbent pair, the mean gain is $.012$ for fixed search and $.006$ for adaptive search. The adaptive paired interval is $[-.007,.025]$. These samples characterize discrimination near the chosen boundary. They cannot estimate a natural prevalence of harmful switches.
+The update learns something useful. It solves 36 more goals with the changed motors. The same update loses 113 successes when the original motors return. Across seeds this is a drop of 58.85 percentage points, with a paired 95\% interval from 53.13 to 63.54 points. Both replay methods recover some of the old skill and retain most of the new gain. Table~\ref{tab:pusht} shows both sides of the trade-off.
 
-\paragraph{A retention intervention and its limits.} In state-based InvertedPendulum, constraining predicted absolute trajectory margins through the training step reduces failures by $18.55$ percentage points relative to uniform replay at essentially equal held-out new-domain prediction error ($.25580$ versus $.25581$). The paired interval is $[4.74,31.63]$ points. The same initial constraint yields a $0.23$-point reduction relative to matched shrinkage on visual InvertedPendulum and a $2.43$-point increase on visual CartPole. With an independently tested longer visual horizon, uniform and interference-based replay remain stronger than the trajectory guard. The directional audit uses true action labels. It cannot establish that a deployable learner can acquire or preserve those labels.
+In this task the controller can plan once at the start and once halfway through its 50-step budget. On the old task we test all four ways of assigning the two model versions to those two decisions (Fig.~\ref{fig:main}). The original model completes 144 times when used in both halves. The two switches complete 49 and 132, and the updated model completes 31 when used in both halves. Averaging over what happened in the other half, the first-half substitution costs 51.04 percentage points and the second costs 7.81. This is evidence about these two continuations. Ruling out every possible 25-step rescue in continuous PushT remains open.
 
-In a separate visual CartPole study, we use verified 12-step success and a shorter eight-step necessary test to build a repair archive. We measure exact harm on 2,048 independent boundary queries after adaptive replanning. Ordinary fine-tuning harms 42 first actions that the held controller had selected correctly, and the correction reduces this count to 14 at virtually unchanged held-out new-domain MSE ($.008131$ and $.008132$). Across 640 independent closed-loop trials, failure rates are $47.34\%$ and $45.31\%$, respectively, with a paired improvement interval of $[0.00,4.84]$ points. The correction is nonzero for only two of eight training seeds. Interference-based replay yields six harms and $41.72\%$ closed-loop failure, and ordinary fine-tuning already improves over the held controller at $54.38\%$. This supports a selective mechanism on affected queries, with stronger aggregate alternatives in the tested setting.
+\subsection{CartPole: The Last Recoverable Step Can Be Earlier Than Failure}
 
-\paragraph{Standard visual environments.} We load the authors' released LeWorldModel checkpoints \citep{maes26lewm} and test on custom witnessed goals in the released environments. Each goal is reachable by a stored simulator trajectory. Within a 50-step budget and equal randomized starts, the frozen model succeeds on 14 of 24 DM Control Reacher goals and a random controller succeeds on one. The frozen PushT model solves only three of 24, below the study's predeclared competence gate. These custom goals and locally estimated action normalization differ from the original benchmark protocol.
+In CartPole, we can tell exactly when the episode becomes impossible to save. Of 480 starts, 43 are already impossible under the fixed deadline. With the updated controller, 73 of the remaining starts eventually fail. In 69 of those 73, every sequence of later left or right moves would already have failed at least two steps before the pole crossed its angle or position limit. Looking only at the visible fall would miss the decision at which those options disappeared.
 
-Across four independent Reacher update streams with three hidden actuator-gain changes, the new-domain latent prediction error falls from $.09427$ to $.01459$, and old-domain error rises from $.00923$ to $.08361$. The frozen controller succeeds on 35 of 80 paired old goals, and the updated one on 37. Seventeen goals become failures and 19 become successes. Uniform replay succeeds on 32 and a budget-matched old-only update on 31. The observed net change does not meet the predeclared criterion of a ten-point reduction in old-goal success. The per-goal switches and the dissociation between prediction error and net control performance remain observable.
+A separate study asks whether we can forecast harmful switches before applying a training step. We measure how the updated parameters would change the gap between plans beginning with a viable move and plans beginning with an impossible one. The score often ranks harmful cases above benign ones. This ability, measured by AUROC, is 0.990 when the candidate set is fixed and 0.903 when the planner searches again after updating. A score using only the current plan gap reaches 0.835 and 0.833. These are carefully selected states near a physical boundary. They have known action labels and do not tell us how often these shocks occur in ordinary driving.
 
-\begin{figure}[t]
+\subsection{The Result Depends on the Task and Planner}
+
+In a 4-seed Reacher trial, a pretrained model learns several new joint responses. Its old prediction error rises roughly ninefold, yet old control goes from 35 to 37 successes out of 80. Seventeen goals become failures and 19 become successes. Thus even a large prediction change can leave aggregate control almost unchanged.
+
+The planner itself also matters. With the weights frozen and an independent set of PushT goals, replanning every 25 steps completes 69 of 96. Replanning every five steps instead completes 24. Both conditions start with the same first plan, which completes 48 goals if executed as proposed. Higher-frequency planning loses 33 of those and rescues nine different goals. This experiment changes the warm start and total compute along with the replanning rate. It explains why the updating comparisons above fix the planner.
+
+\section{Can We Keep a Successful Option?}
+
+The preceding results suggest a different target for old experience. If we have seen a real sequence finish a task, training should pay particular attention when a future update improves the score of an alternative that loses that option.
+
+We test an intervention in three steps. First, we record some old situations with an action that has a successful continuation, and compare it with a challenged action at the same start. A shorter physical test can rule out the second action in CartPole. In PushT we can check whether a particular competing plan actually fails. Second, we identify the old situations where the proposed update shrinks the score gap most. Third, we make a small correction to the proposed update, checking that prediction error on independent new experience stays close to that of the original update. Appendix~\ref{sec:definition} explains the action labels and the derivative through the model predictions.
+
+In one CartPole experiment, fine-tuning changes 42 viable first moves into nonviable ones among 2,048 boundary queries. The correction lowers that count to 14 while new-domain prediction error is nearly identical. On 640 closed-loop trials, failure decreases from 47.34\% to 45.31\%, and the paired interval includes a zero improvement. Ordinary interference replay is stronger in this experiment. It produces six harmful switches and a 41.72\% closed-loop failure rate. The correction reaches some of the decisions it targets. A durable reduction in task failures across multiple settings remains to be demonstrated.
+
+We also add this correction to interference replay in PushT. Across four new training runs, ordinary interference replay solves 40 of 80 old goals and 43 of 80 new goals. Selecting the most threatened stored situations for a correction produces 34 old and 36 new successes. A correction using randomly selected situations produces 39 old and 40 new successes. Protecting the scores of stored plans did not improve either aggregate outcome in this trial.
+
+\subsection{Use the First Few Steps to Identify the Motor Response}
+
+The same picture can require different control when the motors respond differently. We test a second approach for this case. The model keeps a small map for each learned motor response. The map changes how the two commands enter the predictor, while the image encoder and predictor stay frozen. The four maps together add 64 bytes of parameters. We fit them from images and sent commands. At test time all controllers take the same first five steps. The controller then compares the observed change in the picture with each map's prediction and chooses the map it will use for the remaining control.
+
+\begin{table}[t]
 \centering
-\includegraphics[width=\columnwidth]{pusht_en.pdf}
-\caption{Frozen LeWorldModel in PushT on a shard of the authors' trajectories. Dots are the four seed means. The two replanning conditions share the same initial plan and the same 50-step budget. The initial-plan condition executes 25 steps.}
-\label{fig:pusht}
-\end{figure}
+\caption{Using the first five steps to choose a motor response. Entries are old and new successes, each out of 80 goals. All conditions take the same initial steps. Only the last row is told which response is in use.}
+\label{tab:context}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Which response to use & PushT & Reacher \\
+\midrule
+Always use the original & 65 / 34 & 68 / 5 \\
+Always use the latest & 20 / 63 & 10 / 67 \\
+Infer from the picture change & 61 / 49 & 64 / 46 \\
+Tell the controller the response & 65 / 63 & 68 / 67 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Replanning can discard a valid suffix with frozen weights.} After matching the PushT goals and action scale to a shard of the authors' data, replaying the recorded commands succeeds on all 96 held windows. With 300 candidates and 30 CEM rounds per call, replanning every 25 steps succeeds on 69 windows and replanning every five steps succeeds on 24. Random actions succeed on four. An initial plan shared across both replanning conditions completes 48 goals if executed as generated. Replanning every five steps loses 33 of these 48 completions and rescues nine others. This demonstrates that control retention comparisons must match both the task and replanning protocol. The faster replanning cadence also changes the warm-start schedule and total compute. Figure~\ref{fig:pusht} describes that joint change.
+Table~\ref{tab:context} shows that choosing from observed motion keeps most of the original skill and learns substantially more of the changed one than always using the original response. Knowing the response would help more. This comparison uses motor changes that the small maps can express. It separates the value of keeping a useful old response from the difficulty of recognizing when to use it. It also raises a question for the first five steps themselves. Can they reveal the motor response while leaving a good way to finish the task?
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.96\textwidth]{continual_pusht_en.pdf}
-\caption{Continual visual PushT with unobserved changes in actuator gain. Left: old- and new-task control for the same methods, with seed-bootstrap intervals. Right: successes among 192 paired old goals when the model is switched at step 25. Both models run the same planner and share evaluation noise.}
-\label{fig:continual_pusht}
-\end{figure*}
+\section{What Is New and What Remains Open}
 
-\paragraph{Unobserved dynamics produce measurable visual forgetting.} We hold the image encoder and predictor fixed, update the action embedding and output projection over three unobserved actuator-gain domains, and return the controller to the original physics. We use 192 old-task goals and 192 goals physically witnessed under the final shift. Figure~\ref{fig:continual_pusht} shows a $58.85$-point old-task reduction from 144 to 31 successes, with a seed-paired interval of $[-63.54,-53.13]$ points. The same update improves new-task success from 69 to 105. Uniform and interference replay recover part of the old loss, reaching 73 and 76 old successes. An old-only update with the same number of steps reaches 127. The fit improves on the final shift and deteriorates on the old dynamics, but the magnitude of the control change depends on which decision uses the adapted model.
+Continual reinforcement learning with world models already measures old-task forgetting and tests replay \citep{kessler23continual,liu25online,alyahya26arrow}. Paired update and hold runs can measure the total effect of training \citep{li26utility}. Recent work also checks what a visual planner searches and what its score prefers \citep{jia26diagnosing,zhang26select}. Reachability is a standard tool in control \citep{mitchell05reachability}. We put these together around one specific question: after learning changes the executed action, when do all ways to complete the original task disappear? To answer, we separate full task failure, takeover failure and the physical loss of recovery. The last of these has exact timing in the discrete task and partial evidence in continuous control.
 
-\paragraph{The first half explains most of the measured PushT loss.} The controller replans at most once, after the first 25 commands. Running the adapted model for the first block and the held model for the second results in 49 successes. Reversing the substitution gives 132. Averaging over both values of the other model, the first-block effect is $-51.04$ percentage points and the second-block effect is $-7.81$. The corresponding paired intervals are $[-54.43,-47.40]$ and $[-12.50,-3.65]$ points. These comparisons identify a large early loss under the tested reference continuations. Exact physical impossibility for continuous action sequences remains unresolved.
-
-\section{Discussion and Limitations}
-
-The best-supported distinction is between a return loss under a given controller and the disappearance of physically feasible recovery options. It changes how one should interpret a bad rollout, choose training targets, and estimate when an update causes failure. Exact visual evidence comes from a binary-action simulator with a finite deadline. Continuous-task bounds depend on simulator witnesses and validated necessary conditions. The first-order result is local in parameter space and applies to candidates covered by its bank. In a competent no-cue visual controller, the PushT study confirms simultaneous adaptation and forgetting and locates most of the damage in the first block. Establishing a general training intervention still requires a consistent improvement over strong replay on independent tasks at comparable new-dynamics performance.
+Work on dynamical criticality motivated following a perturbation through multiple predictions \citep{wang26criticality}. Here the perturbation is a proposed learning step and we follow it to the comparison between two control choices. The experiments validate that comparison under known action labels and reveal its limits as search changes. A stronger methods claim would require reducing real failures over interference replay across independent visual tasks while maintaining comparable learning on the new dynamics and reporting the extra compute and simulator feedback. The present evidence supports the diagnosis and identifies which decisions to protect.
 
 \section*{Impact Statement}
-This work studies failure analysis in simulated continual control. A finite test of recovery can guide model debugging, while wider deployment would require plant-specific validation and credible action feasibility bounds. Measurements using a simulator or an audit controller do not constitute an execution safety guarantee.
+The study examines simulated control. Identifying earlier loss of recovery can help diagnose learned controllers. Deployment would require validated physical bounds and evaluation in the intended system.
 
 \section*{AI Disclosure Statement}
-OpenAI Codex assisted with research question development, literature search, derivations, experimental design and implementation, analysis, figures, drafting and translation. Experimental outputs were generated by the documented simulation and learning programs. Archived configurations, source checksums, seed-level metrics, simulator replay checks, and paired or exhaustive comparisons support verification of the reported results. Author review of the full manuscript, proofs, citations, and code remains pending for this research draft.
+OpenAI Codex assisted with identifying literature and research questions, deriving results, designing and implementing experiments, analyzing outputs, generating figures, drafting and translation. Data came from the documented simulation and learning programs. Matched trials, simulator replay, exact enumeration, seed-level metrics and source checksums support verification. Full author review of the reasoning, citations, code and manuscript remains pending for this working draft.
 
 \bibliographystyle{icml2027}
 \bibliography{references}
 
 \appendix
-\section{Reporting and Reproduction}
-
-\paragraph{Physical labels and evaluation populations.} The audit stores the old and updated actions at the same physical start, the remaining budget, which continuation supplied a witness, and the planner seed for each decision. The exact tests use 12 remaining steps at the first action or the remaining prefix of the deadline in the exit-time study. A successful learned reference can tighten a lower bound. A reference failure leaves the label unresolved until a necessary test rules the action out. In the boundary study, eligibility requires exactly one viable sign, representation of both classes in the initial proposal bank, and an initially viable winner. We analyze natural control rollouts separately and include all initial states in the reported trial count.
-
-\paragraph{Released checkpoint and data bridge.} The Reacher baseline uses independent simulator goals and a disjoint sample of commanded actions to estimate normalization. In PushT, the first bridge also uses simulator-built goals. The later bridge uses the authors' released dataset and selects four disjoint groups of 24 episodes. For each group we sample one nontrivial 25-step window per episode. Goals are recorded RGB frames at the end of the window. The action scaler is estimated on a separate 159,707 commands. The released environment resets to the recorded state and uses the original joint agent and block goal tolerance. Replaying the logged commands verifies at least one sequence from the reset. This step guards against missing velocity or contact information when reconstructing the state.
-
-\paragraph{Planning budgets.} Standard visual tests use a 50-step maximum execution budget. The PushT bridge uses 300 candidates per round, 30 rounds per planning call, and the mean of the best 30 plans as the next proposal center. The nominal 25-step cadence executes a full proposal, then can replan once. The 5-step cadence commits only the first block and shifts the remaining actions into the next proposal center. We hold the first proposal distribution and randomness fixed. The 5-step configuration therefore makes up to ten planner calls, while the 25-step configuration makes two, which is part of the reported comparison. The archive contains the full run plans, model and data digests, and raw paired outcomes.
-
+\input{appendix-en}
 \end{document}

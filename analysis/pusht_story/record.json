@@ -1,0 +1,15 @@
+{
+  "training_seed": 1621,
+  "case_index": 1,
+  "dataset_episode": 17403,
+  "start_step": 57,
+  "first_half_models": [
+    "frozen",
+    "ft"
+  ],
+  "second_half_model": "frozen",
+  "old_goal_completed": [
+    true,
+    false
+  ]
+}

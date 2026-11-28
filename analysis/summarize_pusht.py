@@ -9,7 +9,8 @@ import numpy as np
 from summarize import seed_summary
 
 
-EXPERIMENTS = {"S03-pusht-continual": 8, "S04-pusht-witness": 4}
+EXPERIMENTS = {"S03-pusht-continual": 8, "S04-pusht-witness": 4,
+               "S05-pusht-pipeline": 4, "S05-reacher-pipeline": 4}
 
 
 def read(root):
@@ -31,7 +32,7 @@ def pair(left, right):
 
 
 def summarize(rows):
-    by_seed = [{k: v for k, v in r["methods"].items()} for r in rows]
+    by_seed = [r["methods"] for r in rows]
     methods = {}
     for name in by_seed[0]:
         variants = [r[name] for r in by_seed]
@@ -58,6 +59,12 @@ def summarize(rows):
         result["takeover_interaction"] = seed_summary((y3 - y1 - y2 + y0).tolist())
     if "archive" in rows[0]:
         result["repair"] = {name: [{**r["repair"][name], **r["archive"]} for r in rows] for name in rows[0]["repair"]}
+    if "phases" in rows[0]:
+        phases = [phase for row in rows for phase in row["phases"]]
+        result["training_seconds"] = {m: sum(p["train_seconds"][m] for p in phases) for m in phases[0]["train_seconds"]}
+        result["witness_seconds"] = sum(p["archive_seconds"] for p in phases)
+        result["repair_seconds"] = {m: sum(p["repairs"][m]["seconds"] for p in phases) for m in phases[0]["repairs"]}
+        result["max_witness_bytes"] = max(p["witness_bytes"] for p in phases)
     return result
 
 

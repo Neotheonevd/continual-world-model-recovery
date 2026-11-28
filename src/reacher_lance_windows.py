@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--train", type=int, default=128)
     parser.add_argument("--held", type=int, default=44)
     parser.add_argument("--trials", type=int, default=20)
+    parser.add_argument("--prefix", default="pipeline")
+    parser.add_argument("--exclude-evaluation", type=Path, nargs="*", default=())
     args = parser.parse_args()
     files = sorted(args.shards)
     ep, time, state, command, location = load_rows(files)
@@ -73,8 +75,14 @@ def main():
     eval_group = candidates(ep, time, state, command, order, 25, evaluation=True)
     calibration = command[(ep % 4 != 0) & np.isfinite(command).all(axis=1)]
     remaining = np.asarray(sorted(eval_group))
-    (args.bundle / "pipeline_eval").mkdir(parents=True, exist_ok=True)
-    (args.bundle / "pipeline_train").mkdir(parents=True, exist_ok=True)
+    for folder in args.exclude_evaluation:
+        for path in folder.glob("*.npz"):
+            with np.load(path, allow_pickle=False) as existing:
+                remaining = remaining[~np.isin(remaining, existing["episode"])]
+    eval_dir = args.bundle / f"{args.prefix}_eval"
+    train_dir = args.bundle / f"{args.prefix}_train"
+    eval_dir.mkdir(parents=True, exist_ok=True)
+    train_dir.mkdir(parents=True, exist_ok=True)
     hashes = []
     for file in files:
         with file.open("rb") as stream:
@@ -86,7 +94,7 @@ def main():
         selected = np.array([rng.choice(eval_group[int(i)]) for i in used])
         endpoints = order[selected + 25]
         images, sizes = pack_images(files, location, endpoints)
-        np.savez_compressed(args.bundle / "pipeline_eval" / f"{seed}.npz", episode=used, step=time[order[selected]],
+        np.savez_compressed(eval_dir / f"{seed}.npz", episode=used, step=time[order[selected]],
                             start=state[order[selected]], goal=state[endpoints, :2], images=images, sizes=sizes,
                             commands=np.stack([command[order[i:i+25]] for i in selected]),
                             norm_mean=calibration.mean(axis=0), norm_std=calibration.std(axis=0),
@@ -104,7 +112,7 @@ def main():
             records[name + "_start"] = state[order[ids]]
             records[name + "_goal"] = state[order[ids + 20], :2]
             records[name + "_commands"] = np.stack([command[order[i:i+20]] for i in ids])
-        np.savez_compressed(args.bundle / "pipeline_train" / f"{seed}.npz", **records)
+        np.savez_compressed(train_dir / f"{seed}.npz", **records)
         print(seed, len(used), len(groups), len(calibration), flush=True)
 
 

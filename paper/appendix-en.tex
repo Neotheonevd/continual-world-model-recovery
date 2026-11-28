@@ -1,0 +1,85 @@
+\section{A Decision-Level Target}
+\label{sec:definition}
+
+Let $s_t$ be a physical state in a deterministic old task, $a_t$ an admissible action, and $s_{t+1}=f(s_t,a_t)$. The deployed controller acts from observation history. Physical feasibility uses the underlying state as an audit label. We encode early failure as an absorbing state and early success as an absorbing goal. Let $\K_0=G$ be the terminal successful set, and let
+\begin{equation}
+\K_h=\{s:\exists a\in\A(s),\ f(s,a)\in\K_{h-1}\}.
+\label{eq:backward}
+\end{equation}
+The viability label for a first action at remaining horizon $h\geq1$ is $V_h(s,a)=\ind\{f(s,a)\in\K_{h-1}\}$. Let $a_0$ and $a_1$ be the first actions before and after learning, evaluated on the same history. A harmful switch is
+\begin{equation}
+H_h(s;a_0,a_1)=V_h(s,a_0)\bigl(1-V_h(s,a_1)\bigr).
+\label{eq:harm}
+\end{equation}
+The reverse switch is a rescue. Reporting both avoids hiding large offsetting effects behind a small net change.
+
+\begin{proposition}[First Exit]
+For a fixed deadline $T$, the sequence $\ind\{s_t\in\K_{T-t}\}$ is nonincreasing along any trajectory. Every terminal failure starts outside $\K_T$ or has a unique first exit from the remaining-horizon viable set.
+\end{proposition}
+\begin{proof}
+If $s_{t+1}\in\K_{T-t-1}$, the executed action certifies $s_t\in\K_{T-t}$ by Eq.~\eqref{eq:backward}. Taking the contrapositive gives monotonicity. At the deadline, membership in $\K_0$ is success. Every initially viable failure therefore has precisely one transition from membership to nonmembership.
+\end{proof}
+
+An open-loop plan that succeeds supplies a witness for its first action. Failure of the plan tests a single suffix. A fixed takeover policy tests a second suffix choice and can supply another witness. Physical viability uses a true-state continuation, while a visual controller must use an observation-based policy. For two equally likely deterministic hidden modes with the same observed history, consider the sets of observation-based policies that succeed separately in each mode. The value of revealing the mode at the start is one half when these sets are both nonempty and disjoint, and zero otherwise. This follows by comparing the best common policy with mode-specific policies. If the mode is revealed immediately after the first action in both arms, the same identity applies to the sets of successful first actions with a mode-specific continuation. When ambiguity persists, agreement on the first action alone need not suffice \citep{arcari20dual}.
+
+\section{Auditing a Continual Update}
+
+\subsection{Matched Takeovers and Physical Bounds}
+
+Let $J(k)$ be the expected failure indicator when the updated controller acts for $k$ decisions and the held controller takes over for the rest of the episode. With the same environment starts and time-indexed planning randomness, the protocol evaluates the two extreme policies and intermediate takeovers:
+\begin{equation}
+J(T)-J(0)=\sum_{k=0}^{T-1}\bigl[J(k+1)-J(k)\bigr].
+\label{eq:telescoping}
+\end{equation}
+A term compares one changed decision after a shared prefix, with an identical reference policy thereafter. If the planner keeps a warm start, its cache is part of the controller state. A planned sequence is also evaluated in isolation when we measure open-loop completion. In a separate intervention we exchange the model used to generate the final candidate bank and the model used to score it. Both factors operate with matched budgets and random numbers.
+
+For an action with an unknown physical label, let $L(a),U(a)\in\{0,1\}$ bound $V_h(s,a)$. A real successful suffix sets $L(a)=1$. A necessary condition that fails sets $U(a)=0$. For the old and new actions the pointwise bounds are
+\begin{equation}
+L(a_0)(1-U(a_1))\leq H_h\leq U(a_0)(1-L(a_1)).
+\label{eq:partial}
+\end{equation}
+The inequalities follow by monotonicity of the two factors. Averaging over all queries, including unclassified ones, yields an identification interval for the harm rate. The same logic brackets first exit between the last verified viable state and the first ruled-out state. In continuous tasks a success-free bank alone yields the upper bound $U=1$.
+
+\subsection{Directional Ranking Before Replanning}
+
+Suppose a fixed candidate bank contains verified viable and nonviable first actions. Let $\T_+$ and $\T_-$ be the candidates in each class, and $c_\theta(p)$ the model-based cost of a candidate sequence $p$. The gap is
+\begin{equation}
+m(\theta)=\min_{p\in\T_-}c_\theta(p)-\min_{p\in\T_+}c_\theta(p).
+\label{eq:margin}
+\end{equation}
+With a strict positive gap an old winner is viable. For a proposed update $\delta$, linearize each candidate cost and take the minima of the two linearized sets to obtain $\widehat m(\theta,\delta)$. Allowing the within-class winner to change distinguishes this estimator from differentiating the two incumbent winners alone.
+
+Write the rollout as $z_{t+1}=F_\theta(z_t,a_t)$, using a state that includes any model history. The directional state perturbation obeys
+\begin{equation}
+u_{t+1}=D_z F_\theta(z_t,a_t)u_t+D_\theta F_\theta(z_t,a_t)\delta.
+\label{eq:direction}
+\end{equation}
+We hold the visual encoder fixed, so $u_0=0$. The first term propagates earlier changes to the goal cost. This propagation depends on the update, the action sequence and the cost direction. A scalar amplification measure alone cannot determine the sign of the gap change.
+
+\begin{proposition}[Fixed-Bank Sign]
+If every candidate cost in each class has a Taylor remainder bounded by $r_\pm$ along $\delta$, then $|m(\theta+\delta)-\widehat m(\theta,\delta)|\leq r_++r_-$. The predicted sign is correct when $|\widehat m|>r_++r_-$.
+\end{proposition}
+\begin{proof}
+The minimum of a finite set changes by no more than the largest absolute pointwise perturbation. Apply this fact within each class and use the triangle inequality on their difference.
+\end{proof}
+This result assumes labelled support in the bank. An adaptive proposal distribution can expose other actions or alter coverage. The empirical audit evaluates both search conditions separately.
+
+Let $C_+,C_-$ be the two classes in the original bank and $C'_+,C'_-$ the corresponding classes after rerunning the search. For two nonempty classes the forecast error splits exactly as
+\begin{equation}
+\begin{split}
+m_{C'}(\theta')-\widehat m_C &= \bigl[m_C(\theta')-\widehat m_C\bigr]\\
+&\quad +\bigl[m_{C'}(\theta')-m_C(\theta')\bigr].
+\end{split}
+\end{equation}
+The first bracket uses the same actions and measures linearization error. The second uses the same parameters and measures the effect of changing candidates. If the updated cost is $K$-Lipschitz in actions and the within-class Hausdorff distances of the original and new banks are at most $\rho_+$ and $\rho_-$, the magnitude of the second bracket is at most $K(\rho_++\rho_-)$. For each class, compare its minimizer with a point of the other bank within distance $\rho_\pm$ in both directions. With $r_++r_-$ from Proposition 2, this gives a sufficient bound for the adaptive sign whenever both classes are covered.
+
+\subsection{Repairing an Update Using Verified Continuations}
+An archive can store a query with one action witnessed to succeed and another ruled out by a necessary physical condition. At the proposed endpoint $\theta'=\theta+\delta$, we select the best predicted candidate in each action class and differentiate their margin $m_i$. Let $b_i$ be a fraction of the previously positive gap. We project a local correction $\eta$ to satisfy $m_i(\theta')+\nabla m_i(\theta')^\top\eta\ge b_i$ at the most threatened queries. An additional affine constraint limits the rise in calibration error on the new dynamics. We cap the correction norm and test actual margins and calibration loss before accepting a correction. The correction uses a finite archive. Unknown feasibility remains a label of its own, and we test a proxy variant that treats failure to find a witness as a negative example.
+
+\section{Reporting and Reproduction}
+
+\paragraph{Physical labels and evaluation populations.} The audit stores the old and updated actions at the same physical start, the remaining budget, which continuation supplied a witness, and the planner seed for each decision. The exact tests use 12 remaining steps at the first action or the remaining prefix of the deadline in the exit-time study. A successful learned reference can tighten a lower bound. A reference failure leaves the label unresolved until a necessary test rules the action out. In the boundary study, eligibility requires exactly one viable sign, representation of both classes in the initial proposal bank, and an initially viable winner. We analyze natural control rollouts separately and include all initial states in the reported trial count.
+
+\paragraph{Released checkpoint and data bridge.} The Reacher baseline uses independent simulator goals and a disjoint sample of commanded actions to estimate normalization. In PushT, the first bridge also uses simulator-built goals. The later bridge uses the authors' released dataset and selects four disjoint groups of 24 episodes. For each group we sample one nontrivial 25-step window per episode. Goals are recorded RGB frames at the end of the window. The action scaler is estimated on a separate 159,707 commands. The released environment resets to the recorded state and uses the original joint agent and block goal tolerance. Replaying the logged commands verifies at least one sequence from the reset. This step guards against missing velocity or contact information when reconstructing the state.
+
+\paragraph{Planning budgets.} Standard visual tests use a 50-step maximum execution budget. The PushT bridge uses 300 candidates per round, 30 rounds per planning call, and the mean of the best 30 plans as the next proposal center. The nominal 25-step cadence executes a full proposal, then can replan once. The 5-step cadence commits only the first block and shifts the remaining actions into the next proposal center. We hold the first proposal distribution and randomness fixed. The 5-step configuration therefore makes up to ten planner calls, while the 25-step configuration makes two, which is part of the reported comparison. The archive contains the full run plans, model and data digests, and raw paired outcomes.

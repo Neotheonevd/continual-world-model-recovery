@@ -1,0 +1,28 @@
+{
+  "seed": 1831,
+  "tolerance": 0.015,
+  "constraint_limit": 12,
+  "updates": 140,
+  "batch": 24,
+  "lr": 0.00035,
+  "archive_count": 64,
+  "test_count": 24,
+  "drift": [
+    [
+      0.35,
+      0.75
+    ],
+    [
+      1.3,
+      0.4
+    ],
+    [
+      0.4,
+      1.3
+    ]
+  ],
+  "rounds": 30,
+  "samples": 300,
+  "eval_sha256": "2f1706c6d5b0b8ddb32d697ee40f9b10516878960fee5c707433c8e991b31371",
+  "train_sha256": "e491bc4788f976f29c78dc64f7d6a2c18f6630a215c904d333d98a65005b9121"
+}
