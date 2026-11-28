@@ -1,0 +1,91 @@
+{
+  "methods": {
+    "distance": {
+      "cutoff": 0.06018410623073578,
+      "calibration_scenes": 42,
+      "same_profile": {
+        "total": 720,
+        "unknown": 186,
+        "positives": 365,
+        "certificates": 169,
+        "auc": 0.9980546324065819,
+        "warnings_on_witnessed": 3,
+        "witnessed_scenes_with_warning": 3,
+        "witnessed_scenes": 48,
+        "detected_certificates": 149,
+        "warnings_on_unknown": 74
+      },
+      "unseen_profile": {
+        "total": 720,
+        "unknown": 188,
+        "positives": 397,
+        "certificates": 135,
+        "auc": 0.9743446216997854,
+        "warnings_on_witnessed": 17,
+        "witnessed_scenes_with_warning": 15,
+        "witnessed_scenes": 48,
+        "detected_certificates": 108,
+        "warnings_on_unknown": 99
+      }
+    },
+    "image": {
+      "cutoff": 0.23266427218914032,
+      "calibration_scenes": 42,
+      "same_profile": {
+        "total": 720,
+        "unknown": 186,
+        "positives": 365,
+        "certificates": 169,
+        "auc": 0.9963848585555646,
+        "warnings_on_witnessed": 1,
+        "witnessed_scenes_with_warning": 1,
+        "witnessed_scenes": 48,
+        "detected_certificates": 165,
+        "warnings_on_unknown": 70
+      },
+      "unseen_profile": {
+        "total": 720,
+        "unknown": 188,
+        "positives": 397,
+        "certificates": 135,
+        "auc": 0.9927045433342663,
+        "warnings_on_witnessed": 12,
+        "witnessed_scenes_with_warning": 10,
+        "witnessed_scenes": 48,
+        "detected_certificates": 128,
+        "warnings_on_unknown": 74
+      }
+    },
+    "history": {
+      "cutoff": 0.2419525682926178,
+      "calibration_scenes": 42,
+      "same_profile": {
+        "total": 720,
+        "unknown": 186,
+        "positives": 365,
+        "certificates": 169,
+        "auc": 0.9954851260436086,
+        "warnings_on_witnessed": 1,
+        "witnessed_scenes_with_warning": 1,
+        "witnessed_scenes": 48,
+        "detected_certificates": 161,
+        "warnings_on_unknown": 57
+      },
+      "unseen_profile": {
+        "total": 720,
+        "unknown": 188,
+        "positives": 397,
+        "certificates": 135,
+        "auc": 0.991230525235563,
+        "warnings_on_witnessed": 12,
+        "witnessed_scenes_with_warning": 9,
+        "witnessed_scenes": 48,
+        "detected_certificates": 122,
+        "warnings_on_unknown": 65
+      }
+    }
+  },
+  "train_examples": 1440,
+  "train_known": 1038,
+  "seconds": 16.098057128489017
+}

@@ -84,7 +84,7 @@ def position(env):
 
 @torch.no_grad()
 def evaluate(base, models, scenes, args, seed, mode_at_step, shared=None, *, gain=ROTATION, route=None, physics=None,
-             directed=False):
+             directed=False, landmark=None, controller=None):
     envs = [sv.make_env("tworoom") for _ in scenes["episode"]]
     outcomes = [None]*len(envs)
     impossible = [None] * len(envs)
@@ -135,11 +135,39 @@ def evaluate(base, models, scenes, args, seed, mode_at_step, shared=None, *, gai
                 raise RuntimeError("Physical probe was not reproduced")
             start = sv.BLOCK
         auxiliary = {}
+        previous = None
         for t in range(start,args.budget,sv.BLOCK):
             current = sv.encode(base,[sv.shown_frame(env) for env in envs],args.device)
             horizon = min(5,(args.budget-t)//5)
             selection = route if route is not None else np.full(len(envs),int(t>=mode_at_step))
-            actions = plan(models,current,goal,selection,args,seed,t,horizon)[:,0]
+            if controller is None:
+                actions = plan(models,current,goal,selection,args,seed,t,horizon)[:,0]
+            else:
+                eligible = [outcome is None and stamp is None for outcome,stamp in zip(outcomes,impossible,strict=True)]
+                actions = controller(models[0],current,goal,envs,bounds,eligible,t,horizon)
+            if landmark==t and previous is not None:
+                active = [i for i in range(len(envs)) if outcomes[i] is None and impossible[i] is None]
+                rng = torch.Generator(device=args.device).manual_seed(seed*313+t)
+                likelihoods = []
+                for indices in np.array_split(np.arange(len(envs)),(len(envs)+args.parallel-1)//args.parallel):
+                    candidates = bridge.cem(models[0],current[indices],goal[indices],args.samples,args.rounds,rng,
+                                            horizon=horizon,return_elites=True)[:,:,0].flatten(-2)
+                    anchor = candidates[:,0]
+                    spread = candidates[:,1:].std(1).clamp_min(.08)
+                    actual = ((actions[indices]-models[0].mean)/models[0].scale).flatten(-2)
+                    nll = (.5*((actual-anchor)/spread).square()+spread.log()).mean(-1)
+                    likelihoods.extend(nll.cpu().tolist())
+                before, issued = previous
+                errors = evidence(models,before,current,issued)[:,0].cpu().tolist()
+                features = {}
+                for i in active:
+                    where = position(envs[i])
+                    target = scenes["goal"][i]
+                    slack = args.budget-t-bounds[i].directed_distance(where,target)
+                    features[i] = [float(np.linalg.norm(where-target)),errors[i],likelihoods[i],slack]
+                auxiliary["landmark"] = features
+            if landmark is not None:
+                previous = current, ((actions-models[0].mean)/models[0].scale).flatten(1)
             if t == 15:
                 before, issued = current, ((actions-models[0].mean)/models[0].scale).flatten(1)
             step_many(actions.cpu().numpy(), t)
@@ -155,7 +183,8 @@ def evaluate(base, models, scenes, args, seed, mode_at_step, shared=None, *, gai
 
 def trial(base, args, seed):
     records = training_set(seed)
-    scenes, witness = held_cases(seed,args.trials,(38.,77.),True)
+    generation_start = None if args.landmark is None else 275000+5000*SEEDS.index(seed)
+    scenes, witness = held_cases(seed,args.trials,(38.,77.),True,generation_start=generation_start)
     commands = torch.as_tensor(records["train_commands"], device=args.device)
     stats = commands.mean((0,1)), commands.std((0,1))
     fresh = pc.record(base,stats,records,"train",ROTATION,args.device,"tworoom")
@@ -164,7 +193,8 @@ def trial(base, args, seed):
     models = [original,fitted]
     seed_id = seed+19
     shared = prepare_starts(base,models,scenes,args,seed_id,ROTATION,"planned",0)
-    methods = {name:evaluate(base,models,scenes,args,seed_id,step,shared)
+    methods = {name:evaluate(base,models,scenes,args,seed_id,step,shared,
+                             directed=args.landmark is not None,landmark=args.landmark)
                for name,step in (("early",5),("mid",15),("late",25),("fixed",args.budget))}
     if any(item["projection_errors"] for item in methods.values()):
         raise RuntimeError("The tested path violates the folded-speed premise")
@@ -184,6 +214,7 @@ def main():
     parser.add_argument("--parallel",type=int,default=8)
     parser.add_argument("--steps",type=int,default=180)
     parser.add_argument("--budget",type=int,choices=(30,50),default=30)
+    parser.add_argument("--landmark",type=int,choices=(10,15,20))
     args = parser.parse_args()
     args.task = "tworoom"
     torch.set_num_threads(2)
@@ -199,7 +230,8 @@ def main():
         raw = Path(__file__).with_name(name).read_bytes()
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
-    (root/"plan.md").write_bytes(Path("configs/tworoom_certificate.md").read_bytes())
+    plan = "tworoom_diagnostic_prediction" if args.landmark is not None else "tworoom_certificate"
+    (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         folder = root/str(seed)
         folder.mkdir()

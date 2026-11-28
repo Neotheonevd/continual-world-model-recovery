@@ -25,9 +25,13 @@ METHODS = ("ft","er","mir","ewc","mir_distill","mir_recovery")
 SCALE = np.array([2.4, .21, 1., 1.])
 
 
-def physics(multiplier):
+def physics(multiplier,gravity=1.,pole_mass=1.):
     env = cartpole.create(0.)
     env.force_mag *= multiplier
+    env.gravity *= gravity
+    env.masspole *= pole_mass
+    env.total_mass = env.masscart+env.masspole
+    env.polemass_length = env.masspole*env.length
     return env
 
 
@@ -90,7 +94,7 @@ def train(actor,fresh,memory,method,args,seed,reference=None,fisher=None):
     for _ in range(args.warmup if method=="pretrain" else args.updates):
         ids = torch.randint(len(fresh[0]),(args.batch,),generator=data_rng,device=device)
         loss = cross_entropy(actor(fresh[0][ids]),fresh[1][ids])
-        if method in ("er","mir","mir_distill","mir_recovery"):
+        if method in ("er","mir","mir_distill","mir_recovery","mir_legal_mass"):
             pool = torch.randperm(len(memory[0]),generator=memory_rng,device=device)[:args.batch*3]
             if method.startswith("mir"):
                 gradient = torch.autograd.grad(loss,tuple(params.values()),retain_graph=True)
@@ -102,17 +106,24 @@ def train(actor,fresh,memory,method,args,seed,reference=None,fisher=None):
             else:
                 pool = pool[:args.batch]
             loss = loss + args.replay * cross_entropy(actor(memory[0][pool]),memory[1][pool])
-            if method in ("mir_distill","mir_recovery"):
+            if method in ("mir_distill","mir_recovery","mir_legal_mass"):
                 extra = torch.randint(len(memory[0]),(args.batch*2,),generator=replay_extra_rng,device=device)
-                x,y,is_critical = (z[extra] for z in memory)
+                x,y,is_critical = (z[extra] for z in memory[:3])
                 scores = actor(x)
                 if method=="mir_distill":
                     with torch.no_grad():
                         old_distribution = reference(x).softmax(-1)
                     extra_loss = nn.functional.kl_div(scores.log_softmax(-1),old_distribution,reduction="batchmean")
+                elif method=="mir_legal_mass":
+                    nonviable=memory[3][extra]
+                    compatible=scores.masked_fill(nonviable,-torch.inf).logsumexp(-1)
+                    extra_loss=(scores.logsumexp(-1)-compatible).mean()
                 else:
                     good = scores.gather(1,y[:,None]).squeeze(1)
-                    bad = scores.gather(1,(1-y)[:,None]).squeeze(1)
+                    if len(memory)==4:
+                        bad = scores.masked_fill(~memory[3][extra],-torch.inf).max(-1).values
+                    else:
+                        bad = scores.gather(1,(1-y)[:,None]).squeeze(1)
                     extra_loss = (torch.relu(args.margin+bad-good)*is_critical).sum()/is_critical.sum().clamp_min(1)
                 loss = loss + args.weight*extra_loss
         elif method=="ewc":
@@ -130,6 +141,34 @@ def diagonal_fisher(actor, memory):
         for (name,p), grad in zip(actor.named_parameters(),torch.autograd.grad(loss,tuple(actor.parameters()))):
             values[name] += grad.detach().square() / len(memory[0])
     return values
+
+
+def replay_settings(old,memory,reference,args,seed):
+    settings = {name:(name,memory) for name in METHODS}
+    if not args.allocation_test:
+        return settings
+    rng=torch.Generator(device=args.device).manual_seed(seed+431)
+    order=torch.randperm(len(old[0]),device=args.device,generator=rng)
+    frontier,common=order[old[2][order]],order[~old[2][order]]
+    frontier_rows=torch.cat((frontier[:args.memory//2],common[:args.memory-args.memory//2]))
+    if len(frontier_rows)!=args.memory:
+        raise RuntimeError("Insufficient certified frontier samples")
+    with torch.no_grad():
+        logits=reference(old[0])
+        best=logits.topk(2).values
+        ambiguity=(best[:,0]-best[:,1]).abs()
+        hard_rows=torch.cat((ambiguity.topk(args.memory//2,largest=False).indices,
+                             order[args.memory//2:args.memory]))
+        hard_rows=torch.unique(hard_rows,sorted=False)
+        eligible=~torch.isin(order,hard_rows)
+        hard_rows=torch.cat((hard_rows,order[eligible][:args.memory-len(hard_rows)]))
+    certified=tuple(x[frontier_rows] for x in old)
+    hard=tuple(x[hard_rows] for x in old)
+    settings.update({"mir_frontier_sampling":("mir",certified),"mir_hard_sampling":("mir",hard),
+                     "mir_frontier_recovery":("mir_recovery",certified)})
+    if getattr(args,"combine_distill",False):
+        settings.update({"mir_frontier_distill":("mir_distill",certified),"mir_hard_distill":("mir_distill",hard)})
+    return settings
 
 
 @torch.no_grad()
@@ -173,7 +212,8 @@ def evaluate(actor,env,initial,seed,device,noise):
 
 
 def trial(args,seed):
-    ports = [physics(.80),physics(-1.20)]
+    drift = {"polarity":(-1.20,1.,1.),"softer_heavier":(.40,1.35,1.25),"reverse_heavier":(-.65,1.25,1.40)}
+    ports = [physics(.80),physics(*drift[args.shift])]
     try:
         integration_error = reach.verify(ports,seed)
         old, fresh = (collect(env,seed+offset,args.examples,args.device,args.observation_noise)
@@ -186,26 +226,7 @@ def trial(args,seed):
         fisher = diagonal_fisher(reference,memory)
         fits = {"old":reference,"random":None}
         seconds = {}
-        settings = {name:(name,memory) for name in METHODS}
-        if args.allocation_test:
-            rng=torch.Generator(device=args.device).manual_seed(seed+431)
-            order=torch.randperm(len(old[0]),device=args.device,generator=rng)
-            frontier,common=order[old[2][order]],order[~old[2][order]]
-            frontier_rows=torch.cat((frontier[:args.memory//2],common[:args.memory-args.memory//2]))
-            if len(frontier_rows)!=args.memory:
-                raise RuntimeError("Insufficient certified frontier samples")
-            with torch.no_grad():
-                logits=reference(old[0])
-                ambiguity=logits.diff(dim=-1).abs().squeeze(-1)
-                hard_rows=torch.cat((ambiguity.topk(args.memory//2,largest=False).indices,
-                                     order[args.memory//2:args.memory]))
-                hard_rows=torch.unique(hard_rows,sorted=False)
-                eligible=~torch.isin(order,hard_rows)
-                hard_rows=torch.cat((hard_rows,order[eligible][:args.memory-len(hard_rows)]))
-            certified=tuple(x[frontier_rows] for x in old)
-            hard=tuple(x[hard_rows] for x in old)
-            settings.update({"mir_frontier_sampling":("mir",certified),"mir_hard_sampling":("mir",hard),
-                             "mir_frontier_recovery":("mir_recovery",certified)})
+        settings = replay_settings(old,memory,reference,args,seed)
         for name,(method,buffer) in settings.items():
             started=time.perf_counter()
             fits[name] = copy.deepcopy(reference)
@@ -241,6 +262,8 @@ def main():
     parser.add_argument("--ewc",type=float,default=60.)
     parser.add_argument("--observation-noise",type=float,default=0.)
     parser.add_argument("--allocation-test",action="store_true")
+    parser.add_argument("--combine-distill",action="store_true")
+    parser.add_argument("--shift",choices=("polarity","softer_heavier","reverse_heavier"),default="polarity")
     args=parser.parse_args()
     torch.set_num_threads(2)
     root=Path("runs")/args.name
@@ -253,6 +276,8 @@ def main():
         (root/name).write_bytes(raw)
         sources[name]=hashlib.sha256(raw).hexdigest()
     plan="actor_recovery_memory" if args.allocation_test else "actor_recovery_update"
+    if args.shift!="polarity":
+        plan="actor_recovery_drift"
     (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         folder=root/str(seed)

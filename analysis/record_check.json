@@ -193,6 +193,15 @@
   "S16b-cube-gate": {
     "error": 1
   },
+  "S16c-cube-snapshot": {
+    "error": 1
+  },
+  "S16d-cube-native-snapshot": {
+    "ok": 2
+  },
+  "S16e-cube-full-gate": {
+    "ok": 2
+  },
   "S17-pusht-residual": {
     "ok": 2
   },
@@ -228,6 +237,57 @@
   },
   "S25-tworoom-directed": {
     "ok": 4
+  },
+  "S26-tworoom-visual-replay": {
+    "ok": 4
+  },
+  "S27-tworoom-paired-memory": {
+    "ok": 4
+  },
+  "S28-tworoom-continual-suite": {
+    "ok": 2
+  },
+  "S29-acrobot-actor-recovery": {
+    "ok": 4
+  },
+  "S30-tworoom-diagnostic": {
+    "ok": 4
+  },
+  "S31-acrobot-frontier": {
+    "ok": 4
+  },
+  "S32-reverse_heavier": {
+    "ok": 6
+  },
+  "S32-softer_heavier": {
+    "ok": 6
+  },
+  "S33-tworoom-readout": {
+    "ok": 2
+  },
+  "S34-tworoom-readout-update": {
+    "ok": 2
+  },
+  "S35-cartpole-policy-gradient": {
+    "ok": 4
+  },
+  "S36-acrobot-risk": {
+    "ok": 4
+  },
+  "S37-tworoom-oracle": {
+    "ok": 4
+  },
+  "S38-tworoom-component-swap": {
+    "ok": 2
+  },
+  "S39-cartpole-pg-confirm": {
+    "ok": 8
+  },
+  "S41-tworoom-visual-actor-memory": {
+    "ok": 2
+  },
+  "S42-acrobot-continuous-bound": {
+    "ok": 2
   },
   "V00-visual-pilot": {
     "ok": 4

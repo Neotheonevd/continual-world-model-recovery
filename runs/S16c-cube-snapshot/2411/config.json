@@ -1,0 +1,12 @@
+{
+  "name": "S16c-cube-snapshot",
+  "device": "cuda",
+  "seeds": [
+    2411,
+    2417
+  ],
+  "trials": 8,
+  "samples": 160,
+  "rounds": 16,
+  "seed": 2411
+}

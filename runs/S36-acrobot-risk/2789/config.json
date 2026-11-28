@@ -1,0 +1,27 @@
+{
+  "name": "S36-acrobot-risk",
+  "seeds": [
+    2753,
+    2767,
+    2777,
+    2789
+  ],
+  "device": "cpu",
+  "examples": 6500,
+  "trials": 400,
+  "memory": 16,
+  "warmup": 1300,
+  "updates": 700,
+  "batch": 48,
+  "lr": 0.001,
+  "replay": 0.5,
+  "weight": 0.25,
+  "margin": 0.8,
+  "ewc": 60.0,
+  "observation_noise": 0.18,
+  "frontier_trials": 128,
+  "risk_allocation": true,
+  "allocation_test": true,
+  "seed": 2789,
+  "deadline": 6
+}

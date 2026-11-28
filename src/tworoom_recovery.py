@@ -20,6 +20,8 @@ from visual_actuator_context import ActionAdapter, calibrate, control, fit
 
 ROTATION = np.array([[0., 1.], [-1., 0.]], dtype=np.float32)
 SEEDS = (2203, 2207, 2213, 2221)
+CONFIRM_SEEDS = (2917,2927,2939,2953,2957,2963,2969,2971)
+ALL_SEEDS = (*SEEDS,*CONFIRM_SEEDS)
 
 
 def path_to_goal(env, gain):
@@ -54,13 +56,13 @@ def path_to_goal(env, gain):
 def held_cases(seed, count, distance, near_door=False, *, generation_start=None, gains=(None, ROTATION), budget=40,
                return_commands=False, physics_by_gain=None):
     env = sv.make_env("tworoom")
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed if generation_start is None else np.random.SeedSequence([seed,generation_start]))
     rows = {k: [] for k in ("episode", "start", "goal", "frames")}
     witnesses = []
     witness_commands = []
     physics_by_gain = (None,) * len(gains) if physics_by_gain is None else physics_by_gain
     try:
-        slot = SEEDS.index(seed)
+        slot = ALL_SEEDS.index(seed)
         first = 400 + 5000 * slot if generation_start is None else generation_start
         for stamp in rng.choice(np.arange(first, first + 5000), size=300, replace=False):
             env.reset(seed=int(stamp))
@@ -108,7 +110,7 @@ def training_set(seed):
     env = sv.make_env("tworoom")
     try:
         groups = {}
-        start_seed = 60000 + 5000 * SEEDS.index(seed)
+        start_seed = (60000 if seed in SEEDS else 1000000) + 5000 * ALL_SEEDS.index(seed)
         examples = rng.choice(np.arange(start_seed, start_seed + 5000), size=128, replace=False)
         for name, episode in zip(("train", "old_test"), np.split(examples, 2)):
             states, goals = [], []

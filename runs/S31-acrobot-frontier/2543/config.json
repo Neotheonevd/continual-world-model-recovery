@@ -1,0 +1,26 @@
+{
+  "name": "S31-acrobot-frontier",
+  "seeds": [
+    2543,
+    2549,
+    2551,
+    2557
+  ],
+  "device": "cpu",
+  "examples": 6500,
+  "trials": 400,
+  "memory": 16,
+  "warmup": 1300,
+  "updates": 700,
+  "batch": 48,
+  "lr": 0.001,
+  "replay": 0.5,
+  "weight": 0.25,
+  "margin": 0.8,
+  "ewc": 60.0,
+  "observation_noise": 0.18,
+  "frontier_trials": 128,
+  "allocation_test": true,
+  "seed": 2543,
+  "deadline": 6
+}

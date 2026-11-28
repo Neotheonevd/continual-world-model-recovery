@@ -1,0 +1,5 @@
+# S38 Component-swapped visual controller
+
+Test Actor and world-model attribution in the same agent. A small RGB-latent Actor proposes the first action block and initializes a fixed-budget MPC planner. The Actor is fit to executed physical witness trajectories. The transition model uses the same LeWorldModel checkpoint and a separate recorded transition archive. Update both independently on 90-degree actuator rotation. World-model-only and Actor-only configurations freeze the other component. Evaluate all four combinations plus the two Actor-only controls, with matched starts, physical targets, decisions, time and CEM randomness. The same RGB inputs carry no dynamics label or simulator coordinates.
+
+Report old and shifted success, positive witnessed starts, first certified loss and wall clock. Observe whether an updated Actor's proposal influence survives CEM refinement. This is a supervised visual component experiment, so it complements the reward-driven actor trial without claiming a Dreamer replication. If a component's preupdate version cannot complete the nominal setup it will not support a forgetting claim.

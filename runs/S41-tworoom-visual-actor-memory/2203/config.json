@@ -1,0 +1,14 @@
+{
+  "name": "S41-tworoom-visual-actor-memory",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "trials": 24,
+  "budget": 30,
+  "updates": 480,
+  "memory": 16,
+  "task": "tworoom",
+  "seed": 2203
+}

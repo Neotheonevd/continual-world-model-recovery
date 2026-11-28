@@ -1,0 +1,5 @@
+# S31 Acrobot matched recoverability boundary after actor-only updates
+
+S29's unconstrained start distribution has few cases that any controller can reach within six steps. It provides a second exact simulator and a weak test of policy differences. Evaluate a fresh, independent set of starts with exactly one viable first action. Each domain has 128 such starts per training seed, alongside an unchanged natural test sample. This allows power on decision-critical states but does not estimate natural frequency.
+
+Increase critical old examples fourfold in the shared pretraining stream. This lets the old actor learn the relevant skill before measuring whether it is lost. All update variants start from the same actor. Preserving the reference's skill requires a performance gate: the old actor must exceed uniform random by at least 10 percentage points on old boundary starts. Compare selective replay, uncertainty, uniform replay, and dense distillation in the same sixteen-slot setting. Show all results even if the reference fails the gate. New seeds are 2543, 2549, 2551, and 2557. Report natural and frontier distributions separately.

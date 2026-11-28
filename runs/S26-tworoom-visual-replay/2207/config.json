@@ -1,0 +1,21 @@
+{
+  "name": "S26-tworoom-visual-replay",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "device": "cuda",
+  "trials": 12,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "budget": 30,
+  "updates": 90,
+  "batch": 24,
+  "memory": 16,
+  "lr": 0.00035,
+  "task": "tworoom",
+  "seed": 2207
+}

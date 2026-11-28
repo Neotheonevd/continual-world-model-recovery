@@ -1,0 +1,154 @@
+{
+  "by_seed": {
+    "2203": {
+      "failure": {
+        "base": {
+          "auc": 0.878968253968254,
+          "brier": 0.08570633133387257,
+          "n": 96,
+          "positive": 84
+        },
+        "including_slack": {
+          "auc": 0.8720238095238095,
+          "brier": 0.08485373442104939,
+          "n": 96,
+          "positive": 84
+        }
+      },
+      "future_certificate": {
+        "base": {
+          "auc": 0.7638287638287639,
+          "brier": 0.1920116373309965,
+          "n": 96,
+          "positive": 63
+        },
+        "including_slack": {
+          "auc": 0.7542087542087542,
+          "brier": 0.19405296915960357,
+          "n": 96,
+          "positive": 63
+        }
+      }
+    },
+    "2207": {
+      "failure": {
+        "base": {
+          "auc": 0.8834224598930481,
+          "brier": 0.07924261072023508,
+          "n": 96,
+          "positive": 85
+        },
+        "including_slack": {
+          "auc": 0.8759358288770054,
+          "brier": 0.07792076660806098,
+          "n": 96,
+          "positive": 85
+        }
+      },
+      "future_certificate": {
+        "base": {
+          "auc": 0.815673828125,
+          "brier": 0.16279144773979015,
+          "n": 96,
+          "positive": 64
+        },
+        "including_slack": {
+          "auc": 0.817138671875,
+          "brier": 0.16315773711831347,
+          "n": 96,
+          "positive": 64
+        }
+      }
+    },
+    "2213": {
+      "failure": {
+        "base": {
+          "auc": 0.8116279069767441,
+          "brier": 0.08055760697123004,
+          "n": 96,
+          "positive": 86
+        },
+        "including_slack": {
+          "auc": 0.7825581395348837,
+          "brier": 0.07868647144229846,
+          "n": 96,
+          "positive": 86
+        }
+      },
+      "future_certificate": {
+        "base": {
+          "auc": 0.8963112910481331,
+          "brier": 0.17513837049749184,
+          "n": 96,
+          "positive": 57
+        },
+        "including_slack": {
+          "auc": 0.894961763382816,
+          "brier": 0.1750977690031024,
+          "n": 96,
+          "positive": 57
+        }
+      }
+    },
+    "2221": {
+      "failure": {
+        "base": {
+          "auc": 0.8948412698412699,
+          "brier": 0.07406426508073945,
+          "n": 96,
+          "positive": 84
+        },
+        "including_slack": {
+          "auc": 0.8898809523809523,
+          "brier": 0.07035475831069077,
+          "n": 96,
+          "positive": 84
+        }
+      },
+      "future_certificate": {
+        "base": {
+          "auc": 0.7456896551724138,
+          "brier": 0.19381032323112093,
+          "n": 96,
+          "positive": 58
+        },
+        "including_slack": {
+          "auc": 0.7443284936479129,
+          "brier": 0.19374323225015366,
+          "n": 96,
+          "positive": 58
+        }
+      }
+    }
+  },
+  "failure": {
+    "base": {
+      "auc": 0.8682399213372665,
+      "brier": 0.07989270352651928,
+      "n": 384,
+      "positive": 339
+    },
+    "including_slack": {
+      "auc": 0.8530317928548017,
+      "brier": 0.0779539326955249,
+      "n": 384,
+      "positive": 339
+    },
+    "has_minimum_size": true
+  },
+  "future_certificate": {
+    "base": {
+      "auc": 0.7924135723431498,
+      "brier": 0.1809379446998499,
+      "n": 384,
+      "positive": 242
+    },
+    "including_slack": {
+      "auc": 0.7903765568618322,
+      "brier": 0.1815129268827933,
+      "n": 384,
+      "positive": 242
+    },
+    "has_minimum_size": true
+  }
+}

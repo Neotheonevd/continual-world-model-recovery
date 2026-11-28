@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "sources": {
+    "cube_gate.py": "a48291fc8e0a094bef1ceb8eab4d1943977a76d7c63cab3bb49b0626623f7ea2",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/cube_gate.py",
+    "--trials",
+    "4",
+    "--samples",
+    "160",
+    "--rounds",
+    "16"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T18:26:42.716139+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T18:26:54.786688+00:00"
+}

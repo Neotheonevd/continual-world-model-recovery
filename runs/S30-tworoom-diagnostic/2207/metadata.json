@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "sources": {
+    "tworoom_certificate.py": "5dd0ec6993933a1f95e3628c0598763e6803267e9f7d63302f2096f8927f341a",
+    "tworoom_recovery.py": "3656fec55d27d7f4ecc0a13a1375ee2588637a97238629873b00f033aed7d075",
+    "visual_two_probe.py": "a84c35545b913b8b1eb00e483d86ee1db8a8db56dee742f3734767bbb7d34529",
+    "visual_actuator_context.py": "93cced45c5db06e75d4014e3f23e716c8d940c6a232d78e6549bc9b8f1b878cb",
+    "visual_recovery_pipeline.py": "3d2a9148f3d742511384d5ac67adcbd799b35a2b443d41ea27592e2a2f23f6bf",
+    "unseen_actuator.py": "5240e78e40cfd7984094ffb853ec409dc2e85b40e88582369dfef5c47a07d813",
+    "pusht_continual.py": "9db2f53d3faa5472d9fc1bcfbc28ea9e638ec2e3d86092a6653f0b6eff85d623",
+    "pusht_data_bridge.py": "ba0c227f378d50ae0f300a4c8d4d0359c7c41d08e65c870bc7f4069fbc227b2d",
+    "pusht_witness.py": "6b4b8f1fa96b5f0824f4d8f857f0359ec3c4f35a289e6ee436e4cc992b181a32",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "command": [
+    "src/tworoom_certificate.py",
+    "--name",
+    "S30-tworoom-diagnostic",
+    "--landmark",
+    "10",
+    "--trials",
+    "24",
+    "--samples",
+    "96",
+    "--rounds",
+    "8"
+  ],
+  "torch": "2.8.0+cu128",
+  "started": "2026-11-28T18:25:22.292110+00:00",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T18:25:48.254896+00:00"
+}

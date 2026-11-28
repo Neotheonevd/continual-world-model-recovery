@@ -113,26 +113,82 @@ def paired_interval(differences):
     return {"mean":sum(differences)/n,"percentile_95":[resample[250],resample[9749]],"per_seed":differences}
 
 
+def compare_actors(rows,candidate,baseline):
+    outcomes = {}
+    for d in ("old","new"):
+        changes = defaultdict(list)
+        for r in rows:
+            a = r["methods"][candidate][d]
+            b = r["methods"][baseline][d]
+            n = len(a["success"])
+            assert n == len(b["success"])
+            changes["success"].append((sum(a["success"])-sum(b["success"]))/n)
+            x = sum(t>=0 for t in a["first_irreversible"])
+            y = sum(t>=0 for t in b["first_irreversible"])
+            changes["certified_loss"].append((x-y)/n)
+        outcomes[d] = {k:paired_interval(v) for k,v in changes.items()}
+    return outcomes
+
+
 def memory_actor(rows):
     report = actor(rows)
     comparisons = {}
-    for baseline in ("mir","mir_hard_sampling","mir_distill","mir_frontier_recovery"):
-        outcomes = {}
-        for d in ("old","new"):
-            changes = defaultdict(list)
-            for r in rows:
-                a = r["methods"]["mir_frontier_sampling"][d]
-                b = r["methods"][baseline][d]
-                n = len(a["success"])
-                assert n == len(b["success"])
-                changes["success"].append((sum(a["success"])-sum(b["success"]))/n)
-                x = sum(t>=0 for t in a["first_irreversible"])
-                y = sum(t>=0 for t in b["first_irreversible"])
-                changes["certified_loss"].append((x-y)/n)
-            outcomes[d] = {k:paired_interval(v) for k,v in changes.items()}
-        comparisons[f"certified_buffer_minus_{baseline}"] = outcomes
+    candidate="mir_frontier_sampling"
+    pairs=[(candidate,method) for method in ("mir","mir_hard_sampling","mir_distill","mir_frontier_recovery")]
+    if "mir_frontier_distill" in rows[0]["methods"]:
+        pairs.extend(("mir_frontier_distill",method) for method in ("mir_distill","mir_hard_distill"))
+    for candidate,baseline in pairs:
+        tag="certified_buffer" if candidate=="mir_frontier_sampling" else candidate
+        comparisons[f"{tag}_minus_{baseline}"] = compare_actors(rows,candidate,baseline)
     report["paired"] = comparisons
     return report
+
+
+def policy_actor(rows):
+    report=actor(rows)
+    pairs=(("critical_distill","uniform_distill"),("critical","uniform"),("critical","uncertain"))
+    report["paired"]={f"{a}_minus_{b}":compare_actors(rows,a,b) for a,b in pairs}
+    return report
+
+
+def sweep(rows):
+    cells=defaultdict(lambda:defaultdict(Counter))
+    deadline_totals=defaultdict(lambda:defaultdict(Counter))
+    for run in rows:
+        for profile, content in run["cells"].items():
+            for deadline, methods in content["deadlines"].items():
+                cap=int(deadline)
+                base=methods["frozen"]["success"]
+                for name, r in methods.items():
+                    for i,(success,t,reference,witness) in enumerate(zip(r["success"],r["first_impossible"],base,
+                                                                         content["witness_lengths"],strict=True)):
+                        if success and t is not None:
+                            raise AssertionError(f"{profile} {deadline} {name} {i}")
+                        early = t is not None and t < cap
+                        eligible = witness is not None and witness <= cap
+                        for c in (cells[f"{profile}/{deadline}"][name],deadline_totals[deadline][name]):
+                            c["count"] += 1
+                            c["witness"] += int(eligible)
+                            c["success"] += success
+                            c["success_witnessed"] += int(success and eligible)
+                            c["failure_without_certificate"] += int(not success and t is None)
+                            c["early_certificate"] += int(early)
+                            c["early_certificate_on_frozen_success"] += int(early and reference)
+                            c["frozen_success"] += reference
+                            if early:
+                                c["sum_certificate_lead_steps"] += cap-t
+    matched=0
+    different_early=0
+    for fits in cells.values():
+        sampled=[v for k,v in fits.items() if k!="frozen"]
+        for i,a in enumerate(sampled):
+            for b in sampled[:i]:
+                if a["success"]==b["success"]:
+                    matched+=1
+                    different_early+=a["early_certificate"]!=b["early_certificate"]
+    return {"seeds":len(rows),"wall_seconds":sum(x["seconds"] for x in rows),"cells":cells,
+            "deadlines":deadline_totals,"equal_success_comparisons":matched,
+            "equal_success_different_early_certificates":different_early}
 
 
 def main():
@@ -148,6 +204,21 @@ def main():
         "S24-cartpole-memory-confirm":memory_actor,
         "S25-tworoom-directed":suite,
         "S26-tworoom-visual-replay":lambda rows:visual(rows,("old","new")),
+        "S27-tworoom-paired-memory":lambda rows:visual(rows,("old","new")),
+        "S28-tworoom-continual-suite":sweep,
+        "S29-acrobot-actor-recovery":actor,
+        "S30-tworoom-diagnostic":lambda rows:visual(rows,("shifted",)),
+        "S31-acrobot-frontier":lambda rows:{**actor(rows),
+                                          "frontier":actor([{**x,"methods":x["frontier_methods"]} for x in rows])},
+        "S32-softer_heavier":memory_actor,
+        "S32-reverse_heavier":memory_actor,
+        "S34-tworoom-readout-update":lambda rows:visual(rows,("old","new")),
+        "S35-cartpole-policy-gradient":policy_actor,
+        "S36-acrobot-risk":lambda rows:{**actor(rows),
+                                      "frontier":actor([{**x,"methods":x["frontier_methods"]} for x in rows])},
+        "S37-tworoom-oracle":lambda rows:visual(rows,("shifted",)),
+        "S38-tworoom-component-swap":lambda rows:visual(rows,("old","new")),
+        "S39-cartpole-pg-confirm":policy_actor,
     }
     for name, summarize in jobs.items():
         data = records(name)

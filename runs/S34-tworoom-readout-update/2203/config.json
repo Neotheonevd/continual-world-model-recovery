@@ -1,0 +1,22 @@
+{
+  "name": "S34-tworoom-readout-update",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "trials": 14,
+  "budget": 30,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "updates": 90,
+  "batch": 24,
+  "lr": 0.00035,
+  "auxiliary_batch": 16,
+  "forecast_weight": 0.25,
+  "recovery_weight": 0.05,
+  "readout_updates": 420,
+  "task": "tworoom",
+  "seed": 2203
+}

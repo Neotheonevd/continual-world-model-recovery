@@ -1,0 +1,27 @@
+{
+  "name": "S35-cartpole-policy-gradient",
+  "device": "cpu",
+  "seeds": [
+    2707,
+    2711,
+    2713,
+    2719
+  ],
+  "examples": 3400,
+  "trials": 240,
+  "memory": 16,
+  "warmup": 600,
+  "batch": 48,
+  "lr": 0.001,
+  "lr_rl": 0.002,
+  "rl_updates": 380,
+  "rollouts": 64,
+  "replay": 0.03,
+  "weight": 0.025,
+  "entropy": 0.04,
+  "temperature": 1.4,
+  "observation_noise": 0.28,
+  "allocation_test": true,
+  "seed": 2711,
+  "deadline": 12
+}

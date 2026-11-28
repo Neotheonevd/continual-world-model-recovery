@@ -1,0 +1,10 @@
+{
+  "name": "S42-acrobot-continuous-bound",
+  "seeds": [
+    3001,
+    3011
+  ],
+  "scenes": 96,
+  "divisions": 4,
+  "seed": 3001
+}

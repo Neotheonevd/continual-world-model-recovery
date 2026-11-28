@@ -1,0 +1,29 @@
+{
+  "name": "S32-softer_heavier",
+  "seeds": [
+    2609,
+    2617,
+    2621,
+    2633,
+    2647,
+    2657
+  ],
+  "device": "cpu",
+  "examples": 3400,
+  "trials": 240,
+  "memory": 16,
+  "warmup": 600,
+  "updates": 500,
+  "batch": 48,
+  "lr": 0.001,
+  "replay": 0.5,
+  "weight": 0.25,
+  "margin": 0.8,
+  "ewc": 60.0,
+  "observation_noise": 0.28,
+  "allocation_test": true,
+  "combine_distill": true,
+  "shift": "softer_heavier",
+  "seed": 2617,
+  "deadline": 12
+}

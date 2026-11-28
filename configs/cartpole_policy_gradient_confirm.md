@@ -1,0 +1,3 @@
+# S39 Confirm policy-gradient replay with independent seeds
+
+Freeze S35 exactly, including the 16-row cap, nominal and new physical dynamics, observation noise, dense old-policy objective, SGD schedule and total new reward exposure. Use eight independent seeds (2801, 2803, 2819, 2833, 2837, 2843, 2851, 2857). Primary comparison is critical selection plus distillation versus uniform selection plus distillation. Secondary comparisons use replay without distillation and the uncertainty-selected control. Report paired old overall and early irreversibility differences with seed-bootstrap uncertainty. Both new task survival and exact early losses are required to show a stable effect. Keep all results, including qualified deviations and failed seeds.

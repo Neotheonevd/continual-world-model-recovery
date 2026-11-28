@@ -1,0 +1,48 @@
+{
+  "name": "S33-tworoom-readout",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "train": 96,
+  "calibrate": 42,
+  "test": 48,
+  "updates": 420,
+  "seed": 2207,
+  "profiles_train": [
+    [
+      0,
+      1.0
+    ],
+    [
+      35,
+      0.85
+    ],
+    [
+      60,
+      1.0
+    ]
+  ],
+  "profiles_unseen": [
+    [
+      20,
+      0.74
+    ],
+    [
+      80,
+      1.25
+    ],
+    [
+      50,
+      1.1
+    ]
+  ],
+  "budgets": [
+    10,
+    13,
+    16,
+    20,
+    30
+  ]
+}

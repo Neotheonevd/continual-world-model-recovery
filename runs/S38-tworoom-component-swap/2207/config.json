@@ -1,0 +1,19 @@
+{
+  "name": "S38-tworoom-component-swap",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "trials": 16,
+  "budget": 30,
+  "actor_updates": 480,
+  "updates": 90,
+  "batch": 24,
+  "lr": 0.00035,
+  "samples": 96,
+  "rounds": 8,
+  "parallel": 8,
+  "task": "tworoom",
+  "seed": 2207
+}

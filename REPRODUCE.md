@@ -125,3 +125,5 @@ python analysis/check_records.py
 ```
 
 S20b 和 S25 保存每个物理配置和期限的初始标签、实际可重复的布局、执行五步反事实分支后的证书、真实成功见证和未知标签。S24 的统计按训练种子配对重采样。公开数据与检查点入口见 [LeWorldModel TwoRoom](https://huggingface.co/collections/quentinll/lewm)，证书与评测约定见 [闭环恢复协议](BENCHMARK-UPDATE.md)。
+
+原始轨迹核查先解包发布的归档，然后在含 h5py 和 hdf5plugin 的环境用 tworoom_official_windows.py 导出动作和对应图像。将导出的 NPZ 移到实验机的 bench/lewm/tworoom/official_windows，再运行 tworoom_official_benchmark.py。验证过程会逐步比较真实模拟状态与数据中的位置。 [作者发布数据](https://huggingface.co/datasets/quentinll/lewm-tworooms/tree/6903a2d) · [导出脚本](src/tworoom_official_windows.py) · [评测脚本](src/tworoom_official_benchmark.py)

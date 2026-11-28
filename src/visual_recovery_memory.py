@@ -28,7 +28,7 @@ def memory_candidates(base, preview, stats, args, seed):
     scenes, lengths = held_cases(seed,96,(38.,77.),True,generation_start=offset,gains=(None,),budget=25,return_commands=True)
     rng = np.random.default_rng(seed+4201)
     env = sv.make_env("tworoom")
-    images, replay, critical = [], [], []
+    images, replay, counterfactual, critical = [], [], [], []
     simulated_steps = 0
     try:
         for i in range(len(lengths)):
@@ -37,53 +37,78 @@ def memory_candidates(base, preview, stats, args, seed):
         starts=sv.encode(base,images,args.device)
         goals=sv.encode(base,scenes["frames"],args.device)
         # Vary tightness within the same layout distribution.
-        horizons = [min(5,max(2,(n[0]+4)//5)+int(rng.integers(0,2))) for n in lengths]
+        if args.paired:
+            deadlines = [max(7,n[0])+int(rng.integers(0,2)) for n in lengths]
+            horizons = [min(5,max(2,(d+4)//5)) for d in deadlines]
+        else:
+            horizons = [min(5,max(2,(n[0]+4)//5)+int(rng.integers(0,2))) for n in lengths]
+            deadlines = [h*sv.BLOCK for h in horizons]
         plausible = planner_prefixes(preview,starts,goals,horizons,args,seed+8121)
         for i, (positive,) in enumerate(scenes["witness_commands"]):
             begin = scenes["start"][i]
             goal = scenes["goal"][i]
-            deadline = horizons[i]*sv.BLOCK
+            deadline = deadlines[i]
             positive = np.asarray(positive,dtype=np.float32)
             guide = np.pad(positive,((0,max(0,20-len(positive))),(0,0)))[:20]
             first_away = (begin-goal)/max(1.,float(np.max(abs(begin-goal))))
-            firsts = [*plausible[i][:5], np.repeat(first_away[None],sv.BLOCK,axis=0)]
+            firsts = list(plausible[i][:5])
+            if not args.paired:
+                firsts.append(np.repeat(first_away[None],sv.BLOCK,axis=0))
             fragile = False
+            worst = -np.inf
+            toward_deadline = None
             for first in firsts:
                 bridge.initialize(env,scenes,i,"tworoom")
                 arrived = bridge.step(env,first)
                 simulated_steps += sv.BLOCK
                 bound = PlantBound.from_env(env)
                 estimate = bound.directed_distance(position(env),goal)
+                if estimate>worst:
+                    worst,toward_deadline = estimate,first
                 if not arrived and estimate > deadline-sv.BLOCK+1e-4:
                     fragile = True
-                    break
+                    if not args.paired:
+                        break
             critical.append(fragile)
             replay.append(guide)
+            if args.paired:
+                counterfactual.append(np.concatenate((toward_deadline,guide[sv.BLOCK:])))
     finally:
         env.close()
-    data={f"buffer_{key}":scenes[key] for key in ("episode","start","goal")}
-    data["buffer_commands"]=np.stack(replay)
-    return pc.record(base,stats,data,"buffer",None,args.device,"tworoom"),critical,simulated_steps
+    branches = 2 if args.paired else 1
+    data={f"buffer_{key}":np.repeat(scenes[key],branches,axis=0) for key in ("episode","start","goal")}
+    paths = np.stack(replay)
+    if args.paired:
+        paths = np.stack((paths,np.stack(counterfactual)),axis=1).reshape(-1,20,2)
+    data["buffer_commands"]=paths
+    pool = pc.record(base,stats,data,"buffer",None,args.device,"tworoom")
+    return pool,critical,simulated_steps
 
 
 def buffers(base,preview,pool,critical,args,seed):
     rng=torch.Generator(device=args.device).manual_seed(seed+7821)
-    order=torch.randperm(len(pool[0]),device=args.device,generator=rng)
+    order=torch.randperm(len(critical),device=args.device,generator=rng)
     labels=torch.as_tensor(critical,device=args.device)
-    count=args.memory//2
+    branches = 2 if args.paired else 1
+    capacity = args.memory//branches
+    count=capacity//2
     flagged=order[labels[order]][:count]
     if len(flagged)<count:
         raise RuntimeError(f"Only {int(labels.sum())} certified critical windows in the replay pool")
     with torch.no_grad():
-        scores=pc.DynamicsLoss(preview)(*pool)-pc.DynamicsLoss(base)(*pool)
+        increase=pc.DynamicsLoss(preview)(*pool)-pc.DynamicsLoss(base)(*pool)
+        scores=increase.reshape(-1,branches).mean(-1)
     hard=scores.topk(count).indices
 
     def fill(selected):
-        return torch.cat((selected,order[~torch.isin(order,selected)][:args.memory-len(selected)]))
+        return torch.cat((selected,order[~torch.isin(order,selected)][:capacity-len(selected)]))
 
-    rows={"uniform":order[:args.memory],"interference":fill(hard),"certified":fill(flagged)}
-    return {key:tuple(x[ids] for x in pool) for key,ids in rows.items()}, {
-        name:int(labels[ids].sum()) for name,ids in rows.items()}
+    rows={"uniform":order[:capacity],"interference":fill(hard),"certified":fill(flagged)}
+    groups = {key:(ids[:,None]*branches + torch.arange(branches,device=args.device)).flatten()
+              for key,ids in rows.items()}
+    return {key:tuple(x[ids] for x in pool) for key,ids in groups.items()}, {
+        name:{"critical_states":int(labels[ids].sum()),"overlap_with_uniform":int(torch.isin(ids,rows["uniform"]).sum())}
+        for name,ids in rows.items()}
 
 
 def trial(base,args,seed):
@@ -156,6 +181,7 @@ def main():
     parser.add_argument("--batch",type=int,default=24)
     parser.add_argument("--memory",type=int,default=16)
     parser.add_argument("--lr",type=float,default=.00035)
+    parser.add_argument("--paired",action="store_true")
     args=parser.parse_args()
     args.task="tworoom"
     torch.set_num_threads(2)
@@ -172,7 +198,8 @@ def main():
         raw=Path(__file__).with_name(name).read_bytes()
         (root/name).write_bytes(raw)
         sources[name]=hashlib.sha256(raw).hexdigest()
-    (root/"plan.md").write_bytes(Path("configs/visual_recovery_memory.md").read_bytes())
+    plan="visual_recovery_paired" if args.paired else "visual_recovery_memory"
+    (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         part=root/str(seed)
         part.mkdir()

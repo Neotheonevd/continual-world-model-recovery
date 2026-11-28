@@ -1,0 +1,32 @@
+{
+  "name": "S39-cartpole-pg-confirm",
+  "device": "cpu",
+  "seeds": [
+    2801,
+    2803,
+    2819,
+    2833,
+    2837,
+    2843,
+    2851,
+    2857
+  ],
+  "examples": 3400,
+  "trials": 240,
+  "memory": 16,
+  "warmup": 600,
+  "batch": 48,
+  "lr": 0.001,
+  "lr_rl": 0.002,
+  "rl_updates": 380,
+  "rollouts": 64,
+  "replay": 0.03,
+  "weight": 0.025,
+  "entropy": 0.04,
+  "temperature": 1.4,
+  "observation_noise": 0.28,
+  "confirmation": true,
+  "allocation_test": true,
+  "seed": 2857,
+  "deadline": 12
+}

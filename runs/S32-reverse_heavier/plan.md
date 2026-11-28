@@ -1,0 +1,5 @@
+# S32 Test selective replay under changes beyond an actuator sign reversal
+
+Independently perturb CartPole gravity, pole mass, and actuator strength. S32a keeps the original actuator sign and tests a weaker actuator in a heavier system. S32b also reverses polarity. The new conditions use the original noisy recent-history observation and the same sixteen-example memory. No true physics parameter is available to the actor. Keep advancement, exact finite-horizon test and terminal rules identical to earlier CartPole runs.
+
+The primary method is the predetermined critical-transition admission rule from S24. Preserve ordinary and uncertainty-guided replay, and explicitly add dense distillation to each of these three buffers. This isolates whether observation of the exact critical state adds value beyond a strong update objective. Compare old exact loss and closed-loop survival at matched new behavior. Use six new training seeds per condition. Scope the results by whether new-only actor updates actually cause forgetting and whether hard replay regimes are reduced. These are controlled mechanics, not claimed as additional downstream datasets.

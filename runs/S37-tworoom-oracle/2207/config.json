@@ -1,0 +1,21 @@
+{
+  "name": "S37-tworoom-oracle",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "trials": 12,
+  "budget": 30,
+  "samples": 96,
+  "rounds": 8,
+  "parallel": 8,
+  "backups": 12,
+  "updates": 90,
+  "batch": 24,
+  "lr": 0.00035,
+  "task": "tworoom",
+  "seed": 2207
+}

@@ -1,0 +1,19 @@
+{
+  "name": "S30-tworoom-diagnostic",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "device": "cuda",
+  "trials": 24,
+  "samples": 96,
+  "rounds": 8,
+  "parallel": 8,
+  "steps": 180,
+  "budget": 30,
+  "landmark": 10,
+  "task": "tworoom",
+  "seed": 2207
+}
