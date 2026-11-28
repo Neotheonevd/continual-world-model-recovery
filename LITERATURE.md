@@ -95,3 +95,4 @@
 | [Rethinking World Models for Safety-Critical Embodied Systems](https://arxiv.org/abs/2609.03774) | 摘要。把干预、后果、认识不确定性和可恢复性作为决策模型的重要维度。属于概念框架 | 用组件级持续更新、明确截止和证据区间补充实测。仍需检索做过同类评测的工作 |
 | [Recovery RL](https://arxiv.org/abs/2010.15920) · [Reachability Constrained RL](https://proceedings.mlr.press/v162/yu22d.html) | 正式摘要。学习可恢复区域和保护策略，以及用可达性刻画可行集，均已有直接先例 | 贡献候选集中于持续更新前后的配对改变、失去最后一条可执行后续的时刻以及按已验证决策分配回放位，不以引入可达性的概念作创新 |
 | [The Effectiveness of World Models for Continual Reinforcement Learning](https://proceedings.mlr.press/v232/kessler23a.html) | 正式摘要。已经系统比较不同的选择性回放策略和持续世界模型遗忘 | 选样的增量必须来自有行动后果的恢复证据，与同存储、同输入且只依据误差、干扰和旧 Actor 分数的强基线比较 |
+| [CLEAR](https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html) · [RECALL](https://arxiv.org/abs/2311.11557) | 两者都有旧策略保留机制，CLEAR 结合回放与行为克隆，RECALL 通过旧策略蒸馏和目标尺度适配改善折中 | S32 和 S39 比较同记忆预算下的简化蒸馏对照，需要与完整算法逐项比较才能宣称持续强化学习优势 |

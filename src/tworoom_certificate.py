@@ -102,9 +102,10 @@ def evaluate(base, models, scenes, args, seed, mode_at_step, shared=None, *, gai
                     continue
                 for k,a in enumerate(actions[i], 1):
                     before = position(env)
-                    finished = bridge.step(env,[a],gain)
-                    state = position(env)
                     stamp = t+k
+                    applied_gain = gain(stamp-1) if callable(gain) else gain
+                    finished = bridge.step(env,[a],applied_gain)
+                    state = position(env)
                     if np.max(abs(bound.projected(state)-bound.projected(before))) > bound.speed+5e-5:
                         projection_errors += 1
                     if directed:

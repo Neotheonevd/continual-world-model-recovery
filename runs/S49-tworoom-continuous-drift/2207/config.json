@@ -1,0 +1,16 @@
+{
+  "name": "S49-tworoom-continuous-drift",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "trials": 12,
+  "budget": 30,
+  "samples": 96,
+  "rounds": 8,
+  "parallel": 6,
+  "fit_steps": 8,
+  "task": "tworoom",
+  "seed": 2207
+}

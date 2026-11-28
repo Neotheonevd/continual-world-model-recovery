@@ -1,0 +1,15 @@
+{
+  "name": "S44-tworoom-update-aware-actor",
+  "device": "cuda",
+  "seeds": [
+    2917,
+    2927
+  ],
+  "trials": 24,
+  "budget": 30,
+  "updates": 480,
+  "memory": 64,
+  "update_risk": true,
+  "task": "tworoom",
+  "seed": 2927
+}

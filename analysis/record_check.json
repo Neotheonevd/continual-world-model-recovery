@@ -283,11 +283,40 @@
   "S39-cartpole-pg-confirm": {
     "ok": 8
   },
+  "S40-tworoom-official": {
+    "ok": 4
+  },
   "S41-tworoom-visual-actor-memory": {
     "ok": 2
   },
   "S42-acrobot-continuous-bound": {
     "ok": 2
+  },
+  "S43-tworoom-continual-confirm": {
+    "ok": 2,
+    "running": 1
+  },
+  "S44-tworoom-update-aware-actor": {
+    "ok": 2
+  },
+  "S45-cartpole-set-distillation": {
+    "ok": 4
+  },
+  "S46-tworoom-timing-intervals": {
+    "ok": 4
+  },
+  "S47-cartpole-set-frontier": {
+    "ok": 1,
+    "error": 1
+  },
+  "S47b-cartpole-set-frontier": {
+    "ok": 4
+  },
+  "S49-tworoom-continuous-drift": {
+    "ok": 2
+  },
+  "S50-cartpole-set-margin": {
+    "ok": 4
   },
   "V00-visual-pilot": {
     "ok": 4

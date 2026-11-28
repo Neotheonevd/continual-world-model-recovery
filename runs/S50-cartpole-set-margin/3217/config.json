@@ -1,0 +1,29 @@
+{
+  "name": "S50-cartpole-set-margin",
+  "device": "cpu",
+  "seeds": [
+    3217,
+    3221,
+    3229,
+    3251
+  ],
+  "trials": 280,
+  "examples": 5200,
+  "memory": 256,
+  "warmup": 700,
+  "updates": 500,
+  "weight": 1.0,
+  "frontier_buffer": true,
+  "frontier_trials": 128,
+  "hard_margin": true,
+  "margin": 0.6,
+  "seed": 3217,
+  "deadline": 5,
+  "forces": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ]
+}

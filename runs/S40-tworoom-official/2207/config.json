@@ -1,0 +1,20 @@
+{
+  "name": "S40-tworoom-official",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "budget": 30,
+  "updates": 90,
+  "batch": 24,
+  "lr": 0.00035,
+  "task": "tworoom",
+  "seed": 2207,
+  "windows_sha256": "a584dc8e5bc336a269a8d60e572ec6ca5cf47dcf2c3aae0f3dbbd103bb1c6254"
+}

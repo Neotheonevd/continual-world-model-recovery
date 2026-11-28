@@ -1,0 +1,27 @@
+{
+  "name": "S47b-cartpole-set-frontier",
+  "device": "cpu",
+  "seeds": [
+    3163,
+    3167,
+    3169,
+    3181
+  ],
+  "trials": 280,
+  "examples": 5200,
+  "memory": 256,
+  "warmup": 700,
+  "updates": 500,
+  "weight": 1.0,
+  "frontier_buffer": true,
+  "frontier_trials": 128,
+  "seed": 3181,
+  "deadline": 5,
+  "forces": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ]
+}

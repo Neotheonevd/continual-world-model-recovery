@@ -1,0 +1,5 @@
+# S44 Update-aware replay for the visual Actor
+
+S41 admitted identical replay buffers in its initial draws because the broad certificate sets were saturated. Test a specifically update-aware rule at a fixed 64-example budget per method. Use one new-only update to preview action predictions on old scene observations. An old candidate is especially valuable if the preview's actual first action block is certified to cross the deadline boundary while the original actor's block was not. The positive alternative is a witnessed reference behavior. Fall back to static critical labels and uniform items if these highly targeted examples are scarce.
+
+The strongest comparison uses the same preview and ranks the increase in imitation loss. It uses exactly the same extra distillation weights, total updates, image encoder, new source and memory rows. Report independent old, new and unseen closed-loop outcomes and dropped opportunities, as well as the extra physical annotation time. Use fresh training and evaluation coordinates from two new seeds. Keep the simpler smaller-buffer result as a separate development experiment.

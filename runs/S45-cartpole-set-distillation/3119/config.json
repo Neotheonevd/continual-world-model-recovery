@@ -1,0 +1,25 @@
+{
+  "name": "S45-cartpole-set-distillation",
+  "device": "cpu",
+  "seeds": [
+    3109,
+    3119,
+    3121,
+    3137
+  ],
+  "trials": 280,
+  "examples": 1800,
+  "memory": 256,
+  "warmup": 700,
+  "updates": 500,
+  "weight": 1.0,
+  "seed": 3119,
+  "deadline": 5,
+  "forces": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ]
+}

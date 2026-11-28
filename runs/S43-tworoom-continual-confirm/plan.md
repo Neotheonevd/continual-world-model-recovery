@@ -1,0 +1,5 @@
+# S43 Higher-power confirmation of the TwoRoom timing benchmark
+
+Freeze the complete S28 update and planning protocol, including 12 physical profiles, 5 deadlines, three training phases and five evaluated methods. Increase the test to 12 independently sampled scenarios in each of eight new training seeds. Batch size and planner candidate/iteration budgets remain unchanged, with six scenes per batch. The resulting 96 scenes each recur in the 60 physical–deadline combinations; they are paired repeated measures. Compare absolute success, time of first certificate, conditional rates on old success and physical witness coverage, as well as equal-success methods with different timing. Bootstrap over training seeds, not the repeated profile–deadline rows.
+
+The source snapshots retain partial progress per physical profile. Completed seeds require all 60 combinations. This is a bounded, two-hour confirmation on the existing GPU. An interruption or physical qualification failure remains in the research record. The broader benchmark still requires additional physically different tasks.
