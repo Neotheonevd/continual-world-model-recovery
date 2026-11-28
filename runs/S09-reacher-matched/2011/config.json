@@ -1,0 +1,21 @@
+{
+  "task": "reacher",
+  "name": "S09-reacher-matched",
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027
+  ],
+  "device": "cuda",
+  "trials": 20,
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "updates": 140,
+  "batch": 24,
+  "lr": 0.00035,
+  "seed": 2011,
+  "training_sha256": "89b76553f07d9ec942aac0c5586508c427bbd5a73186ab239a51a9d271ce8aca",
+  "evaluation_sha256": "49be900e3f5a412d730fd0bdd120e75e0a85aab8d9262b82eb6d312111ebb1f2"
+}

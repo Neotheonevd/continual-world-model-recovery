@@ -103,13 +103,13 @@ def candidate_probe(models, before, goal, plans, seed, strategy, tolerance):
 
 
 @torch.no_grad()
-def prepare_starts(base, models, data, args, seed, gain, probe, tolerance):
+def prepare_starts(base, models, data, args, seed, gain, probe, tolerance, *, physics=None):
     nominal = models[0]
     count = len(data["episode"])
     envs = [sv.make_env(args.task) for _ in range(count)]
     try:
         for i, env in enumerate(envs):
-            bridge.initialize(env, data, i, args.task)
+            bridge.initialize(env, data, i, args.task, physics=physics)
         before = sv.encode(base, [sv.shown_frame(env) for env in envs], args.device)
         goal = sv.encode(base, data["frames"], args.device)
         rng = torch.Generator(device=args.device).manual_seed(seed)
@@ -130,13 +130,13 @@ def prepare_starts(base, models, data, args, seed, gain, probe, tolerance):
 
 
 @torch.no_grad()
-def continue_from(base, models, data, args, seed, gain, commands, finished, goal, route):
+def continue_from(base, models, data, args, seed, gain, commands, finished, goal, route, *, physics=None):
     count = len(route)
     envs = [sv.make_env(args.task) for _ in range(count)]
     completed = list(finished)
     try:
         for i, env in enumerate(envs):
-            bridge.initialize(env, data, i, args.task)
+            bridge.initialize(env, data, i, args.task, physics=physics)
             condition = bridge.step(env, commands[i], gain)
             if condition != bool(finished[i]):
                 raise RuntimeError("Shared RGB probe could not be replayed")

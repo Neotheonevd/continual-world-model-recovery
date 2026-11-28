@@ -1,0 +1,21 @@
+{
+  "task": "pusht",
+  "name": "S09-pusht-matched",
+  "seeds": [
+    2003,
+    2011,
+    2017,
+    2027
+  ],
+  "device": "cuda",
+  "trials": 20,
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "updates": 140,
+  "batch": 24,
+  "lr": 0.00035,
+  "seed": 2027,
+  "training_sha256": "fc936f73a7a792f0ddc046158c17231354c78d94398bc3a932443f7051653528",
+  "evaluation_sha256": "081860c722b464ebcdb075a6cbdb6fd21ba2902093e6f0cd76530a19531ee2f0"
+}

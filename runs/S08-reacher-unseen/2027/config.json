@@ -1,0 +1,9 @@
+{
+  "seed": 2027,
+  "task": "reacher",
+  "fit_steps": 90,
+  "samples": 160,
+  "rounds": 16,
+  "train_sha256": "d213cb709d43855bcf5bfeca42f02e000e6881c7bb10eff6c745732fb329dffa",
+  "eval_sha256": "887fd97bc4fc224cda6627fbae5f7104b7bd3dcc89935fef0c19682ae18fc146"
+}

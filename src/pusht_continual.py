@@ -29,15 +29,15 @@ def load(path):
         return dict(saved)
 
 
-def record(model, stats, records, group, gain, device, task=bridge.TASK):
+def record(model, stats, records, group, gain, device, task=bridge.TASK, *, physics=None):
     prefix = group + "_"
     data = {k.removeprefix(prefix): v for k, v in records.items() if k.startswith(prefix)}
     env = sv.make_env(task)
-    gain = np.asarray(gain, dtype=np.float32)
+    gain = None if gain is None else np.asarray(gain, dtype=np.float32)
     encoded, frames = [], []
     try:
         for i, path in enumerate(data["commands"]):
-            bridge.initialize(env, data, i, task, training=True)
+            bridge.initialize(env, data, i, task, training=True, physics=physics)
             frames.append(sv.shown_frame(env))
             for j, action in enumerate(path, start=1):
                 env.step(bridge.apply_gain(action, gain))
@@ -105,13 +105,13 @@ def train(model, fresh, memory, method, args, seed):
     model.requires_grad_(False)
 
 
-def shifted_goals(data, gain, task=bridge.TASK):
+def shifted_goals(data, gain, task=bridge.TASK, *, physics=None):
     include, goals, images = [], [], []
     env = sv.make_env(task)
-    gain = np.asarray(gain, dtype=np.float32)
+    gain = None if gain is None else np.asarray(gain, dtype=np.float32)
     try:
         for i, commands in enumerate(data["commands"]):
-            bridge.initialize(env, data, i, task, training=True)
+            bridge.initialize(env, data, i, task, training=True, physics=physics)
             start = sv.observation(env, task)
             for action in commands:
                 env.step(bridge.apply_gain(action, gain))
@@ -121,7 +121,7 @@ def shifted_goals(data, gain, task=bridge.TASK):
             image = sv.shown_frame(env)
             again = {**data, "goal": data["goal"].copy()}
             again["goal"][i] = target
-            bridge.initialize(env, again, i, task)
+            bridge.initialize(env, again, i, task, physics=physics)
             if bridge.step(env, commands, gain):
                 include.append(i)
                 goals.append(target)

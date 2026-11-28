@@ -1,0 +1,9 @@
+{
+  "seed": 2017,
+  "task": "pusht",
+  "fit_steps": 90,
+  "samples": 160,
+  "rounds": 16,
+  "train_sha256": "aba5f5b5cd5e3ee37214724c171b96622ee507cc3e94f039edede43478758a07",
+  "eval_sha256": "4ec833ee7f8592762991e8522a2791eb469d29adb5381582138ba74c3f6220ca"
+}

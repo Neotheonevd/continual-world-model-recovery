@@ -123,7 +123,8 @@ def make_env(task):
     import stable_worldmodel.envs  # Registers the authors' evaluation worlds.
 
     kwargs = {"task": "qpos_match"} if task == "reacher" else {}
-    return gym.make(ENV_IDS[task], disable_env_checker=True, **kwargs).unwrapped
+    env_id = "swm/TwoRoom-v1" if task == "tworoom" else ENV_IDS[task]
+    return gym.make(env_id, disable_env_checker=True, **kwargs).unwrapped
 
 
 def observation(env, task):

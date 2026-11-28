@@ -1,0 +1,17 @@
+{
+  "name": "S11-tworoom-recovery",
+  "seeds": [
+    2203,
+    2207,
+    2213,
+    2221
+  ],
+  "device": "cuda",
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "steps": 180,
+  "trials": 20,
+  "task": "tworoom",
+  "seed": 2203
+}

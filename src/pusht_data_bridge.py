@@ -28,7 +28,7 @@ def load_windows(path):
     return data
 
 
-def initialize(env, data, pos, task=TASK, *, training=False):
+def initialize(env, data, pos, task=TASK, *, training=False, physics=None):
     seed = int(data["episode"][pos])
     if task == "reacher":
         env.reset(seed=seed)
@@ -38,8 +38,12 @@ def initialize(env, data, pos, task=TASK, *, training=False):
             env.env.task.target_qpos = None
         else:
             env.set_target_qpos(data["goal"][pos])
+    elif task == "tworoom":
+        env.reset(seed=seed, options={"state": data["start"][pos], "target_state": data["goal"][pos]})
     else:
         env.reset(seed=seed, options={"state": data["start"][pos], "goal_state": data["goal"][pos]})
+    if physics is not None:
+        physics(env)
 
 
 def reached(env, task, state, goal):

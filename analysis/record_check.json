@@ -129,6 +129,39 @@
   "S07-reacher-active": {
     "ok": 4
   },
+  "S08-pusht-unseen": {
+    "ok": 4
+  },
+  "S08-reacher-unseen": {
+    "ok": 4
+  },
+  "S09-pusht-matched": {
+    "ok": 4
+  },
+  "S09-reacher-matched": {
+    "ok": 4
+  },
+  "S10-pusht-reconsider": {
+    "ok": 4
+  },
+  "S10-reacher-reconsider": {
+    "ok": 4
+  },
+  "S11-tworoom-recovery": {
+    "ok": 4
+  },
+  "S12-pusht-history": {
+    "ok": 4
+  },
+  "S12-reacher-history": {
+    "ok": 4
+  },
+  "S12b-pusht-history": {
+    "ok": 4
+  },
+  "S12b-reacher-history": {
+    "ok": 4
+  },
   "V00-visual-pilot": {
     "ok": 4
   },
