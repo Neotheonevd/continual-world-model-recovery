@@ -1,0 +1,59 @@
+{
+  "name": "S51b-tworoom-geometry",
+  "device": "cuda",
+  "seeds": [
+    2203,
+    2207
+  ],
+  "trials": 12,
+  "budget": 30,
+  "samples": 96,
+  "rounds": 8,
+  "parallel": 6,
+  "task": "tworoom",
+  "seed": 2203,
+  "geometries": {
+    "base": [
+      1,
+      10,
+      [
+        49
+      ],
+      [
+        14
+      ]
+    ],
+    "narrow_high": [
+      1,
+      10,
+      [
+        165
+      ],
+      [
+        10
+      ]
+    ],
+    "horizontal": [
+      0,
+      10,
+      [
+        87
+      ],
+      [
+        13
+      ]
+    ],
+    "two_thick_doors": [
+      1,
+      22,
+      [
+        54,
+        158
+      ],
+      [
+        12,
+        16
+      ]
+    ]
+  }
+}

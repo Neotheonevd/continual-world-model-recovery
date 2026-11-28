@@ -282,6 +282,7 @@ def action_set_study(rows):
         if not rows[0].get(split):
             continue
         counts=defaultdict(Counter)
+        loss_at_step=defaultdict(Counter)
         for record in rows:
             for name,r in record[split].items():
                 c=counts[name]
@@ -291,7 +292,9 @@ def action_set_study(rows):
                 c["failure_penalized_energy_total"]+=r["energy_with_failure_penalty"]*n
                 c["first_step_bad_argmax"]+=r.get("first_step_bad_argmax",0)
                 c["first_step_informative"]+=r.get("first_step_informative",0)
-        results[split]={name:{**c,"energy_with_failure_penalty":c["failure_penalized_energy_total"]/c["trials"]}
+                loss_at_step[name].update(t for t in r["first_irreversible"] if t>0)
+        results[split]={name:{**c,"energy_with_failure_penalty":c["failure_penalized_energy_total"]/c["trials"],
+                              "first_loss_by_step":dict(sorted(loss_at_step[name].items()))}
                         for name,c in counts.items()}
     return {"seeds":len(rows),"results":results,"mixed_action_memory":[r["mixed_multi_action_memory"] for r in rows]}
 

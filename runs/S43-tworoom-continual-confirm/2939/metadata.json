@@ -16,7 +16,7 @@
     "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
     "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
   },
-  "status": "running",
+  "status": "ok",
   "started": "2026-11-28T19:10:22.582128+00:00",
   "command": [
     "src/tworoom_continual_suite.py",
@@ -36,5 +36,6 @@
     "12"
   ],
   "torch": "2.8.0+cu128",
-  "hardware": "NVIDIA GeForce RTX 4080 SUPER"
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T19:22:01.411940+00:00"
 }

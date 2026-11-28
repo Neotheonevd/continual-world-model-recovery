@@ -20,7 +20,7 @@ from visual_actuator_context import ActionAdapter
 
 GEOMETRIES={
     "base":(1,10,(49,),(14,)),
-    "narrow_high":(1,10,(165,),(7,)),
+    "narrow_high":(1,10,(165,),(10,)),
     "horizontal":(0,10,(87,),(13,)),
     "two_thick_doors":(1,22,(54,158),(12,16)),
 }

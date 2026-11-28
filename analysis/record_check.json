@@ -293,8 +293,7 @@
     "ok": 2
   },
   "S43-tworoom-continual-confirm": {
-    "ok": 2,
-    "running": 1
+    "ok": 8
   },
   "S44-tworoom-update-aware-actor": {
     "ok": 2
@@ -312,11 +311,23 @@
   "S47b-cartpole-set-frontier": {
     "ok": 4
   },
+  "S48-pusht-witnesses": {
+    "ok": 2
+  },
+  "S48-reacher-witnesses": {
+    "ok": 2
+  },
   "S49-tworoom-continuous-drift": {
     "ok": 2
   },
   "S50-cartpole-set-margin": {
     "ok": 4
+  },
+  "S51-tworoom-geometry": {
+    "error": 1
+  },
+  "S51b-tworoom-geometry": {
+    "ok": 2
   },
   "V00-visual-pilot": {
     "ok": 4
