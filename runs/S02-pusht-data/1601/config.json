@@ -1,0 +1,18 @@
+{
+  "seed": 1601,
+  "windows": 24,
+  "mpc_samples": 300,
+  "mpc_rounds": 30,
+  "parallel": 8,
+  "shard_sha256": "141d8ad91dc474ea009916e5d1d1fde82ecf33e869f20fb7a9d8b351e4e75f51",
+  "window_sha256": "ff5cc8afe7fbb80034699b28f8fac9aa33da4f8902fa862cc488b5f3d9d329e7",
+  "dataset_action_count": 159707,
+  "mean": [
+    -0.006731755565851927,
+    0.0005406112177297473
+  ],
+  "std": [
+    0.20654922723770142,
+    0.19493570923805237
+  ]
+}

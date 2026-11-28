@@ -14,6 +14,7 @@ RUNS = {
     "Q04": "Q04-reachability-bounds",
     "Q05": "Q05-directional-recoverability",
     "Q06": "Q06-directional-frontier",
+    "Q07": "Q07-witness-update",
 }
 EFFECTS = (
     "search_effect", "scorer_effect", "interaction", "newly_failed", "newly_rescued",
@@ -120,6 +121,18 @@ def direction_frontier(rows):
     return {"fixed_bank": direction(rows), "adaptive_search": direction(rows, "adaptive_harm")}
 
 
+def witness_update(rows):
+    results = {"frontier_queries": sum(r["frontier"]["queries"] for r in rows), "methods": {}}
+    for name in rows[0]["held_mse"]:
+        results["methods"][name] = {
+            "frontier": {k: sum(r["frontier"]["counts"][name][k] for r in rows) for k in ("harm", "rescue", "wrong")},
+            "closed_failure": seed_summary([r["closed"][name]["failure"] for r in rows]),
+            "held_mse": {d: seed_summary([r["held_mse"][name][d] for r in rows]) for d in ("new", "old")},
+            "paired_failure_vs_ft": seed_summary([r["closed"][name]["failure"] - r["closed"]["ft"]["failure"] for r in rows]),
+        }
+    return results
+
+
 def main():
     here = Path(__file__).resolve().parent
     output = {}
@@ -128,8 +141,8 @@ def main():
         for config, meta, metric in read_experiment(here.parent / "runs" / folder):
             if meta["status"] == "ok":
                 groups.setdefault(config["family"], []).append(metric)
-        summary = {"Q01": count_reachability, "Q03": timing, "Q04": bounds,
-                   "Q05": direction, "Q06": direction_frontier}.get(name, summarize_audits)
+        summary = {"Q01": count_reachability, "Q03": timing, "Q04": bounds, "Q05": direction,
+                   "Q06": direction_frontier, "Q07": witness_update}.get(name, summarize_audits)
         output[name] = {k: summary(rows) for k, rows in groups.items()}
     (here / "recovery.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
 

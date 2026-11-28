@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "pusht_data_bridge.py": "e7529c60cf3f374bb5ca7898fea304fedf1076a60d2b5b9b62661670dd2e2c50",
+    "pusht_lance_windows.py": "ba3cd981e5f5e05d52d94741fe2ee12fbb1c103216c602b628e685605300dfcc",
+    "standard_visual.py": "47994a988c4757cb2cd5bbf170b5ac443a6edb99f9a3bc04ad02e7d16becbfa1",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "started": "2026-11-28T13:32:01.646201+00:00",
+  "torch": "2.8.0+cu128",
+  "command": [
+    "src/pusht_data_bridge.py"
+  ],
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T13:33:44.196457+00:00"
+}

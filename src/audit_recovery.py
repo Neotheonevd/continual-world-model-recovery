@@ -28,7 +28,7 @@ PAIRS = {"old_old": (0, 0), "old_new": (0, 1), "new_old": (1, 0), "new_new": (1,
 CFG = {**vc.SETTINGS, "mpc_horizon": 12, "mpc_trials_per_regime": 40}
 
 
-def train(family, seed, eye, device):
+def train(family, seed, eye, device, *, extra_methods=()):
     torch.manual_seed(seed * 317 + 73)
     model = vp.VisualStep(CFG["width"]).to(device)
     initial = dict(model.named_parameters())
@@ -44,7 +44,7 @@ def train(family, seed, eye, device):
     in_domain = [vd.materialize(vd.collect(family, CFG["horizon"], number, 1, cue,
                                            27701 * seed + 311 * i, eye, device), "history")
                  for i, cue in enumerate(NO_DRIFT[2:])]
-    updates = {"ft": initial, "er": initial, "in_domain": initial}
+    updates = {method: initial for method in ("ft", "er", "in_domain", *extra_methods)}
     cache = vc.Replay(CFG["memory_budget"], seed * 109 + 49)
     for old in fresh[:2]:
         chosen = replay_rng.choice(len(old[0]), CFG["archive_draws"], replace=False)

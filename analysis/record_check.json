@@ -84,6 +84,9 @@
   "Q06-directional-frontier": {
     "ok": 8
   },
+  "Q07-witness-update": {
+    "ok": 8
+  },
   "S00-pusht": {
     "ok": 2
   },
@@ -91,6 +94,9 @@
     "ok": 2
   },
   "S01-reacher": {
+    "ok": 4
+  },
+  "S02-pusht-data": {
     "ok": 4
   },
   "V00-visual-pilot": {

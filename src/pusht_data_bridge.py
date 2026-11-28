@@ -32,23 +32,24 @@ def initialize(env, data, pos):
     env.reset(seed=int(data["episode"][pos]), options={"state": data["start"][pos], "goal_state": data["goal"][pos]})
 
 
-def step(env, commands):
+def step(env, commands, gain=None):
     for action in commands:
-        _, _, done, _, _ = env.step(action)
+        applied = action if gain is None else (action * gain).clip(-1, 1)
+        _, _, done, _, _ = env.step(applied)
         if done:
             return True
     return False
 
 
 @torch.no_grad()
-def cem(model, observed, goal, n, rounds, rng, mean=None):
+def cem(model, observed, goal, n, rounds, rng, mean=None, *, horizon=sv.HORIZON):
     batch = len(observed)
     if mean is None:
-        mean = observed.new_zeros((batch, sv.HORIZON, sv.BLOCK, 2))
+        mean = observed.new_zeros((batch, horizon, sv.BLOCK, 2))
     deviation = torch.ones_like(mean)
     rows = torch.arange(batch, device=observed.device)[:, None]
     for _ in range(rounds):
-        noise = torch.randn((batch, n, sv.HORIZON, sv.BLOCK, 2), generator=rng, device=observed.device)
+        noise = torch.randn((batch, n, horizon, sv.BLOCK, 2), generator=rng, device=observed.device)
         candidates = mean[:, None] + noise * deviation[:, None]
         candidates[:, 0] = mean
         forecast = sv.rollout(model, observed, candidates.flatten(-2))[:, :, -1]
@@ -58,7 +59,7 @@ def cem(model, observed, goal, n, rounds, rng, mean=None):
     return mean
 
 
-def evaluate(model, data, args, seed, blocks):
+def evaluate(model, data, args, seed, blocks, *, gain=None, continuation=None):
     """Reinitialize the same physical windows, and measure real completion."""
     stats = tuple(torch.as_tensor(data[k], device=args.device) for k in ("norm_mean", "norm_std"))
     count = len(data["episode"])
@@ -79,17 +80,18 @@ def evaluate(model, data, args, seed, blocks):
                     break
                 initial = sv.encode(model, [sv.shown_frame(env) for env in envs], args.device)
                 rng = torch.Generator(device=args.device).manual_seed(19742 * seed + 131 * offset + t)
-                planned = cem(model, initial, goal, args.samples, args.rounds, rng, cached)
+                planner = continuation if continuation is not None and t else model
+                planned = cem(planner, initial, goal, args.samples, args.rounds, rng, cached)
                 cached = torch.cat((planned[:, blocks:], torch.zeros_like(planned[:, :blocks])), dim=1) if blocks < sv.HORIZON else None
                 raw = sv.decode_actions(planned, *stats).flatten(1, 2).cpu().numpy()
                 if t == 0:
                     # This witness uses the selected plan with no replanning.
                     for k, (env, index) in enumerate(zip(envs, indices)):
-                        first[k] = step(env, raw[k])
+                        first[k] = step(env, raw[k], gain)
                         initialize(env, data, index)
                 for k, env in enumerate(envs):
                     if not done[k]:
-                        done[k] = step(env, raw[k, :stride])
+                        done[k] = step(env, raw[k, :stride], gain)
             output.extend(done)
             first_plan.extend(first)
         finally:

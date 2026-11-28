@@ -16,7 +16,7 @@ def values(table, name, width):
     return table[name].combine_chunks().values.to_numpy().reshape(len(table), width)
 
 
-def extract(path, output, size):
+def extract(path, output, size, seeds=SEEDS, exclude=()):
     scalar = LanceFileReader(path, columns=["episode_idx", "step_idx", "state", "action"])
     table = scalar.read_all().to_table()
     episode = table["episode_idx"].to_numpy()
@@ -40,12 +40,12 @@ def extract(path, output, size):
         block = actions[order[idx:idx + STEPS]]
         if np.isfinite(block).all() and np.abs(block).max() <= 1:
             groups.setdefault(int(episode[start[idx]]), []).append(idx)
-    remaining = np.array(sorted(groups))
+    remaining = np.setdiff1d(np.array(sorted(groups)), np.asarray(exclude))
     image_reader = LanceFileReader(path, columns=["pixels"])
     with path.open("rb") as shard:
         digest = hashlib.file_digest(shard, "sha256").hexdigest()
     output.mkdir(parents=True, exist_ok=True)
-    for seed in SEEDS:
+    for seed in seeds:
         rng = np.random.default_rng(seed)
         source = rng.choice(remaining, size, replace=False)
         indices = [rng.choice(groups[int(i)]) for i in source]
@@ -71,5 +71,12 @@ if __name__ == "__main__":
     parser.add_argument("shard", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--size", type=int, default=24)
+    parser.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
+    parser.add_argument("--exclude-evaluation", nargs="*", type=Path, default=())
     args = parser.parse_args()
-    extract(args.shard, args.output, args.size)
+    excluded = []
+    for folder in args.exclude_evaluation:
+        for existing in folder.glob("*.npz"):
+            with np.load(existing, allow_pickle=False) as old:
+                excluded.extend(old["episode"])
+    extract(args.shard, args.output, args.size, args.seeds, excluded)
