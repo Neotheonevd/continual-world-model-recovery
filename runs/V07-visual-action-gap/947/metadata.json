@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "command": [
+    "src/visual_action_gap.py"
+  ],
+  "sources": {
+    "visual_action_gap.py": "02fef2b3aef0faf60154dee2b279767a1fcd86226f68161a4ccccf3f845c2546",
+    "visual_identification.py": "cd5c4ed627cd06cd2535cf5ad2e096a22650b80410658bf6b8a587e01c49a7c3",
+    "visual_data.py": "812fb5a536a4dcfc61480b6acb483e11d188fdba4184b2f903b711b3cd5e8922",
+    "visual_pilot.py": "47e203ae37083a2d9fb63be7bbeb66bf7591ebc54d1620b9a93cff6130ca6d11",
+    "balance.py": "a7c076b110471667bd6a8f8c6f8dc84597a5e7d4d38740ff09be70627c048b5d",
+    "cartpole.py": "b21a0f3e06ccb168403b964d814ee8d5bba4e99edd3b183c63b95483204e0da6",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec"
+  },
+  "started": "2026-11-28T11:24:45.298250+00:00",
+  "torch": "2.8.0+cu128",
+  "hardware": "CPU",
+  "ended": "2026-11-28T11:25:08.538342+00:00"
+}

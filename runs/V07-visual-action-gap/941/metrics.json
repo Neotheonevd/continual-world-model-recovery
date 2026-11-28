@@ -1,0 +1,45 @@
+{
+  "comparisons": {
+    "H6_K65": {
+      "oracle_failure": 0.02734375,
+      "bayes_failure": 0.11328125,
+      "ambiguity_gap": 0.0859375,
+      "incompatible": 0.171875,
+      "mean_dynamics_failure": 0.21875,
+      "mean_model_excess": 0.10546875,
+      "label_disagreement": 0.17884615384615385,
+      "any_disagreement": 0.9765625
+    },
+    "H6_K193": {
+      "oracle_failure": 0.01953125,
+      "bayes_failure": 0.0859375,
+      "ambiguity_gap": 0.06640625,
+      "incompatible": 0.1328125,
+      "mean_dynamics_failure": 0.19140625,
+      "mean_model_excess": 0.10546875,
+      "label_disagreement": 0.20385362694300518,
+      "any_disagreement": 0.9921875
+    },
+    "H12_K65": {
+      "oracle_failure": 0.27734375,
+      "bayes_failure": 0.4140625,
+      "ambiguity_gap": 0.13671875,
+      "incompatible": 0.2734375,
+      "mean_dynamics_failure": 0.62890625,
+      "mean_model_excess": 0.21484375,
+      "label_disagreement": 0.03569711538461538,
+      "any_disagreement": 0.953125
+    },
+    "H12_K193": {
+      "oracle_failure": 0.13671875,
+      "bayes_failure": 0.375,
+      "ambiguity_gap": 0.23828125,
+      "incompatible": 0.4765625,
+      "mean_dynamics_failure": 0.6484375,
+      "mean_model_excess": 0.2734375,
+      "label_disagreement": 0.04205796632124352,
+      "any_disagreement": 0.96875
+    }
+  },
+  "seconds": 23.71024738252163
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "src/balance.py"
+  ],
+  "sources": {
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49",
+    "balance.py": "44af6e280c056a0441217caead39531524f13d1cbeed009d4725f7473d1785f5"
+  },
+  "status": "ok",
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "started": "2026-11-28T10:45:13.311604+00:00",
+  "ended": "2026-11-28T10:45:33.269854+00:00"
+}

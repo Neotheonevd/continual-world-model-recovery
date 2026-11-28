@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "command": [
+    "src/scenario_cost.py",
+    "--interpolate"
+  ],
+  "torch": "2.8.0+cu128",
+  "sources": {
+    "scenario_cost.py": "d77da933d743f1a20bf56b8ea46bc6018061ac8a4a74e9927c4293cd06f19a3e",
+    "mixture.py": "a9941d0be857ca8c4d30d3767fdabce70034aa64d6ac7de4ecac1af280958b75",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "started": "2026-11-28T10:49:42.410870+00:00",
+  "ended": "2026-11-28T10:49:44.085779+00:00"
+}

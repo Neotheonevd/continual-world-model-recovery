@@ -1,0 +1,237 @@
+{
+  "snapshots": [
+    {
+      "time": 0,
+      "source": "shared",
+      "queries": 80,
+      "true_harm": 0,
+      "extra_witnesses": 68,
+      "bounds": {
+        "reference_3": [
+          0,
+          2
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          2
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          2
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 4,
+      "source": "old",
+      "queries": 65,
+      "true_harm": 0,
+      "extra_witnesses": 8,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 8,
+      "source": "old",
+      "queries": 16,
+      "true_harm": 0,
+      "extra_witnesses": 0,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 12,
+      "source": "old",
+      "queries": 1,
+      "true_harm": 0,
+      "extra_witnesses": 1,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 4,
+      "source": "updated",
+      "queries": 65,
+      "true_harm": 0,
+      "extra_witnesses": 8,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 8,
+      "source": "updated",
+      "queries": 16,
+      "true_harm": 0,
+      "extra_witnesses": 1,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "time": 12,
+      "source": "updated",
+      "queries": 1,
+      "true_harm": 0,
+      "extra_witnesses": 1,
+      "bounds": {
+        "reference_3": [
+          0,
+          0
+        ],
+        "union_3": [
+          0,
+          0
+        ],
+        "reference_6": [
+          0,
+          0
+        ],
+        "union_6": [
+          0,
+          0
+        ],
+        "reference_9": [
+          0,
+          0
+        ],
+        "union_9": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "simulator_max_error": 0.0,
+  "seconds": 8.579264421015978
+}

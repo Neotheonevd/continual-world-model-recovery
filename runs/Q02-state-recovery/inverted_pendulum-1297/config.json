@@ -1,0 +1,98 @@
+{
+  "seed": 1297,
+  "family": "inverted_pendulum",
+  "phases": [
+    -0.8,
+    -0.35,
+    0.05,
+    0.6,
+    -0.8,
+    0.85
+  ],
+  "known_dynamics": true,
+  "training": {
+    "families": [
+      "point",
+      "pendulum"
+    ],
+    "horizons": [
+      4,
+      12
+    ],
+    "seeds": [
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113
+    ],
+    "branches": 4,
+    "train_steps": 144,
+    "old_regimes": [
+      -1.0,
+      -0.6,
+      -0.2
+    ],
+    "future_regimes": [
+      0.25,
+      0.6,
+      1.0
+    ],
+    "batch": 24,
+    "anchor_size": 192,
+    "forks": 1,
+    "fork_steps": 6,
+    "lr": 0.09,
+    "width": 128,
+    "harm_threshold": 0.02,
+    "horizon": 12,
+    "guard_count": 12,
+    "reserve": 0.5,
+    "new_eval_groups": 384,
+    "adaptation_tolerance": 0.05,
+    "mpc_steps": 24,
+    "mpc_horizon": 12,
+    "mpc_trials_per_regime": 24,
+    "mpc_candidates": 32,
+    "mpc_iterations": 2,
+    "blocks": 6,
+    "support_per_phase": 32,
+    "current_calibration": 48,
+    "heldout_per_regime": 256
+  },
+  "audit": {
+    "width": 128,
+    "batch": 24,
+    "warm_steps": 160,
+    "horizon": 12,
+    "lr": 0.095,
+    "mpc_horizon": 12,
+    "mpc_candidates": 48,
+    "mpc_iterations": 2,
+    "mpc_steps": 24,
+    "mpc_trials_per_regime": 40,
+    "new_steps": 20,
+    "blocks": 6,
+    "fork_steps": 5,
+    "archive_draws": 96,
+    "memory_budget": 60000,
+    "replay_n": 12,
+    "guard_pool": 64,
+    "guard_count": 12,
+    "reserve": 0.5,
+    "adaptation_tolerance": 0.05,
+    "current_calibration": 64
+  },
+  "cuts": [
+    0,
+    1,
+    4,
+    8,
+    12,
+    18,
+    24
+  ]
+}

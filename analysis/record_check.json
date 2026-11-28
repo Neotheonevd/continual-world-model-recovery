@@ -1,0 +1,136 @@
+{
+  "B00-smoke": {
+    "ok": 6
+  },
+  "B01-baselines": {
+    "ok": 72
+  },
+  "C01-propagation": {
+    "ok": 20
+  },
+  "C02-protection": {
+    "ok": 12
+  },
+  "C03-adaptation": {
+    "ok": 16
+  },
+  "C04-reacher": {
+    "ok": 8
+  },
+  "C05-planner-support": {
+    "ok": 16
+  },
+  "C06-search-trace-reacher": {
+    "ok": 4
+  },
+  "C06-search-trace-synthetic": {
+    "ok": 8
+  },
+  "C07-continual-128": {
+    "ok": 12
+  },
+  "C07-continual-256": {
+    "ok": 4,
+    "interrupted": 1
+  },
+  "C07-continual-256-gram": {
+    "ok": 12
+  },
+  "C08-update-mixture": {
+    "ok": 16
+  },
+  "C09-scenario-cost": {
+    "ok": 6
+  },
+  "C10-balance": {
+    "ok": 8
+  },
+  "C11-interpolation": {
+    "ok": 6
+  },
+  "C12-cartpole": {
+    "ok": 8
+  },
+  "C13-continual-viability": {
+    "ok": 12
+  },
+  "C14-false-terminal": {
+    "ok": 16
+  },
+  "C15-adaptive-H12": {
+    "ok": 12
+  },
+  "C15-adaptive-H6": {
+    "ok": 12
+  },
+  "Q00-closed-loop-recovery": {
+    "ok": 8
+  },
+  "Q01-physical-reachability": {
+    "ok": 4
+  },
+  "Q02-state-recovery": {
+    "ok": 12
+  },
+  "Q03-time-to-irreversibility": {
+    "ok": 6
+  },
+  "Q04-reachability-bounds": {
+    "ok": 4
+  },
+  "V00-visual-pilot": {
+    "ok": 4
+  },
+  "V01-visual-baselines": {
+    "ok": 4
+  },
+  "V02-visual-confirmation": {
+    "ok": 12
+  },
+  "V03-hidden-identification": {
+    "ok": 6
+  },
+  "V04-native-rgb": {
+    "error": 1
+  },
+  "V04b-native-rgb": {
+    "error": 1
+  },
+  "V04c-native-rgb": {
+    "error": 1
+  },
+  "V04d-native-rgb": {
+    "ok": 4
+  },
+  "V05-visual-response": {
+    "ok": 8
+  },
+  "V06-visual-oracle": {
+    "ok": 12
+  },
+  "V07-visual-action-gap": {
+    "ok": 6
+  },
+  "V08-visual-ftl": {
+    "ok": 12
+  },
+  "V09-visual-probe-gap": {
+    "ok": 6
+  },
+  "V10-visual-active-probe": {
+    "ok": 6
+  },
+  "V11-visual-probe-noise": {
+    "ok": 6
+  },
+  "V12-visual-adapt-probe": {
+    "ok": 8
+  },
+  "V13-native-terminated": {
+    "error": 1,
+    "ok": 1
+  },
+  "V13b-native-terminated": {
+    "ok": 3
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "families": [
+    "point",
+    "pendulum"
+  ],
+  "horizons": [
+    4,
+    12
+  ],
+  "seeds": [
+    269,
+    271,
+    277,
+    281,
+    283,
+    293,
+    307,
+    311
+  ],
+  "branches": 4,
+  "train_steps": 144,
+  "old_regimes": [
+    -0.15,
+    0.0,
+    0.2
+  ],
+  "future_regimes": [
+    0.25,
+    0.6,
+    1.0
+  ],
+  "batch": 24,
+  "anchor_size": 256,
+  "forks": 2,
+  "fork_steps": 6,
+  "lr": 0.09,
+  "width": 256,
+  "harm_threshold": 0.02,
+  "horizon": 12,
+  "extremes": [
+    -1.0,
+    1.0
+  ],
+  "weights": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "real_forks_by_weight": 2,
+  "family": "point",
+  "seed": 277,
+  "device": "cuda"
+}

@@ -1,0 +1,17 @@
+{
+  "family": "cartpole",
+  "seed": 599,
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "count": 224,
+  "branches": 4,
+  "device": "cpu",
+  "old_regimes": [
+    -0.65,
+    -0.28,
+    0.05
+  ]
+}

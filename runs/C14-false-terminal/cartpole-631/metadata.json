@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "command": [
+    "src/false_terminal.py"
+  ],
+  "gymnasium": "1.2.3",
+  "mujoco": "3.3.7",
+  "torch": "2.8.0+cu128",
+  "sources": {
+    "false_terminal.py": "7ecdcfe153e557c6795410280ea93f1b9e85f4d0dd7ec3d333eda34c514a7142",
+    "balance.py": "a7c076b110471667bd6a8f8c6f8dc84597a5e7d4d38740ff09be70627c048b5d",
+    "cartpole.py": "b21a0f3e06ccb168403b964d814ee8d5bba4e99edd3b183c63b95483204e0da6",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "started": "2026-11-28T10:53:29.969785+00:00",
+  "ended": "2026-11-28T10:53:30.653075+00:00"
+}

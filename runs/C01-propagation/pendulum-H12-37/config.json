@@ -1,0 +1,40 @@
+{
+  "families": [
+    "point",
+    "pendulum"
+  ],
+  "horizons": [
+    4,
+    12
+  ],
+  "seeds": [
+    31,
+    37,
+    41,
+    43,
+    47
+  ],
+  "branches": 4,
+  "train_steps": 144,
+  "old_regimes": [
+    -1.0,
+    -0.6,
+    -0.2
+  ],
+  "future_regimes": [
+    0.25,
+    0.6,
+    1.0
+  ],
+  "batch": 24,
+  "anchor_size": 256,
+  "forks": 2,
+  "fork_steps": 6,
+  "lr": 0.09,
+  "width": 128,
+  "harm_threshold": 0.02,
+  "family": "pendulum",
+  "horizon": 12,
+  "seed": 37,
+  "device": "cuda"
+}

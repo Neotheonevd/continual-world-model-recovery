@@ -1,0 +1,20 @@
+{
+  "6": {
+    "n": 2688,
+    "crossed": 1856,
+    "terminal_safe": 877,
+    "missed": 45
+  },
+  "12": {
+    "n": 2688,
+    "crossed": 2540,
+    "terminal_safe": 207,
+    "missed": 59
+  },
+  "24": {
+    "n": 2688,
+    "crossed": 2683,
+    "terminal_safe": 16,
+    "missed": 11
+  }
+}

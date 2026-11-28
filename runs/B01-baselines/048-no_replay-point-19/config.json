@@ -1,0 +1,31 @@
+{
+  "split": "validation",
+  "branches": 4,
+  "horizon": 6,
+  "nuisance_dims": 8,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    0,
+    1
+  ],
+  "width": 96,
+  "lr": 0.13,
+  "batch": 24,
+  "replay": 12,
+  "candidates": 48,
+  "capacity": 256,
+  "evaluation": 384,
+  "objective": "all",
+  "temperature": 0.45,
+  "steps": 120,
+  "seed": 19,
+  "family": "point",
+  "noise": 0.0,
+  "method": "no_replay",
+  "device": "cuda"
+}

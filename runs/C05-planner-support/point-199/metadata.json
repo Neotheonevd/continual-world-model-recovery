@@ -1,0 +1,18 @@
+{
+  "command": [
+    "src/planner_support.py"
+  ],
+  "sources": {
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "protection.py": "ff69f6384f03bc607a66c8cb1179fda2c8d02331303ec18c31cb27efff723e0a",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49",
+    "planner_support.py": "97ba93380f8600efa48e7c5f9dbd314effa9610fda9593271ce33c2601f2aa53"
+  },
+  "status": "ok",
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "started": "2026-11-28T10:29:37.304408+00:00",
+  "ended": "2026-11-28T10:29:43.415499+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "src/adaptation.py"
+  ],
+  "sources": {
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "protection.py": "2bcece5b5ae8a1e2ee7f4bd170d7e1b8dd1e6e34cdb1ea32710afa0434fac3ec",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49"
+  },
+  "status": "ok",
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "started": "2026-11-28T10:22:38.177709+00:00",
+  "ended": "2026-11-28T10:22:42.273075+00:00"
+}

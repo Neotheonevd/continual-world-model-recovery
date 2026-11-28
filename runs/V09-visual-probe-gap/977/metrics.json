@@ -1,0 +1,35 @@
+{
+  "comparisons": {
+    "12": {
+      "fraction_jointly_verified": 0.34375,
+      "eligible_individual_oracle": 56,
+      "fraction_not_found_given_oracle": 0.6071428571428571,
+      "fraction_verified_and_observably_separated": 0.15625
+    },
+    "4": {
+      "fraction_jointly_verified": 0.875,
+      "eligible_individual_oracle": 56,
+      "fraction_not_found_given_oracle": 0.0,
+      "fraction_verified_and_observably_separated": 0.6875
+    },
+    "2": {
+      "fraction_jointly_verified": 0.875,
+      "eligible_individual_oracle": 56,
+      "fraction_not_found_given_oracle": 0.0,
+      "fraction_verified_and_observably_separated": 0.59375
+    },
+    "1": {
+      "fraction_jointly_verified": 0.875,
+      "eligible_individual_oracle": 56,
+      "fraction_not_found_given_oracle": 0.0,
+      "fraction_verified_and_observably_separated": 0.484375
+    },
+    "0": {
+      "fraction_jointly_verified": 0.875,
+      "eligible_individual_oracle": 56,
+      "fraction_not_found_given_oracle": 0.0,
+      "fraction_verified_and_observably_separated": null
+    }
+  },
+  "seconds": 3.426749565638602
+}

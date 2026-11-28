@@ -1,0 +1,17 @@
+{
+  "family": "inverted_pendulum",
+  "seed": 631,
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "count": 224,
+  "branches": 4,
+  "device": "cpu",
+  "old_regimes": [
+    -0.8,
+    -0.35,
+    0.05
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 1031,
+  "gains": [
+    0.54,
+    1.46
+  ],
+  "horizon": 12,
+  "trials": 64,
+  "modes": [
+    "expected",
+    "robust",
+    "recourse",
+    "oracle"
+  ],
+  "eye": "runs/V00-visual-pilot/eye.pt",
+  "device": "cpu"
+}

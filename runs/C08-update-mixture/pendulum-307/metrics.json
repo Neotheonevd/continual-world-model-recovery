@@ -1,0 +1,20 @@
+{
+  "harmful": 186,
+  "eligible": 10820,
+  "auroc": {
+    "margin": 0.9501942440660005,
+    "mean_direction": 0.6628677340484266,
+    "mean_probability": 0.6032951721097474,
+    "mixture_linear": 0.9090323996270837,
+    "mixture_local": 0.5685744244976045,
+    "mixture_virtual": 0.9018127086783921
+  },
+  "brier": {
+    "mean_probability": 0.04537760466337204,
+    "mixture_linear": 0.033971358090639114,
+    "mixture_local": 0.038789067417383194,
+    "mixture_virtual": 0.03391927108168602
+  },
+  "actual_flip_rate": 0.04186197916666667,
+  "wall_seconds": 2.3511111112311482
+}

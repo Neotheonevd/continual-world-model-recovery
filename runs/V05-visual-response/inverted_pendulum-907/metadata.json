@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "command": [
+    "src/visual_response.py",
+    "--eye",
+    "runs/V00-visual-pilot/eye.pt"
+  ],
+  "sources": {
+    "visual_response.py": "af28e0f425065b84da5bae873263246daf8d14de1b35653c75ab4c9afd185544",
+    "visual_continual.py": "4736fb64f95ee23d7b71aa8f526dfedb53961634a3762ec5cfab20af0c518d83",
+    "visual_data.py": "812fb5a536a4dcfc61480b6acb483e11d188fdba4184b2f903b711b3cd5e8922",
+    "visual_pilot.py": "47e203ae37083a2d9fb63be7bbeb66bf7591ebc54d1620b9a93cff6130ca6d11",
+    "balance.py": "a7c076b110471667bd6a8f8c6f8dc84597a5e7d4d38740ff09be70627c048b5d",
+    "cartpole.py": "b21a0f3e06ccb168403b964d814ee8d5bba4e99edd3b183c63b95483204e0da6",
+    "continual.py": "3af7a71850e3a3b13c1cf0ddd0277df0bd13c526738536ce3ce680aa40a58212",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49"
+  },
+  "started": "2026-11-28T11:23:25.456708+00:00",
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "ended": "2026-11-28T11:24:34.070282+00:00"
+}

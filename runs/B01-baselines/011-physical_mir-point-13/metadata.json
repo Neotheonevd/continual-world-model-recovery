@@ -1,0 +1,18 @@
+{
+  "id": "011-physical_mir-point-13",
+  "source_sha256": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+  "command": [
+    "src/run.py",
+    "--config",
+    "configs/baselines.json"
+  ],
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.2",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+  "cuda": "12.8",
+  "started": "2026-11-28T10:12:48.294327+00:00",
+  "status": "ok",
+  "ended": "2026-11-28T10:12:55.120681+00:00"
+}

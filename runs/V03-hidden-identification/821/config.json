@@ -1,0 +1,10 @@
+{
+  "seed": 821,
+  "gains": [
+    0.54,
+    1.46
+  ],
+  "pairs_per_split": 512,
+  "eye": "runs/V00-visual-pilot/eye.pt",
+  "device": "cpu"
+}

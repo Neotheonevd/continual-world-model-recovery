@@ -1,0 +1,29 @@
+{
+  "zero": {
+    "same_observed": 1.0,
+    "eligible_pairs": 493,
+    "failure_label_disagreement": 0.10953346855983773,
+    "path_angle_mean_difference": 0.31742966175079346,
+    "precision": {
+      "history": 0.5,
+      "no_actions": 0.5,
+      "last_frame": 0.5,
+      "motion_last_two": 0.5,
+      "response": 0.5
+    }
+  },
+  "excitation": {
+    "same_observed": 0.0,
+    "eligible_pairs": 101,
+    "failure_label_disagreement": 0.12871287128712872,
+    "path_angle_mean_difference": 0.44740161299705505,
+    "precision": {
+      "history": 0.4775390625,
+      "no_actions": 0.5087890625,
+      "last_frame": 0.5068359375,
+      "motion_last_two": 0.5,
+      "response": 0.9892578125
+    }
+  },
+  "seconds": 7.063682034611702
+}

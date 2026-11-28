@@ -1,0 +1,28 @@
+{
+  "seed": 1103,
+  "shifts": [
+    [
+      0.3,
+      1.2
+    ],
+    [
+      0.81,
+      1.66
+    ],
+    [
+      0.82,
+      1.18
+    ]
+  ],
+  "noise_rad": 0.015,
+  "eye": "runs/V00-visual-pilot/eye.pt",
+  "methods": [
+    "ft",
+    "er",
+    "scale",
+    "common",
+    "conditional"
+  ],
+  "tau": 0.02,
+  "old_risk_tolerance": 0.0015
+}

@@ -1,0 +1,25 @@
+{
+  "width": 128,
+  "batch": 24,
+  "warm_steps": 160,
+  "horizon": 12,
+  "lr": 0.095,
+  "mpc_horizon": 10,
+  "mpc_candidates": 48,
+  "mpc_iterations": 2,
+  "mpc_steps": 24,
+  "mpc_trials_per_regime": 64,
+  "new_steps": 20,
+  "family": "inverted_pendulum",
+  "seed": 709,
+  "device": "cuda",
+  "old": [
+    -0.72,
+    -0.22
+  ],
+  "future": [
+    0.47,
+    0.92
+  ],
+  "eye_steps": 180
+}

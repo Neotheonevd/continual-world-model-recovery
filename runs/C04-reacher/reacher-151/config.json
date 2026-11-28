@@ -1,0 +1,51 @@
+{
+  "families": [
+    "reacher"
+  ],
+  "horizons": [
+    4,
+    12
+  ],
+  "seeds": [
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163
+  ],
+  "branches": 4,
+  "train_steps": 112,
+  "old_regimes": [
+    -0.8,
+    -0.35,
+    0.05
+  ],
+  "future_regimes": [
+    0.4,
+    0.7,
+    1.0
+  ],
+  "batch": 24,
+  "anchor_size": 192,
+  "forks": 1,
+  "fork_steps": 6,
+  "lr": 0.09,
+  "width": 128,
+  "harm_threshold": 0.02,
+  "horizon": 12,
+  "guard_count": 12,
+  "reserve": 0.5,
+  "new_eval_groups": 384,
+  "adaptation_tolerance": 0.05,
+  "mpc_steps": 8,
+  "mpc_horizon": 12,
+  "mpc_trials_per_regime": 24,
+  "mpc_candidates": 32,
+  "mpc_iterations": 2,
+  "family": "reacher",
+  "seed": 151,
+  "device": "cuda"
+}

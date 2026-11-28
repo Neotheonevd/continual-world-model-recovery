@@ -1,0 +1,66 @@
+{
+  "families": [
+    "point",
+    "pendulum"
+  ],
+  "horizons": [
+    4,
+    12
+  ],
+  "seeds": [
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113
+  ],
+  "branches": 4,
+  "train_steps": 144,
+  "old_regimes": [
+    -1.0,
+    -0.6,
+    -0.2
+  ],
+  "future_regimes": [
+    0.25,
+    0.6,
+    1.0
+  ],
+  "batch": 24,
+  "anchor_size": 192,
+  "forks": 1,
+  "fork_steps": 6,
+  "lr": 0.09,
+  "width": 128,
+  "harm_threshold": 0.02,
+  "horizon": 12,
+  "guard_count": 12,
+  "reserve": 0.5,
+  "new_eval_groups": 384,
+  "adaptation_tolerance": 0.05,
+  "mpc_steps": 24,
+  "mpc_horizon": 12,
+  "mpc_trials_per_regime": 24,
+  "mpc_candidates": 32,
+  "mpc_iterations": 2,
+  "blocks": 6,
+  "support_per_phase": 32,
+  "current_calibration": 48,
+  "heldout_per_regime": 256,
+  "family": "inverted_pendulum",
+  "seed": 653,
+  "phases": [
+    -0.8,
+    -0.35,
+    0.05,
+    0.6,
+    -0.8,
+    0.85
+  ],
+  "device": "cuda",
+  "planning_horizon": 12,
+  "guard_switch_limit": 0.1
+}

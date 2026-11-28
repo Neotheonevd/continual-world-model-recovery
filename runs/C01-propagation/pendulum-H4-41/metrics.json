@@ -1,0 +1,19 @@
+{
+  "auroc": {
+    "margin": 0.9893188230552197,
+    "state_gain": 0.3983806339948313,
+    "mse": 0.3505820707968798,
+    "mse_delta": 0.6642601417834365,
+    "endpoint_change": 0.4850629490006402,
+    "local": 0.8799701258980012,
+    "linear": 0.8281409298906987,
+    "virtual": 0.8280460914716552
+  },
+  "eligible": 2498,
+  "queries": 3072,
+  "harmful": 17,
+  "actual_harm_mean": 0.0020759168546646833,
+  "wall_seconds": 1.5998978894203901,
+  "parameters": 18052,
+  "cuda_peak_allocated_bytes": 31382016
+}

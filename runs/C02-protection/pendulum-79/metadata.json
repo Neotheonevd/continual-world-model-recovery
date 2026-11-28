@@ -1,0 +1,16 @@
+{
+  "command": [
+    "src/protection.py"
+  ],
+  "sources": {
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "propagation.py": "9ab2a136d316b02ad26c28d34d8c936213ab5b8698995ccb37a0534364bc99f8",
+    "protection.py": "e0ebe7131994d95d4d24a17587e29f07e7d962b6fd359e37508baed2e3d88553"
+  },
+  "status": "ok",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.2",
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "started": "2026-11-28T10:20:17.696402+00:00",
+  "ended": "2026-11-28T10:20:20.388888+00:00"
+}

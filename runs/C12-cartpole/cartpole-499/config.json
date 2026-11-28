@@ -1,0 +1,51 @@
+{
+  "families": [
+    "cartpole"
+  ],
+  "horizons": [
+    4,
+    12
+  ],
+  "seeds": [
+    491,
+    499,
+    503,
+    509,
+    521,
+    523,
+    541,
+    547
+  ],
+  "branches": 4,
+  "train_steps": 144,
+  "old_regimes": [
+    -0.65,
+    -0.28,
+    0.05
+  ],
+  "future_regimes": [
+    0.28,
+    0.58,
+    0.9
+  ],
+  "batch": 24,
+  "anchor_size": 192,
+  "forks": 1,
+  "fork_steps": 6,
+  "lr": 0.09,
+  "width": 128,
+  "harm_threshold": 0.02,
+  "horizon": 12,
+  "guard_count": 12,
+  "reserve": 0.5,
+  "new_eval_groups": 384,
+  "adaptation_tolerance": 0.05,
+  "mpc_steps": 24,
+  "mpc_horizon": 12,
+  "mpc_trials_per_regime": 24,
+  "mpc_candidates": 32,
+  "mpc_iterations": 2,
+  "family": "cartpole",
+  "seed": 499,
+  "device": "cuda"
+}
