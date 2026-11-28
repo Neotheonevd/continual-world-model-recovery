@@ -29,18 +29,18 @@ def load(path):
         return dict(saved)
 
 
-def record(model, stats, records, group, gain, device):
+def record(model, stats, records, group, gain, device, task=bridge.TASK):
     prefix = group + "_"
     data = {k.removeprefix(prefix): v for k, v in records.items() if k.startswith(prefix)}
-    env = sv.make_env(bridge.TASK)
+    env = sv.make_env(task)
     gain = np.asarray(gain, dtype=np.float32)
     encoded, frames = [], []
     try:
         for i, path in enumerate(data["commands"]):
-            bridge.initialize(env, data, i)
+            bridge.initialize(env, data, i, task, training=True)
             frames.append(sv.shown_frame(env))
             for j, action in enumerate(path, start=1):
-                env.step((action * gain).clip(-1, 1))
+                env.step(bridge.apply_gain(action, gain))
                 if j % sv.BLOCK == 0:
                     frames.append(sv.shown_frame(env))
             if len(frames) >= 60:
@@ -105,23 +105,23 @@ def train(model, fresh, memory, method, args, seed):
     model.requires_grad_(False)
 
 
-def shifted_goals(data, gain):
+def shifted_goals(data, gain, task=bridge.TASK):
     include, goals, images = [], [], []
-    env = sv.make_env(bridge.TASK)
+    env = sv.make_env(task)
     gain = np.asarray(gain, dtype=np.float32)
     try:
         for i, commands in enumerate(data["commands"]):
-            bridge.initialize(env, data, i)
-            start = env._get_obs()
+            bridge.initialize(env, data, i, task, training=True)
+            start = sv.observation(env, task)
             for action in commands:
-                env.step((action * gain).clip(-1, 1))
-            target = env._get_obs()
-            if env.eval_state(target, start)[0]:
+                env.step(bridge.apply_gain(action, gain))
+            target = sv.observation(env, task)
+            if bridge.reached(env, task, start, target):
                 continue
             image = sv.shown_frame(env)
             again = {**data, "goal": data["goal"].copy()}
             again["goal"][i] = target
-            bridge.initialize(env, again, i)
+            bridge.initialize(env, again, i, task)
             if bridge.step(env, commands, gain):
                 include.append(i)
                 goals.append(target)

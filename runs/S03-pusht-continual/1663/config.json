@@ -1,0 +1,26 @@
+{
+  "seed": 1663,
+  "updates_per_phase": 140,
+  "old_goals": 24,
+  "drift": [
+    [
+      0.35,
+      0.75
+    ],
+    [
+      1.3,
+      0.4
+    ],
+    [
+      0.4,
+      1.3
+    ]
+  ],
+  "mpc_samples": 300,
+  "mpc_rounds": 30,
+  "lr": 0.00035,
+  "batch": 24,
+  "parallel": 8,
+  "train_sha256": "f801ac05077d8ed7717e756289426eea94a313132c0cdb1290c816ebed6bb0f4",
+  "eval_sha256": "f3c6051021d136ad762a43a68081839610cc074f27246ae47d942e79682cdf15"
+}

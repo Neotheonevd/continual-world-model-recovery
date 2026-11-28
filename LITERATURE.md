@@ -72,3 +72,4 @@
 | L49 | [When Does Test-Time Search Help World Action Models?](https://arxiv.org/abs/2610.41970) | v2 正式摘要和搜索索引所引原文段落。用共同后续和候选结果审核选择余量，已有按参考后续执行的方案。本文检验该标签与穷举最优可恢复性何时背离，并把接管用于世界模型更新前后的时间归因。 |
 | L50 | [Approximately Optimal Approximate Reinforcement Learning](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/KakadeLangford-icml2002.pdf) | 论文条目和摘要。Q00 的闭环时间归因是经典性能差分的有限时域应用。 |
 | L51 | [On reachability and minimum cost optimal control](https://www.sciencedirect.com/science/article/pii/S0005109804000263) | 正式摘要。可达性和可行核是控制理论的既有概念。本项目用真实可行性来拆分学习步导致的能力损失。 |
+| L52 | [PROWL](https://arxiv.org/abs/2605.18803) | arXiv v2 摘要。用主动寻找难轨迹和按误差、动作保真度及学习进度选样，在 MineRL 中改善世界模型。此处使用旧环境回放见证评估新训练对具体成功后续的损害。 |

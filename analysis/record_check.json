@@ -99,6 +99,12 @@
   "S02-pusht-data": {
     "ok": 4
   },
+  "S03-pusht-continual": {
+    "ok": 8
+  },
+  "S05-reacher-qualification": {
+    "ok": 4
+  },
   "V00-visual-pilot": {
     "ok": 4
   },

@@ -82,3 +82,28 @@ python analysis/recovery_figure.py
 ```
 
 每次 Q00、Q02 仿真验证逐轨迹的分段替换效应加总等于整次更新效应。Q01、Q03、Q04 先验证向量化数值动力学与 Gymnasium 的实际转移。Q03 额外逐轨迹验证在剩余时域内，失去真实可行后续以后不会重新出现。Q04 核查上下界覆盖每个精确标签。
+
+## 预训练视觉模型与真实轨迹
+
+实验环境为 Linux、PyTorch 2.8.0+cu128、MuJoCo 3.3.7、dm-control 1.0.34、Stable-Worldmodel 0.1.1、Transformers 4.57.1、Pymunk 7.2.0 和 pygame 2.6.1。用 `MUJOCO_GL=egl` 渲染 Reacher，用 `SDL_VIDEODRIVER=dummy` 渲染 PushT。从 LeWM 公开仓库把 `jepa.py` 和 `module.py` 放在 `bench/lewm/official/`，从对应的官方检查点文件夹取得 `config.json` 和 `weights.pt`，分开放在 `bench/lewm/reacher/` 和 `bench/lewm/pusht/`。保留原始文件哈希与归档核对。 [作者实现](https://github.com/lucas-maes/le-wm) · [权重及数据列表](https://huggingface.co/collections/quentinll/lewm)
+
+本地数据处理使用 `pylance` 和 `pyarrow`。PushT 的单个分片名称与校验和见 [S02 协议](runs/S02-pusht-data/plan.md) 和逐种子配置。S03 与 S04 的训练、校准和回访目标按轨迹划分。以下命令在工作副本运行。
+
+```bash
+python src/pusht_lance_windows.py <PushT分片> bench/lewm/pusht/lance_windows
+python src/pusht_lance_windows.py <PushT分片> bench/lewm/pusht/continual_eval --exclude-evaluation bench/lewm/pusht/lance_windows --seeds 1621 1627 1637 1657 1663 1667 1669 1693
+python src/pusht_adaptation_windows.py <PushT分片> bench/lewm/pusht/continual_train
+python src/pusht_data_bridge.py
+python src/pusht_continual.py
+python analysis/summarize_pusht.py
+```
+
+Reacher 的 S05 用公开轨迹转换中的四个分片。文件名分别以 `000010100000`、`011101010111`、`000011101001` 和 `100100000100` 开头，位于 `train.lance/data/` 下。片名与实际校验值的完整记录来自数据导出文件及每次运行的输入哈希。解码出的关节角和速度用来恢复模拟器场景，世界模型从 RGB 和动作做预测。 [Reacher Lance 转换](https://huggingface.co/datasets/fracapuano/lewm-reacher) · [作者原始压缩包](https://huggingface.co/datasets/quentinll/lewm-reacher)
+
+```bash
+python src/reacher_lance_windows.py bench/lewm/reacher --shards <四个Reacher分片>
+python src/visual_recovery_pipeline.py --task reacher --name S05-reacher-qualification --qualification
+python src/visual_recovery_pipeline.py --task reacher --name S05-reacher-pipeline
+```
+
+PushT 的 S04 和 S05 逐种子目录记录测试轨迹抽样、序列预算、学习率和修正规则。数据处理阶段按协议用 `--exclude-evaluation` 排除已分配给早期组的整条轨迹。报告时采用各条件相同的起点、目标、规划随机数和真实执行步数。

@@ -1,0 +1,14 @@
+{
+  "seed": 1847,
+  "task": "reacher",
+  "phase_updates": 90,
+  "trials": 20,
+  "lr": 0.00035,
+  "batch": 24,
+  "samples": 160,
+  "rounds": 16,
+  "stride": 5,
+  "queries": 48,
+  "train_sha256": "225b70cf9cf8143a81ae4c5e49c9c2a680084c84c3212b558b119b9982f2f4d0",
+  "eval_sha256": "1a70b67c635216731552c8a358eb9ca7bff5c3f010a5a2437c3fbd023fcb625a"
+}

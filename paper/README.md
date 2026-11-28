@@ -18,4 +18,6 @@ tectonic --outdir . paper-zh.tex
 
 PushT 的矢量图使用 `python analysis/pusht_figure.py --chinese-font <支持简体中文的字体文件>` 生成。
 
+持续 PushT 先运行 `python analysis/summarize_pusht.py`，再用 `python analysis/pusht_continual_figure.py --chinese-font <字体文件>` 生成配对接管和保持图。
+
 `icml2027.sty` 和 `icml2027.bst` 来自会议官方样式包。两份工作稿使用匿名版式，页脚说明为私密研究稿。 [作者指南](https://icml.cc/Conferences/2027/AuthorInstructions) · [样式包](https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip)

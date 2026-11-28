@@ -45,26 +45,26 @@ def gaps(model, start, goals, actions):
 
 
 @torch.no_grad()
-def witnesses(base, ft, source, stats, args, seed):
+def witnesses(base, ft, source, stats, args, seed, task=bridge.TASK):
     count = min(args.anchors, len(source["memory_episode"]))
     archive = {k: source[f"memory_{k}"][:count] for k in ("episode", "start", "goal", "commands")}
     archive["goal"] = archive["goal"].copy()
-    env = sv.make_env(bridge.TASK)
+    env = sv.make_env(task)
     prior, goals, starts, eligible = [], [], [], []
     diagnostics = {"memory_checked": count, "positive_executions": 0, "challenger_executions": 0, "pairs": 0}
     try:
         for i, commands in enumerate(archive["commands"]):
-            bridge.initialize(env, archive, i)
-            start = env._get_obs()
+            bridge.initialize(env, archive, i, task, training=True)
+            start = sv.observation(env, task)
             image = sv.shown_frame(env)
             for a in commands:
                 env.step(a)
-            target = env._get_obs()
-            if env.eval_state(target, start)[0]:
+            target = sv.observation(env, task)
+            if bridge.reached(env, task, start, target):
                 continue
             picture = sv.shown_frame(env)
             archive["goal"][i] = target
-            bridge.initialize(env, archive, i)
+            bridge.initialize(env, archive, i, task)
             diagnostics["positive_executions"] += 1
             if bridge.step(env, commands):
                 starts.append(image)
@@ -84,7 +84,7 @@ def witnesses(base, ft, source, stats, args, seed):
         proposal = torch.cat(planned).flatten(1, 2)
         negative = []
         for i, choices in zip(eligible, proposal.cpu().numpy()):
-            bridge.initialize(env, archive, i)
+            bridge.initialize(env, archive, i, task)
             diagnostics["challenger_executions"] += 1
             negative.append(not bridge.step(env, choices))
         true = torch.as_tensor(np.stack(prior), device=args.device)
@@ -105,7 +105,7 @@ def correction(ft, old, evidence, cal, seed, *, random=False):
     fields = parameters(model)
     start = flatten(fields)
     baseline = pc.loss_on(model, cal)
-    obs, goals, actions, old_gap, new_gap = evidence
+    obs, goals, actions, old_gap, _ = evidence
     log = {"anchors": len(obs), "calibration_mse": baseline, "active_before": 0, "active_after": 0,
            "relative_correction": 0.0}
     if not len(obs):
@@ -114,7 +114,9 @@ def correction(ft, old, evidence, cal, seed, *, random=False):
         rng = torch.Generator(device=obs.device).manual_seed(seed)
         indices = torch.randperm(len(obs), device=obs.device, generator=rng)[:LIMIT]
     else:
-        indices = (new_gap - .18 * old_gap).argsort()[:LIMIT]
+        with torch.no_grad():
+            threat = gaps(model, obs, goals, actions) - .18 * old_gap
+        indices = threat.argsort()[:LIMIT]
     obs, goals, actions, minimum = obs[indices], goals[indices], actions[indices], .18 * old_gap[indices]
     for field in fields:
         field.requires_grad_(True)
