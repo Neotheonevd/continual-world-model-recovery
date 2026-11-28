@@ -1,7 +1,7 @@
 \documentclass{article}
 \input{common}
 \newtheorem{proposition}{Proposition}
-\icmltitlerunning{Closed-Loop Forgetting in Continual World Models}
+\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{Closed-Loop Forgetting}}
 
 \begin{document}
 \twocolumn[
@@ -52,7 +52,7 @@ For a fixed deadline $T$, the sequence $\ind\{s_t\in\K_{T-t}\}$ is nonincreasing
 If $s_{t+1}\in\K_{T-t-1}$, the executed action certifies $s_t\in\K_{T-t}$ by Eq.~\eqref{eq:backward}. Taking the contrapositive gives monotonicity. At the deadline, membership in $\K_0$ is success. Every initially viable failure therefore has precisely one transition from membership to nonmembership.
 \end{proof}
 
-An open-loop plan that succeeds supplies a witness for its first action. Failure of the plan tests a single suffix. A fixed takeover policy tests a second suffix choice and can supply another witness. With only images, access to a viable action under the true state also need not imply that an observation-based policy can find it. For two equally likely hidden modes with a common history, let each mode's set of successful first actions already account for later information. The value of knowing the mode before acting is half the indicator that both sets are nonempty and disjoint. This follows by comparing the best common action with independently optimal actions. Active information gathering can change those sets \citep{arcari20dual}.
+An open-loop plan that succeeds supplies a witness for its first action. Failure of the plan tests a single suffix. A fixed takeover policy tests a second suffix choice and can supply another witness. Physical viability uses a true-state continuation, while a visual controller must use an observation-based policy. For two equally likely deterministic hidden modes with the same observed history, consider the sets of observation-based policies that succeed separately in each mode. The value of revealing the mode at the start is one half when these sets are both nonempty and disjoint, and zero otherwise. This follows by comparing the best common policy with mode-specific policies. If the mode is revealed immediately after the first action in both arms, the same identity applies to the sets of successful first actions with a mode-specific continuation. When ambiguity persists, agreement on the first action alone need not suffice \citep{arcari20dual}.
 
 \section{Auditing a Continual Update}
 

@@ -3,10 +3,13 @@
 \input{common}
 \newtheorem{proposition}{命题}
 \renewcommand{\proofname}{证明}
-\renewcommand{\figurename}{图}
-\renewcommand{\tablename}{表}
 \renewcommand{\refname}{参考文献}
-\icmltitlerunning{持续学习的世界模型在闭环控制中遗忘了什么}
+\makeatletter
+\renewcommand{\fnum@figure}{图~\thefigure}
+\renewcommand{\fnum@table}{表~\thetable}
+\makeatother
+\renewenvironment{abstract}{\centerline{\large\bfseries 摘要}\vspace{-0.12in}\begin{quote}}{\par\end{quote}\vskip 0.12in}
+\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{世界模型的闭环遗忘}}
 
 \begin{document}
 \twocolumn[
@@ -57,7 +60,7 @@ H_h(s;a_0,a_1)=V_h(s,a_0)\bigl(1-V_h(s,a_1)\bigr).
 若 $s_{t+1}\in\K_{T-t-1}$，根据式~\eqref{eq:backward}，实际执行的动作证明 $s_t\in\K_{T-t}$。取逆否命题即得单调性。截止时刻属于 $\K_0$ 即为成功，因此每个初始可行的失败试次恰经历一次由可行到不可行的转移。
 \end{proof}
 
-开环计划成功为首动作提供了一个可验证后续。计划失败只考察了一种后续。固定控制器接管会测试另一种后续，也可能提供成功见证。仅有图像时，即使真实状态存在可行动作，基于观测的策略也未必能识别它。对具有相同观测历史的两个等概率隐藏模式，设每种模式的成功首动作集合已考虑未来能取得的信息。提前知道模式的价值，等于两个集合都非空且不相交时的 $1/2$，其他情况为零。这个结果来自同一个动作在两种模式上的最佳成功率，与分别选择最优动作的比较。主动获取信息可以改变这些集合 \citep{arcari20dual}。
+开环计划成功为首动作提供了一个可验证后续。计划失败只考察了一种后续。固定控制器接管会测试另一种后续，也可能提供成功见证。物理可行性允许后续参考真实状态，视觉控制器必须遵守可获得的观测。对具有相同观测历史的两个等概率、确定性隐藏模式，考虑各自能够成功的观测策略集合。仅当两集合均非空且不相交时，开始时知道模式的价值为 $1/2$，其余情况为零。这来自共同策略与按模式选择策略的比较。如果两组控制器都在执行首动作后立刻得知模式，同一结论可用各自可成功的首动作集合表达。如果后续仍有歧义，共同的首动作未必足够 \citep{arcari20dual}。
 
 \section{对持续更新做诊断}
 

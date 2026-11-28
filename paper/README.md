@@ -2,8 +2,8 @@
 
 两版共享参考文献、模板和图表数据。中文版使用 XeLaTeX、CTeX 和 Fandol 字体。
 
-- [中文 LaTeX](paper-zh.tex)
-- [English LaTeX](paper-en.tex)
+- [中文 PDF](paper-zh.pdf) · [LaTeX](paper-zh.tex)
+- [English PDF](paper-en.pdf) · [LaTeX](paper-en.tex)
 
 ## 编译
 

@@ -4,8 +4,8 @@
 
 ## 最新论文
 
-- [中文工作稿 · LaTeX](paper/paper-zh.tex)
-- [英文工作稿 · LaTeX](paper/paper-en.tex)
+- [打开中文论文 PDF](paper/paper-zh.pdf) · [LaTeX 源码](paper/paper-zh.tex)
+- [打开英文论文 PDF](paper/paper-en.pdf) · [LaTeX 源码](paper/paper-en.tex)
 
 两版采用 ICML 2027 官方 LaTeX 模板，按相同结构报告理论、实验和局限。完整的阶段推导见[研究问题与理论](CLOSED-LOOP-QUESTION.md)，早期研究分支和文字存档见[研究手稿](DRAFT.md)。[编译方法](paper/README.md) · [ICML 2027 作者指南](https://icml.cc/Conferences/2027/AuthorInstructions)
 
