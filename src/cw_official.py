@@ -87,7 +87,10 @@ def main():
         run_cl.MlpActor = configure(options["seed"], mode == "xla")
         agent_cls = enable(SAC)
         run_cl.get_sac_class = lambda unused_method: agent_cls
-        logger = build_logger(run_cl.EpochLogger, options["logger_output"], options, options["group_id"])
+        config = options.copy()
+        if os.environ.get("CW_LAST_TASK_STEPS"):
+            config["last_task_steps"] = int(os.environ["CW_LAST_TASK_STEPS"])
+        logger = build_logger(run_cl.EpochLogger, options["logger_output"], config, options["group_id"])
         del options["logger_output"], options["group_id"]
         run_cl.main(logger, **options)
     else:

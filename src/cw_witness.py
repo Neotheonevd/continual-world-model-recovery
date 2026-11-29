@@ -58,7 +58,7 @@ def reset_protocol(task):
     return "restore_original_faucet_pose" if task == "faucet-close-v1" else "seeded_upstream_reset"
 
 
-def load_policy(run, env, task_names, checkpoint=None):
+def load_policy(run, env, task_names, checkpoint=None, interpolation=None):
     from continualworld import envs
     from continualworld.sac import models
     from continualworld.utils.utils import get_activation_from_str
@@ -83,6 +83,23 @@ def load_policy(run, env, task_names, checkpoint=None):
         weight_prefix = checkpoint / "weights"
         tf.train.Checkpoint(actor=actor).read(str(weight_prefix)).expect_partial().assert_existing_objects_matched()
 
+    blend = {}
+    if interpolation is not None:
+        other, fraction = interpolation
+        if checkpoint is not None or not 0 < fraction < 1:
+            raise ValueError("Interpolate final actors at a strictly interior fraction")
+        other_config = json.loads(unique_log(other, "config.json").read_bytes())
+        keys = ("seed", "task_list", "hidden_sizes", "activation", "use_layer_norm", "multihead_archs", "hide_task_id")
+        if (not with_feedback or not other_config.get("feedback_arm")
+                or any(config[key] != other_config[key] for key in keys)):
+            raise ValueError("The two feedback Actors must have the same architecture, seed, and task sequence")
+        original = actor.get_weights()
+        actor.load_weights(str(other / "checkpoints" / "actor")).assert_consumed()
+        alternate = actor.get_weights()
+        values = [(1 - fraction) * left + fraction * right for left, right in zip(original, alternate)]
+        actor.set_weights(values)
+        blend = dict(interpolated_with=other.name, interpolation_fraction=fraction)
+
     @tf.function(input_signature=[tf.TensorSpec([env.observation_space.shape[0]], tf.float32)])
     def moments(observation):
         obs = observation[None]
@@ -104,7 +121,7 @@ def load_policy(run, env, task_names, checkpoint=None):
     for weight in actor.weights:
         digest.update(np.ascontiguousarray(weight.numpy()).tobytes())
     return act, moments, dict(run=run.name, checkpoint=str(weight_prefix.relative_to(run)), sha256=digest.hexdigest(),
-                              training_seed=config["seed"], feedback=with_feedback)
+                              training_seed=config["seed"], feedback=with_feedback, **blend)
 
 
 def rollout(env, act, scene, noise, horizon, watched):

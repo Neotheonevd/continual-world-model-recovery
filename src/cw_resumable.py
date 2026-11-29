@@ -13,9 +13,10 @@ from cw_grouped_updates import compile_group, train_group
 
 def enable(base):
     block_size = int(os.environ.get("CW_UPDATE_BLOCK_SIZE", 1))
+    last_task_steps = int(os.environ.get("CW_LAST_TASK_STEPS", 0))
     if not os.environ.get("CW_CHECKPOINT_EVERY") and os.environ.get("CW_RESUME") != "1":
-        if block_size != 1:
-            raise ValueError("Grouped learning requires the checkpointed SAC runner")
+        if block_size != 1 or last_task_steps:
+            raise ValueError("Grouped learning and task extension require the checkpointed SAC runner")
         return base
     if os.environ.get("CW_LEARNER") not in ("xla", "seeded-graph"):
         raise ValueError("Resuming needs an explicitly seeded actor")
@@ -26,6 +27,13 @@ def enable(base):
             # episode reset happens after evaluation on both run and resume.
             interval = int(os.environ["CW_CHECKPOINT_EVERY"])
             stop_after = int(os.environ.get("CW_STOP_AFTER", 0))
+            environment = self.env.unwrapped
+            task_steps = self.env.steps_per_env
+            if last_task_steps:
+                if environment.num_envs != 2 or last_task_steps <= task_steps or last_task_steps % interval:
+                    raise ValueError("Extend only the second task to an aligned greater budget")
+                self.steps = task_steps + last_task_steps
+                environment.steps_limit = self.steps
             if block_size <= 0 or self.update_every % block_size:
                 raise ValueError("The update block size must divide the official update period")
             if block_size > 1 and os.environ.get("CW_LEARNER") != "xla":
@@ -43,17 +51,20 @@ def enable(base):
             flags = {key: os.environ.get(key, "") for key in COMPILER_ENV}
             Path("compiler_flags.json").write_text(json.dumps(flags) + "\n", encoding="utf-8")
             self.start_time = time.time() - elapsed
-            task_steps = self.env.steps_per_env
             if completed == self.steps:
                 return
             if completed:
                 if not 0 < completed < self.steps or completed % interval:
                     raise ValueError("Invalid checkpoint position in the task stream")
-                self.env.unwrapped.cur_step = completed
-                self.env.unwrapped.cur_seq_idx = completed // task_steps
+                environment.cur_step = completed
+                environment.cur_seq_idx = min(completed // task_steps, environment.num_envs - 1)
+                if last_task_steps and environment.cur_seq_idx == 1:
+                    # Upstream advances on multiples of this field. Only the
+                    # extended final boundary remains after task one.
+                    environment.steps_per_env = self.steps
 
-            current_task_timestep = completed % task_steps
-            current_task_idx = (completed - 1) // task_steps
+            current_task_idx = min((completed - 1) // task_steps, environment.num_envs - 1)
+            current_task_timestep = completed - task_steps * max(0, current_task_idx)
             self.learn_on_batch = self.get_learn_on_batch(current_task_idx)
             grouped_update = compile_group(self) if block_size > 1 else None
             obs, episode_return, episode_len = self.env.reset(), 0, 0
@@ -62,6 +73,8 @@ def enable(base):
                 if current_task_idx != self.env.cur_seq_idx:
                     current_task_timestep = 0
                     current_task_idx = self.env.cur_seq_idx
+                    if last_task_steps and current_task_idx == 1:
+                        environment.steps_per_env = self.steps
                     self._handle_task_change(current_task_idx)
                     if block_size > 1:
                         grouped_update = compile_group(self)
@@ -102,7 +115,8 @@ def enable(base):
                         for _ in range(self.update_every // block_size):
                             train_group(self, grouped_update, seq_tensor, block_size)
 
-                if current_task_timestep + 1 == task_steps:
+                budget = last_task_steps if current_task_idx == 1 and last_task_steps else task_steps
+                if current_task_timestep + 1 == budget:
                     self.on_task_end(current_task_idx)
 
                 if step % self.log_every == 0 or step == self.steps:
@@ -119,7 +133,7 @@ def enable(base):
                     save(self, step, time.time() - self.start_time)
                     if step == stop_after:
                         raise SystemExit(75)
-                    if step % task_steps:
+                    if self.env.cur_seq_idx == current_task_idx:
                         self.learn_on_batch = self.get_learn_on_batch(current_task_idx)
                         if block_size > 1:
                             grouped_update = compile_group(self)

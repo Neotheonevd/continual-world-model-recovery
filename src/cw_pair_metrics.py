@@ -10,15 +10,16 @@ from statistics import fmean
 from cw_metrics import summarize, unique_log
 
 
-def load(run, names, seed, switch, cadence):
+def load(run, names, seed, switch, cadence, last_task_steps=None):
     cfg = json.loads(unique_log(run, "config.json").read_text(encoding="utf-8"))
     if (cfg["task_list"] != names or cfg["seed"] != seed or cfg["steps_per_task"] != switch
-            or cfg["log_every"] != cadence or cfg["batch_size"] != 512 or cfg["replay_size"] != switch * 2):
+            or cfg["log_every"] != cadence or cfg["batch_size"] != 512 or cfg["replay_size"] != switch * 2
+            or cfg.get("last_task_steps") != last_task_steps):
         raise ValueError(f"Configuration does not match the paired task budget: {run}")
     path = unique_log(run, "progress.tsv")
     with path.open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
-    result = summarize(run, switch, 2, cadence)
+    result = summarize(run, switch, 2, cadence, last_task_steps)
     old_column, new_column = (f"test/stochastic/{i}/{task}/success" for i, task in enumerate(names))
     prior, after = rows[:switch // cadence], rows[switch // cadence:]
     record = dict(
@@ -51,6 +52,20 @@ def load(run, names, seed, switch, cadence):
                 or provenance["actor_core_sha256"] != record["actor_core"][1]["sha256"]):
             raise ValueError(f"Task switch differs from the recorded source: {run}")
         record["fork"] = provenance
+    if last_task_steps is not None:
+        extension = json.loads(run.joinpath("budget_extension.json").read_bytes())
+        if extension["first_task_steps"] != switch or extension["last_task_steps"] != last_task_steps:
+            raise ValueError(f"The budget extension does not match the task order: {run}")
+        source_path = unique_log(run.parent / extension["source"], "progress.tsv")
+        if hashlib.sha256(source_path.read_bytes()).hexdigest() != extension["previous_curve_sha256"]:
+            raise ValueError(f"The completed parent curve differs from the recorded one: {run}")
+        with source_path.open(newline="") as stream:
+            original = [[int(row["total_env_steps"]), float(row[old_column]), float(row[new_column])]
+                        for row in csv.DictReader(stream, delimiter="\t")]
+        if original != record["learning_curve"][:len(original)]:
+            raise ValueError(f"The extension did not reproduce all completed success evaluations: {run}")
+        record["new_auc_after_short_budget"] = fmean(row[2] for row in record["learning_curve"][len(original):])
+        record["budget_extension"] = extension
     return {**result, **record}
 
 
@@ -63,16 +78,19 @@ def main():
     parser.add_argument("--switch", type=int, default=300_000)
     parser.add_argument("--cadence", type=int, default=20_000)
     parser.add_argument("--after-step", type=int, help="also compare learning after a within-task fork")
+    parser.add_argument("--last-task-steps", type=int, help="validate a longer second-task exposure")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.cadence <= 0 or args.switch < 5 * args.cadence or args.switch % args.cadence or args.out.exists():
         parser.error("choose aligned training steps, five evaluations per task, and a new output file")
+    if args.last_task_steps is not None and (args.last_task_steps <= args.switch or args.last_task_steps % args.cadence):
+        parser.error("the second task must be longer and end on an evaluation boundary")
     results = {}
     for setting in args.run:
         name, directory = setting.split("=", 1)
         if name in results:
             parser.error("arm names must be distinct")
-        results[name] = load(Path(directory), args.tasks, args.seed, args.switch, args.cadence)
+        results[name] = load(Path(directory), args.tasks, args.seed, args.switch, args.cadence, args.last_task_steps)
     feedback = [row for row in results.values() if "actor_core" in row]
     if feedback:
         source = feedback[0]
@@ -86,6 +104,8 @@ def main():
         parser.error("the reference arm must appear in the run list")
     reference = results[args.reference]
     metrics = ("old_success", "new_auc", "new_last_five", "old_after_switch_mean")
+    if args.last_task_steps is not None:
+        metrics = (*metrics, "new_auc_after_short_budget")
     mid_task = [row["fork"] for row in feedback if "mid_task_sha256" in row.get("fork", {})]
     if mid_task and args.after_step is None:
         raise ValueError("A within-task comparison needs its common fork step")
@@ -109,6 +129,8 @@ def main():
                   reference=args.reference, arms=results, differences=deltas)
     if args.after_step is not None:
         output["after_step"] = args.after_step
+    if args.last_task_steps is not None:
+        output["last_task_steps"] = args.last_task_steps
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(output, stream, indent=2, allow_nan=False)
         stream.write("\n")

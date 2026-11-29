@@ -23,7 +23,7 @@ def unique_log(run, filename):
     return paths[0]
 
 
-def summarize(run, steps_per_task=1_000_000, task_count=10, log_every=20_000):
+def summarize(run, steps_per_task=1_000_000, task_count=10, log_every=20_000, last_task_steps=None):
     if (run / "status.txt").read_text().strip() != "complete":
         raise ValueError(f"Run is incomplete: {run}")
     with unique_log(run, "progress.tsv").open(newline="") as stream:
@@ -36,7 +36,7 @@ def summarize(run, steps_per_task=1_000_000, task_count=10, log_every=20_000):
     )
     if [idx for idx, _ in columns] != list(range(task_count)):
         raise ValueError(f"Missing task scores: {run}")
-    total_steps = task_count * steps_per_task
+    total_steps = (task_count - 1) * steps_per_task + (last_task_steps or steps_per_task)
     expected_steps = sorted(set(range(log_every, total_steps, log_every)) | {total_steps})
     if [int(row["total_env_steps"]) for row in rows] != expected_steps:
         raise ValueError(f"Incomplete or unexpected evaluation cadence: {run}")
@@ -45,7 +45,7 @@ def summarize(run, steps_per_task=1_000_000, task_count=10, log_every=20_000):
         raise ValueError(f"Invalid success rate: {run}")
     active_scores = [[] for _ in columns]
     for step, row, scores in zip(expected_steps, rows, curves):
-        expected_task = (step - 1) // steps_per_task
+        expected_task = min((step - 1) // steps_per_task, task_count - 1)
         actual_task = int(row["train/active_env"])
         if expected_task != actual_task:
             raise ValueError(f"Unexpected task at step {step}: {run}")

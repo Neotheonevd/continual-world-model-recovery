@@ -256,6 +256,8 @@ def main():
 
     outputs = options.pop("logger_output")
     config = {**options, "feedback_arm": experiment.feedback_arm}
+    if os.environ.get("CW_LAST_TASK_STEPS"):
+        config["last_task_steps"] = int(os.environ["CW_LAST_TASK_STEPS"])
     if experiment.core_step_scale != 1.0:
         config["core_step_scale"] = experiment.core_step_scale
     if experiment.anchor_mode:

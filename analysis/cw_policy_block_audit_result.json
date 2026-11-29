@@ -1,0 +1,51 @@
+{
+  "task": "hammer-v1",
+  "input_sha256": "55ebefe793b7fb04a810051dd884387d41f58bcd3a9df40b58295c13c47ec11b",
+  "scenario_seed": 20261255,
+  "nominal_scenes": 96,
+  "included_states": 223,
+  "included_scenes": 96,
+  "simulation_steps": 183874,
+  "future_seeds": 2,
+  "mean_actual_delay": 2.39237668161435,
+  "mean_actual_delay_95": [
+    1.6138593501768053,
+    3.2273557492735567
+  ],
+  "future_effect_correlation": 0.6162159308649873,
+  "direction_effect_correlation": 0.1716917994129834,
+  "harmful_pairs": 193,
+  "beneficial_pairs": 66,
+  "no_effect_pairs": 187,
+  "primary": {
+    "mae": {
+      "base": 4.129173645629198,
+      "plus_direction": 4.0465155537379776
+    },
+    "harmful_auc": {
+      "base": 0.6796473407196543,
+      "plus_direction": 0.66596694587233
+    },
+    "mae_improvement": 0.082658091891221,
+    "scene_interval_95": [
+      -0.08877476617704727,
+      0.24845927234113538
+    ]
+  },
+  "control_signed_action_delta": {
+    "mae": {
+      "base": 4.180154914667936,
+      "plus_direction": 4.015647552079604
+    },
+    "harmful_auc": {
+      "base": 0.7106125458231788,
+      "plus_direction": 0.708728419586721
+    },
+    "mae_improvement": 0.1645073625883315,
+    "scene_interval_95": [
+      0.028717015374388772,
+      0.2930807583495732
+    ]
+  },
+  "passes_direction_gate": false
+}
