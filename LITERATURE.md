@@ -107,6 +107,10 @@
 
 - Nagabandi 等使用近期经验快速适应模型，并在模拟和实机上验证动力学变化下的控制。E02 把真实历史作为有针对性的对照，与其适应动机相关。本文检验恢复监督在同样能看见反馈时是否有增量。 [原文](https://arxiv.org/abs/1803.11347)
 - Lee 等用最近历史推断动力学上下文以提升泛化。E02 复用 LeWorldModel 原有预测器的历史窗口。闭环上下文属于已知路线。 [CaDM 原文](https://arxiv.org/abs/2005.06800)
+- 11 月 17 日的 ACTUS 直接处理冻结 LeWorldModel 的执行器偏移。它用潜变量残差的导数估计旋转、增益等动作变化，在 PushT、TwoRoom 与 Cube 测试，并通过推迟报警后的补偿量化时间代价。E24 的局部校准实验与其方法重叠，作为执行器适配对照使用。可继续检验的是同一物理条件下学习前后的行动改变、确证的首次无法续接，以及用这些证据指导共享权重更新的闭环收益。 [ACTUS §4、§5.3](https://arxiv.org/html/2611.23620v1)
+- Vasilev 与 Nayak 的原生模拟器核对显示，LeWorldModel 预测的局部动作敏感方向会随环境与扰动尺度偏移。E24 将校准误差及真实任务成功分别报告，由真实执行提供效果证据。 [Local Action Geometry](https://arxiv.org/abs/2610.31716)
+- Xing 等在复现的隐含动力学下，用历史动作与状态同时条件化模型和策略，并在真实飞行控制上检验重复扰动。循环反馈、旧条件复认和持续机器人策略更新已有完整先例。 [Variational Neural Dynamics](https://arxiv.org/abs/2606.27353)
+- 有限候选动力学下，差分可达性已用于安全主动辨识。B70 使用目标截止可行集来测量信息尚未到达的不可避免损失，以及用同一动作预算改善辨识与成功的空间。 [Safe Active Model Discrimination](https://mornik.web.illinois.edu/wp-content/uploads/NOCC26.pdf)
 
 ## CW10 外部检验的近邻与比较范围
 

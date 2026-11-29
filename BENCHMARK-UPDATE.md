@@ -134,3 +134,13 @@ B66 让冻结旧策略和已经微调的预览策略分别走访验证起点，�
 同一缓冲、优化器和预算下，更强的时刻排序与终局排序在 CartPole 上有 424 次首选动作差异，保留旧任务的成功反而从 211/384 降至 189/384。Acrobot 的旧任务成功从 213/384 升至 227/384，新任务从 199/384 到 198/384，但旧成功仍低于时刻蒸馏的 238/384。排序损失未达到跨任务门槛。这轮使用既有训练与验证数据，测试集没有加载。 [CartPole](runs/B66-cartpole-decision-audit) · [Acrobot](runs/B66-acrobot-decision-audit) · [事前计划](configs/benchmark_v1_decision_audit.md)
 
 B67 固定终局教师给成功、失败两组的总概率，只在失败候选内部按关闭时刻重新分配概率。对每批教师标签数值核对质量守恒。相对终局蒸馏，两任务均过开发门槛，旧策略与预览策略走访时，平均分支风险分别在 CartPole 的两个种子、Acrobot 的三个种子中降低。再看完整闭环，最长时限下 CartPole 旧／新成功 186／223，Acrobot 238／197，分母各 384，均与普通时刻蒸馏相同。终局蒸馏分别为 186／224、233／197。此次改动让概率控制更明确，闭环结果没有体现独立的算法增益。B66 与 B67 保持同一验证集和训练种子。 [CartPole](runs/B67-cartpole-conditional-timing) · [Acrobot](runs/B67-acrobot-conditional-timing) · [事前计划](configs/benchmark_v1_conditional_timing.md)
+
+B68 用投影修复当前政策中新增的风险。三种子、每任务 128 个验证起点，最长时限的确定性旧／新成功在 CartPole 为 189／252，对照终局投影 183／298。其前半程关闭从 191 降到 150，代价是新域成功少 46 个。Acrobot 为 226／201，对照 207／206。B69 再固定终局失败质量，只在失败动作内控制关闭时点。CartPole 的旧／新结果保持 189／252，Acrobot 为 227／201。两轮均未跨两项任务通过新域容忍条件。 [B68 投影](configs/benchmark_v1_recovery_projection.md) · [B69 两段投影](configs/benchmark_v1_conditional_projection.md) · [多时限和随机闭环](analysis/benchmark_v1_projection_results.json)
+
+## 首步辨识前的物理限制
+
+B70 用同一初态比较两种隐藏动力学。最长时限下，CartPole 的名义与反向加质量组合有 127/128 个初态在两种模式各自可行。其中 22 个对两种模式没有共同可行首动作。模式等概率时，就算第一步之后直接得到真实模式，首步无提示的最优可行计数也只有 233/256，低于首步已知模式的 255/256。固定零力试探为 212/256。Acrobot 名义与仅力矩反向中，128 个初态两种模式都可行，32 个没有共同可行首动作。对应三种计数为 224、256 和 190/256。
+
+在有噪声的反馈辨识测试中，每次同样只执行一步探测。先最大化物理可行覆盖，再选更能辨别两种模式的动作，在两项任务的四对动力学和两档噪声均提高完成数。较高噪声下，CartPole 名义对组合扰动中，这个策略与只最大化响应差的策略分别完成 1278/1536 和 1152/1536，Acrobot 对组合扰动为 1171/1536 和 981/1536。每个初态重复两模式和六组噪声。探测器和续接专家使用两个已知候选物理模型，试验检验机制及可改进空间。 [有限候选协议](configs/benchmark_v1_probe_oracle.md) · [真实闭环记录](analysis/benchmark_v1_probe_oracle.json)
+
+B71 让动作响应、可行性和续接都由训练数据拟合，使用相同状态和交互次数。三种子、较高噪声的名义对组合变化中，CartPole 的先可行后辨识为 3738/4608，只辨识为 3456/4608。Acrobot 对应为 2485 与 2487。B72 使用关节周期及目标高度裕度后，在 Acrobot 上的组合变化为 2542 与 2531。这是三个种子合计 11 次的开发差异，单独力矩反向依旧接近。学习可行性需要足够精确，才能把 B70 的探测优势复制到真实闭环。 [拟合协议](configs/benchmark_v1_learned_probe.md) · [CartPole 数据](analysis/benchmark_v1_learned_probe_cartpole.json) · [Acrobot 数据](analysis/benchmark_v1_learned_probe_acrobot.json) · [高度预测结果](analysis/benchmark_v1_learned_probe_acrobot_margin.json)

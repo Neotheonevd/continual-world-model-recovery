@@ -123,7 +123,7 @@ def archive(task,env,starts,horizons,actor,preview,device):
                  for d,v in zip((torch.float32,torch.float32,torch.long),union,strict=True))
 
 
-def simulate(task,env,actor,starts,original_witness,deadline,device):
+def simulate(task,env,actor,starts,original_witness,deadline,device,uniforms=None):
     k = 2 if task=="cartpole" else 1
     prev = starts.copy()
     issued = np.full(len(starts),k)
@@ -142,7 +142,13 @@ def simulate(task,env,actor,starts,original_witness,deadline,device):
         if not len(ids):
             break
         x = observed(task,q[ids],prev[ids],issued[ids],deadline-stamp+1)
-        action = predicted(actor,x,device)
+        if uniforms is None:
+            action = predicted(actor,x,device)
+        else:
+            with torch.no_grad():
+                probabilities = actor(torch.as_tensor(x, dtype=torch.float32, device=device)).softmax(-1)
+                cdf = probabilities.cumsum(-1).cpu().numpy()
+            action = (uniforms[ids, stamp - 1, None] > cdf[:, :-1]).sum(-1)
         previous = q[ids].copy()
         result,stop = stepping(task,env,previous,action)
         prev[ids],q[ids],issued[ids] = previous,result,action
@@ -221,6 +227,15 @@ def run_trial(task,args,seed,sets):
         if len(pool[0])<original.memory:
             raise RuntimeError("Frozen training split has insufficient unique replay decisions")
         experiments,evidence = allocation_controls(pool,teacher,preview,original,seed+4167)
+        if args.projection_audit:
+            timing_memory = next(mem for tag,_,mem in experiments if tag=="timing_terminal_tilt")
+            tests = ("ft", "uniform_distill", "prediction_terminal_tilt", "timing_terminal_tilt",
+                     "timing_recovery_time_tilt")
+            experiments = [trial for trial in experiments if trial[0] in tests]
+            experiments.extend((method, method, timing_memory) for method in
+                               ("distill", "terminal_projection", "recovery_projection"))
+            if args.conditional_projection:
+                experiments.append(("conditional_projection", "conditional_projection", timing_memory))
         if args.decision_audit:
             timing_memory = next(mem for tag,_,mem in experiments if tag=="timing_terminal_tilt")
             experiments.extend((f"timing_{method}_margin",method,timing_memory)
@@ -233,7 +248,8 @@ def run_trial(task,args,seed,sets):
             repair(model,b,replay,teacher,original,seed+131,method)
             fits[tag] = model
         results = {}
-        for role in ("validation",) if args.decision_audit else ("validation","test"):
+        validation_only = args.decision_audit or args.projection_audit
+        for role in ("validation",) if validation_only else ("validation","test"):
             data = sets[role]
             results[role] = {}
             for j,(name,settings) in enumerate(variants.items()):
@@ -247,6 +263,22 @@ def run_trial(task,args,seed,sets):
                 finally:
                     env.close()
         result = {"adapted_profile":last,"data_forks":len(pool[0]),"allocations":evidence,"data":results}
+        if args.projection_audit:
+            result["stochastic_longest"] = {}
+            data = sets["validation"]
+            deadline = max(horizons)
+            uniforms = np.random.default_rng(seed + 27213).random((len(data["start"]), deadline))
+            for profile in ("nominal", last):
+                j = tuple(variants).index(profile)
+                exists = data["viable_first_action"][:,j,horizons.index(deadline)].any(-1)
+                env = state_plant(task,variants[profile])
+                try:
+                    result["stochastic_longest"][profile] = {
+                        name: simulate(task, env, model, data["start"], exists, deadline, args.device, uniforms)
+                        for name, model in fits.items()
+                    }
+                finally:
+                    env.close()
         if args.decision_audit:
             val_starts = sets["validation"]["start"]
             result["decision_audit"] = {tag:decision_audit(archive(task,old,val_starts,horizons,actor,preview,args.device),
@@ -266,16 +298,22 @@ def main():
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu")
     p.add_argument("--decision-audit",action="store_true",help="Fit matched margins and score only frozen validation")
     p.add_argument("--conditional-timing",action="store_true",help="Add outcome-mass-preserving timing supervision")
+    p.add_argument("--projection-audit",action="store_true",help="Compare risk projections using only frozen validation")
+    p.add_argument("--conditional-projection",action="store_true",help="Preserve the endpoint probability in the repair")
     p.add_argument("--seeds",nargs="+",type=int,default=(6011,6029,6037))
     args = p.parse_args()
     if args.conditional_timing and not args.decision_audit:
         p.error("Conditional timing is currently a validation-only decision audit")
+    if args.projection_audit and args.decision_audit:
+        p.error("Choose one validation audit")
+    if args.conditional_projection and not args.projection_audit:
+        p.error("Conditional projection requires the projection audit")
     torch.set_num_threads(2)
     manifest = (args.data/"MANIFEST.json").read_bytes()
     record = json.loads(manifest)["tasks"][args.task]
     sets = {}
     for role,entry in record["splits"].items():
-        if args.decision_audit and role=="test":
+        if (args.decision_audit or args.projection_audit) and role=="test":
             continue
         path = args.data/entry["file"]
         if hashlib.sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
@@ -293,6 +331,10 @@ def main():
     plan = "benchmark_v1_exact_baselines"
     if args.conditional_timing:
         plan = "benchmark_v1_conditional_timing"
+    elif args.conditional_projection:
+        plan = "benchmark_v1_conditional_projection"
+    elif args.projection_audit:
+        plan = "benchmark_v1_recovery_projection"
     elif args.decision_audit:
         plan = "benchmark_v1_decision_audit"
     (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
@@ -310,7 +352,7 @@ def main():
             write_json(part/"metrics.json",{**result,"seconds":time.perf_counter()-start})
             meta["status"] = "ok"
             h = str(max(record["deadlines"]))
-            role = "validation" if args.decision_audit else "test"
+            role = "validation" if args.decision_audit or args.projection_audit else "test"
             print(args.task,seed,{s:{m:sum(x["success"]) for m,x in result["data"][role][s][h].items()}
                                   for s in ("nominal",result["adapted_profile"])},flush=True)
         except Exception as error:

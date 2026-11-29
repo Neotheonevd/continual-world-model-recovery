@@ -15,11 +15,12 @@ from torch import nn
 from torch.nn import functional as F
 
 import cartpole_set_distillation as base
+from recovery_projection import project_conditional_risk, project_risk
 from run import write_json
 
 
 SCORES = ("distill", "immediate", "terminal", "death_time", "recovery_time")
-SOURCES = ("cartpole_recovery_delay.py", "cartpole_set_distillation.py", "audit_reachability.py",
+SOURCES = ("cartpole_recovery_delay.py", "recovery_projection.py", "cartpole_set_distillation.py", "audit_reachability.py",
            "audit_recovery.py", "cartpole.py", "visual_data.py", "visual_pilot.py",
            "visual_continual.py", "balance.py", "continual.py", "protection.py", "propagation.py", "run.py")
 
@@ -107,7 +108,17 @@ def repair(actor, fresh, mem, reference, args, seed, method):
         sample = torch.randint(len(mem[0]), (48,), device=args.device, generator=generator)
         loss = F.cross_entropy(actor(fresh[0][picks]), fresh[1][picks])
         logits = actor(mem[0][sample])
-        if method == "distill" or method.endswith("_tilt"):
+        if method in ("terminal_projection", "recovery_projection", "conditional_projection"):
+            with torch.no_grad():
+                old_logits = reference(mem[0][sample])
+                if method == "conditional_projection":
+                    costs = mem[1][sample]
+                    target = project_conditional_risk(logits, old_logits, costs[:, :, 1].bool(), costs[:, :, 3])
+                else:
+                    column = 1 if method == "terminal_projection" else 3
+                    target = project_risk(logits, old_logits.softmax(-1), mem[1][sample, :, column])
+            loss = loss + args.weight * F.kl_div(logits.log_softmax(-1), target, reduction="batchmean")
+        elif method == "distill" or method.endswith("_tilt"):
             with torch.no_grad():
                 teacher = reference(mem[0][sample])
                 if method == "conditional_recovery_tilt":
