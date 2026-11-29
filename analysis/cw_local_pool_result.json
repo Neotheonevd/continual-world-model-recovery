@@ -1,0 +1,67 @@
+{
+  "states": 270,
+  "scenes": 125,
+  "task": "hammer-v1",
+  "actual": 91.25555555555556,
+  "new_noise_seed": 20261267,
+  "simulation_steps": 185574,
+  "endpoint_support": {
+    "effective_fraction": 0.0012102726165606431,
+    "clipped": 0,
+    "max_log_weight": -3.7246276368705686
+  },
+  "local_support": {
+    "effective_fraction": 0.003649630420669532,
+    "clipped": 0,
+    "max_log_weight": -5.88815542791189
+  },
+  "scores": {
+    "endpoint": {
+      "mae": 6.022215255460657,
+      "mean_estimate": 86.5481411845373,
+      "bias_95": [
+        -5.536688467948676,
+        -3.8925231877798905
+      ]
+    },
+    "local": {
+      "mae": 6.022224369223872,
+      "mean_estimate": 86.54814767002995,
+      "bias_95": [
+        -5.536692287215589,
+        -3.892516985409528
+      ]
+    },
+    "unweighted_local": {
+      "mae": 4.595370370370371,
+      "mean_estimate": 88.38148148148149,
+      "bias_95": [
+        -3.556322102179088,
+        -2.200185603432674
+      ]
+    },
+    "original_actor": {
+      "mae": 6.022222222222222,
+      "mean_estimate": 86.54814814814814,
+      "bias_95": [
+        -5.536688474188474,
+        -3.892516674188858
+      ]
+    }
+  },
+  "improvement_95": {
+    "endpoint": [
+      -2.5307434408402384e-05,
+      5.5077074281474436e-08
+    ],
+    "unweighted_local": [
+      -2.252906426108676,
+      -0.6825103183878424
+    ],
+    "original_actor": [
+      -5.61336712231019e-06,
+      1.001301536098152e-07
+    ]
+  },
+  "passes_development_gate": false
+}

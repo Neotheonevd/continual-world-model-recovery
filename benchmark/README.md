@@ -11,7 +11,9 @@
 
 独立外部比较另有 47 个作者 PushT 采样场景和 42 个 Reacher 场景，已排除与 v1 和历史训练或评测的 episode 重叠。 [作者评测留出集](lewm-author-v1/)
 
-Continual World 的外部接管数据覆盖 Hammer 与 Push Wall。固定随机化场景、配对动作噪声、接管时刻和模拟器状态哈希，并按 100 与 200 步期限保存首次成功时间。恢复见证来自已执行的成功分支。 [外部数据与复现入口](../CW-EXTERNAL-RESULTS.md#cw-w2-两项任务的完整接管曲线)
+Continual World 的外部接管数据覆盖 Hammer、Push Wall 和 Faucet Close。固定随机化场景、配对动作噪声、接管时刻和模拟器状态哈希，按 100 与 200 步期限保存首次成功时间。恢复见证来自实际执行的成功分支。Hammer 和 Faucet Close 新增了真正的任务切换前策略，Faucet Close 与 Push Back 另有每任务 128 个场景的策略终局对照。 [外部执行入口](../CW-EXTERNAL-RESULTS.md#复现入口) · [Hammer 接管](../analysis/cw3_before_after_takeover.json) · [Faucet Close 接管](../analysis/cw4_faucet_takeover.json) · [终局场景](../analysis/cw4_terminal_holdout.json)
+
+报告连续任务时同时给出参考起点成功数、固定接管时刻的成功数和当前策略的首次完工时间。超过预算的分支留作未知。短预算新任务接近零时，参照原作者的同预算学习曲线解释任务资格。 [任务能力参考](../analysis/cw_official_archive_reference.json)
 
 ### 一条用什么步骤制成
 

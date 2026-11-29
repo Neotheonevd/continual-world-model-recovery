@@ -1,5 +1,7 @@
 # 研究状态
 
+2026-11-30 05:15，从统一检查点延后开启真实方向保护，Hammer 末段由 50% 到 82%，Push Wall 分叉后 AUC 下降 1.43 点。乱序保护同样保留 80%，方向没有通过独立筛选。延后减小步长和同状态完整 KL 对照已开始。Faucet 的封闭终局同反馈两组成功相近，共享更新平均快 11.19 步。正式验收 4/6。 [延后保护](CW-EXTERNAL-RESULTS.md#cw-a12-等新任务已有进展再保护) · [Faucet 终局](analysis/cw4_terminal_holdout.json)
+
 2026-11-30 05:05，Faucet Close → Push Back 的四组短预算全部完成。旧 Faucet 末段为 100%、100%、84%、74%，新 Push Back 各组几乎全零。延长第二任务的三组训练已开始。Hammer 的独立新场景复验确认五步均值变化造成主要延迟，曲率预测未复现。中英文初稿加入两种子外部比较、真实接管和新任务学习地板。正式验收仍为 4/6。 [另一任务对](CW-EXTERNAL-RESULTS.md#cw4-另一对官方任务的独立复验) · [曲率复验](analysis/cw_policy_block_replication_result.json) · [中文论文](paper/paper-zh.pdf) · [英文论文](paper/paper-en.pdf)
 
 2026-11-30 04:40，方向标签在 Faucet Close 的 889 个独立分支判对 73.5%。在 Hammer 真实的新 Actor 五步替换中，旧任务完工平均慢 2.39 步，坐标方向的一阶近似未通过主预测门槛。同预算作者归档显示 Push Back 在 300,000 步有明显能力地板。已从完整检查点延长匹配的第二任务预算，首个回放延长分支复现了原 600,000 总步数处的官方成功率。原定短预算的全部结果继续保留。 [连续决策测试](CW-EXTERNAL-RESULTS.md#cw-a14-更新后的真实五步会拖慢多少) · [作者同预算参考](analysis/cw_official_archive_reference.json)

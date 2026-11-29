@@ -13,7 +13,7 @@ from cw_snapshot import Snapshot
 from cw_witness import load_policy, replay_prefix, rollout
 
 
-def branch(env, point, actors, moments, origin, noise, step):
+def branch(env, point, actors, moments, origin, noise, step, continuation):
     obs = point.restore(env)
     density = np.zeros(len(moments))
     for time in range(step + 1, HORIZON + 1):
@@ -26,7 +26,7 @@ def branch(env, point, actors, moments, origin, noise, step):
             density -= (0.5 * np.square(standard) + logstd).sum(axis=1)
             actor = actors[origin]
         else:
-            actor = actors[0]
+            actor = continuation
         obs, _, done, info = env.step(actor(obs, draw).numpy())
         if info["success"] or done:
             return time if info["success"] else None, density.tolist(), time - step
@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--reference-checkpoint", type=Path, required=True)
     parser.add_argument("--updated", type=Path, required=True)
     parser.add_argument("--mid-checkpoint", type=Path, required=True)
+    parser.add_argument("--local-pool", type=Path, nargs=2)
+    parser.add_argument("--target-noise-seed", type=int, default=20261264)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -56,8 +58,11 @@ def main():
     mid, pm, mid_source = load_policy(args.updated, env, TASKS, args.mid_checkpoint)
     if old_source != audit["reference"] or new_source != audit["updated"]:
         raise ValueError("The source actor hashes must match the prior audit")
+    local = [load_policy(args.updated, env, TASKS, checkpoint) for checkpoint in args.local_pool or ()]
+    if local:
+        local_actors, local_moments, local_sources = zip(*local)
     rng = np.random.default_rng(audit["scenario_seed"])
-    independent = np.random.default_rng(20261264)
+    independent = np.random.default_rng(args.target_noise_seed)
     scenes = rng.choice(2**31, len(audit["scenes"]), replace=False)
     if scenes.tolist() != audit["scenes"]:
         raise ValueError("The declared scenario stream does not reproduce the source")
@@ -80,14 +85,19 @@ def main():
                 obs = replay_prefix(env, scene, cuts, states, step)
                 total += step
                 point = Snapshot.capture(env, obs)
-                source, target = [], []
+                source, adjacent, target = [], [], []
                 for trial, draws in enumerate(prior[2:]):
                     for origin in (0, 1):
-                        first, logp, used = branch(env, point, (old, new), (p0, p1, pm), origin, draws, step)
+                        first, logp, used = branch(env, point, (old, new), (p0, p1, pm), origin, draws, step, old)
                         total += used
                         if first != label["paired_first_success"][trial][origin]:
                             raise ValueError(f"Source outcome differs at {key}, trial {trial}")
                         source.append(dict(first_success=first, log_density=logp, origin=origin))
+                        if local:
+                            first, logp, used = branch(env, point, local_actors, (*local_moments, pm), origin,
+                                                       draws, step, old)
+                            total += used
+                            adjacent.append(dict(first_success=first, log_density=logp, origin=origin))
                 for draws in fresh:
                     trial = []
                     for actor in (old, mid):
@@ -96,8 +106,11 @@ def main():
                         total += used
                     target.append(trial)
                 mean_shift = mean_action(pm(obs), env.action_space.high) - mean_action(p0(obs), env.action_space.high)
-                records.append(dict(scene_seed=int(scene), step=step, source=source, target=target,
-                                    action_delta=mean_shift.tolist(), state_sha256=states[step]))
+                row = dict(scene_seed=int(scene), step=step, source=source, target=target,
+                           action_delta=mean_shift.tolist(), state_sha256=states[step])
+                if local:
+                    row["local_pool"] = adjacent
+                records.append(row)
             if index % 32 == 0:
                 print(f"Replayed {index}/{len(scenes)}, used {total} steps.", flush=True)
     finally:
@@ -105,7 +118,10 @@ def main():
     if len(records) != len(indexed):
         raise ValueError("A source state was missed")
     experiment = dict(source_sha256=hashlib.sha256(encoded).hexdigest(), reference=old_source, updated=new_source,
-                      intermediate=mid_source, records=records, target_noise_seed=20261264, simulator_steps=total)
+                      intermediate=mid_source, records=records, target_noise_seed=args.target_noise_seed,
+                      simulator_steps=total)
+    if local:
+        experiment["local_actor_sources"] = local_sources
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(experiment, stream, indent=2, allow_nan=False)
         stream.write("\n")
