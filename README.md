@@ -8,7 +8,7 @@
 
 研究问题、首版评测、机制与理论、通用方法四项已验收。方法在两项视觉任务、每项 80 个独立场景及五个种子上通过强回放对照。两任务等权的旧任务成功率提高 23.6 个百分点，95% 区间为 +17.1 至 +30.4。两项新任务成功率均提高约 18 个百分点。 [六项验收标准](PUBLICATION.md#投稿进度与验收标准) · [方法确认结果](LEWM-EXTERNAL-RESULTS.md#e23-五种子独立方法确认)
 
-第 5 项已进入 Continual World 外部基准实跑。Hammer → Push Wall 的两个训练种子都显示，共享更新加快新任务学习，同时降低旧任务保留。第二种子正检验能否用方向约束改善这一折中。已启动 CW10 的首个全预算回放种子，以及另一官方任务对 Faucet Close → Push Back 的开发复验。 [外部检验进度](CW-EXTERNAL-RESULTS.md) · [投稿倒排计划](PUBLICATION.md#倒排计划)
+第 5 项正在 Continual World 外部基准实跑。Hammer → Push Wall 的两个训练种子均出现新任务学习加快和旧任务保留下降。第二种子的方向保护在独立终局保留了更多旧任务，但有新任务代价。Faucet Close 的独立物理分支也支持方向标签。Faucet Close → Push Back 的完整训练对照和 CW10 的首个全预算回放种子继续运行。 [外部检验进度](CW-EXTERNAL-RESULTS.md) · [投稿倒排计划](PUBLICATION.md#倒排计划)
 
 ## 最新论文
 

@@ -191,6 +191,16 @@ CW-W8b 使用同一批场景，将真实方向与相同步长和旧状态的完�
 
 在旧策略接手可以成功的前缀内，固定的状态预测器在旧策略访问的状态上比仅用时刻多节省 0.79 步，场景区间 [0.47, 1.14]。更新后的前缀上为 0.42 步，区间 [0.06, 0.83]。两个访问分布均有剩余信号，单独按覆盖内外分组后的更新组区间都含零。此检验确认该训练种子的访问分布明显移动，尚未检验扩展锚点是否会提升训练。 [配对状态分析](analysis/cw_anchor_coverage_result.json)
 
+## CW-A13 扩充访问分布是否已经能改善方向估计
+
+沿用 CW-A11 已采集的路径，共 70 个场景、131 个配对时点，两方均由同一旧 Actor 接管成功。用等数样本逐场景五折训练，随机以更新后访问状态替换一半旧访问状态。按留出候选检验，在更新后访问的状态上，混合数据的截断完工时间多 0.12 步，改善量区间 [−0.44, 0.17]。在旧前缀状态多 0.22 步，改善量区间 [−0.44, −0.03]。主分析仅输入决策时已有信息。加入实际的未来参考完工时间时，更新后前缀的开发结果有小幅改善。这轮等样本量替换未通过独立验证门槛。 [逐场景分析](analysis/cw_occupancy_transfer_result.json)
+
+## CW4 另一对官方任务的独立复验
+
+Faucet Close → Push Back 的训练种子 127 已完成 300,000 步共享旧任务前缀。旧 Faucet 末五点评测平均 80%。诊断工具发现 Faucet 原生重置的首次观测会受上一个场景影响。对 17 个配对场景，在重置前恢复 Faucet 两个部件的初始位姿后，初始与后续 100 步的状态均可完整重放。修复只用于配对诊断。训练和学习曲线用官方环境。 [重置审计](analysis/cw_faucet_reset_audit.json)
+
+在 96 个独立 Faucet Close 场景中，方向标签从 67 个场景得到 889 个可比较分支。使用独立的续接采样噪声，较快候选方向的判断准确率为 73.5%，配对选择节省平均 0.78 步，场景区间 [0.68, 0.88]，通过预设门槛。这一候选比较在 Hammer、Push Wall 和 Faucet 三类任务都有支持，训练后的旧、新任务折中仍需单独验收。 [分支记录](analysis/cw4_direction_support.json)
+
 ## 复现入口
 
 把固定代码、MuJoCo 2.0 和作者免费运行密钥放入 `bench/continual-world/upstream/`，解包目录名沿用官方归档。依赖装入独立 Python 3.10 环境。Linux 使用 OSMesa 编译 `mujoco-py`。先安装 NumPy、Cython、构建工具和其运行依赖，再加载 `src/cw_runtime.sh` 并以 `--no-build-isolation` 安装 `mujoco-py==2.0.2.13`。以 `CW_ENV` 指向目标环境。GPU 运行需要 TensorFlow 2.15.1 对应的 CUDA 动态库和 cuDNN 8，可通过 `CW_CUDA_SITE_PACKAGES` 加载已有 CUDA 库目录。 [作者安装说明](https://github.com/awarelab/continual_world#installation) · [MuJoCo 免费许可证](https://www.roboti.us/license.html)
