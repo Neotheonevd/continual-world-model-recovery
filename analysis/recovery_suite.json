@@ -19516,5 +19516,4769 @@
       128,
       128
     ]
+  },
+  "S52-cartpole-recovery-delay": {
+    "seeds": 3,
+    "deadline": 5,
+    "total_by_split": {
+      "natural": {
+        "frozen": {
+          "trials": 840,
+          "success": 837,
+          "eligible": 838,
+          "loss_before_deadline": 1,
+          "sum_delay_risk": 0.8,
+          "weighted_energy": 4191.5
+        },
+        "preview": {
+          "trials": 840,
+          "success": 776,
+          "eligible": 838,
+          "loss_before_deadline": 62,
+          "sum_delay_risk": 45.8,
+          "weighted_energy": 326.0
+        },
+        "ft": {
+          "trials": 840,
+          "success": 780,
+          "eligible": 838,
+          "loss_before_deadline": 58,
+          "sum_delay_risk": 41.2,
+          "weighted_energy": 323.75
+        },
+        "distill": {
+          "trials": 840,
+          "success": 838,
+          "eligible": 838,
+          "loss_before_deadline": 0,
+          "sum_delay_risk": 0,
+          "weighted_energy": 1113.0
+        },
+        "immediate": {
+          "trials": 840,
+          "success": 818,
+          "eligible": 838,
+          "loss_before_deadline": 20,
+          "sum_delay_risk": 15.0,
+          "weighted_energy": 426.75
+        },
+        "terminal": {
+          "trials": 840,
+          "success": 830,
+          "eligible": 838,
+          "loss_before_deadline": 8,
+          "sum_delay_risk": 5.3999999999999995,
+          "weighted_energy": 445.75
+        },
+        "death_time": {
+          "trials": 840,
+          "success": 814,
+          "eligible": 838,
+          "loss_before_deadline": 24,
+          "sum_delay_risk": 14.8,
+          "weighted_energy": 257.0
+        },
+        "recovery_time": {
+          "trials": 840,
+          "success": 817,
+          "eligible": 838,
+          "loss_before_deadline": 21,
+          "sum_delay_risk": 12.600000000000001,
+          "weighted_energy": 261.5
+        },
+        "reference_rollin": {
+          "trials": 840,
+          "success": 819,
+          "eligible": 838,
+          "loss_before_deadline": 19,
+          "sum_delay_risk": 13.0,
+          "weighted_energy": 316.25
+        }
+      },
+      "frontier": {
+        "frozen": {
+          "trials": 384,
+          "success": 382,
+          "eligible": 384,
+          "loss_before_deadline": 2,
+          "sum_delay_risk": 1.6,
+          "weighted_energy": 1871.75
+        },
+        "preview": {
+          "trials": 384,
+          "success": 0,
+          "eligible": 384,
+          "loss_before_deadline": 384,
+          "sum_delay_risk": 310.0,
+          "weighted_energy": 1923.25
+        },
+        "ft": {
+          "trials": 384,
+          "success": 12,
+          "eligible": 384,
+          "loss_before_deadline": 372,
+          "sum_delay_risk": 286.8,
+          "weighted_energy": 1986.5
+        },
+        "distill": {
+          "trials": 384,
+          "success": 373,
+          "eligible": 384,
+          "loss_before_deadline": 11,
+          "sum_delay_risk": 8.8,
+          "weighted_energy": 1432.0
+        },
+        "immediate": {
+          "trials": 384,
+          "success": 287,
+          "eligible": 384,
+          "loss_before_deadline": 97,
+          "sum_delay_risk": 59.6,
+          "weighted_energy": 1335.5
+        },
+        "terminal": {
+          "trials": 384,
+          "success": 372,
+          "eligible": 384,
+          "loss_before_deadline": 12,
+          "sum_delay_risk": 7.0,
+          "weighted_energy": 1160.0
+        },
+        "death_time": {
+          "trials": 384,
+          "success": 287,
+          "eligible": 384,
+          "loss_before_deadline": 97,
+          "sum_delay_risk": 49.6,
+          "weighted_energy": 1070.0
+        },
+        "recovery_time": {
+          "trials": 384,
+          "success": 296,
+          "eligible": 384,
+          "loss_before_deadline": 88,
+          "sum_delay_risk": 45.0,
+          "weighted_energy": 1081.5
+        },
+        "reference_rollin": {
+          "trials": 384,
+          "success": 320,
+          "eligible": 384,
+          "loss_before_deadline": 64,
+          "sum_delay_risk": 38.8,
+          "weighted_energy": 1083.25
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 279,
+            "eligible": 279,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1387.75
+          },
+          "preview": {
+            "trials": 280,
+            "success": 253,
+            "eligible": 279,
+            "loss_before_deadline": 26,
+            "sum_delay_risk": 20.4,
+            "weighted_energy": 136.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 253,
+            "eligible": 279,
+            "loss_before_deadline": 26,
+            "sum_delay_risk": 19.8,
+            "weighted_energy": 146.0
+          },
+          "distill": {
+            "trials": 280,
+            "success": 279,
+            "eligible": 279,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 422.0
+          },
+          "immediate": {
+            "trials": 280,
+            "success": 271,
+            "eligible": 279,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 6.8,
+            "weighted_energy": 185.75
+          },
+          "terminal": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 279,
+            "loss_before_deadline": 4,
+            "sum_delay_risk": 3.6,
+            "weighted_energy": 176.75
+          },
+          "death_time": {
+            "trials": 280,
+            "success": 268,
+            "eligible": 279,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 8.2,
+            "weighted_energy": 108.25
+          },
+          "recovery_time": {
+            "trials": 280,
+            "success": 270,
+            "eligible": 279,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.8,
+            "weighted_energy": 109.5
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 270,
+            "eligible": 279,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.8,
+            "weighted_energy": 150.75
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 601.25
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 101.60000000000001,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 100.0,
+            "weighted_energy": 683.0
+          },
+          "distill": {
+            "trials": 128,
+            "success": 126,
+            "eligible": 128,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.8,
+            "weighted_energy": 489.0
+          },
+          "immediate": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 5.0,
+            "weighted_energy": 366.25
+          },
+          "terminal": {
+            "trials": 128,
+            "success": 124,
+            "eligible": 128,
+            "loss_before_deadline": 4,
+            "sum_delay_risk": 2.8000000000000003,
+            "weighted_energy": 401.25
+          },
+          "death_time": {
+            "trials": 128,
+            "success": 95,
+            "eligible": 128,
+            "loss_before_deadline": 33,
+            "sum_delay_risk": 16.2,
+            "weighted_energy": 341.0
+          },
+          "recovery_time": {
+            "trials": 128,
+            "success": 102,
+            "eligible": 128,
+            "loss_before_deadline": 26,
+            "sum_delay_risk": 12.0,
+            "weighted_energy": 332.25
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 116,
+            "eligible": 128,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 7.800000000000001,
+            "weighted_energy": 351.0
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 279,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.8,
+            "weighted_energy": 1403.75
+          },
+          "preview": {
+            "trials": 280,
+            "success": 262,
+            "eligible": 279,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 12.4,
+            "weighted_energy": 90.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 262,
+            "eligible": 279,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 12.4,
+            "weighted_energy": 92.75
+          },
+          "distill": {
+            "trials": 280,
+            "success": 279,
+            "eligible": 279,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 263.0
+          },
+          "immediate": {
+            "trials": 280,
+            "success": 270,
+            "eligible": 279,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.0,
+            "weighted_energy": 129.25
+          },
+          "terminal": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 279,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 171.25
+          },
+          "death_time": {
+            "trials": 280,
+            "success": 271,
+            "eligible": 279,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 4.4,
+            "weighted_energy": 84.75
+          },
+          "recovery_time": {
+            "trials": 280,
+            "success": 271,
+            "eligible": 279,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 4.0,
+            "weighted_energy": 90.25
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 274,
+            "eligible": 279,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 2.8,
+            "weighted_energy": 107.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 626.5
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 103.8,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 103.4,
+            "weighted_energy": 671.25
+          },
+          "distill": {
+            "trials": 128,
+            "success": 125,
+            "eligible": 128,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.4,
+            "weighted_energy": 440.0
+          },
+          "immediate": {
+            "trials": 128,
+            "success": 80,
+            "eligible": 128,
+            "loss_before_deadline": 48,
+            "sum_delay_risk": 28.6,
+            "weighted_energy": 461.25
+          },
+          "terminal": {
+            "trials": 128,
+            "success": 125,
+            "eligible": 128,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.8,
+            "weighted_energy": 398.5
+          },
+          "death_time": {
+            "trials": 128,
+            "success": 88,
+            "eligible": 128,
+            "loss_before_deadline": 40,
+            "sum_delay_risk": 20.400000000000002,
+            "weighted_energy": 403.5
+          },
+          "recovery_time": {
+            "trials": 128,
+            "success": 91,
+            "eligible": 128,
+            "loss_before_deadline": 37,
+            "sum_delay_risk": 19.8,
+            "weighted_energy": 408.75
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 108,
+            "eligible": 128,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 11.6,
+            "weighted_energy": 387.75
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 280,
+            "eligible": 280,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1400.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 261,
+            "eligible": 280,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 13.0,
+            "weighted_energy": 100.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 265,
+            "eligible": 280,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 9.0,
+            "weighted_energy": 85.0
+          },
+          "distill": {
+            "trials": 280,
+            "success": 280,
+            "eligible": 280,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 428.0
+          },
+          "immediate": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 2.2,
+            "weighted_energy": 111.75
+          },
+          "terminal": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 280,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 0.8,
+            "weighted_energy": 97.75
+          },
+          "death_time": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 280,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 2.2,
+            "weighted_energy": 64.0
+          },
+          "recovery_time": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 280,
+            "loss_before_deadline": 4,
+            "sum_delay_risk": 1.8,
+            "weighted_energy": 61.75
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 280,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 2.4000000000000004,
+            "weighted_energy": 58.5
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.6,
+            "weighted_energy": 644.0
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 104.60000000000001,
+            "weighted_energy": 643.25
+          },
+          "ft": {
+            "trials": 128,
+            "success": 12,
+            "eligible": 128,
+            "loss_before_deadline": 116,
+            "sum_delay_risk": 83.4,
+            "weighted_energy": 632.25
+          },
+          "distill": {
+            "trials": 128,
+            "success": 122,
+            "eligible": 128,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 5.6,
+            "weighted_energy": 503.0
+          },
+          "immediate": {
+            "trials": 128,
+            "success": 88,
+            "eligible": 128,
+            "loss_before_deadline": 40,
+            "sum_delay_risk": 26.0,
+            "weighted_energy": 508.0
+          },
+          "terminal": {
+            "trials": 128,
+            "success": 123,
+            "eligible": 128,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 2.4,
+            "weighted_energy": 360.25
+          },
+          "death_time": {
+            "trials": 128,
+            "success": 104,
+            "eligible": 128,
+            "loss_before_deadline": 24,
+            "sum_delay_risk": 13.0,
+            "weighted_energy": 325.5
+          },
+          "recovery_time": {
+            "trials": 128,
+            "success": 103,
+            "eligible": 128,
+            "loss_before_deadline": 25,
+            "sum_delay_risk": 13.200000000000001,
+            "weighted_energy": 340.5
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 96,
+            "eligible": 128,
+            "loss_before_deadline": 32,
+            "sum_delay_risk": 19.400000000000002,
+            "weighted_energy": 344.5
+          }
+        }
+      }
+    ],
+    "fork_coverage": [
+      {
+        "preview": {
+          "fork_states": 901,
+          "simulated_first_actions": 4505,
+          "any_strict_recovery_improvement": 271,
+          "terminal_tie": 253,
+          "immediate_tie": 141,
+          "death_time_tie": 120,
+          "mean_oracle_improvement": 0.12896781354051054
+        },
+        "reference": {
+          "fork_states": 1277,
+          "simulated_first_actions": 6385,
+          "any_strict_recovery_improvement": 207,
+          "terminal_tie": 150,
+          "immediate_tie": 166,
+          "death_time_tie": 64,
+          "mean_oracle_improvement": 0.08018794048551292
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 899,
+          "simulated_first_actions": 4495,
+          "any_strict_recovery_improvement": 264,
+          "terminal_tie": 244,
+          "immediate_tie": 135,
+          "death_time_tie": 116,
+          "mean_oracle_improvement": 0.12146829810901001
+        },
+        "reference": {
+          "fork_states": 1276,
+          "simulated_first_actions": 6380,
+          "any_strict_recovery_improvement": 214,
+          "terminal_tie": 153,
+          "immediate_tie": 171,
+          "death_time_tie": 68,
+          "mean_oracle_improvement": 0.0816614420062696
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 891,
+          "simulated_first_actions": 4455,
+          "any_strict_recovery_improvement": 281,
+          "terminal_tie": 239,
+          "immediate_tie": 147,
+          "death_time_tie": 119,
+          "mean_oracle_improvement": 0.13647586980920315
+        },
+        "reference": {
+          "fork_states": 1280,
+          "simulated_first_actions": 6400,
+          "any_strict_recovery_improvement": 211,
+          "terminal_tie": 153,
+          "immediate_tie": 165,
+          "death_time_tie": 73,
+          "mean_oracle_improvement": 0.08265624999999999
+        }
+      }
+    ],
+    "wall_seconds": 34.349417343735695
+  },
+  "S54-cartpole-recovery-distill": {
+    "seeds": 3,
+    "deadline": 5,
+    "total_by_split": {
+      "natural": {
+        "frozen": {
+          "trials": 840,
+          "success": 834,
+          "eligible": 835,
+          "loss_before_deadline": 1,
+          "sum_delay_risk": 0.6,
+          "weighted_energy": 4219.0
+        },
+        "preview": {
+          "trials": 840,
+          "success": 785,
+          "eligible": 835,
+          "loss_before_deadline": 50,
+          "sum_delay_risk": 33.8,
+          "weighted_energy": 275.0
+        },
+        "ft": {
+          "trials": 840,
+          "success": 787,
+          "eligible": 835,
+          "loss_before_deadline": 48,
+          "sum_delay_risk": 32.0,
+          "weighted_energy": 319.75
+        },
+        "distill": {
+          "trials": 840,
+          "success": 831,
+          "eligible": 835,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.4000000000000004,
+          "weighted_energy": 1009.0
+        },
+        "immediate_tilt": {
+          "trials": 840,
+          "success": 831,
+          "eligible": 835,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.0,
+          "weighted_energy": 1022.0
+        },
+        "terminal_tilt": {
+          "trials": 840,
+          "success": 831,
+          "eligible": 835,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.4000000000000004,
+          "weighted_energy": 1021.0
+        },
+        "death_time_tilt": {
+          "trials": 840,
+          "success": 831,
+          "eligible": 835,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.0,
+          "weighted_energy": 1020.0
+        },
+        "recovery_time_tilt": {
+          "trials": 840,
+          "success": 831,
+          "eligible": 835,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.0,
+          "weighted_energy": 1023.0
+        },
+        "reference_rollin": {
+          "trials": 840,
+          "success": 828,
+          "eligible": 835,
+          "loss_before_deadline": 7,
+          "sum_delay_risk": 4.6,
+          "weighted_energy": 929.0
+        }
+      },
+      "frontier": {
+        "frozen": {
+          "trials": 384,
+          "success": 380,
+          "eligible": 384,
+          "loss_before_deadline": 4,
+          "sum_delay_risk": 2.6,
+          "weighted_energy": 1931.0
+        },
+        "preview": {
+          "trials": 384,
+          "success": 0,
+          "eligible": 384,
+          "loss_before_deadline": 384,
+          "sum_delay_risk": 307.2,
+          "weighted_energy": 1924.0
+        },
+        "ft": {
+          "trials": 384,
+          "success": 21,
+          "eligible": 384,
+          "loss_before_deadline": 363,
+          "sum_delay_risk": 273.6,
+          "weighted_energy": 2087.0
+        },
+        "distill": {
+          "trials": 384,
+          "success": 361,
+          "eligible": 384,
+          "loss_before_deadline": 23,
+          "sum_delay_risk": 13.600000000000001,
+          "weighted_energy": 1474.0
+        },
+        "immediate_tilt": {
+          "trials": 384,
+          "success": 366,
+          "eligible": 384,
+          "loss_before_deadline": 18,
+          "sum_delay_risk": 10.6,
+          "weighted_energy": 1460.0
+        },
+        "terminal_tilt": {
+          "trials": 384,
+          "success": 366,
+          "eligible": 384,
+          "loss_before_deadline": 18,
+          "sum_delay_risk": 10.8,
+          "weighted_energy": 1453.0
+        },
+        "death_time_tilt": {
+          "trials": 384,
+          "success": 365,
+          "eligible": 384,
+          "loss_before_deadline": 19,
+          "sum_delay_risk": 11.2,
+          "weighted_energy": 1460.0
+        },
+        "recovery_time_tilt": {
+          "trials": 384,
+          "success": 367,
+          "eligible": 384,
+          "loss_before_deadline": 17,
+          "sum_delay_risk": 10.0,
+          "weighted_energy": 1452.0
+        },
+        "reference_rollin": {
+          "trials": 384,
+          "success": 344,
+          "eligible": 384,
+          "loss_before_deadline": 40,
+          "sum_delay_risk": 31.8,
+          "weighted_energy": 1645.0
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.6,
+            "weighted_energy": 1414.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 263,
+            "eligible": 277,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 9.2,
+            "weighted_energy": 85.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 264,
+            "eligible": 277,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 8.6,
+            "weighted_energy": 101.0
+          },
+          "distill": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.8,
+            "weighted_energy": 274.0
+          },
+          "immediate_tilt": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 273.0
+          },
+          "terminal_tilt": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.8,
+            "weighted_energy": 274.0
+          },
+          "death_time_tilt": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 273.0
+          },
+          "recovery_time_tilt": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 277,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 275.0
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 273,
+            "eligible": 277,
+            "loss_before_deadline": 4,
+            "sum_delay_risk": 2.8,
+            "weighted_energy": 290.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 124,
+            "eligible": 128,
+            "loss_before_deadline": 4,
+            "sum_delay_risk": 2.6,
+            "weighted_energy": 659.0
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 99.8,
+            "weighted_energy": 644.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 18,
+            "eligible": 128,
+            "loss_before_deadline": 110,
+            "sum_delay_risk": 79.0,
+            "weighted_energy": 629.25
+          },
+          "distill": {
+            "trials": 128,
+            "success": 114,
+            "eligible": 128,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 8.8,
+            "weighted_energy": 462.0
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 118,
+            "eligible": 128,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 6.6,
+            "weighted_energy": 443.0
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.0,
+            "weighted_energy": 436.0
+          },
+          "death_time_tilt": {
+            "trials": 128,
+            "success": 118,
+            "eligible": 128,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 6.6,
+            "weighted_energy": 443.0
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.0,
+            "weighted_energy": 438.0
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 100,
+            "eligible": 128,
+            "loss_before_deadline": 28,
+            "sum_delay_risk": 22.6,
+            "weighted_energy": 563.0
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1405.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 257,
+            "eligible": 278,
+            "loss_before_deadline": 21,
+            "sum_delay_risk": 13.2,
+            "weighted_energy": 115.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 258,
+            "eligible": 278,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 12.6,
+            "weighted_energy": 126.25
+          },
+          "distill": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 310.0
+          },
+          "immediate_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 324.00000000000006
+          },
+          "terminal_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 323.0
+          },
+          "death_time_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 321.0
+          },
+          "recovery_time_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 324.00000000000006
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 276,
+            "eligible": 278,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.4,
+            "weighted_energy": 315.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 632.0
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 103.2,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 3,
+            "eligible": 128,
+            "loss_before_deadline": 125,
+            "sum_delay_risk": 92.8,
+            "weighted_energy": 704.5
+          },
+          "distill": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 472.0
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 480.0
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 475.0
+          },
+          "death_time_tilt": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 475.0
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 477.0
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.0,
+            "weighted_energy": 518.0
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 280,
+            "eligible": 280,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1400.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 265,
+            "eligible": 280,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 11.4,
+            "weighted_energy": 75.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 265,
+            "eligible": 280,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 10.8,
+            "weighted_energy": 92.5
+          },
+          "distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 425.0
+          },
+          "immediate_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 425.0
+          },
+          "terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 424.0
+          },
+          "death_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 426.0
+          },
+          "recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 424.0
+          },
+          "reference_rollin": {
+            "trials": 280,
+            "success": 279,
+            "eligible": 280,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 324.00000000000006
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 640.0
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 104.2,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 101.8,
+            "weighted_energy": 753.25
+          },
+          "distill": {
+            "trials": 128,
+            "success": 120,
+            "eligible": 128,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 4.4,
+            "weighted_energy": 540.0
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 121,
+            "eligible": 128,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 3.6,
+            "weighted_energy": 537.0
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 120,
+            "eligible": 128,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 4.4,
+            "weighted_energy": 542.0
+          },
+          "death_time_tilt": {
+            "trials": 128,
+            "success": 120,
+            "eligible": 128,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 4.2,
+            "weighted_energy": 542.0
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 121,
+            "eligible": 128,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 3.6,
+            "weighted_energy": 537.0
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 125,
+            "eligible": 128,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 2.2,
+            "weighted_energy": 564.0
+          }
+        }
+      }
+    ],
+    "fork_coverage": [
+      {
+        "preview": {
+          "fork_states": 884,
+          "simulated_first_actions": 4420,
+          "any_strict_recovery_improvement": 259,
+          "terminal_tie": 238,
+          "immediate_tie": 128,
+          "death_time_tie": 101,
+          "mean_oracle_improvement": 0.12013574660633485
+        },
+        "reference": {
+          "fork_states": 1278,
+          "simulated_first_actions": 6390,
+          "any_strict_recovery_improvement": 225,
+          "terminal_tie": 161,
+          "immediate_tie": 167,
+          "death_time_tie": 64,
+          "mean_oracle_improvement": 0.0837245696400626
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 894,
+          "simulated_first_actions": 4470,
+          "any_strict_recovery_improvement": 264,
+          "terminal_tie": 246,
+          "immediate_tie": 134,
+          "death_time_tie": 106,
+          "mean_oracle_improvement": 0.1313199105145414
+        },
+        "reference": {
+          "fork_states": 1275,
+          "simulated_first_actions": 6375,
+          "any_strict_recovery_improvement": 199,
+          "terminal_tie": 151,
+          "immediate_tie": 167,
+          "death_time_tie": 55,
+          "mean_oracle_improvement": 0.08141176470588235
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 886,
+          "simulated_first_actions": 4430,
+          "any_strict_recovery_improvement": 251,
+          "terminal_tie": 236,
+          "immediate_tie": 122,
+          "death_time_tie": 110,
+          "mean_oracle_improvement": 0.11715575620767496
+        },
+        "reference": {
+          "fork_states": 1280,
+          "simulated_first_actions": 6400,
+          "any_strict_recovery_improvement": 212,
+          "terminal_tie": 153,
+          "immediate_tie": 169,
+          "death_time_tie": 64,
+          "mean_oracle_improvement": 0.08171875000000002
+        }
+      }
+    ],
+    "wall_seconds": 35.722244839183986
+  },
+  "S54b-acrobot-recovery-distill": {
+    "seeds": 3,
+    "deadline": 6,
+    "total_by_split": {
+      "old": {
+        "frozen": {
+          "trials": 663,
+          "success": 187,
+          "eligible": 224,
+          "loss_before_deadline": 37,
+          "sum_delay_risk": 29.5
+        },
+        "preview": {
+          "trials": 663,
+          "success": 177,
+          "eligible": 224,
+          "loss_before_deadline": 46,
+          "sum_delay_risk": 40.66666666666667
+        },
+        "ft": {
+          "trials": 663,
+          "success": 174,
+          "eligible": 224,
+          "loss_before_deadline": 50,
+          "sum_delay_risk": 42.0
+        },
+        "distill": {
+          "trials": 663,
+          "success": 183,
+          "eligible": 224,
+          "loss_before_deadline": 38,
+          "sum_delay_risk": 32.166666666666664
+        },
+        "immediate_tilt": {
+          "trials": 663,
+          "success": 181,
+          "eligible": 224,
+          "loss_before_deadline": 42,
+          "sum_delay_risk": 36.166666666666664
+        },
+        "terminal_tilt": {
+          "trials": 663,
+          "success": 177,
+          "eligible": 224,
+          "loss_before_deadline": 46,
+          "sum_delay_risk": 38.166666666666664
+        },
+        "recovery_time_tilt": {
+          "trials": 663,
+          "success": 180,
+          "eligible": 224,
+          "loss_before_deadline": 42,
+          "sum_delay_risk": 36.666666666666664
+        },
+        "reference_rollin": {
+          "trials": 663,
+          "success": 179,
+          "eligible": 224,
+          "loss_before_deadline": 44,
+          "sum_delay_risk": 36.16666666666667
+        }
+      },
+      "new": {
+        "frozen": {
+          "trials": 673,
+          "success": 145,
+          "eligible": 191,
+          "loss_before_deadline": 46,
+          "sum_delay_risk": 33.16666666666667
+        },
+        "preview": {
+          "trials": 673,
+          "success": 170,
+          "eligible": 191,
+          "loss_before_deadline": 21,
+          "sum_delay_risk": 17.333333333333332
+        },
+        "ft": {
+          "trials": 673,
+          "success": 166,
+          "eligible": 191,
+          "loss_before_deadline": 25,
+          "sum_delay_risk": 21.666666666666668
+        },
+        "distill": {
+          "trials": 673,
+          "success": 154,
+          "eligible": 191,
+          "loss_before_deadline": 37,
+          "sum_delay_risk": 29.5
+        },
+        "immediate_tilt": {
+          "trials": 673,
+          "success": 155,
+          "eligible": 191,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 29.166666666666664
+        },
+        "terminal_tilt": {
+          "trials": 673,
+          "success": 156,
+          "eligible": 191,
+          "loss_before_deadline": 35,
+          "sum_delay_risk": 28.5
+        },
+        "recovery_time_tilt": {
+          "trials": 673,
+          "success": 157,
+          "eligible": 191,
+          "loss_before_deadline": 34,
+          "sum_delay_risk": 28.0
+        },
+        "reference_rollin": {
+          "trials": 673,
+          "success": 148,
+          "eligible": 191,
+          "loss_before_deadline": 43,
+          "sum_delay_risk": 34.66666666666667
+        }
+      },
+      "frontier": {
+        "frozen": {
+          "trials": 384,
+          "success": 138,
+          "eligible": 384,
+          "loss_before_deadline": 245,
+          "sum_delay_risk": 219.83333333333331
+        },
+        "preview": {
+          "trials": 384,
+          "success": 31,
+          "eligible": 384,
+          "loss_before_deadline": 348,
+          "sum_delay_risk": 309.5
+        },
+        "ft": {
+          "trials": 384,
+          "success": 42,
+          "eligible": 384,
+          "loss_before_deadline": 336,
+          "sum_delay_risk": 300.8333333333333
+        },
+        "distill": {
+          "trials": 384,
+          "success": 76,
+          "eligible": 384,
+          "loss_before_deadline": 304,
+          "sum_delay_risk": 268.1666666666667
+        },
+        "immediate_tilt": {
+          "trials": 384,
+          "success": 82,
+          "eligible": 384,
+          "loss_before_deadline": 298,
+          "sum_delay_risk": 264.0
+        },
+        "terminal_tilt": {
+          "trials": 384,
+          "success": 80,
+          "eligible": 384,
+          "loss_before_deadline": 301,
+          "sum_delay_risk": 268.5
+        },
+        "recovery_time_tilt": {
+          "trials": 384,
+          "success": 82,
+          "eligible": 384,
+          "loss_before_deadline": 299,
+          "sum_delay_risk": 265.6666666666667
+        },
+        "reference_rollin": {
+          "trials": 384,
+          "success": 147,
+          "eligible": 384,
+          "loss_before_deadline": 234,
+          "sum_delay_risk": 210.33333333333331
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "old": {
+          "frozen": {
+            "trials": 222,
+            "success": 66,
+            "eligible": 80,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.833333333333334
+          },
+          "preview": {
+            "trials": 222,
+            "success": 61,
+            "eligible": 80,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 16.0
+          },
+          "ft": {
+            "trials": 222,
+            "success": 61,
+            "eligible": 80,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 15.5
+          },
+          "distill": {
+            "trials": 222,
+            "success": 62,
+            "eligible": 80,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 15.0
+          },
+          "immediate_tilt": {
+            "trials": 222,
+            "success": 62,
+            "eligible": 80,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 15.166666666666666
+          },
+          "terminal_tilt": {
+            "trials": 222,
+            "success": 63,
+            "eligible": 80,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 14.833333333333334
+          },
+          "recovery_time_tilt": {
+            "trials": 222,
+            "success": 63,
+            "eligible": 80,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 14.666666666666666
+          },
+          "reference_rollin": {
+            "trials": 222,
+            "success": 60,
+            "eligible": 80,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 16.666666666666668
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 221,
+            "success": 45,
+            "eligible": 63,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 12.833333333333334
+          },
+          "preview": {
+            "trials": 221,
+            "success": 53,
+            "eligible": 63,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.666666666666666
+          },
+          "ft": {
+            "trials": 221,
+            "success": 52,
+            "eligible": 63,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 9.666666666666666
+          },
+          "distill": {
+            "trials": 221,
+            "success": 46,
+            "eligible": 63,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 14.166666666666666
+          },
+          "immediate_tilt": {
+            "trials": 221,
+            "success": 46,
+            "eligible": 63,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 14.166666666666666
+          },
+          "terminal_tilt": {
+            "trials": 221,
+            "success": 47,
+            "eligible": 63,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 13.0
+          },
+          "recovery_time_tilt": {
+            "trials": 221,
+            "success": 47,
+            "eligible": 63,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 13.333333333333334
+          },
+          "reference_rollin": {
+            "trials": 221,
+            "success": 47,
+            "eligible": 63,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 13.333333333333334
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 48,
+            "eligible": 128,
+            "loss_before_deadline": 80,
+            "sum_delay_risk": 72.5
+          },
+          "preview": {
+            "trials": 128,
+            "success": 10,
+            "eligible": 128,
+            "loss_before_deadline": 116,
+            "sum_delay_risk": 103.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 9,
+            "eligible": 128,
+            "loss_before_deadline": 117,
+            "sum_delay_risk": 104.83333333333333
+          },
+          "distill": {
+            "trials": 128,
+            "success": 42,
+            "eligible": 128,
+            "loss_before_deadline": 85,
+            "sum_delay_risk": 75.16666666666667
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 34,
+            "eligible": 128,
+            "loss_before_deadline": 93,
+            "sum_delay_risk": 84.0
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 39,
+            "eligible": 128,
+            "loss_before_deadline": 88,
+            "sum_delay_risk": 78.66666666666667
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 39,
+            "eligible": 128,
+            "loss_before_deadline": 88,
+            "sum_delay_risk": 78.5
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 57,
+            "eligible": 128,
+            "loss_before_deadline": 71,
+            "sum_delay_risk": 62.166666666666664
+          }
+        }
+      },
+      {
+        "old": {
+          "frozen": {
+            "trials": 220,
+            "success": 61,
+            "eligible": 75,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.333333333333334
+          },
+          "preview": {
+            "trials": 220,
+            "success": 55,
+            "eligible": 75,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 17.666666666666668
+          },
+          "ft": {
+            "trials": 220,
+            "success": 52,
+            "eligible": 75,
+            "loss_before_deadline": 23,
+            "sum_delay_risk": 19.5
+          },
+          "distill": {
+            "trials": 220,
+            "success": 58,
+            "eligible": 75,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 13.166666666666666
+          },
+          "immediate_tilt": {
+            "trials": 220,
+            "success": 57,
+            "eligible": 75,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 15.833333333333334
+          },
+          "terminal_tilt": {
+            "trials": 220,
+            "success": 55,
+            "eligible": 75,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.166666666666668
+          },
+          "recovery_time_tilt": {
+            "trials": 220,
+            "success": 56,
+            "eligible": 75,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 16.333333333333332
+          },
+          "reference_rollin": {
+            "trials": 220,
+            "success": 57,
+            "eligible": 75,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 14.666666666666666
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 229,
+            "success": 56,
+            "eligible": 68,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 9.0
+          },
+          "preview": {
+            "trials": 229,
+            "success": 63,
+            "eligible": 68,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.333333333333333
+          },
+          "ft": {
+            "trials": 229,
+            "success": 63,
+            "eligible": 68,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.333333333333333
+          },
+          "distill": {
+            "trials": 229,
+            "success": 61,
+            "eligible": 68,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 5.333333333333333
+          },
+          "immediate_tilt": {
+            "trials": 229,
+            "success": 63,
+            "eligible": 68,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.666666666666667
+          },
+          "terminal_tilt": {
+            "trials": 229,
+            "success": 62,
+            "eligible": 68,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 5.5
+          },
+          "recovery_time_tilt": {
+            "trials": 229,
+            "success": 63,
+            "eligible": 68,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.666666666666667
+          },
+          "reference_rollin": {
+            "trials": 229,
+            "success": 57,
+            "eligible": 68,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 8.833333333333334
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 37,
+            "eligible": 128,
+            "loss_before_deadline": 90,
+            "sum_delay_risk": 78.33333333333333
+          },
+          "preview": {
+            "trials": 128,
+            "success": 11,
+            "eligible": 128,
+            "loss_before_deadline": 115,
+            "sum_delay_risk": 102.66666666666667
+          },
+          "ft": {
+            "trials": 128,
+            "success": 14,
+            "eligible": 128,
+            "loss_before_deadline": 113,
+            "sum_delay_risk": 99.0
+          },
+          "distill": {
+            "trials": 128,
+            "success": 17,
+            "eligible": 128,
+            "loss_before_deadline": 109,
+            "sum_delay_risk": 96.16666666666667
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 25,
+            "eligible": 128,
+            "loss_before_deadline": 100,
+            "sum_delay_risk": 89.83333333333333
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 22,
+            "eligible": 128,
+            "loss_before_deadline": 104,
+            "sum_delay_risk": 93.83333333333333
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 20,
+            "eligible": 128,
+            "loss_before_deadline": 106,
+            "sum_delay_risk": 95.16666666666667
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 51,
+            "eligible": 128,
+            "loss_before_deadline": 74,
+            "sum_delay_risk": 69.0
+          }
+        }
+      },
+      {
+        "old": {
+          "frozen": {
+            "trials": 221,
+            "success": 60,
+            "eligible": 69,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.333333333333333
+          },
+          "preview": {
+            "trials": 221,
+            "success": 61,
+            "eligible": 69,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 7.0
+          },
+          "ft": {
+            "trials": 221,
+            "success": 61,
+            "eligible": 69,
+            "loss_before_deadline": 8,
+            "sum_delay_risk": 7.0
+          },
+          "distill": {
+            "trials": 221,
+            "success": 63,
+            "eligible": 69,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.0
+          },
+          "immediate_tilt": {
+            "trials": 221,
+            "success": 62,
+            "eligible": 69,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 5.166666666666667
+          },
+          "terminal_tilt": {
+            "trials": 221,
+            "success": 59,
+            "eligible": 69,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 6.166666666666667
+          },
+          "recovery_time_tilt": {
+            "trials": 221,
+            "success": 61,
+            "eligible": 69,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 5.666666666666667
+          },
+          "reference_rollin": {
+            "trials": 221,
+            "success": 62,
+            "eligible": 69,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 4.833333333333333
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 223,
+            "success": 44,
+            "eligible": 60,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 11.333333333333334
+          },
+          "preview": {
+            "trials": 223,
+            "success": 54,
+            "eligible": 60,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 4.333333333333333
+          },
+          "ft": {
+            "trials": 223,
+            "success": 51,
+            "eligible": 60,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.666666666666667
+          },
+          "distill": {
+            "trials": 223,
+            "success": 47,
+            "eligible": 60,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.0
+          },
+          "immediate_tilt": {
+            "trials": 223,
+            "success": 46,
+            "eligible": 60,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 10.333333333333334
+          },
+          "terminal_tilt": {
+            "trials": 223,
+            "success": 47,
+            "eligible": 60,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.0
+          },
+          "recovery_time_tilt": {
+            "trials": 223,
+            "success": 47,
+            "eligible": 60,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.0
+          },
+          "reference_rollin": {
+            "trials": 223,
+            "success": 44,
+            "eligible": 60,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 12.5
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 53,
+            "eligible": 128,
+            "loss_before_deadline": 75,
+            "sum_delay_risk": 69.0
+          },
+          "preview": {
+            "trials": 128,
+            "success": 10,
+            "eligible": 128,
+            "loss_before_deadline": 117,
+            "sum_delay_risk": 103.83333333333333
+          },
+          "ft": {
+            "trials": 128,
+            "success": 19,
+            "eligible": 128,
+            "loss_before_deadline": 106,
+            "sum_delay_risk": 97.0
+          },
+          "distill": {
+            "trials": 128,
+            "success": 17,
+            "eligible": 128,
+            "loss_before_deadline": 110,
+            "sum_delay_risk": 96.83333333333333
+          },
+          "immediate_tilt": {
+            "trials": 128,
+            "success": 23,
+            "eligible": 128,
+            "loss_before_deadline": 105,
+            "sum_delay_risk": 90.16666666666667
+          },
+          "terminal_tilt": {
+            "trials": 128,
+            "success": 19,
+            "eligible": 128,
+            "loss_before_deadline": 109,
+            "sum_delay_risk": 96.0
+          },
+          "recovery_time_tilt": {
+            "trials": 128,
+            "success": 23,
+            "eligible": 128,
+            "loss_before_deadline": 105,
+            "sum_delay_risk": 92.0
+          },
+          "reference_rollin": {
+            "trials": 128,
+            "success": 39,
+            "eligible": 128,
+            "loss_before_deadline": 89,
+            "sum_delay_risk": 79.16666666666667
+          }
+        }
+      }
+    ],
+    "fork_coverage": [
+      {
+        "preview": {
+          "fork_states": 649,
+          "terminal_tie": 112,
+          "immediate_tie": 29,
+          "mean_oracle_improvement": 0.10092449922958398
+        },
+        "reference": {
+          "fork_states": 772,
+          "terminal_tie": 161,
+          "immediate_tie": 49,
+          "mean_oracle_improvement": 0.11355785837651121
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 640,
+          "terminal_tie": 103,
+          "immediate_tie": 24,
+          "mean_oracle_improvement": 0.09140625
+        },
+        "reference": {
+          "fork_states": 681,
+          "terminal_tie": 125,
+          "immediate_tie": 34,
+          "mean_oracle_improvement": 0.12457170827214882
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 640,
+          "terminal_tie": 141,
+          "immediate_tie": 32,
+          "mean_oracle_improvement": 0.07760416666666665
+        },
+        "reference": {
+          "fork_states": 766,
+          "terminal_tie": 184,
+          "immediate_tie": 57,
+          "mean_oracle_improvement": 0.11053089643167971
+        }
+      }
+    ],
+    "wall_seconds": 46.37360755354166
+  },
+  "S56-cartpole-rollin": {
+    "seeds": 3,
+    "deadline": 5,
+    "total_by_split": {
+      "natural": {
+        "frozen": {
+          "trials": 840,
+          "success": 833,
+          "eligible": 835,
+          "loss_before_deadline": 2,
+          "sum_delay_risk": 1.0,
+          "weighted_energy": 4163.0
+        },
+        "preview": {
+          "trials": 840,
+          "success": 775,
+          "eligible": 835,
+          "loss_before_deadline": 60,
+          "sum_delay_risk": 44.0,
+          "weighted_energy": 326.0
+        },
+        "ft": {
+          "trials": 840,
+          "success": 776,
+          "eligible": 835,
+          "loss_before_deadline": 59,
+          "sum_delay_risk": 41.2,
+          "weighted_energy": 348.5
+        },
+        "preview_distill": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.2,
+          "weighted_energy": 720.0
+        },
+        "preview_terminal_tilt": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.2,
+          "weighted_energy": 731.0
+        },
+        "preview_recovery_time_tilt": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 1.8,
+          "weighted_energy": 735.0
+        },
+        "reference_distill": {
+          "trials": 840,
+          "success": 826,
+          "eligible": 835,
+          "loss_before_deadline": 9,
+          "sum_delay_risk": 6.6000000000000005,
+          "weighted_energy": 882.25
+        },
+        "reference_terminal_tilt": {
+          "trials": 840,
+          "success": 826,
+          "eligible": 835,
+          "loss_before_deadline": 9,
+          "sum_delay_risk": 6.2,
+          "weighted_energy": 891.25
+        },
+        "reference_recovery_time_tilt": {
+          "trials": 840,
+          "success": 826,
+          "eligible": 835,
+          "loss_before_deadline": 9,
+          "sum_delay_risk": 6.2,
+          "weighted_energy": 887.0
+        },
+        "mixed_distill": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.6,
+          "weighted_energy": 1047.0
+        },
+        "mixed_terminal_tilt": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.4,
+          "weighted_energy": 1060.0
+        },
+        "mixed_recovery_time_tilt": {
+          "trials": 840,
+          "success": 832,
+          "eligible": 835,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.4,
+          "weighted_energy": 1058.0
+        }
+      },
+      "frontier": {
+        "frozen": {
+          "trials": 384,
+          "success": 381,
+          "eligible": 384,
+          "loss_before_deadline": 3,
+          "sum_delay_risk": 2.2,
+          "weighted_energy": 1818.75
+        },
+        "preview": {
+          "trials": 384,
+          "success": 0,
+          "eligible": 384,
+          "loss_before_deadline": 384,
+          "sum_delay_risk": 308.6,
+          "weighted_energy": 1923.0
+        },
+        "ft": {
+          "trials": 384,
+          "success": 0,
+          "eligible": 384,
+          "loss_before_deadline": 384,
+          "sum_delay_risk": 292.0,
+          "weighted_energy": 2078.5
+        },
+        "preview_distill": {
+          "trials": 384,
+          "success": 364,
+          "eligible": 384,
+          "loss_before_deadline": 20,
+          "sum_delay_risk": 12.8,
+          "weighted_energy": 1346.0
+        },
+        "preview_terminal_tilt": {
+          "trials": 384,
+          "success": 368,
+          "eligible": 384,
+          "loss_before_deadline": 16,
+          "sum_delay_risk": 10.8,
+          "weighted_energy": 1338.0
+        },
+        "preview_recovery_time_tilt": {
+          "trials": 384,
+          "success": 370,
+          "eligible": 384,
+          "loss_before_deadline": 14,
+          "sum_delay_risk": 8.0,
+          "weighted_energy": 1336.0
+        },
+        "reference_distill": {
+          "trials": 384,
+          "success": 311,
+          "eligible": 384,
+          "loss_before_deadline": 73,
+          "sum_delay_risk": 57.4,
+          "weighted_energy": 1668.75
+        },
+        "reference_terminal_tilt": {
+          "trials": 384,
+          "success": 321,
+          "eligible": 384,
+          "loss_before_deadline": 63,
+          "sum_delay_risk": 50.0,
+          "weighted_energy": 1649.5
+        },
+        "reference_recovery_time_tilt": {
+          "trials": 384,
+          "success": 321,
+          "eligible": 384,
+          "loss_before_deadline": 63,
+          "sum_delay_risk": 50.400000000000006,
+          "weighted_energy": 1647.5
+        },
+        "mixed_distill": {
+          "trials": 384,
+          "success": 352,
+          "eligible": 384,
+          "loss_before_deadline": 32,
+          "sum_delay_risk": 24.2,
+          "weighted_energy": 1640.75
+        },
+        "mixed_terminal_tilt": {
+          "trials": 384,
+          "success": 366,
+          "eligible": 384,
+          "loss_before_deadline": 18,
+          "sum_delay_risk": 13.6,
+          "weighted_energy": 1611.75
+        },
+        "mixed_recovery_time_tilt": {
+          "trials": 384,
+          "success": 366,
+          "eligible": 384,
+          "loss_before_deadline": 18,
+          "sum_delay_risk": 13.2,
+          "weighted_energy": 1611.0
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1370.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 255,
+            "eligible": 277,
+            "loss_before_deadline": 22,
+            "sum_delay_risk": 16.2,
+            "weighted_energy": 126.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 256,
+            "eligible": 277,
+            "loss_before_deadline": 21,
+            "sum_delay_risk": 14.0,
+            "weighted_energy": 136.0
+          },
+          "preview_distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 220.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 225.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 225.0
+          },
+          "reference_distill": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 277,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.2000000000000002,
+            "weighted_energy": 259.25
+          },
+          "reference_terminal_tilt": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 277,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.2000000000000002,
+            "weighted_energy": 260.25
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 280,
+            "success": 275,
+            "eligible": 277,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.2000000000000002,
+            "weighted_energy": 260.0
+          },
+          "mixed_distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 307.0
+          },
+          "mixed_terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 313.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 277,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 310.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 571.75
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 101.2,
+            "weighted_energy": 643.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 92.2,
+            "weighted_energy": 700.5
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.4,
+            "weighted_energy": 450.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 448.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 450.0
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 118,
+            "eligible": 128,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 7.4,
+            "weighted_energy": 532.5
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.0,
+            "weighted_energy": 530.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.0,
+            "weighted_energy": 533.25
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 520.5
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 531.75
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 128,
+            "eligible": 128,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 530.75
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 280,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 1409.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 258,
+            "eligible": 280,
+            "loss_before_deadline": 22,
+            "sum_delay_risk": 15.4,
+            "weighted_energy": 110.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 258,
+            "eligible": 280,
+            "loss_before_deadline": 22,
+            "sum_delay_risk": 15.4,
+            "weighted_energy": 114.5
+          },
+          "preview_distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 2.2,
+            "weighted_energy": 286.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 2.2,
+            "weighted_energy": 286.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 280,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 1.8,
+            "weighted_energy": 288.0
+          },
+          "reference_distill": {
+            "trials": 280,
+            "success": 274,
+            "eligible": 280,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 4.4,
+            "weighted_energy": 283.0
+          },
+          "reference_terminal_tilt": {
+            "trials": 280,
+            "success": 274,
+            "eligible": 280,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 4.0,
+            "weighted_energy": 286.0
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 280,
+            "success": 274,
+            "eligible": 280,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 4.0,
+            "weighted_energy": 281.0
+          },
+          "mixed_distill": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 280,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.6,
+            "weighted_energy": 407.0
+          },
+          "mixed_terminal_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 280,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.4,
+            "weighted_energy": 407.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 280,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.4,
+            "weighted_energy": 406.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 126,
+            "eligible": 128,
+            "loss_before_deadline": 2,
+            "sum_delay_risk": 1.4,
+            "weighted_energy": 645.75
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 105.2,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 104.0,
+            "weighted_energy": 692.25
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 114,
+            "eligible": 128,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 8.8,
+            "weighted_energy": 463.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 117,
+            "eligible": 128,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 7.4,
+            "weighted_energy": 452.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 117,
+            "eligible": 128,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 6.0,
+            "weighted_energy": 457.0
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 82,
+            "eligible": 128,
+            "loss_before_deadline": 46,
+            "sum_delay_risk": 36.4,
+            "weighted_energy": 568.75
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 87,
+            "eligible": 128,
+            "loss_before_deadline": 41,
+            "sum_delay_risk": 32.8,
+            "weighted_energy": 553.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 87,
+            "eligible": 128,
+            "loss_before_deadline": 41,
+            "sum_delay_risk": 33.2,
+            "weighted_energy": 549.5
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 106,
+            "eligible": 128,
+            "loss_before_deadline": 22,
+            "sum_delay_risk": 15.4,
+            "weighted_energy": 560.25
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 116,
+            "eligible": 128,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 8.0,
+            "weighted_energy": 520.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 115,
+            "eligible": 128,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 8.6,
+            "weighted_energy": 524.0
+          }
+        }
+      },
+      {
+        "natural": {
+          "frozen": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 1384.0
+          },
+          "preview": {
+            "trials": 280,
+            "success": 262,
+            "eligible": 278,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 12.4,
+            "weighted_energy": 90.0
+          },
+          "ft": {
+            "trials": 280,
+            "success": 262,
+            "eligible": 278,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 11.8,
+            "weighted_energy": 98.0
+          },
+          "preview_distill": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 214.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 220.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 280,
+            "success": 278,
+            "eligible": 278,
+            "loss_before_deadline": 0,
+            "sum_delay_risk": 0,
+            "weighted_energy": 222.0
+          },
+          "reference_distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 340.0
+          },
+          "reference_terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 345.0
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 346.0
+          },
+          "mixed_distill": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 333.0
+          },
+          "mixed_terminal_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 340.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 280,
+            "success": 277,
+            "eligible": 278,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 1.0,
+            "weighted_energy": 342.0
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 127,
+            "eligible": 128,
+            "loss_before_deadline": 1,
+            "sum_delay_risk": 0.8,
+            "weighted_energy": 601.25
+          },
+          "preview": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 102.2,
+            "weighted_energy": 640.0
+          },
+          "ft": {
+            "trials": 128,
+            "success": 0,
+            "eligible": 128,
+            "loss_before_deadline": 128,
+            "sum_delay_risk": 95.8,
+            "weighted_energy": 685.75
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 123,
+            "eligible": 128,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 3.6,
+            "weighted_energy": 433.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 123,
+            "eligible": 128,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 3.4,
+            "weighted_energy": 438.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 125,
+            "eligible": 128,
+            "loss_before_deadline": 3,
+            "sum_delay_risk": 2.0,
+            "weighted_energy": 429.0
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 111,
+            "eligible": 128,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 13.6,
+            "weighted_energy": 567.5
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 115,
+            "eligible": 128,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.2,
+            "weighted_energy": 565.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 115,
+            "eligible": 128,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.2,
+            "weighted_energy": 564.75
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 119,
+            "eligible": 128,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.8,
+            "weighted_energy": 560.0
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 122,
+            "eligible": 128,
+            "loss_before_deadline": 6,
+            "sum_delay_risk": 5.6,
+            "weighted_energy": 560.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 123,
+            "eligible": 128,
+            "loss_before_deadline": 5,
+            "sum_delay_risk": 4.6,
+            "weighted_energy": 556.25
+          }
+        }
+      }
+    ],
+    "fork_coverage": [
+      {
+        "preview": {
+          "fork_states": 877,
+          "simulated_first_actions": 4385,
+          "any_strict_recovery_improvement": 257,
+          "terminal_tie": 231,
+          "immediate_tie": 125,
+          "death_time_tie": 112,
+          "mean_oracle_improvement": 0.12405929304446979
+        },
+        "reference": {
+          "fork_states": 1280,
+          "simulated_first_actions": 6400,
+          "any_strict_recovery_improvement": 225,
+          "terminal_tie": 162,
+          "immediate_tie": 164,
+          "death_time_tie": 66,
+          "mean_oracle_improvement": 0.08499999999999999
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 892,
+          "simulated_first_actions": 4460,
+          "any_strict_recovery_improvement": 277,
+          "terminal_tie": 247,
+          "immediate_tie": 144,
+          "death_time_tie": 91,
+          "mean_oracle_improvement": 0.13228699551569506
+        },
+        "reference": {
+          "fork_states": 1277,
+          "simulated_first_actions": 6385,
+          "any_strict_recovery_improvement": 217,
+          "terminal_tie": 153,
+          "immediate_tie": 170,
+          "death_time_tie": 52,
+          "mean_oracle_improvement": 0.08394675019577133
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 897,
+          "simulated_first_actions": 4485,
+          "any_strict_recovery_improvement": 292,
+          "terminal_tie": 253,
+          "immediate_tie": 157,
+          "death_time_tie": 129,
+          "mean_oracle_improvement": 0.1415830546265329
+        },
+        "reference": {
+          "fork_states": 1280,
+          "simulated_first_actions": 6400,
+          "any_strict_recovery_improvement": 206,
+          "terminal_tie": 150,
+          "immediate_tie": 167,
+          "death_time_tie": 65,
+          "mean_oracle_improvement": 0.08125000000000002
+        }
+      }
+    ],
+    "wall_seconds": 38.28569200169295
+  },
+  "S56-acrobot-rollin": {
+    "seeds": 3,
+    "deadline": 6,
+    "total_by_split": {
+      "old": {
+        "frozen": {
+          "trials": 677,
+          "success": 182,
+          "eligible": 215,
+          "loss_before_deadline": 33,
+          "sum_delay_risk": 27.0
+        },
+        "preview": {
+          "trials": 677,
+          "success": 176,
+          "eligible": 215,
+          "loss_before_deadline": 37,
+          "sum_delay_risk": 30.666666666666668
+        },
+        "ft": {
+          "trials": 677,
+          "success": 172,
+          "eligible": 215,
+          "loss_before_deadline": 41,
+          "sum_delay_risk": 34.0
+        },
+        "preview_distill": {
+          "trials": 677,
+          "success": 179,
+          "eligible": 215,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 28.833333333333332
+        },
+        "preview_terminal_tilt": {
+          "trials": 677,
+          "success": 178,
+          "eligible": 215,
+          "loss_before_deadline": 37,
+          "sum_delay_risk": 30.0
+        },
+        "preview_recovery_time_tilt": {
+          "trials": 677,
+          "success": 179,
+          "eligible": 215,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 29.0
+        },
+        "reference_distill": {
+          "trials": 677,
+          "success": 179,
+          "eligible": 215,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 30.333333333333336
+        },
+        "reference_terminal_tilt": {
+          "trials": 677,
+          "success": 183,
+          "eligible": 215,
+          "loss_before_deadline": 32,
+          "sum_delay_risk": 27.666666666666664
+        },
+        "reference_recovery_time_tilt": {
+          "trials": 677,
+          "success": 183,
+          "eligible": 215,
+          "loss_before_deadline": 32,
+          "sum_delay_risk": 27.666666666666664
+        },
+        "mixed_distill": {
+          "trials": 677,
+          "success": 175,
+          "eligible": 215,
+          "loss_before_deadline": 39,
+          "sum_delay_risk": 32.333333333333336
+        },
+        "mixed_terminal_tilt": {
+          "trials": 677,
+          "success": 179,
+          "eligible": 215,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 29.166666666666664
+        },
+        "mixed_recovery_time_tilt": {
+          "trials": 677,
+          "success": 179,
+          "eligible": 215,
+          "loss_before_deadline": 36,
+          "sum_delay_risk": 29.166666666666664
+        }
+      },
+      "new": {
+        "frozen": {
+          "trials": 672,
+          "success": 165,
+          "eligible": 219,
+          "loss_before_deadline": 53,
+          "sum_delay_risk": 45.83333333333333
+        },
+        "preview": {
+          "trials": 672,
+          "success": 187,
+          "eligible": 219,
+          "loss_before_deadline": 31,
+          "sum_delay_risk": 25.833333333333332
+        },
+        "ft": {
+          "trials": 672,
+          "success": 188,
+          "eligible": 219,
+          "loss_before_deadline": 31,
+          "sum_delay_risk": 26.833333333333332
+        },
+        "preview_distill": {
+          "trials": 672,
+          "success": 169,
+          "eligible": 219,
+          "loss_before_deadline": 50,
+          "sum_delay_risk": 41.666666666666664
+        },
+        "preview_terminal_tilt": {
+          "trials": 672,
+          "success": 168,
+          "eligible": 219,
+          "loss_before_deadline": 51,
+          "sum_delay_risk": 42.5
+        },
+        "preview_recovery_time_tilt": {
+          "trials": 672,
+          "success": 167,
+          "eligible": 219,
+          "loss_before_deadline": 52,
+          "sum_delay_risk": 43.5
+        },
+        "reference_distill": {
+          "trials": 672,
+          "success": 168,
+          "eligible": 219,
+          "loss_before_deadline": 51,
+          "sum_delay_risk": 42.666666666666664
+        },
+        "reference_terminal_tilt": {
+          "trials": 672,
+          "success": 172,
+          "eligible": 219,
+          "loss_before_deadline": 47,
+          "sum_delay_risk": 40.166666666666664
+        },
+        "reference_recovery_time_tilt": {
+          "trials": 672,
+          "success": 171,
+          "eligible": 219,
+          "loss_before_deadline": 48,
+          "sum_delay_risk": 40.5
+        },
+        "mixed_distill": {
+          "trials": 672,
+          "success": 166,
+          "eligible": 219,
+          "loss_before_deadline": 53,
+          "sum_delay_risk": 44.166666666666664
+        },
+        "mixed_terminal_tilt": {
+          "trials": 672,
+          "success": 169,
+          "eligible": 219,
+          "loss_before_deadline": 50,
+          "sum_delay_risk": 41.833333333333336
+        },
+        "mixed_recovery_time_tilt": {
+          "trials": 672,
+          "success": 166,
+          "eligible": 219,
+          "loss_before_deadline": 53,
+          "sum_delay_risk": 44.333333333333336
+        }
+      },
+      "frontier": {
+        "frozen": {
+          "trials": 384,
+          "success": 167,
+          "eligible": 384,
+          "loss_before_deadline": 216,
+          "sum_delay_risk": 190.33333333333334
+        },
+        "preview": {
+          "trials": 384,
+          "success": 46,
+          "eligible": 384,
+          "loss_before_deadline": 337,
+          "sum_delay_risk": 302.0
+        },
+        "ft": {
+          "trials": 384,
+          "success": 48,
+          "eligible": 384,
+          "loss_before_deadline": 334,
+          "sum_delay_risk": 301.83333333333337
+        },
+        "preview_distill": {
+          "trials": 384,
+          "success": 92,
+          "eligible": 384,
+          "loss_before_deadline": 291,
+          "sum_delay_risk": 258.8333333333333
+        },
+        "preview_terminal_tilt": {
+          "trials": 384,
+          "success": 104,
+          "eligible": 384,
+          "loss_before_deadline": 279,
+          "sum_delay_risk": 249.0
+        },
+        "preview_recovery_time_tilt": {
+          "trials": 384,
+          "success": 103,
+          "eligible": 384,
+          "loss_before_deadline": 280,
+          "sum_delay_risk": 247.0
+        },
+        "reference_distill": {
+          "trials": 384,
+          "success": 148,
+          "eligible": 384,
+          "loss_before_deadline": 234,
+          "sum_delay_risk": 216.5
+        },
+        "reference_terminal_tilt": {
+          "trials": 384,
+          "success": 148,
+          "eligible": 384,
+          "loss_before_deadline": 232,
+          "sum_delay_risk": 215.5
+        },
+        "reference_recovery_time_tilt": {
+          "trials": 384,
+          "success": 159,
+          "eligible": 384,
+          "loss_before_deadline": 222,
+          "sum_delay_risk": 206.33333333333337
+        },
+        "mixed_distill": {
+          "trials": 384,
+          "success": 126,
+          "eligible": 384,
+          "loss_before_deadline": 255,
+          "sum_delay_risk": 234.33333333333337
+        },
+        "mixed_terminal_tilt": {
+          "trials": 384,
+          "success": 131,
+          "eligible": 384,
+          "loss_before_deadline": 250,
+          "sum_delay_risk": 228.83333333333337
+        },
+        "mixed_recovery_time_tilt": {
+          "trials": 384,
+          "success": 138,
+          "eligible": 384,
+          "loss_before_deadline": 243,
+          "sum_delay_risk": 223.0
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "old": {
+          "frozen": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.833333333333334
+          },
+          "preview": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 10.166666666666666
+          },
+          "ft": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 10.166666666666666
+          },
+          "preview_distill": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          },
+          "preview_terminal_tilt": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.333333333333334
+          },
+          "reference_distill": {
+            "trials": 227,
+            "success": 59,
+            "eligible": 72,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.833333333333334
+          },
+          "reference_terminal_tilt": {
+            "trials": 227,
+            "success": 63,
+            "eligible": 72,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 8.166666666666666
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 227,
+            "success": 63,
+            "eligible": 72,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 8.166666666666666
+          },
+          "mixed_distill": {
+            "trials": 227,
+            "success": 56,
+            "eligible": 72,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 12.333333333333334
+          },
+          "mixed_terminal_tilt": {
+            "trials": 227,
+            "success": 60,
+            "eligible": 72,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 9.5
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 227,
+            "success": 60,
+            "eligible": 72,
+            "loss_before_deadline": 12,
+            "sum_delay_risk": 9.5
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 213,
+            "success": 55,
+            "eligible": 70,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 12.666666666666666
+          },
+          "preview": {
+            "trials": 213,
+            "success": 60,
+            "eligible": 70,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.166666666666666
+          },
+          "ft": {
+            "trials": 213,
+            "success": 59,
+            "eligible": 70,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 9.166666666666666
+          },
+          "preview_distill": {
+            "trials": 213,
+            "success": 55,
+            "eligible": 70,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 12.166666666666666
+          },
+          "preview_terminal_tilt": {
+            "trials": 213,
+            "success": 54,
+            "eligible": 70,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 13.5
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 213,
+            "success": 55,
+            "eligible": 70,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 12.5
+          },
+          "reference_distill": {
+            "trials": 213,
+            "success": 57,
+            "eligible": 70,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 11.0
+          },
+          "reference_terminal_tilt": {
+            "trials": 213,
+            "success": 56,
+            "eligible": 70,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 12.166666666666666
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 213,
+            "success": 56,
+            "eligible": 70,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 12.166666666666666
+          },
+          "mixed_distill": {
+            "trials": 213,
+            "success": 55,
+            "eligible": 70,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 12.666666666666666
+          },
+          "mixed_terminal_tilt": {
+            "trials": 213,
+            "success": 56,
+            "eligible": 70,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.666666666666666
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 213,
+            "success": 56,
+            "eligible": 70,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.666666666666666
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 53,
+            "eligible": 128,
+            "loss_before_deadline": 74,
+            "sum_delay_risk": 64.33333333333333
+          },
+          "preview": {
+            "trials": 128,
+            "success": 20,
+            "eligible": 128,
+            "loss_before_deadline": 108,
+            "sum_delay_risk": 101.16666666666667
+          },
+          "ft": {
+            "trials": 128,
+            "success": 20,
+            "eligible": 128,
+            "loss_before_deadline": 107,
+            "sum_delay_risk": 100.16666666666667
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 25,
+            "eligible": 128,
+            "loss_before_deadline": 102,
+            "sum_delay_risk": 89.83333333333333
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 32,
+            "eligible": 128,
+            "loss_before_deadline": 95,
+            "sum_delay_risk": 84.16666666666667
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 35,
+            "eligible": 128,
+            "loss_before_deadline": 92,
+            "sum_delay_risk": 81.16666666666667
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 53,
+            "eligible": 128,
+            "loss_before_deadline": 74,
+            "sum_delay_risk": 69.33333333333333
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 59,
+            "eligible": 128,
+            "loss_before_deadline": 67,
+            "sum_delay_risk": 64.16666666666667
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 58,
+            "eligible": 128,
+            "loss_before_deadline": 68,
+            "sum_delay_risk": 63.5
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 36,
+            "eligible": 128,
+            "loss_before_deadline": 91,
+            "sum_delay_risk": 82.0
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 42,
+            "eligible": 128,
+            "loss_before_deadline": 85,
+            "sum_delay_risk": 76.0
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 42,
+            "eligible": 128,
+            "loss_before_deadline": 85,
+            "sum_delay_risk": 75.66666666666667
+          }
+        }
+      },
+      {
+        "old": {
+          "frozen": {
+            "trials": 215,
+            "success": 57,
+            "eligible": 68,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 8.833333333333334
+          },
+          "preview": {
+            "trials": 215,
+            "success": 50,
+            "eligible": 68,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 14.833333333333334
+          },
+          "ft": {
+            "trials": 215,
+            "success": 49,
+            "eligible": 68,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 15.166666666666666
+          },
+          "preview_distill": {
+            "trials": 215,
+            "success": 54,
+            "eligible": 68,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.333333333333334
+          },
+          "reference_distill": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 11.0
+          },
+          "reference_terminal_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 11.0
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 11.0
+          },
+          "mixed_distill": {
+            "trials": 215,
+            "success": 54,
+            "eligible": 68,
+            "loss_before_deadline": 14,
+            "sum_delay_risk": 11.5
+          },
+          "mixed_terminal_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 215,
+            "success": 55,
+            "eligible": 68,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 238,
+            "success": 62,
+            "eligible": 83,
+            "loss_before_deadline": 21,
+            "sum_delay_risk": 18.5
+          },
+          "preview": {
+            "trials": 238,
+            "success": 72,
+            "eligible": 83,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 10.0
+          },
+          "ft": {
+            "trials": 238,
+            "success": 72,
+            "eligible": 83,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 10.0
+          },
+          "preview_distill": {
+            "trials": 238,
+            "success": 64,
+            "eligible": 83,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 17.5
+          },
+          "preview_terminal_tilt": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.833333333333332
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 18.333333333333332
+          },
+          "reference_distill": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.833333333333332
+          },
+          "reference_terminal_tilt": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 238,
+            "success": 64,
+            "eligible": 83,
+            "loss_before_deadline": 19,
+            "sum_delay_risk": 16.666666666666668
+          },
+          "mixed_distill": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.833333333333332
+          },
+          "mixed_terminal_tilt": {
+            "trials": 238,
+            "success": 63,
+            "eligible": 83,
+            "loss_before_deadline": 20,
+            "sum_delay_risk": 17.833333333333332
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 238,
+            "success": 62,
+            "eligible": 83,
+            "loss_before_deadline": 21,
+            "sum_delay_risk": 18.833333333333332
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 58,
+            "eligible": 128,
+            "loss_before_deadline": 70,
+            "sum_delay_risk": 63.666666666666664
+          },
+          "preview": {
+            "trials": 128,
+            "success": 12,
+            "eligible": 128,
+            "loss_before_deadline": 115,
+            "sum_delay_risk": 98.16666666666667
+          },
+          "ft": {
+            "trials": 128,
+            "success": 13,
+            "eligible": 128,
+            "loss_before_deadline": 114,
+            "sum_delay_risk": 99.16666666666667
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 45,
+            "eligible": 128,
+            "loss_before_deadline": 83,
+            "sum_delay_risk": 75.5
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 49,
+            "eligible": 128,
+            "loss_before_deadline": 79,
+            "sum_delay_risk": 73.33333333333333
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 48,
+            "eligible": 128,
+            "loss_before_deadline": 80,
+            "sum_delay_risk": 73.66666666666667
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 52,
+            "eligible": 128,
+            "loss_before_deadline": 76,
+            "sum_delay_risk": 71.16666666666667
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 52,
+            "eligible": 128,
+            "loss_before_deadline": 76,
+            "sum_delay_risk": 72.0
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 52,
+            "eligible": 128,
+            "loss_before_deadline": 76,
+            "sum_delay_risk": 72.16666666666667
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 51,
+            "eligible": 128,
+            "loss_before_deadline": 76,
+            "sum_delay_risk": 71.66666666666667
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 49,
+            "eligible": 128,
+            "loss_before_deadline": 78,
+            "sum_delay_risk": 74.16666666666667
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 51,
+            "eligible": 128,
+            "loss_before_deadline": 76,
+            "sum_delay_risk": 72.16666666666667
+          }
+        }
+      },
+      {
+        "old": {
+          "frozen": {
+            "trials": 235,
+            "success": 66,
+            "eligible": 75,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.333333333333333
+          },
+          "preview": {
+            "trials": 235,
+            "success": 67,
+            "eligible": 75,
+            "loss_before_deadline": 7,
+            "sum_delay_risk": 5.666666666666667
+          },
+          "ft": {
+            "trials": 235,
+            "success": 64,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.666666666666666
+          },
+          "preview_distill": {
+            "trials": 235,
+            "success": 66,
+            "eligible": 75,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.333333333333333
+          },
+          "preview_terminal_tilt": {
+            "trials": 235,
+            "success": 64,
+            "eligible": 75,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 9.0
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 235,
+            "success": 65,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.333333333333334
+          },
+          "reference_distill": {
+            "trials": 235,
+            "success": 65,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.5
+          },
+          "reference_terminal_tilt": {
+            "trials": 235,
+            "success": 65,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 235,
+            "success": 65,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.5
+          },
+          "mixed_distill": {
+            "trials": 235,
+            "success": 65,
+            "eligible": 75,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 8.5
+          },
+          "mixed_terminal_tilt": {
+            "trials": 235,
+            "success": 64,
+            "eligible": 75,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 9.166666666666666
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 235,
+            "success": 64,
+            "eligible": 75,
+            "loss_before_deadline": 11,
+            "sum_delay_risk": 9.166666666666666
+          }
+        },
+        "new": {
+          "frozen": {
+            "trials": 221,
+            "success": 48,
+            "eligible": 66,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 14.666666666666666
+          },
+          "preview": {
+            "trials": 221,
+            "success": 55,
+            "eligible": 66,
+            "loss_before_deadline": 10,
+            "sum_delay_risk": 7.666666666666667
+          },
+          "ft": {
+            "trials": 221,
+            "success": 57,
+            "eligible": 66,
+            "loss_before_deadline": 9,
+            "sum_delay_risk": 7.666666666666667
+          },
+          "preview_distill": {
+            "trials": 221,
+            "success": 50,
+            "eligible": 66,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 12.0
+          },
+          "preview_terminal_tilt": {
+            "trials": 221,
+            "success": 51,
+            "eligible": 66,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 11.166666666666666
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 221,
+            "success": 49,
+            "eligible": 66,
+            "loss_before_deadline": 17,
+            "sum_delay_risk": 12.666666666666666
+          },
+          "reference_distill": {
+            "trials": 221,
+            "success": 48,
+            "eligible": 66,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 13.833333333333334
+          },
+          "reference_terminal_tilt": {
+            "trials": 221,
+            "success": 53,
+            "eligible": 66,
+            "loss_before_deadline": 13,
+            "sum_delay_risk": 10.5
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 221,
+            "success": 51,
+            "eligible": 66,
+            "loss_before_deadline": 15,
+            "sum_delay_risk": 11.666666666666666
+          },
+          "mixed_distill": {
+            "trials": 221,
+            "success": 48,
+            "eligible": 66,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 13.666666666666666
+          },
+          "mixed_terminal_tilt": {
+            "trials": 221,
+            "success": 50,
+            "eligible": 66,
+            "loss_before_deadline": 16,
+            "sum_delay_risk": 12.333333333333334
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 221,
+            "success": 48,
+            "eligible": 66,
+            "loss_before_deadline": 18,
+            "sum_delay_risk": 13.833333333333334
+          }
+        },
+        "frontier": {
+          "frozen": {
+            "trials": 128,
+            "success": 56,
+            "eligible": 128,
+            "loss_before_deadline": 72,
+            "sum_delay_risk": 62.333333333333336
+          },
+          "preview": {
+            "trials": 128,
+            "success": 14,
+            "eligible": 128,
+            "loss_before_deadline": 114,
+            "sum_delay_risk": 102.66666666666667
+          },
+          "ft": {
+            "trials": 128,
+            "success": 15,
+            "eligible": 128,
+            "loss_before_deadline": 113,
+            "sum_delay_risk": 102.5
+          },
+          "preview_distill": {
+            "trials": 128,
+            "success": 22,
+            "eligible": 128,
+            "loss_before_deadline": 106,
+            "sum_delay_risk": 93.5
+          },
+          "preview_terminal_tilt": {
+            "trials": 128,
+            "success": 23,
+            "eligible": 128,
+            "loss_before_deadline": 105,
+            "sum_delay_risk": 91.5
+          },
+          "preview_recovery_time_tilt": {
+            "trials": 128,
+            "success": 20,
+            "eligible": 128,
+            "loss_before_deadline": 108,
+            "sum_delay_risk": 92.16666666666667
+          },
+          "reference_distill": {
+            "trials": 128,
+            "success": 43,
+            "eligible": 128,
+            "loss_before_deadline": 84,
+            "sum_delay_risk": 76.0
+          },
+          "reference_terminal_tilt": {
+            "trials": 128,
+            "success": 37,
+            "eligible": 128,
+            "loss_before_deadline": 89,
+            "sum_delay_risk": 79.33333333333333
+          },
+          "reference_recovery_time_tilt": {
+            "trials": 128,
+            "success": 49,
+            "eligible": 128,
+            "loss_before_deadline": 78,
+            "sum_delay_risk": 70.66666666666667
+          },
+          "mixed_distill": {
+            "trials": 128,
+            "success": 39,
+            "eligible": 128,
+            "loss_before_deadline": 88,
+            "sum_delay_risk": 80.66666666666667
+          },
+          "mixed_terminal_tilt": {
+            "trials": 128,
+            "success": 40,
+            "eligible": 128,
+            "loss_before_deadline": 87,
+            "sum_delay_risk": 78.66666666666667
+          },
+          "mixed_recovery_time_tilt": {
+            "trials": 128,
+            "success": 45,
+            "eligible": 128,
+            "loss_before_deadline": 82,
+            "sum_delay_risk": 75.16666666666667
+          }
+        }
+      }
+    ],
+    "fork_coverage": [
+      {
+        "preview": {
+          "fork_states": 626,
+          "terminal_tie": 111,
+          "immediate_tie": 35,
+          "mean_oracle_improvement": 0.10835995740149096
+        },
+        "reference": {
+          "fork_states": 763,
+          "terminal_tie": 144,
+          "immediate_tie": 52,
+          "mean_oracle_improvement": 0.12429008300567934
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 677,
+          "terminal_tie": 118,
+          "immediate_tie": 39,
+          "mean_oracle_improvement": 0.09945839487936976
+        },
+        "reference": {
+          "fork_states": 759,
+          "terminal_tie": 137,
+          "immediate_tie": 48,
+          "mean_oracle_improvement": 0.10935441370223979
+        }
+      },
+      {
+        "preview": {
+          "fork_states": 648,
+          "terminal_tie": 115,
+          "immediate_tie": 43,
+          "mean_oracle_improvement": 0.11291152263374483
+        },
+        "reference": {
+          "fork_states": 725,
+          "terminal_tie": 135,
+          "immediate_tie": 45,
+          "mean_oracle_improvement": 0.11793103448275861
+        }
+      }
+    ],
+    "wall_seconds": 54.87650355696678
+  },
+  "S57-tworoom-recovery-delay": {
+    "seeds": 2,
+    "domains": {
+      "old": {
+        "frozen": {
+          "total": 32,
+          "success": 22,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "frozen_success_count": 22,
+          "failed_unclassified_by_bound": 3,
+          "certified_before_end": 1,
+          "first_certificate_steps": [
+            23
+          ]
+        },
+        "mir": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 30,
+          "early_loss_on_frozen_success": 20,
+          "frozen_success_count": 22,
+          "first_certificate_steps": [
+            16,
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "distill": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 31,
+          "early_loss_on_frozen_success": 21,
+          "frozen_success_count": 22,
+          "first_certificate_steps": [
+            14,
+            15,
+            17,
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            24,
+            24
+          ]
+        },
+        "terminal": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 32,
+          "early_loss_on_frozen_success": 22,
+          "frozen_success_count": 22,
+          "first_certificate_steps": [
+            16,
+            16,
+            17,
+            18,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            24,
+            24
+          ]
+        },
+        "recovery": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 31,
+          "early_loss_on_frozen_success": 21,
+          "frozen_success_count": 22,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            15,
+            15,
+            15,
+            16,
+            16,
+            16,
+            17,
+            17,
+            17,
+            18,
+            18,
+            19,
+            19,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24
+          ]
+        }
+      },
+      "new": {
+        "frozen": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 32,
+          "first_certificate_steps": [
+            16,
+            17,
+            17,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24
+          ]
+        },
+        "mir": {
+          "total": 32,
+          "success": 7,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 23,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            24,
+            24
+          ]
+        },
+        "distill": {
+          "total": 32,
+          "success": 1,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 28,
+          "failed_unclassified_by_bound": 2,
+          "first_certificate_steps": [
+            14,
+            16,
+            17,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23
+          ]
+        },
+        "terminal": {
+          "total": 32,
+          "success": 3,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 25,
+          "failed_unclassified_by_bound": 3,
+          "first_certificate_steps": [
+            13,
+            17,
+            17,
+            17,
+            17,
+            17,
+            18,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            24,
+            24
+          ]
+        },
+        "recovery": {
+          "total": 32,
+          "success": 3,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 26,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            17,
+            18,
+            18,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23
+          ]
+        }
+      }
+    },
+    "wall_seconds": 175.2913770545274,
+    "archive_pairs": 0,
+    "per_seed_fork_coverage": [
+      {
+        "states": 76,
+        "branches": 304,
+        "had_verified_better": 7,
+        "terminal_tied_verified_better": 5,
+        "count_uncertain": 302,
+        "physical_probe_step_budget_upper": 13446
+      },
+      {
+        "states": 79,
+        "branches": 316,
+        "had_verified_better": 6,
+        "terminal_tied_verified_better": 0,
+        "count_uncertain": 306,
+        "physical_probe_step_budget_upper": 14819
+      }
+    ]
+  },
+  "S59-tworoom-moderate": {
+    "seeds": 2,
+    "domains": {
+      "old": {
+        "frozen": {
+          "total": 32,
+          "success": 21,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "frozen_success_count": 21,
+          "failed_unclassified_by_bound": 3,
+          "certified_before_end": 4,
+          "first_certificate_steps": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "mir": {
+          "total": 32,
+          "success": 11,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 4,
+          "early_loss_on_frozen_success": 3,
+          "frozen_success_count": 21,
+          "failed_unclassified_by_bound": 2,
+          "first_certificate_steps": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "distill": {
+          "total": 32,
+          "success": 1,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 28,
+          "early_loss_on_frozen_success": 19,
+          "frozen_success_count": 21,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "terminal": {
+          "total": 32,
+          "success": 7,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 21,
+          "early_loss_on_frozen_success": 13,
+          "frozen_success_count": 21,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            18,
+            19,
+            19,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            23,
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "recovery": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 29,
+          "early_loss_on_frozen_success": 19,
+          "frozen_success_count": 21,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            18,
+            19,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            22,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        }
+      },
+      "new": {
+        "frozen": {
+          "total": 32,
+          "success": 14,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "frozen_success_count": 14,
+          "certified_before_end": 9,
+          "failed_unclassified_by_bound": 3,
+          "first_certificate_steps": [
+            22,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "mir": {
+          "total": 32,
+          "success": 15,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "frozen_success_count": 14,
+          "certified_before_end": 11,
+          "early_loss_on_frozen_success": 5,
+          "failed_unclassified_by_bound": 1,
+          "first_certificate_steps": [
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24
+          ]
+        },
+        "distill": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 29,
+          "early_loss_on_frozen_success": 14,
+          "frozen_success_count": 14,
+          "failed_unclassified_by_bound": 2,
+          "first_certificate_steps": [
+            19,
+            19,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "terminal": {
+          "total": 32,
+          "success": 4,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 19,
+          "frozen_success_count": 14,
+          "early_loss_on_frozen_success": 9,
+          "failed_unclassified_by_bound": 3,
+          "first_certificate_steps": [
+            18,
+            19,
+            20,
+            20,
+            20,
+            20,
+            21,
+            21,
+            21,
+            21,
+            22,
+            22,
+            23,
+            23,
+            23,
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "recovery": {
+          "total": 32,
+          "success": 0,
+          "correct_archive_pairs": 0,
+          "premise_violations": 0,
+          "certified_before_end": 25,
+          "early_loss_on_frozen_success": 10,
+          "frozen_success_count": 14,
+          "failed_unclassified_by_bound": 5,
+          "first_certificate_steps": [
+            15,
+            16,
+            17,
+            17,
+            17,
+            17,
+            18,
+            19,
+            19,
+            19,
+            19,
+            20,
+            20,
+            21,
+            21,
+            21,
+            22,
+            22,
+            22,
+            22,
+            23,
+            23,
+            23,
+            24,
+            24
+          ]
+        }
+      }
+    },
+    "wall_seconds": 179.5834622643888,
+    "archive_pairs": 0,
+    "per_seed_fork_coverage": [
+      {
+        "states": 78,
+        "branches": 312,
+        "had_verified_better": 31,
+        "terminal_tied_verified_better": 0,
+        "count_uncertain": 242,
+        "physical_probe_step_budget_upper": 14571
+      },
+      {
+        "states": 85,
+        "branches": 340,
+        "had_verified_better": 38,
+        "terminal_tied_verified_better": 0,
+        "count_uncertain": 241,
+        "physical_probe_step_budget_upper": 14685
+      }
+    ]
   }
 }

@@ -1,0 +1,28 @@
+{
+  "name": "S52-cartpole-recovery-delay",
+  "device": "cpu",
+  "seeds": [
+    3299,
+    3301,
+    3307
+  ],
+  "examples": 1800,
+  "warmup": 700,
+  "updates": 500,
+  "preview": 250,
+  "memory": 256,
+  "trials": 280,
+  "frontier_trials": 128,
+  "weight": 1.0,
+  "margin": 0.6,
+  "audit_only": false,
+  "seed": 3301,
+  "deadline": 5,
+  "forces": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ]
+}

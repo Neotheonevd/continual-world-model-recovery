@@ -1,0 +1,21 @@
+{
+  "name": "S59-tworoom-moderate",
+  "device": "cuda",
+  "seeds": [
+    2917,
+    2939
+  ],
+  "budget": 25,
+  "rotation": 35,
+  "train_scenes": 24,
+  "trials": 16,
+  "preview": 50,
+  "updates": 110,
+  "lr": 0.00035,
+  "batch": 24,
+  "weight": 0.3,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "seed": 2917
+}

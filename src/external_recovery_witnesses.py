@@ -1,6 +1,7 @@
 """Extend time-to-recovery auditing to public PushT and Reacher trajectories."""
 
 import argparse
+from collections import deque
 import copy
 from datetime import datetime, timezone
 import hashlib
@@ -25,17 +26,28 @@ SEEDS=(2003,2011)
 
 
 @torch.no_grad()
-def execute(base,model,data,args,seed,goal,gain=None,prefix=None):
+def execute(base,model,data,args,seed,goal,gain=None,prefix=None,*,delay=0):
     count=len(data["episode"])
     envs=[sv.make_env(args.task) for _ in range(count)]
     history=np.zeros((count,0,2),dtype=np.float32) if prefix is None else prefix
     start=history.shape[1]
     commands=[history]
     complete=[False]*count
+    queues=[deque(np.zeros((delay,2))) for _ in envs]
+
+    def issue(index, controls):
+        if not delay:
+            return bridge.step(envs[index],controls,gain)
+        for action in controls:
+            queues[index].append(action)
+            if bridge.step(envs[index],[queues[index].popleft()],gain):
+                return True
+        return False
+
     try:
         for i,env in enumerate(envs):
             bridge.initialize(env,data,i,args.task)
-            complete[i]=bridge.step(env,history[i],gain)
+            complete[i]=issue(i,history[i])
         for t in range(start,sv.BUDGET,sv.BLOCK):
             if all(complete):
                 commands.append(np.zeros((count,sv.BUDGET-t,2),dtype=np.float32))
@@ -44,9 +56,9 @@ def execute(base,model,data,args,seed,goal,gain=None,prefix=None):
             horizon=min(sv.HORIZON,(sv.BUDGET-t)//sv.BLOCK)
             selected=plan([model],current,goal,np.zeros(count,dtype=int),args,seed,t,horizon)[:,0].cpu().numpy()
             commands.append(selected)
-            for i,env in enumerate(envs):
+            for i in range(count):
                 if not complete[i]:
-                    complete[i]=bridge.step(env,selected[i],gain)
+                    complete[i]=issue(i,selected[i])
         return [int(done) for done in complete],np.concatenate(commands,axis=1)
     finally:
         for env in envs:

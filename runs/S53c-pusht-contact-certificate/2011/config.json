@@ -1,0 +1,21 @@
+{
+  "name": "S53c-pusht-contact-certificate",
+  "device": "cuda",
+  "seeds": [
+    2003,
+    2011
+  ],
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "updates": 110,
+  "batch": 24,
+  "lr": 0.00035,
+  "challenges": 12,
+  "certificate_horizon": 12,
+  "convex_separation": true,
+  "task": "pusht",
+  "seed": 2011,
+  "eval_sha256": "4035356fd80b5f60b53d6bb3ee402fe893277091e9e62a1b42a817e89ae0a5bc",
+  "train_sha256": "e9c230f727c2f23142b25a21e12038a90d088d2d3120140743fd1a846da03171"
+}

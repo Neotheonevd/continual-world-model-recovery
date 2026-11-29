@@ -1,0 +1,11 @@
+{
+  "name": "S58-pusht-dynamics",
+  "task": "pusht",
+  "device": "cuda",
+  "seed": 4013,
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "deadline": 50,
+  "windows_sha256": "ca0e6d08755364fc7cc11b9f0954218d9b220f924eeee86e7f2d3cef27c241af"
+}

@@ -331,6 +331,36 @@ def continuous_drift(rows):
     return {"seeds":len(rows),"cases":output,"wall_seconds":sum(r["seconds"] for r in rows)}
 
 
+def delay_supervision(rows, deadline):
+    observed = defaultdict(lambda:defaultdict(Counter))
+    by_seed = []
+    for row in rows:
+        log = {}
+        domains = row["trials"] if "trials" in row else {k:row[k] for k in ("natural","frontier")}
+        for split, methods in domains.items():
+            log[split] = {}
+            for method, trial in methods.items():
+                n = len(trial["success"])
+                timings = [t for t in trial["first_irreversible"] if t>0]
+                counts = {"trials":n,"success":sum(trial["success"]),"eligible":sum(trial["initially_feasible"]),
+                          "loss_before_deadline":sum(t<deadline for t in timings),
+                          "sum_delay_risk":sum((deadline+1-t)/deadline for t in timings)}
+                if "energy_with_failure_penalty" in trial:
+                    counts["weighted_energy"] = trial["energy_with_failure_penalty"]*n
+                assert len(timings)+counts["success"]==counts["eligible"]
+                observed[split][method].update(counts)
+                log[split][method] = counts
+        by_seed.append(log)
+    return {"seeds":len(rows),"deadline":deadline,"total_by_split":observed,"per_seed":by_seed,
+            "fork_coverage":[r["coverage"] for r in rows],"wall_seconds":sum(x["seconds"] for x in rows)}
+
+
+def visual_delay_supervision(rows):
+    result = visual(rows,("old","new"))
+    result["per_seed_fork_coverage"] = [r["coverage"] for r in rows]
+    return result
+
+
 def main():
     report = {}
     jobs = {
@@ -371,6 +401,13 @@ def main():
         "S48-reacher-witnesses":external_witnesses,
         "S49-tworoom-continuous-drift":continuous_drift,
         "S50-cartpole-set-margin":action_set_study,
+        "S52-cartpole-recovery-delay":lambda rows:delay_supervision(rows,5),
+        "S54-cartpole-recovery-distill":lambda rows:delay_supervision(rows,5),
+        "S54b-acrobot-recovery-distill":lambda rows:delay_supervision(rows,6),
+        "S56-cartpole-rollin":lambda rows:delay_supervision(rows,5),
+        "S56-acrobot-rollin":lambda rows:delay_supervision(rows,6),
+        "S57-tworoom-recovery-delay":visual_delay_supervision,
+        "S59-tworoom-moderate":visual_delay_supervision,
     }
     for name, summarize in jobs.items():
         data = records(name)

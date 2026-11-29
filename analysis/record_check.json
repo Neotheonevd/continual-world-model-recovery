@@ -329,6 +329,54 @@
   "S51b-tworoom-geometry": {
     "ok": 2
   },
+  "S52-cartpole-recovery-delay": {
+    "ok": 3
+  },
+  "S53-pusht-contact-certificate": {
+    "error": 1
+  },
+  "S53b-pusht-contact-certificate": {
+    "ok": 2
+  },
+  "S53c-pusht-contact-certificate": {
+    "ok": 2
+  },
+  "S54-acrobot-recovery-distill": {
+    "error": 1
+  },
+  "S54-cartpole-recovery-distill": {
+    "ok": 3
+  },
+  "S54b-acrobot-recovery-distill": {
+    "ok": 3
+  },
+  "S55-pusht-qualification": {
+    "ok": 2
+  },
+  "S55-reacher-qualification": {
+    "error": 1
+  },
+  "S55b-reacher-qualification": {
+    "ok": 3
+  },
+  "S56-acrobot-rollin": {
+    "ok": 3
+  },
+  "S56-cartpole-rollin": {
+    "ok": 3
+  },
+  "S57-tworoom-recovery-delay": {
+    "ok": 2
+  },
+  "S58-pusht-dynamics": {
+    "ok": 1
+  },
+  "S58-reacher-dynamics": {
+    "ok": 1
+  },
+  "S59-tworoom-moderate": {
+    "ok": 2
+  },
   "V00-visual-pilot": {
     "ok": 4
   },

@@ -1,0 +1,16 @@
+{
+  "name": "S55b-reacher-qualification",
+  "task": "reacher",
+  "device": "cuda",
+  "seeds": [
+    4013,
+    4019,
+    4021
+  ],
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "seed": 4021,
+  "deadline": 50,
+  "windows_sha256": "ae0f7f1d084a6ed8a5d0ae8cfc58ffffc66d53c999f55bb84f8fe88f137b8337"
+}

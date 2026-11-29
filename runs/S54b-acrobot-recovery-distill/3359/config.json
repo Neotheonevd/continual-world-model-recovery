@@ -1,0 +1,23 @@
+{
+  "name": "S54b-acrobot-recovery-distill",
+  "device": "cpu",
+  "seeds": [
+    3343,
+    3347,
+    3359
+  ],
+  "examples": 3200,
+  "trials": 300,
+  "frontier_trials": 128,
+  "warmup": 900,
+  "preview": 250,
+  "updates": 500,
+  "memory": 256,
+  "lr": 0.001,
+  "batch": 48,
+  "tilt": 3.0,
+  "weight": 1.0,
+  "observation_noise": 0.0,
+  "seed": 3359,
+  "deadline": 6
+}

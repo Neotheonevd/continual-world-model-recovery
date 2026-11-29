@@ -1,0 +1,15 @@
+{
+  "name": "S55-pusht-qualification",
+  "task": "pusht",
+  "device": "cuda",
+  "seeds": [
+    4013,
+    4019
+  ],
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "seed": 4019,
+  "deadline": 50,
+  "windows_sha256": "b61654b6e7ebcf7f88b7ff3600cb5131a0f02b00815f18a15690fbda7586c789"
+}

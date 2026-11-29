@@ -28,6 +28,7 @@
 
 - [闭环与物理可行性实验](RECOVERY-RESULTS.md) · [无提示视觉实验](VISUAL-RESULTS.md) · [标准视觉模型](STANDARD-VISUAL-RESULTS.md)
 - [持续更新后的闭环恢复 Benchmark 和算法](BENCHMARK-UPDATE.md) · [分组数据和配对差](analysis/recovery_suite.json)
+- [Benchmark 指标与验收规则](BENCHMARK-PROTOCOL.md) · [首批场景数据](benchmark/README.md) · [场景清单](analysis/benchmark_manifest.json)
 - [11 月 29 日夜间报告](NIGHT-REPORT.md)
 - [见证约束方法](WITNESS-METHOD.md) · [新颖性与投稿判断](PUBLICATION.md) · [文献地图](LITERATURE.md) · [当前研究状态](STATE.md) · [实验日志](LOG.md)
 - [复现入口](REPRODUCE.md) · [存档完整性](analysis/record_check.json)
