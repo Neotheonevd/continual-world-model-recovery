@@ -53,12 +53,14 @@ exec 9>run.lock
 flock -n 9
 command=("$CW_ENV/bin/python" -u "$project/src/$runner" "$@")
 segment=resources
+invocation=invocation.txt
 if [[ "${CW_RESUME:-0}" == "1" ]]; then
-    segment="resume-resources-$(date +%s)"
-else
-    printf '%q ' "${command[@]}" > invocation.txt
-    printf '\n' >> invocation.txt
+    stamp="$(date +%s%N)"
+    segment="resume-resources-$stamp"
+    invocation="resume-invocation-$stamp.txt"
 fi
+printf '%q ' "${command[@]}" > "$invocation"
+printf '\n' >> "$invocation"
 
 if [[ -x /usr/bin/time ]]; then
     /usr/bin/time -v -o "$segment.txt" "${command[@]}" >> console.log 2>&1

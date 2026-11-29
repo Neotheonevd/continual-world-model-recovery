@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
@@ -57,7 +58,18 @@ def actor_core_hash(actor):
 def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--feedback-arm", choices=("update", "frozen", "zero"), required=True)
+    parser.add_argument("--core-step-scale", type=float, default=1.0)
+    parser.add_argument("--anchor-mode", choices=("sensitive", "matched"))
+    parser.add_argument("--anchor-data", type=Path)
     experiment, remaining = parser.parse_known_args()
+    if not 0 < experiment.core_step_scale <= 1:
+        parser.error("the core step scale must be in (0, 1]")
+    if experiment.core_step_scale != 1 and experiment.feedback_arm != "update":
+        parser.error("the core step scale is only used in the update arm")
+    if bool(experiment.anchor_mode) != bool(experiment.anchor_data):
+        parser.error("anchor mode and data must be specified together")
+    if experiment.anchor_mode and (experiment.feedback_arm != "update" or experiment.core_step_scale != 1):
+        parser.error("the anchor experiment uses the ordinary feedback update optimizer")
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
     sys.path.insert(0, str(upstream))
     import run_cl
@@ -68,8 +80,71 @@ def main():
     from cw_resumable import enable
 
     tf.keras.optimizers.Adam = tf.keras.optimizers.legacy.Adam
+    anchor_hash = None
+    anchor_weight = 0.5
+    if experiment.anchor_mode:
+        archive = experiment.anchor_data.read_bytes()
+        anchor_hash = hashlib.sha256(archive).hexdigest()
+        with np.load(io.BytesIO(archive), allow_pickle=False) as data:
+            observations, means, log_stds = (data[name] for name in ("observations", "means", "log_stds"))
+        replay_size = len(observations)
+        expected_width = envs.MW_OBS_LEN + envs.MW_ACT_LEN + 3 + 2
+        if (replay_size < 24 or observations.shape != (replay_size, 2, expected_width)
+                or means.shape != (replay_size, 2, envs.MW_ACT_LEN) or log_stds.shape != means.shape
+                or any(array.dtype != np.float32 or not np.isfinite(array).all()
+                       for array in (observations, means, log_stds))):
+            parser.error("invalid paired old-policy anchor data")
+        arm_index = ("sensitive", "matched").index(experiment.anchor_mode)
+        anchor_obs, anchor_mu, anchor_log_std = (
+            tf.constant(array[:, arm_index]) for array in (observations, means, log_stds)
+        )
 
     class FeedbackSAC(SAC):
+        def get_learn_on_batch(self, current_task_idx):
+            self.core_step_scale = experiment.core_step_scale if current_task_idx > 0 else 1.0
+            self.anchor_active = experiment.anchor_mode is not None and current_task_idx == 1
+            return super().get_learn_on_batch(current_task_idx)
+
+        def get_gradients(self, seq_idx, obs, next_obs, actions, rewards, done):
+            gradients, metrics = super().get_gradients(seq_idx, obs, next_obs, actions, rewards, done)
+            if not self.anchor_active:
+                return gradients, metrics
+
+            # The actor step counter is durable, so anchor choices reproduce on resume.
+            draw_seed = tf.stack([tf.constant(39113, tf.int32), tf.cast(self.actor.noise_draws, tf.int32)])
+            indices = tf.random.stateless_uniform((32,), draw_seed, maxval=replay_size, dtype=tf.int32,
+                                                  alg="philox")
+            states, old_mu, old_log_std = (tf.gather(data, indices) for data in
+                                           (anchor_obs, anchor_mu, anchor_log_std))
+            trainable = self.actor.trainable_variables
+            with tf.GradientTape() as tape:
+                features = self.actor.core(states[:, :models.MW_OBS_LEN] if self.actor.hide_task_id else states)
+                mu = models._choose_head(self.actor.head_mu(features), states, self.actor.num_heads)
+                log_std = models._choose_head(self.actor.head_log_std(features), states, self.actor.num_heads)
+                log_std = tf.clip_by_value(log_std, models.LOG_STD_MIN, models.LOG_STD_MAX)
+                # Tanh and action scaling are shared bijections of the two Gaussian policies.
+                kl = log_std - old_log_std + 0.5 * (
+                    tf.exp(2 * (old_log_std - log_std)) + tf.square((old_mu - mu) * tf.exp(-log_std)) - 1
+                )
+                penalty = anchor_weight * tf.reduce_mean(kl)
+            actor_gradients, critic_gradients, alpha_gradient = gradients
+            regularizer = tape.gradient(penalty, trainable)
+            metrics["reg_loss"] = metrics["reg_loss"] + penalty
+            return ([update + anchor for update, anchor in zip(actor_gradients, regularizer)],
+                    critic_gradients, alpha_gradient), metrics
+
+        def apply_update(self, actor_gradients, critic_gradients, alpha_gradient):
+            if self.core_step_scale == 1.0:
+                return super().apply_update(actor_gradients, critic_gradients, alpha_gradient)
+
+            variables = self.actor.core.trainable_variables
+            before = [tf.identity(variable) for variable in variables]
+            with tf.control_dependencies(before):
+                super().apply_update(actor_gradients, critic_gradients, alpha_gradient)
+            for variable, original in zip(variables, before):
+                # Scale the actual Adam displacement while preserving its moments.
+                variable.assign(original + self.core_step_scale * (variable - original))
+
         def _record_core(self, event, task):
             record = {
                 "event": event,
@@ -106,6 +181,8 @@ def main():
     mode = os.environ.get("CW_LEARNER", "official")
     if mode not in ("official", "seeded-graph", "xla"):
         parser.error(f"unknown learner mode {mode}")
+    if experiment.anchor_mode and (mode == "official" or len(options.get("task_list") or ()) != 2):
+        parser.error("the anchor experiment requires two explicitly named tasks and a seeded learner")
     if mode != "official":
         if options["seed"] is None:
             parser.error("the compiled learner requires an explicit seed")
@@ -121,15 +198,23 @@ def main():
     agent_cls = enable(FeedbackSAC)
     run_cl.get_sac_class = lambda unused_method: agent_cls
 
+    outputs = options.pop("logger_output")
+    config = {**options, "feedback_arm": experiment.feedback_arm}
+    if experiment.core_step_scale != 1.0:
+        config["core_step_scale"] = experiment.core_step_scale
+    if experiment.anchor_mode:
+        config.update(anchor_mode=experiment.anchor_mode, anchor_sha256=anchor_hash, anchor_weight=anchor_weight)
     logger = build_logger(
         run_cl.EpochLogger,
-        options.pop("logger_output"),
-        config={**options, "feedback_arm": experiment.feedback_arm},
+        outputs,
+        config=config,
         group_id=options.pop("group_id"),
     )
     # The official runner logs its own constructor configuration.
     (Path(logger.output_dir) / "feedback_arm.json").write_text(
-        json.dumps({"arm": experiment.feedback_arm}, indent=2) + "\n", encoding="utf-8"
+        json.dumps({"arm": experiment.feedback_arm, "core_step_scale": experiment.core_step_scale}, indent=2)
+        + "\n",
+        encoding="utf-8",
     )
     run_cl.main(logger, **options)
 

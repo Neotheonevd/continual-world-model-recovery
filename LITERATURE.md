@@ -116,3 +116,5 @@
 - ClonEx-SAC 已在 Continual World 系统分离 Actor、Critic、探索和旧数据的作用，用旧策略行为克隆与基于旧策略的探索改善迁移。外部主表应把新任务学习曲线和旧任务保留同时报出，并保留适配目标尺度与旧策略蒸馏的 RECALL 对照。 [ClonEx-SAC](https://papers.nips.cc/paper/2022/hash/2938ad0434a6506b125d8adaff084a4a-Abstract-Conference.html) · [RECALL](https://arxiv.org/abs/2311.11557)
 - WAVE 在 Meta-World v1 通过语义任务描述分配子网络，并调整历史冻结参数在推理中的影响。它是共享参数冻结的相邻先例。协议比较需记录任务描述这一额外输入。 [作者论文](https://doi.org/10.1016/j.knosys.2026.117000) · [作者代码](https://github.com/ggtz/WAVE)
 - HERD 已将加快适应和保留旧能力同时作为持续世界模型的目标，并在 Continual World、Continual Bench 和 DM Control 评测。作者摘要列出环境变化后的奖励不确定性、滚动预测误差和按轨迹质量回放这三个干预点。我们的区别要由配对闭环接管证明，包括在相同辨识证据下推迟纠正何时失去成功后续，以及参数更新在同反馈冻结对照上的独立增量。已核对会议摘要，等协议比较还需核对论文细节和发布实现。 [NeurIPS 官方摘要](https://neurips.cc/virtual/2026/poster/150468)
+- ACCRUE 已在视觉机器人连续学习中用缓存的旧策略输出做小内存蒸馏，只用当前任务的转移训练价值网络。CW-A1 的核心检验应是物理分支挑出的决策，对比同预算与同时间分布的旧样本选择。普通小内存蒸馏以及缓存输出已有先例。 [ACCRUE §4.3、§5.4](https://arxiv.org/html/2610.18596v1)
+- Li、Liu 和 Zhao 的人体控制工作通过新技能入口与整段成功轨迹重放保留历史行为，并报告了精确复现的代价。它给出了持续加入补救功能及冻结控制器仍可能因路由改变而退化的先例。本文主要检验可训练共享策略的更新对有期限的成功机会和接管时机的影响。 [Sequential Recovery Updates](https://arxiv.org/html/2611.02555v1)

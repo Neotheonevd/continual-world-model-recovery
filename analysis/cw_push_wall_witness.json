@@ -1,0 +1,3454 @@
+{
+  "task": "push-wall-v1",
+  "task_index": 1,
+  "scenario_seed": 20261207,
+  "scenarios": 128,
+  "deadlines": [
+    100,
+    200
+  ],
+  "takeovers": [
+    25,
+    50,
+    100,
+    150,
+    175
+  ],
+  "reference": {
+    "run": "CW2-feedback-update-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "41cbb65f350e1c21fda102f2177653b90de565360e2bd7e9819cd751ed07a791",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "candidates": {
+    "frozen": {
+      "run": "CW2-feedback-frozen-s107",
+      "checkpoint": "checkpoints/actor",
+      "sha256": "33e9444a167ef6d19bec4a71c27a695fae15448ae7b1bac847cd8460ea059347",
+      "training_seed": 107,
+      "feedback": true
+    },
+    "perfect-memory": {
+      "run": "CW2-perfect-memory-s107",
+      "checkpoint": "checkpoints/actor",
+      "sha256": "a5d1512ea4bef8a3418d2aee52609f808d8e49b94c73b68b7f2e187309e66031",
+      "training_seed": 107,
+      "feedback": false
+    }
+  },
+  "environment_steps": {
+    "reference": 25600,
+    "candidates": {
+      "frozen": 25600,
+      "perfect-memory": 25600
+    },
+    "replay_and_takeover": 161081
+  },
+  "all_branches": true,
+  "summary": {
+    "frozen": {
+      "100": {
+        "reference_successes": 99,
+        "candidate_successes": 0,
+        "reference_success_candidate_failure": 99,
+        "takeover_successes": {
+          "25": 24,
+          "50": 6
+        },
+        "hybrid_successes": {
+          "25": 26,
+          "50": 8
+        }
+      },
+      "200": {
+        "reference_successes": 115,
+        "candidate_successes": 0,
+        "reference_success_candidate_failure": 115,
+        "takeover_successes": {
+          "25": 98,
+          "50": 80,
+          "100": 35,
+          "150": 8,
+          "175": 1
+        },
+        "hybrid_successes": {
+          "25": 107,
+          "50": 88,
+          "100": 36,
+          "150": 8,
+          "175": 1
+        }
+      }
+    },
+    "perfect-memory": {
+      "100": {
+        "reference_successes": 99,
+        "candidate_successes": 82,
+        "reference_success_candidate_failure": 34,
+        "takeover_successes": {
+          "25": 20,
+          "50": 10
+        },
+        "hybrid_successes": {
+          "25": 89,
+          "50": 89
+        }
+      },
+      "200": {
+        "reference_successes": 115,
+        "candidate_successes": 88,
+        "reference_success_candidate_failure": 35,
+        "takeover_successes": {
+          "25": 26,
+          "50": 21,
+          "100": 13,
+          "150": 3,
+          "175": 1
+        },
+        "hybrid_successes": {
+          "25": 110,
+          "50": 107,
+          "100": 101,
+          "150": 91,
+          "175": 88
+        }
+      }
+    }
+  },
+  "trials": {
+    "frozen": [
+      {
+        "scene_seed": 48157059,
+        "initial_sha256": "269dc99c193d411bf00bb35393c4ca4e1974758cd3b913f6912e57ab1b5e883c",
+        "reference_first": 67,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 142,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 254750263,
+        "initial_sha256": "c77ed8b3f724459002ef955ba1e4349a5a9ff20f653f0e0c5937bd91812e44f4",
+        "reference_first": 67,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1093766924,
+        "initial_sha256": "4cdcffe76abce6a0deb6b81987dbcd18ad4f4263b9b8f37aa382e4dc431571f3",
+        "reference_first": 81,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 94,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1404326307,
+        "initial_sha256": "6e91ee3f648f039e3539be854a9f7158fe0ed3fb075515973ae3d9d6acc03a15",
+        "reference_first": 67,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 84,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1627383237,
+        "initial_sha256": "620d676199686c402622bd24e38ff45ce3453e26eae52746a7abe0c669799e8e",
+        "reference_first": 77,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 109,
+          "50": 166,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2105524474,
+        "initial_sha256": "ce9ecce755784d119b9a16f54fa323870c4cad34cbe0b0d1bcbb5f6426aebeb9",
+        "reference_first": 128,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 129195152,
+        "initial_sha256": "d83be268fdfddda84b8cfe49d637d32b49052dc48a0574ccd7d12127dc05cc7e",
+        "reference_first": 72,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 88,
+          "100": 141,
+          "150": 191,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 305788063,
+        "initial_sha256": "f9afa03f330e0b23994a6d6897a67b759ed33e9cc6554cfd78a447b6b6c43126",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2029630569,
+        "initial_sha256": "35c2afcd104d514046a10d058a03d96df32b2c5109e119fbdeddc4e6955ec4d2",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 103,
+          "50": 115,
+          "100": 186,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 230769459,
+        "initial_sha256": "66175c53ea41ecc92e040a0f65d217b0b68bc0b2bea58cf5de64b3fbe2681d14",
+        "reference_first": 59,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 99,
+          "50": 133,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 494851841,
+        "initial_sha256": "a3c6e09ae5933852eabf08d3326c40cb70f832532ae5b119ed83adfc9eb0e7d9",
+        "reference_first": 131,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 152,
+          "50": 175,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1870694011,
+        "initial_sha256": "008a4fe83b150cdcb64ef288c766aa7bc5d543f1e1f0be1d34e320c5e1d0d64a",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 99,
+          "50": null,
+          "100": 190,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1664686147,
+        "initial_sha256": "8271abf597642ad6b0d11515476aed842fe4fd6cf8e03ca62c3f6f580be0eaad",
+        "reference_first": 64,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 101,
+          "50": 136,
+          "100": 194,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1775900620,
+        "initial_sha256": "867b740d0937765fe400a9d3cedcc2e3036095a596d30421988513198cbb6c9d",
+        "reference_first": 53,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2003234959,
+        "initial_sha256": "618731dad1693d66a501e0dcce4eef096c442b2876231087f630c3b4b37755f6",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 116,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1851410214,
+        "initial_sha256": "e70168877a57c3a0c030cc21e07738ad1f73cfc69cc476e6a4663328adb98216",
+        "reference_first": 85,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 94,
+          "50": 144,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 880357542,
+        "initial_sha256": "6c6f98519627a091f029bfcc437f6b84ba9261bfb76205548c8404bb46a7e103",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 139,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 572318774,
+        "initial_sha256": "f2cc6ba574b7d9c7b3a18b1bd913dec6069362a6802d9f141642bb2759d0c6e8",
+        "reference_first": 59,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 70,
+          "50": 75,
+          "100": 108,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1252956887,
+        "initial_sha256": "0691052d6f7a4958ee82d808f05811c0ef58c50b99ef109c31cc2c43174df017",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 140,
+          "50": 136,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 128050316,
+        "initial_sha256": "1f11ccfbfff5d14ebb69114d04337d62c41de6891683ebe540c3f3843db7a037",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 126,
+          "50": 112,
+          "100": 184,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1285118880,
+        "initial_sha256": "9471c550602cb33771e7dcdda239b6a207daca2bf62e2094051f261790ae6557",
+        "reference_first": 136,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 130,
+          "50": 158,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1109513489,
+        "initial_sha256": "d88052e6cb2ffb8236f0238c814ef602ae2ed32d4da2b5965c1a7e1ae4075cc6",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 121,
+          "50": 195,
+          "100": 160,
+          "150": 195,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 328174593,
+        "initial_sha256": "96bbd6e36d0a835e960cddb68fbf8e8e09d2c6cff4ac8b054d87523342b56c52",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 197,
+          "50": 174,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1131267249,
+        "initial_sha256": "2545e460df73bb887e90934631427ffb0373cf24961d86577e6b1eea24161cfb",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 136,
+          "50": 173,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1177856409,
+        "initial_sha256": "9f1e75aeca546c22287427e6c148d87f35b47596473ece616e70685964941f13",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 137,
+          "50": 169,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1545762790,
+        "initial_sha256": "fd27087d37ca21a75276c58167e72f8439d2e64e593ba5d2f48807413ada3884",
+        "reference_first": 121,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 165,
+          "50": 161,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1285785801,
+        "initial_sha256": "b30bd31a8f0c572c6660c6e11b39a1b3f775fb568a1103f94925ff2b34b85c95",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 163,
+          "50": 187,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1667137434,
+        "initial_sha256": "917d249f69bf02a32ccb8f081c9ebc79d66baf684b9fd2681081273c0c902bbd",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 167,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 14889726,
+        "initial_sha256": "3f9aae9aec283b7be24eab34455fd5fde084d9bcd91ed9d7d203f1fe7532046b",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 111,
+          "50": 136,
+          "100": 171,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 398406828,
+        "initial_sha256": "67be8a1c9515875fc574f5a3e82699dfceb9482dc3c051e7bd0c61288b921c22",
+        "reference_first": 72,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 106,
+          "50": 108,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 241207046,
+        "initial_sha256": "a7c7a2d72b80cc62f8c33078f0257907354de19679b194d699f4f72caa039ba3",
+        "reference_first": 61,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 85,
+          "50": 91,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 323154641,
+        "initial_sha256": "85022eb79e2d8b9b102fc6c0bf2e5ebac9d83aa5a12d03d2cbe58024df71d6d0",
+        "reference_first": 64,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 91,
+          "50": 118,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1654745464,
+        "initial_sha256": "81e785b869e115f3f81bec1649212c83b4b034cbf020063ed1910bb455609622",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 155,
+          "50": 106,
+          "100": 131,
+          "150": 174,
+          "175": 198
+        }
+      },
+      {
+        "scene_seed": 224124484,
+        "initial_sha256": "50b5ffffb56f68ec05121ba099f515194166fb491700fd3f04debebe7818ccf2",
+        "reference_first": 58,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 128,
+          "50": 166,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1790982425,
+        "initial_sha256": "2f98dab9ddc4ae8011d5396b09ff378bbc63f442d77e5707bc36f42b0102dba5",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 114,
+          "50": null,
+          "100": 139,
+          "150": 177,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 137015502,
+        "initial_sha256": "d7bd85ff1f0e3b543f6c0fbcc2504fa96f8a8a53621d4ab0f5e58102d03caef5",
+        "reference_first": 87,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 90,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1381631697,
+        "initial_sha256": "f5454c1ded6a128378239096476946327163d28af59dac636475473cb00009ae",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 123,
+          "50": 160,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1195341811,
+        "initial_sha256": "bbc974460e764dd01f33d80c3a828e5f4296a6d0186a5b90524a57f3e044db16",
+        "reference_first": 77,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 85,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1563704671,
+        "initial_sha256": "eae551b9f6f4684432a1a0bf381a552b477a6b4512d3acaa28f1d4ce728fad7a",
+        "reference_first": 97,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 114,
+          "50": 146,
+          "100": 194,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 991961515,
+        "initial_sha256": "787b93cc1a894dda29f6c63d17889554856505666bdba37aa77de8f653333c34",
+        "reference_first": 87,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 94,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1575525725,
+        "initial_sha256": "c54a37ff634ad3d7ae5854eb8bab0805926e0eac9a096222b491e8de3fd1b503",
+        "reference_first": 75,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 98,
+          "50": 103,
+          "100": 191,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2107968066,
+        "initial_sha256": "6a930834a8e75ea567b117e21a6ac14b38136d4be5d88deeaeec15d6a34064f2",
+        "reference_first": 74,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 109,
+          "50": 112,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1257994394,
+        "initial_sha256": "9d8e9c384c826e7aa05727b1bb822dd8de839206f4c4e79584f2cae735da9588",
+        "reference_first": 72,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 90,
+          "50": 107,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1655884551,
+        "initial_sha256": "23b350c38b0fcf16df6d1371c619ed71685286fa743e27f86f44897da68648cc",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 131,
+          "50": 174,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 364800017,
+        "initial_sha256": "4623fdf120291bb2aaa7f0aa6b6a3ea314e6c845581108b82057f394bccfed0d",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 154,
+          "50": 198,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1228283083,
+        "initial_sha256": "b5924aa1aed2b3348037a1b7eaf84b0048d1d6d0a4e7c4dd51d162694b758898",
+        "reference_first": 126,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 86,
+          "50": 90,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1393167917,
+        "initial_sha256": "d124702e24977bab6c52cfdc1fe4ec4f670d5b9663d8acfcc6bcf02128565fb8",
+        "reference_first": 71,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 83,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 134145182,
+        "initial_sha256": "1c1fa9d66999b2e54bc14b6d6c09d7324f935f8fb0a1115530f3588d000b08d2",
+        "reference_first": 106,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 127,
+          "50": 198,
+          "100": 142,
+          "150": 179,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1533018669,
+        "initial_sha256": "2308698e658f6b62d7b86bc70a01911a2ba2558d2b8e815fc2fa3a21b8ae1181",
+        "reference_first": 79,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 162,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1512446389,
+        "initial_sha256": "6ae026289d901e0cbaa99bd6ac0eea3196604951af462a20146d4252d5b55ef4",
+        "reference_first": 60,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 89,
+          "50": 126,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 100827735,
+        "initial_sha256": "0585efea2fcf422bb7e2532189bab2a5de5c73b31156fd1ae5eb0b4d066391d7",
+        "reference_first": 90,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 107,
+          "50": 141,
+          "100": 188,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 758003145,
+        "initial_sha256": "5cf7ba7c5a00f4202387b621c03cc6f035dc0a2bb52b8eb060d3981be301e21f",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 94,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1305257673,
+        "initial_sha256": "d86de17cde0075f92cc29ff9a9b9f2b35ad73112be2b37eed0cac86ebfae8c93",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 72,
+          "50": 84,
+          "100": 138,
+          "150": 182,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 844159261,
+        "initial_sha256": "7be0ddefb721eeaafd6c004c4fea248ee1a9b0992de050eadf5e9b83f889a0d8",
+        "reference_first": 77,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 135,
+          "50": 187,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 879622002,
+        "initial_sha256": "a51b55b5cb6a93f43e31bc6fcff96893667e234a2bc4abf1fa98dfa64f64ecce",
+        "reference_first": 91,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 139,
+          "50": 189,
+          "100": 192,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 9080831,
+        "initial_sha256": "bd493c47c20acdf72b957c622db38626d9cd71d67466fc13745c6b74ba8a61e1",
+        "reference_first": 56,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 135,
+          "50": 130,
+          "100": 181,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 41242430,
+        "initial_sha256": "9567cf02aee758d5cdbbddf5a910865546b22996390cf537e3c704585e06306d",
+        "reference_first": 81,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 145,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 621491728,
+        "initial_sha256": "00dbdbb1a2fec469278a41d4a2e4cdceaec861a3ef1f8336c6ed4b1a7057b802",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 135,
+          "50": 148,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2034746534,
+        "initial_sha256": "40ac6b813101db9e33c22bd94daf247aad61f00016422823a59b2d4235a329a7",
+        "reference_first": 55,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 172,
+          "50": 129,
+          "100": 165,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 17181848,
+        "initial_sha256": "9dde21dcbe7f1c4ea31a26b020ad85ce3c166d7340f775de5764163454fc5c47",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 107,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 494147103,
+        "initial_sha256": "039faa4a4f601370ee892ef0f0d4797446708bd2d65ed3b52d74d518035ce2b8",
+        "reference_first": 151,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 144,
+          "50": 121,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1031460067,
+        "initial_sha256": "848ffcfb5a76929d307fb45e970f728e2746e13393e6a38158615020c6f88232",
+        "reference_first": 57,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 101,
+          "50": null,
+          "100": 167,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 759866088,
+        "initial_sha256": "80d8c9e8c458c75360499f3dbbfb59e71bde487f1f435124b5e78907a8374536",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 125,
+          "50": 102,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 119095983,
+        "initial_sha256": "a6696491f0a424f41e45a75ce0b6c641b5f956e41fae2389b8e765bc1c7f44e6",
+        "reference_first": 69,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 126,
+          "50": 107,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1711493094,
+        "initial_sha256": "b463a4975260bb7f04042816712cacdc400db866a2670c633c7d1f6c3fae1317",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 140,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1554287656,
+        "initial_sha256": "c5bb90b0749bd3af0e15d04c3ec972c7104386e007a5242f94adecd304371489",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 129,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 601824645,
+        "initial_sha256": "be2c0e2ed2fee913ac47224653d0717769198982de6451f1faac5ab46c9974f0",
+        "reference_first": 88,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 106,
+          "50": 144,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 301989045,
+        "initial_sha256": "8e66abc5d210f2686df177677797d5ed2858520cae63bf675628ccc739cf525e",
+        "reference_first": 71,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 113,
+          "50": 172,
+          "100": 199,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1337103748,
+        "initial_sha256": "b82e81aeb873bd2e2bfb47c37fd5ba47860c9a32e00f3019c831c6c500f14e78",
+        "reference_first": 71,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 110,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 268855095,
+        "initial_sha256": "937c2484f027a44b7459de6876e65070fbfb94edc651d716c07ca3a4cb33b39b",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 147,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 285798219,
+        "initial_sha256": "4063fb93d9292cea7c00bfa58dfee6bc7af16ed7b324649cb0051c230e4377a2",
+        "reference_first": 107,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 156,
+          "50": 143,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1880557501,
+        "initial_sha256": "dd7044d133b241433af1a55549fdff93a687cfd63f0cdfaf058989f0d2af6e91",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 95,
+          "50": 140,
+          "100": 198,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2096073329,
+        "initial_sha256": "d0bc583366d7bd6a991c2bb96d3d829fa58114ccfe07aad1660cbd2294853a78",
+        "reference_first": 113,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1725147221,
+        "initial_sha256": "c92cd5a8ee6f4119c0dc4d7cffca603d9812039d2d7968a9b45cdce553f5f796",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 103,
+          "50": 199,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 900118096,
+        "initial_sha256": "a05be90a59b2c9fe70c51e23e25ab29586f163b18e65697e471d782f0030ec2c",
+        "reference_first": 82,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 149,
+          "50": 164,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1155802375,
+        "initial_sha256": "33dda6649c99a68dc9e75400b88c2034c0c6b572c2c3c32431d7ca181325a9b1",
+        "reference_first": 82,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 184,
+          "50": 152,
+          "100": 196,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 551636228,
+        "initial_sha256": "9fd9a76b3a1ab13a29f6c036ada85b40e781d378cd48bdb84552823cfcd7ce72",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 148,
+          "50": 151,
+          "100": 187,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1375694878,
+        "initial_sha256": "32a379d425b36d863989d7148a46e6f104c0d31f9d12640cdbe857fc19e24115",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 134,
+          "50": 147,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1950469558,
+        "initial_sha256": "fa200c6bd8625e4424ad4ae8b77caef5baa42c7ffdb2c3eee32ce47d41cc0bf8",
+        "reference_first": 80,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 111,
+          "50": 142,
+          "100": 188,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 115356382,
+        "initial_sha256": "3abad64bd2f03e70cf2521dc9f6deb4840fe059bbd95aaf2dc36ead3e2f9f7eb",
+        "reference_first": 74,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 93,
+          "50": 120,
+          "100": 191,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 227849408,
+        "initial_sha256": "3c49ee247cb74e46bc7fda873761e4a8fc950e39ec96dbe07d6f8e7ed614d2a5",
+        "reference_first": 91,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 110,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 993404726,
+        "initial_sha256": "612852b2efe401f2d20997b1712d9814a0eec24ebf62494c1a6c606c3eac1445",
+        "reference_first": 93,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 79,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1235096680,
+        "initial_sha256": "2be080667c1446cb9f21b0a19af1d35b0574f1c8f114336645069657977c751d",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 105,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2018380710,
+        "initial_sha256": "2087ba922ce18598173ecdd23efd5e56540433cfb70bf1fbaa83550a36b69b8d",
+        "reference_first": 102,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 161,
+          "50": 171,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 640676139,
+        "initial_sha256": "7d0c699f1aa7ddbb70ddea89357bf1250d34b25ec621659fdb95141f1b0ab98f",
+        "reference_first": 138,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": 175,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2092180018,
+        "initial_sha256": "faf4eb4ff8a9e49d8e07bdb8d99dc5e87ab4a1e9ccd44da7f6a8721bba418447",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 199,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1424117344,
+        "initial_sha256": "a054a9c4d2adfb28e979926187bedac8c04f2c50fc02c812dd919c25a8147a92",
+        "reference_first": 108,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 121,
+          "50": 191,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2084304299,
+        "initial_sha256": "32f1e51afeada670e67057c289351ba94813106c6cb27ac4f1c2f93acb3fce02",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1954207845,
+        "initial_sha256": "47eec06964f08af0908c8f62fae1235654f513a3b9035e3fb2996afd498bc1b0",
+        "reference_first": 74,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 135,
+          "50": 176,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 758495723,
+        "initial_sha256": "28c089bd5238ee83de11ffa078672f1c5a0a24d79a8a0a90c1a8898b366f805a",
+        "reference_first": 80,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 148,
+          "50": 142,
+          "100": 171,
+          "150": 198,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 882395055,
+        "initial_sha256": "00c8ff5ee874fc5212f24584d469cd93917a8fc1b3648e7c1b68e7be24bad86d",
+        "reference_first": 82,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 136,
+          "50": 161,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2058965732,
+        "initial_sha256": "5470a5fe45388d4d7d16682f3d53c3ae292f2522f287a6c6a183fc33f9ac0451",
+        "reference_first": 83,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 103,
+          "50": null,
+          "100": 186,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 395712996,
+        "initial_sha256": "f29be6a4cc6e9b7a040b2ea0c1ffde86e85489b61fe7adfc9ece0ffb91f18d14",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 161,
+          "50": 159,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1081078585,
+        "initial_sha256": "8d0dcefd2548bcf0fbefb57399651f0597af4822657e009dc34ceac14108de4f",
+        "reference_first": 80,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 102,
+          "50": 153,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 668796235,
+        "initial_sha256": "bbb753a8d6550edf3a73f46d6d200b42357400c4c2f3a6a0cde21d1361fea453",
+        "reference_first": 67,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 81,
+          "50": 111,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1731429293,
+        "initial_sha256": "75d1d31f32778e758eb18de1771d6acf7c1ba6a38fd2e3a2c479775de0197b95",
+        "reference_first": 75,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 113,
+          "50": 120,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1255352774,
+        "initial_sha256": "379758d80383e54805505a07e5ffcff6dc3ad92cdba375514c8a13ab41218f0d",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1165862206,
+        "initial_sha256": "88807826d2cca1fd451828cd5d31d398f248823f9bb0c9202397309f4e2de6d8",
+        "reference_first": 62,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 102,
+          "50": 133,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 560744632,
+        "initial_sha256": "a2b0bebc9aed58cb6c8bf90cf4eca142703873ef0f392c19fe0e959f14536d5f",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 128,
+          "50": 196,
+          "100": 190,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 740552673,
+        "initial_sha256": "feaf8dff185bd1e09743dd9edf5aebb1ca3edd49ff2ee4755a23705edf8464ef",
+        "reference_first": 69,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 122,
+          "50": 147,
+          "100": 192,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 468527119,
+        "initial_sha256": "b5d56f9fa6228d9a7f78b3839ea15b81da88070293ba10c8064d4cac3a78253e",
+        "reference_first": 74,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 134,
+          "50": 175,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 824668153,
+        "initial_sha256": "878fb430f5372aa2aef47c66f166887aa062e7af6e72f46b7688df7c80d9da4d",
+        "reference_first": 194,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 100,
+          "50": null,
+          "100": 196,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1478569573,
+        "initial_sha256": "97088a0ba319af1444230354be886c43c9be1c2aca12cb46cf3d270d2ab4fd28",
+        "reference_first": 69,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 109,
+          "50": 126,
+          "100": 188,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1961391910,
+        "initial_sha256": "e09a755e234d9f649007bfc3b1861e0dedaa3cc1f08909cd99238a5f052153ee",
+        "reference_first": 79,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 137,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 586887200,
+        "initial_sha256": "1039de51958a46b464b4020f54892627d71af7048f3f566cb25b9ae3a739536b",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": 136,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 919928005,
+        "initial_sha256": "fc941992b0ebcd65281e80b114e203c27cffb26cb21b065bdc6f00833ba27304",
+        "reference_first": 137,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 167,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2074136510,
+        "initial_sha256": "e0919ba41bc4d309e6b8a51691b9fd9d99c441cb60662aec463b672c0cf7fbc0",
+        "reference_first": 63,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 136,
+          "50": 139,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1920369008,
+        "initial_sha256": "9f6241c8072c79bc1aa215bdba42fa98dc1a95bb6e47d3da18c57507bbf9f1e7",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 136,
+          "50": 161,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 68715550,
+        "initial_sha256": "79d86579041f75da195a562cb4c67ce54791b08b91dded52c5057189c3ca2af8",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 909470175,
+        "initial_sha256": "321830a96187cca769118189ccc9aed1f2cc683b93cdfcb4a8a63d63d6d9a187",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 93,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 490704480,
+        "initial_sha256": "ac166ebcbd9b901a38ea2bf602fb7dc9593d0716a4a5bf21edfd2144f3b456b9",
+        "reference_first": 63,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 101,
+          "50": 147,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 354134988,
+        "initial_sha256": "688cd1e9293dd811ffa66dd4e9cb3b09be327b90a48972803e563eef9ad99120",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 121,
+          "50": 101,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1282177253,
+        "initial_sha256": "d02b1b25ea79fb0f866fbef451902055deb81151faecebbec8fc5462eee1be0d",
+        "reference_first": 90,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 275599633,
+        "initial_sha256": "61e199c64efc1fdcbe5d064fc7ababf5793d7628054247fbc7d097c573d1c45f",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 99,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1826278568,
+        "initial_sha256": "d15d2118b7e89e8aef00c631f4e2d714cd8fbc88362989ca4d8a43a3a803de9a",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 80,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 176702941,
+        "initial_sha256": "54790de9d56afc3db09acd5900fc5d560bbeb947a75b2600a468cadbe6e96d6d",
+        "reference_first": 118,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 119,
+          "50": 125,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2033663821,
+        "initial_sha256": "3cc1f6404d3c4027501b23db8399a72c917ed22bea2ff93cab19393f2ac22aa0",
+        "reference_first": 81,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 114,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1769548659,
+        "initial_sha256": "08ab1af4ebce57bce59e72a23b384ba570be47b9ca101c329342884d695b131a",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 106,
+          "50": 93,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 449607087,
+        "initial_sha256": "6e488ee1507ee1fb2345d7f84c83e03515bcff381d89e6ff6531ec8acbe5bfb3",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 129,
+          "50": null,
+          "100": 199,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1175295086,
+        "initial_sha256": "59f847eed5a619f2f0e6464c90194426640745363ce89e6615bf931f770152cc",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 120,
+          "50": null,
+          "100": 141,
+          "150": 192,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 359133022,
+        "initial_sha256": "574910f019f4b1df1303a4c4d7cebfadef5d414265581ab4c571b86c125b6327",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 89,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 684239212,
+        "initial_sha256": "169f27e3906cebf10ea8cf5ba63346367f4529d02767c266c4d6eb74e06a0905",
+        "reference_first": 67,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 118,
+          "50": 168,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 818592673,
+        "initial_sha256": "ab1a5c843a468099c170cb0bc026e2141b80379508995c663b87cd59cab17d69",
+        "reference_first": 62,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 144,
+          "50": 146,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 157636865,
+        "initial_sha256": "fc3e3f1d1d13a8bb23c1eb58065e9e610edccd02ad4551032849a63fc5a2fcee",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 128,
+          "50": 157,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2034425266,
+        "initial_sha256": "fb5ccc653153a1f198eaed35f69d97ad2ac340d29a80c54fd00695cb2f0cdc6a",
+        "reference_first": 83,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 157,
+          "50": 140,
+          "100": 179,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1123427412,
+        "initial_sha256": "ddd6844e0077c080b85570f73c15d4082f84c82b7ee7615cab514aec5e104290",
+        "reference_first": 58,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 107,
+          "50": 117,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1361334013,
+        "initial_sha256": "9d0cec3404528ba569dba49c0e7d8d2e248ea5f4f065f1654be382cc7592d850",
+        "reference_first": 60,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 94,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 690138462,
+        "initial_sha256": "7070e51acf8534d5e4feaae8dd3e4bb515022bc81d06a99aafa7e5f93c49d97e",
+        "reference_first": 113,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 102,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      }
+    ],
+    "perfect-memory": [
+      {
+        "scene_seed": 48157059,
+        "initial_sha256": "269dc99c193d411bf00bb35393c4ca4e1974758cd3b913f6912e57ab1b5e883c",
+        "reference_first": 67,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 74,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 254750263,
+        "initial_sha256": "c77ed8b3f724459002ef955ba1e4349a5a9ff20f653f0e0c5937bd91812e44f4",
+        "reference_first": 67,
+        "candidate_first": 59,
+        "takeover_first": {
+          "25": 81,
+          "50": 71,
+          "100": 59,
+          "150": 59,
+          "175": 59
+        }
+      },
+      {
+        "scene_seed": 1093766924,
+        "initial_sha256": "4cdcffe76abce6a0deb6b81987dbcd18ad4f4263b9b8f37aa382e4dc431571f3",
+        "reference_first": 81,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 65,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1404326307,
+        "initial_sha256": "6e91ee3f648f039e3539be854a9f7158fe0ed3fb075515973ae3d9d6acc03a15",
+        "reference_first": 67,
+        "candidate_first": 45,
+        "takeover_first": {
+          "25": 63,
+          "50": 45,
+          "100": 45,
+          "150": 45,
+          "175": 45
+        }
+      },
+      {
+        "scene_seed": 1627383237,
+        "initial_sha256": "620d676199686c402622bd24e38ff45ce3453e26eae52746a7abe0c669799e8e",
+        "reference_first": 77,
+        "candidate_first": 55,
+        "takeover_first": {
+          "25": 79,
+          "50": 56,
+          "100": 55,
+          "150": 55,
+          "175": 55
+        }
+      },
+      {
+        "scene_seed": 2105524474,
+        "initial_sha256": "ce9ecce755784d119b9a16f54fa323870c4cad34cbe0b0d1bcbb5f6426aebeb9",
+        "reference_first": 128,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 124,
+          "50": 85,
+          "100": 161,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 129195152,
+        "initial_sha256": "d83be268fdfddda84b8cfe49d637d32b49052dc48a0574ccd7d12127dc05cc7e",
+        "reference_first": 72,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 61,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 305788063,
+        "initial_sha256": "f9afa03f330e0b23994a6d6897a67b759ed33e9cc6554cfd78a447b6b6c43126",
+        "reference_first": 65,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 63,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 2029630569,
+        "initial_sha256": "35c2afcd104d514046a10d058a03d96df32b2c5109e119fbdeddc4e6955ec4d2",
+        "reference_first": 65,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": null,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 230769459,
+        "initial_sha256": "66175c53ea41ecc92e040a0f65d217b0b68bc0b2bea58cf5de64b3fbe2681d14",
+        "reference_first": 59,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 146,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 494851841,
+        "initial_sha256": "a3c6e09ae5933852eabf08d3326c40cb70f832532ae5b119ed83adfc9eb0e7d9",
+        "reference_first": 131,
+        "candidate_first": 63,
+        "takeover_first": {
+          "25": null,
+          "50": 59,
+          "100": 63,
+          "150": 63,
+          "175": 63
+        }
+      },
+      {
+        "scene_seed": 1870694011,
+        "initial_sha256": "008a4fe83b150cdcb64ef288c766aa7bc5d543f1e1f0be1d34e320c5e1d0d64a",
+        "reference_first": 65,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 65,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1664686147,
+        "initial_sha256": "8271abf597642ad6b0d11515476aed842fe4fd6cf8e03ca62c3f6f580be0eaad",
+        "reference_first": 64,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 60,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1775900620,
+        "initial_sha256": "867b740d0937765fe400a9d3cedcc2e3036095a596d30421988513198cbb6c9d",
+        "reference_first": 53,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 66,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 2003234959,
+        "initial_sha256": "618731dad1693d66a501e0dcce4eef096c442b2876231087f630c3b4b37755f6",
+        "reference_first": null,
+        "candidate_first": 55,
+        "takeover_first": {
+          "25": 180,
+          "50": 73,
+          "100": 55,
+          "150": 55,
+          "175": 55
+        }
+      },
+      {
+        "scene_seed": 1851410214,
+        "initial_sha256": "e70168877a57c3a0c030cc21e07738ad1f73cfc69cc476e6a4663328adb98216",
+        "reference_first": 85,
+        "candidate_first": 160,
+        "takeover_first": {
+          "25": null,
+          "50": 168,
+          "100": 150,
+          "150": 168,
+          "175": 160
+        }
+      },
+      {
+        "scene_seed": 880357542,
+        "initial_sha256": "6c6f98519627a091f029bfcc437f6b84ba9261bfb76205548c8404bb46a7e103",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 70,
+          "50": 81,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 572318774,
+        "initial_sha256": "f2cc6ba574b7d9c7b3a18b1bd913dec6069362a6802d9f141642bb2759d0c6e8",
+        "reference_first": 59,
+        "candidate_first": 47,
+        "takeover_first": {
+          "25": 174,
+          "50": 47,
+          "100": 47,
+          "150": 47,
+          "175": 47
+        }
+      },
+      {
+        "scene_seed": 1252956887,
+        "initial_sha256": "0691052d6f7a4958ee82d808f05811c0ef58c50b99ef109c31cc2c43174df017",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 78,
+          "50": 87,
+          "100": 126,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 128050316,
+        "initial_sha256": "1f11ccfbfff5d14ebb69114d04337d62c41de6891683ebe540c3f3843db7a037",
+        "reference_first": 66,
+        "candidate_first": 50,
+        "takeover_first": {
+          "25": 72,
+          "50": 50,
+          "100": 50,
+          "150": 50,
+          "175": 50
+        }
+      },
+      {
+        "scene_seed": 1285118880,
+        "initial_sha256": "9471c550602cb33771e7dcdda239b6a207daca2bf62e2094051f261790ae6557",
+        "reference_first": 136,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 57,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1109513489,
+        "initial_sha256": "d88052e6cb2ffb8236f0238c814ef602ae2ed32d4da2b5965c1a7e1ae4075cc6",
+        "reference_first": 73,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 77,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 328174593,
+        "initial_sha256": "96bbd6e36d0a835e960cddb68fbf8e8e09d2c6cff4ac8b054d87523342b56c52",
+        "reference_first": null,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 71,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 1131267249,
+        "initial_sha256": "2545e460df73bb887e90934631427ffb0373cf24961d86577e6b1eea24161cfb",
+        "reference_first": 89,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 58,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 1177856409,
+        "initial_sha256": "9f1e75aeca546c22287427e6c148d87f35b47596473ece616e70685964941f13",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 85,
+          "50": 89,
+          "100": 133,
+          "150": null,
+          "175": 200
+        }
+      },
+      {
+        "scene_seed": 1545762790,
+        "initial_sha256": "fd27087d37ca21a75276c58167e72f8439d2e64e593ba5d2f48807413ada3884",
+        "reference_first": 121,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 67,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1285785801,
+        "initial_sha256": "b30bd31a8f0c572c6660c6e11b39a1b3f775fb568a1103f94925ff2b34b85c95",
+        "reference_first": 70,
+        "candidate_first": 70,
+        "takeover_first": {
+          "25": 127,
+          "50": 65,
+          "100": 70,
+          "150": 70,
+          "175": 70
+        }
+      },
+      {
+        "scene_seed": 1667137434,
+        "initial_sha256": "917d249f69bf02a32ccb8f081c9ebc79d66baf684b9fd2681081273c0c902bbd",
+        "reference_first": null,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 62,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 14889726,
+        "initial_sha256": "3f9aae9aec283b7be24eab34455fd5fde084d9bcd91ed9d7d203f1fe7532046b",
+        "reference_first": null,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 70,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 398406828,
+        "initial_sha256": "67be8a1c9515875fc574f5a3e82699dfceb9482dc3c051e7bd0c61288b921c22",
+        "reference_first": 72,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 67,
+          "50": 103,
+          "100": 172,
+          "150": 199,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 241207046,
+        "initial_sha256": "a7c7a2d72b80cc62f8c33078f0257907354de19679b194d699f4f72caa039ba3",
+        "reference_first": 61,
+        "candidate_first": 196,
+        "takeover_first": {
+          "25": 61,
+          "50": null,
+          "100": 175,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 323154641,
+        "initial_sha256": "85022eb79e2d8b9b102fc6c0bf2e5ebac9d83aa5a12d03d2cbe58024df71d6d0",
+        "reference_first": 64,
+        "candidate_first": 68,
+        "takeover_first": {
+          "25": 144,
+          "50": 75,
+          "100": 68,
+          "150": 68,
+          "175": 68
+        }
+      },
+      {
+        "scene_seed": 1654745464,
+        "initial_sha256": "81e785b869e115f3f81bec1649212c83b4b034cbf020063ed1910bb455609622",
+        "reference_first": 68,
+        "candidate_first": 139,
+        "takeover_first": {
+          "25": 89,
+          "50": 98,
+          "100": 130,
+          "150": 139,
+          "175": 139
+        }
+      },
+      {
+        "scene_seed": 224124484,
+        "initial_sha256": "50b5ffffb56f68ec05121ba099f515194166fb491700fd3f04debebe7818ccf2",
+        "reference_first": 58,
+        "candidate_first": 54,
+        "takeover_first": {
+          "25": 66,
+          "50": 60,
+          "100": 54,
+          "150": 54,
+          "175": 54
+        }
+      },
+      {
+        "scene_seed": 1790982425,
+        "initial_sha256": "2f98dab9ddc4ae8011d5396b09ff378bbc63f442d77e5707bc36f42b0102dba5",
+        "reference_first": 68,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 81,
+          "50": 81,
+          "100": 140,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 137015502,
+        "initial_sha256": "d7bd85ff1f0e3b543f6c0fbcc2504fa96f8a8a53621d4ab0f5e58102d03caef5",
+        "reference_first": 87,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 67,
+          "50": 101,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1381631697,
+        "initial_sha256": "f5454c1ded6a128378239096476946327163d28af59dac636475473cb00009ae",
+        "reference_first": 68,
+        "candidate_first": 54,
+        "takeover_first": {
+          "25": 66,
+          "50": 76,
+          "100": 54,
+          "150": 54,
+          "175": 54
+        }
+      },
+      {
+        "scene_seed": 1195341811,
+        "initial_sha256": "bbc974460e764dd01f33d80c3a828e5f4296a6d0186a5b90524a57f3e044db16",
+        "reference_first": 77,
+        "candidate_first": 52,
+        "takeover_first": {
+          "25": 66,
+          "50": 53,
+          "100": 52,
+          "150": 52,
+          "175": 52
+        }
+      },
+      {
+        "scene_seed": 1563704671,
+        "initial_sha256": "eae551b9f6f4684432a1a0bf381a552b477a6b4512d3acaa28f1d4ce728fad7a",
+        "reference_first": 97,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 65,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 991961515,
+        "initial_sha256": "787b93cc1a894dda29f6c63d17889554856505666bdba37aa77de8f653333c34",
+        "reference_first": 87,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 76,
+          "50": 142,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1575525725,
+        "initial_sha256": "c54a37ff634ad3d7ae5854eb8bab0805926e0eac9a096222b491e8de3fd1b503",
+        "reference_first": 75,
+        "candidate_first": 88,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": 88,
+          "150": 88,
+          "175": 88
+        }
+      },
+      {
+        "scene_seed": 2107968066,
+        "initial_sha256": "6a930834a8e75ea567b117e21a6ac14b38136d4be5d88deeaeec15d6a34064f2",
+        "reference_first": 74,
+        "candidate_first": 56,
+        "takeover_first": {
+          "25": 68,
+          "50": 69,
+          "100": 56,
+          "150": 56,
+          "175": 56
+        }
+      },
+      {
+        "scene_seed": 1257994394,
+        "initial_sha256": "9d8e9c384c826e7aa05727b1bb822dd8de839206f4c4e79584f2cae735da9588",
+        "reference_first": 72,
+        "candidate_first": 52,
+        "takeover_first": {
+          "25": 67,
+          "50": 72,
+          "100": 52,
+          "150": 52,
+          "175": 52
+        }
+      },
+      {
+        "scene_seed": 1655884551,
+        "initial_sha256": "23b350c38b0fcf16df6d1371c619ed71685286fa743e27f86f44897da68648cc",
+        "reference_first": 68,
+        "candidate_first": 53,
+        "takeover_first": {
+          "25": 69,
+          "50": 53,
+          "100": 53,
+          "150": 53,
+          "175": 53
+        }
+      },
+      {
+        "scene_seed": 364800017,
+        "initial_sha256": "4623fdf120291bb2aaa7f0aa6b6a3ea314e6c845581108b82057f394bccfed0d",
+        "reference_first": 70,
+        "candidate_first": 56,
+        "takeover_first": {
+          "25": 81,
+          "50": 71,
+          "100": 56,
+          "150": 56,
+          "175": 56
+        }
+      },
+      {
+        "scene_seed": 1228283083,
+        "initial_sha256": "b5924aa1aed2b3348037a1b7eaf84b0048d1d6d0a4e7c4dd51d162694b758898",
+        "reference_first": 126,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 68,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1393167917,
+        "initial_sha256": "d124702e24977bab6c52cfdc1fe4ec4f670d5b9663d8acfcc6bcf02128565fb8",
+        "reference_first": 71,
+        "candidate_first": 56,
+        "takeover_first": {
+          "25": 109,
+          "50": 83,
+          "100": 56,
+          "150": 56,
+          "175": 56
+        }
+      },
+      {
+        "scene_seed": 134145182,
+        "initial_sha256": "1c1fa9d66999b2e54bc14b6d6c09d7324f935f8fb0a1115530f3588d000b08d2",
+        "reference_first": 106,
+        "candidate_first": 96,
+        "takeover_first": {
+          "25": 89,
+          "50": null,
+          "100": 96,
+          "150": 96,
+          "175": 96
+        }
+      },
+      {
+        "scene_seed": 1533018669,
+        "initial_sha256": "2308698e658f6b62d7b86bc70a01911a2ba2558d2b8e815fc2fa3a21b8ae1181",
+        "reference_first": 79,
+        "candidate_first": 89,
+        "takeover_first": {
+          "25": 158,
+          "50": null,
+          "100": 89,
+          "150": 89,
+          "175": 89
+        }
+      },
+      {
+        "scene_seed": 1512446389,
+        "initial_sha256": "6ae026289d901e0cbaa99bd6ac0eea3196604951af462a20146d4252d5b55ef4",
+        "reference_first": 60,
+        "candidate_first": 47,
+        "takeover_first": {
+          "25": 57,
+          "50": 47,
+          "100": 47,
+          "150": 47,
+          "175": 47
+        }
+      },
+      {
+        "scene_seed": 100827735,
+        "initial_sha256": "0585efea2fcf422bb7e2532189bab2a5de5c73b31156fd1ae5eb0b4d066391d7",
+        "reference_first": 90,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 53,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 758003145,
+        "initial_sha256": "5cf7ba7c5a00f4202387b621c03cc6f035dc0a2bb52b8eb060d3981be301e21f",
+        "reference_first": 66,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 70,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1305257673,
+        "initial_sha256": "d86de17cde0075f92cc29ff9a9b9f2b35ad73112be2b37eed0cac86ebfae8c93",
+        "reference_first": 70,
+        "candidate_first": 89,
+        "takeover_first": {
+          "25": 99,
+          "50": 147,
+          "100": 89,
+          "150": 89,
+          "175": 89
+        }
+      },
+      {
+        "scene_seed": 844159261,
+        "initial_sha256": "7be0ddefb721eeaafd6c004c4fea248ee1a9b0992de050eadf5e9b83f889a0d8",
+        "reference_first": 77,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 113,
+          "50": 107,
+          "100": 144,
+          "150": 191,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 879622002,
+        "initial_sha256": "a51b55b5cb6a93f43e31bc6fcff96893667e234a2bc4abf1fa98dfa64f64ecce",
+        "reference_first": 91,
+        "candidate_first": 50,
+        "takeover_first": {
+          "25": 64,
+          "50": 50,
+          "100": 50,
+          "150": 50,
+          "175": 50
+        }
+      },
+      {
+        "scene_seed": 9080831,
+        "initial_sha256": "bd493c47c20acdf72b957c622db38626d9cd71d67466fc13745c6b74ba8a61e1",
+        "reference_first": 56,
+        "candidate_first": 58,
+        "takeover_first": {
+          "25": 71,
+          "50": 62,
+          "100": 58,
+          "150": 58,
+          "175": 58
+        }
+      },
+      {
+        "scene_seed": 41242430,
+        "initial_sha256": "9567cf02aee758d5cdbbddf5a910865546b22996390cf537e3c704585e06306d",
+        "reference_first": 81,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 78,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 621491728,
+        "initial_sha256": "00dbdbb1a2fec469278a41d4a2e4cdceaec861a3ef1f8336c6ed4b1a7057b802",
+        "reference_first": null,
+        "candidate_first": 47,
+        "takeover_first": {
+          "25": 63,
+          "50": 47,
+          "100": 47,
+          "150": 47,
+          "175": 47
+        }
+      },
+      {
+        "scene_seed": 2034746534,
+        "initial_sha256": "40ac6b813101db9e33c22bd94daf247aad61f00016422823a59b2d4235a329a7",
+        "reference_first": 55,
+        "candidate_first": 61,
+        "takeover_first": {
+          "25": 107,
+          "50": 73,
+          "100": 61,
+          "150": 61,
+          "175": 61
+        }
+      },
+      {
+        "scene_seed": 17181848,
+        "initial_sha256": "9dde21dcbe7f1c4ea31a26b020ad85ce3c166d7340f775de5764163454fc5c47",
+        "reference_first": 76,
+        "candidate_first": 139,
+        "takeover_first": {
+          "25": 92,
+          "50": 104,
+          "100": 161,
+          "150": 139,
+          "175": 139
+        }
+      },
+      {
+        "scene_seed": 494147103,
+        "initial_sha256": "039faa4a4f601370ee892ef0f0d4797446708bd2d65ed3b52d74d518035ce2b8",
+        "reference_first": 151,
+        "candidate_first": 50,
+        "takeover_first": {
+          "25": 78,
+          "50": 50,
+          "100": 50,
+          "150": 50,
+          "175": 50
+        }
+      },
+      {
+        "scene_seed": 1031460067,
+        "initial_sha256": "848ffcfb5a76929d307fb45e970f728e2746e13393e6a38158615020c6f88232",
+        "reference_first": 57,
+        "candidate_first": 47,
+        "takeover_first": {
+          "25": 64,
+          "50": 47,
+          "100": 47,
+          "150": 47,
+          "175": 47
+        }
+      },
+      {
+        "scene_seed": 759866088,
+        "initial_sha256": "80d8c9e8c458c75360499f3dbbfb59e71bde487f1f435124b5e78907a8374536",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 91,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 119095983,
+        "initial_sha256": "a6696491f0a424f41e45a75ce0b6c641b5f956e41fae2389b8e765bc1c7f44e6",
+        "reference_first": 69,
+        "candidate_first": 62,
+        "takeover_first": {
+          "25": 136,
+          "50": 70,
+          "100": 62,
+          "150": 62,
+          "175": 62
+        }
+      },
+      {
+        "scene_seed": 1711493094,
+        "initial_sha256": "b463a4975260bb7f04042816712cacdc400db866a2670c633c7d1f6c3fae1317",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1554287656,
+        "initial_sha256": "c5bb90b0749bd3af0e15d04c3ec972c7104386e007a5242f94adecd304371489",
+        "reference_first": 68,
+        "candidate_first": 56,
+        "takeover_first": {
+          "25": 81,
+          "50": 57,
+          "100": 56,
+          "150": 56,
+          "175": 56
+        }
+      },
+      {
+        "scene_seed": 601824645,
+        "initial_sha256": "be2c0e2ed2fee913ac47224653d0717769198982de6451f1faac5ab46c9974f0",
+        "reference_first": 88,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 68,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 301989045,
+        "initial_sha256": "8e66abc5d210f2686df177677797d5ed2858520cae63bf675628ccc739cf525e",
+        "reference_first": 71,
+        "candidate_first": 51,
+        "takeover_first": {
+          "25": 72,
+          "50": 52,
+          "100": 51,
+          "150": 51,
+          "175": 51
+        }
+      },
+      {
+        "scene_seed": 1337103748,
+        "initial_sha256": "b82e81aeb873bd2e2bfb47c37fd5ba47860c9a32e00f3019c831c6c500f14e78",
+        "reference_first": 71,
+        "candidate_first": 74,
+        "takeover_first": {
+          "25": 93,
+          "50": 81,
+          "100": 74,
+          "150": 74,
+          "175": 74
+        }
+      },
+      {
+        "scene_seed": 268855095,
+        "initial_sha256": "937c2484f027a44b7459de6876e65070fbfb94edc651d716c07ca3a4cb33b39b",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 84,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 285798219,
+        "initial_sha256": "4063fb93d9292cea7c00bfa58dfee6bc7af16ed7b324649cb0051c230e4377a2",
+        "reference_first": 107,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1880557501,
+        "initial_sha256": "dd7044d133b241433af1a55549fdff93a687cfd63f0cdfaf058989f0d2af6e91",
+        "reference_first": 65,
+        "candidate_first": 45,
+        "takeover_first": {
+          "25": 65,
+          "50": 45,
+          "100": 45,
+          "150": 45,
+          "175": 45
+        }
+      },
+      {
+        "scene_seed": 2096073329,
+        "initial_sha256": "d0bc583366d7bd6a991c2bb96d3d829fa58114ccfe07aad1660cbd2294853a78",
+        "reference_first": 113,
+        "candidate_first": 74,
+        "takeover_first": {
+          "25": null,
+          "50": 83,
+          "100": 74,
+          "150": 74,
+          "175": 74
+        }
+      },
+      {
+        "scene_seed": 1725147221,
+        "initial_sha256": "c92cd5a8ee6f4119c0dc4d7cffca603d9812039d2d7968a9b45cdce553f5f796",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 900118096,
+        "initial_sha256": "a05be90a59b2c9fe70c51e23e25ab29586f163b18e65697e471d782f0030ec2c",
+        "reference_first": 82,
+        "candidate_first": 61,
+        "takeover_first": {
+          "25": 72,
+          "50": 66,
+          "100": 61,
+          "150": 61,
+          "175": 61
+        }
+      },
+      {
+        "scene_seed": 1155802375,
+        "initial_sha256": "33dda6649c99a68dc9e75400b88c2034c0c6b572c2c3c32431d7ca181325a9b1",
+        "reference_first": 82,
+        "candidate_first": 74,
+        "takeover_first": {
+          "25": null,
+          "50": 82,
+          "100": 74,
+          "150": 74,
+          "175": 74
+        }
+      },
+      {
+        "scene_seed": 551636228,
+        "initial_sha256": "9fd9a76b3a1ab13a29f6c036ada85b40e781d378cd48bdb84552823cfcd7ce72",
+        "reference_first": 73,
+        "candidate_first": 57,
+        "takeover_first": {
+          "25": 109,
+          "50": 68,
+          "100": 57,
+          "150": 57,
+          "175": 57
+        }
+      },
+      {
+        "scene_seed": 1375694878,
+        "initial_sha256": "32a379d425b36d863989d7148a46e6f104c0d31f9d12640cdbe857fc19e24115",
+        "reference_first": 66,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 72,
+          "50": 102,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1950469558,
+        "initial_sha256": "fa200c6bd8625e4424ad4ae8b77caef5baa42c7ffdb2c3eee32ce47d41cc0bf8",
+        "reference_first": 80,
+        "candidate_first": 49,
+        "takeover_first": {
+          "25": 59,
+          "50": 49,
+          "100": 49,
+          "150": 49,
+          "175": 49
+        }
+      },
+      {
+        "scene_seed": 115356382,
+        "initial_sha256": "3abad64bd2f03e70cf2521dc9f6deb4840fe059bbd95aaf2dc36ead3e2f9f7eb",
+        "reference_first": 74,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 88,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 227849408,
+        "initial_sha256": "3c49ee247cb74e46bc7fda873761e4a8fc950e39ec96dbe07d6f8e7ed614d2a5",
+        "reference_first": 91,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 993404726,
+        "initial_sha256": "612852b2efe401f2d20997b1712d9814a0eec24ebf62494c1a6c606c3eac1445",
+        "reference_first": 93,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 69,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 1235096680,
+        "initial_sha256": "2be080667c1446cb9f21b0a19af1d35b0574f1c8f114336645069657977c751d",
+        "reference_first": null,
+        "candidate_first": 52,
+        "takeover_first": {
+          "25": 66,
+          "50": 71,
+          "100": 52,
+          "150": 52,
+          "175": 52
+        }
+      },
+      {
+        "scene_seed": 2018380710,
+        "initial_sha256": "2087ba922ce18598173ecdd23efd5e56540433cfb70bf1fbaa83550a36b69b8d",
+        "reference_first": 102,
+        "candidate_first": 57,
+        "takeover_first": {
+          "25": 89,
+          "50": 72,
+          "100": 57,
+          "150": 57,
+          "175": 57
+        }
+      },
+      {
+        "scene_seed": 640676139,
+        "initial_sha256": "7d0c699f1aa7ddbb70ddea89357bf1250d34b25ec621659fdb95141f1b0ab98f",
+        "reference_first": 138,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 65,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 2092180018,
+        "initial_sha256": "faf4eb4ff8a9e49d8e07bdb8d99dc5e87ab4a1e9ccd44da7f6a8721bba418447",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 85,
+          "50": 158,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1424117344,
+        "initial_sha256": "a054a9c4d2adfb28e979926187bedac8c04f2c50fc02c812dd919c25a8147a92",
+        "reference_first": 108,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 85,
+          "50": 139,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2084304299,
+        "initial_sha256": "32f1e51afeada670e67057c289351ba94813106c6cb27ac4f1c2f93acb3fce02",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 84,
+          "100": 136,
+          "150": 185,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1954207845,
+        "initial_sha256": "47eec06964f08af0908c8f62fae1235654f513a3b9035e3fb2996afd498bc1b0",
+        "reference_first": 74,
+        "candidate_first": 68,
+        "takeover_first": {
+          "25": 80,
+          "50": 85,
+          "100": 68,
+          "150": 68,
+          "175": 68
+        }
+      },
+      {
+        "scene_seed": 758495723,
+        "initial_sha256": "28c089bd5238ee83de11ffa078672f1c5a0a24d79a8a0a90c1a8898b366f805a",
+        "reference_first": 80,
+        "candidate_first": 53,
+        "takeover_first": {
+          "25": 108,
+          "50": 56,
+          "100": 53,
+          "150": 53,
+          "175": 53
+        }
+      },
+      {
+        "scene_seed": 882395055,
+        "initial_sha256": "00c8ff5ee874fc5212f24584d469cd93917a8fc1b3648e7c1b68e7be24bad86d",
+        "reference_first": 82,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2058965732,
+        "initial_sha256": "5470a5fe45388d4d7d16682f3d53c3ae292f2522f287a6c6a183fc33f9ac0451",
+        "reference_first": 83,
+        "candidate_first": 56,
+        "takeover_first": {
+          "25": 62,
+          "50": 78,
+          "100": 56,
+          "150": 56,
+          "175": 56
+        }
+      },
+      {
+        "scene_seed": 395712996,
+        "initial_sha256": "f29be6a4cc6e9b7a040b2ea0c1ffde86e85489b61fe7adfc9ece0ffb91f18d14",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 75,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1081078585,
+        "initial_sha256": "8d0dcefd2548bcf0fbefb57399651f0597af4822657e009dc34ceac14108de4f",
+        "reference_first": 80,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 668796235,
+        "initial_sha256": "bbb753a8d6550edf3a73f46d6d200b42357400c4c2f3a6a0cde21d1361fea453",
+        "reference_first": 67,
+        "candidate_first": 60,
+        "takeover_first": {
+          "25": null,
+          "50": 81,
+          "100": 60,
+          "150": 60,
+          "175": 60
+        }
+      },
+      {
+        "scene_seed": 1731429293,
+        "initial_sha256": "75d1d31f32778e758eb18de1771d6acf7c1ba6a38fd2e3a2c479775de0197b95",
+        "reference_first": 75,
+        "candidate_first": 53,
+        "takeover_first": {
+          "25": 91,
+          "50": 73,
+          "100": 53,
+          "150": 53,
+          "175": 53
+        }
+      },
+      {
+        "scene_seed": 1255352774,
+        "initial_sha256": "379758d80383e54805505a07e5ffcff6dc3ad92cdba375514c8a13ab41218f0d",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 134,
+          "50": 75,
+          "100": 159,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1165862206,
+        "initial_sha256": "88807826d2cca1fd451828cd5d31d398f248823f9bb0c9202397309f4e2de6d8",
+        "reference_first": 62,
+        "candidate_first": 53,
+        "takeover_first": {
+          "25": 66,
+          "50": 70,
+          "100": 53,
+          "150": 53,
+          "175": 53
+        }
+      },
+      {
+        "scene_seed": 560744632,
+        "initial_sha256": "a2b0bebc9aed58cb6c8bf90cf4eca142703873ef0f392c19fe0e959f14536d5f",
+        "reference_first": 70,
+        "candidate_first": 59,
+        "takeover_first": {
+          "25": 73,
+          "50": 70,
+          "100": 59,
+          "150": 59,
+          "175": 59
+        }
+      },
+      {
+        "scene_seed": 740552673,
+        "initial_sha256": "feaf8dff185bd1e09743dd9edf5aebb1ca3edd49ff2ee4755a23705edf8464ef",
+        "reference_first": 69,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 60,
+          "50": 93,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 468527119,
+        "initial_sha256": "b5d56f9fa6228d9a7f78b3839ea15b81da88070293ba10c8064d4cac3a78253e",
+        "reference_first": 74,
+        "candidate_first": 116,
+        "takeover_first": {
+          "25": 83,
+          "50": 78,
+          "100": 112,
+          "150": 116,
+          "175": 116
+        }
+      },
+      {
+        "scene_seed": 824668153,
+        "initial_sha256": "878fb430f5372aa2aef47c66f166887aa062e7af6e72f46b7688df7c80d9da4d",
+        "reference_first": 194,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 80,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 1478569573,
+        "initial_sha256": "97088a0ba319af1444230354be886c43c9be1c2aca12cb46cf3d270d2ab4fd28",
+        "reference_first": 69,
+        "candidate_first": 48,
+        "takeover_first": {
+          "25": 60,
+          "50": 48,
+          "100": 48,
+          "150": 48,
+          "175": 48
+        }
+      },
+      {
+        "scene_seed": 1961391910,
+        "initial_sha256": "e09a755e234d9f649007bfc3b1861e0dedaa3cc1f08909cd99238a5f052153ee",
+        "reference_first": 79,
+        "candidate_first": 78,
+        "takeover_first": {
+          "25": 81,
+          "50": 92,
+          "100": 78,
+          "150": 78,
+          "175": 78
+        }
+      },
+      {
+        "scene_seed": 586887200,
+        "initial_sha256": "1039de51958a46b464b4020f54892627d71af7048f3f566cb25b9ae3a739536b",
+        "reference_first": 70,
+        "candidate_first": 77,
+        "takeover_first": {
+          "25": 105,
+          "50": 128,
+          "100": 77,
+          "150": 77,
+          "175": 77
+        }
+      },
+      {
+        "scene_seed": 919928005,
+        "initial_sha256": "fc941992b0ebcd65281e80b114e203c27cffb26cb21b065bdc6f00833ba27304",
+        "reference_first": 137,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 115,
+          "50": 169,
+          "100": 125,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2074136510,
+        "initial_sha256": "e0919ba41bc4d309e6b8a51691b9fd9d99c441cb60662aec463b672c0cf7fbc0",
+        "reference_first": 63,
+        "candidate_first": 43,
+        "takeover_first": {
+          "25": 53,
+          "50": 43,
+          "100": 43,
+          "150": 43,
+          "175": 43
+        }
+      },
+      {
+        "scene_seed": 1920369008,
+        "initial_sha256": "9f6241c8072c79bc1aa215bdba42fa98dc1a95bb6e47d3da18c57507bbf9f1e7",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 75,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 68715550,
+        "initial_sha256": "79d86579041f75da195a562cb4c67ce54791b08b91dded52c5057189c3ca2af8",
+        "reference_first": null,
+        "candidate_first": 103,
+        "takeover_first": {
+          "25": 79,
+          "50": 96,
+          "100": 103,
+          "150": 103,
+          "175": 103
+        }
+      },
+      {
+        "scene_seed": 909470175,
+        "initial_sha256": "321830a96187cca769118189ccc9aed1f2cc683b93cdfcb4a8a63d63d6d9a187",
+        "reference_first": 89,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": 178,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 490704480,
+        "initial_sha256": "ac166ebcbd9b901a38ea2bf602fb7dc9593d0716a4a5bf21edfd2144f3b456b9",
+        "reference_first": 63,
+        "candidate_first": 55,
+        "takeover_first": {
+          "25": 52,
+          "50": 57,
+          "100": 55,
+          "150": 55,
+          "175": 55
+        }
+      },
+      {
+        "scene_seed": 354134988,
+        "initial_sha256": "688cd1e9293dd811ffa66dd4e9cb3b09be327b90a48972803e563eef9ad99120",
+        "reference_first": null,
+        "candidate_first": 46,
+        "takeover_first": {
+          "25": 61,
+          "50": 46,
+          "100": 46,
+          "150": 46,
+          "175": 46
+        }
+      },
+      {
+        "scene_seed": 1282177253,
+        "initial_sha256": "d02b1b25ea79fb0f866fbef451902055deb81151faecebbec8fc5462eee1be0d",
+        "reference_first": 90,
+        "candidate_first": 55,
+        "takeover_first": {
+          "25": null,
+          "50": 56,
+          "100": 55,
+          "150": 55,
+          "175": 55
+        }
+      },
+      {
+        "scene_seed": 275599633,
+        "initial_sha256": "61e199c64efc1fdcbe5d064fc7ababf5793d7628054247fbc7d097c573d1c45f",
+        "reference_first": null,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 104,
+          "50": 141,
+          "100": null,
+          "150": 173,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1826278568,
+        "initial_sha256": "d15d2118b7e89e8aef00c631f4e2d714cd8fbc88362989ca4d8a43a3a803de9a",
+        "reference_first": 65,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 132,
+          "50": null,
+          "100": 198,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 176702941,
+        "initial_sha256": "54790de9d56afc3db09acd5900fc5d560bbeb947a75b2600a468cadbe6e96d6d",
+        "reference_first": 118,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 80,
+          "50": 70,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2033663821,
+        "initial_sha256": "3cc1f6404d3c4027501b23db8399a72c917ed22bea2ff93cab19393f2ac22aa0",
+        "reference_first": 81,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 109,
+          "50": 154,
+          "100": 161,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1769548659,
+        "initial_sha256": "08ab1af4ebce57bce59e72a23b384ba570be47b9ca101c329342884d695b131a",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 158,
+          "50": 153,
+          "100": 134,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 449607087,
+        "initial_sha256": "6e488ee1507ee1fb2345d7f84c83e03515bcff381d89e6ff6531ec8acbe5bfb3",
+        "reference_first": 76,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 63,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 1175295086,
+        "initial_sha256": "59f847eed5a619f2f0e6464c90194426640745363ce89e6615bf931f770152cc",
+        "reference_first": 70,
+        "candidate_first": 44,
+        "takeover_first": {
+          "25": 66,
+          "50": 44,
+          "100": 44,
+          "150": 44,
+          "175": 44
+        }
+      },
+      {
+        "scene_seed": 359133022,
+        "initial_sha256": "574910f019f4b1df1303a4c4d7cebfadef5d414265581ab4c571b86c125b6327",
+        "reference_first": 70,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 64,
+          "50": null,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 684239212,
+        "initial_sha256": "169f27e3906cebf10ea8cf5ba63346367f4529d02767c266c4d6eb74e06a0905",
+        "reference_first": 67,
+        "candidate_first": 55,
+        "takeover_first": {
+          "25": 83,
+          "50": 79,
+          "100": 55,
+          "150": 55,
+          "175": 55
+        }
+      },
+      {
+        "scene_seed": 818592673,
+        "initial_sha256": "ab1a5c843a468099c170cb0bc026e2141b80379508995c663b87cd59cab17d69",
+        "reference_first": 62,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": null,
+          "50": null,
+          "100": 161,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 157636865,
+        "initial_sha256": "fc3e3f1d1d13a8bb23c1eb58065e9e610edccd02ad4551032849a63fc5a2fcee",
+        "reference_first": 73,
+        "candidate_first": null,
+        "takeover_first": {
+          "25": 73,
+          "50": 195,
+          "100": null,
+          "150": null,
+          "175": null
+        }
+      },
+      {
+        "scene_seed": 2034425266,
+        "initial_sha256": "fb5ccc653153a1f198eaed35f69d97ad2ac340d29a80c54fd00695cb2f0cdc6a",
+        "reference_first": 83,
+        "candidate_first": 47,
+        "takeover_first": {
+          "25": 66,
+          "50": 47,
+          "100": 47,
+          "150": 47,
+          "175": 47
+        }
+      },
+      {
+        "scene_seed": 1123427412,
+        "initial_sha256": "ddd6844e0077c080b85570f73c15d4082f84c82b7ee7615cab514aec5e104290",
+        "reference_first": 58,
+        "candidate_first": 50,
+        "takeover_first": {
+          "25": 57,
+          "50": 50,
+          "100": 50,
+          "150": 50,
+          "175": 50
+        }
+      },
+      {
+        "scene_seed": 1361334013,
+        "initial_sha256": "9d0cec3404528ba569dba49c0e7d8d2e248ea5f4f065f1654be382cc7592d850",
+        "reference_first": 60,
+        "candidate_first": 59,
+        "takeover_first": {
+          "25": 73,
+          "50": 74,
+          "100": 59,
+          "150": 59,
+          "175": 59
+        }
+      },
+      {
+        "scene_seed": 690138462,
+        "initial_sha256": "7070e51acf8534d5e4feaae8dd3e4bb515022bc81d06a99aafa7e5f93c49d97e",
+        "reference_first": 113,
+        "candidate_first": 78,
+        "takeover_first": {
+          "25": 122,
+          "50": 108,
+          "100": 78,
+          "150": 78,
+          "175": 78
+        }
+      }
+    ]
+  },
+  "upstream": "continual_world-73f63bb4fa0b5d00bda973e20dfb783bfcf1b8aa"
+}

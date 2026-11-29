@@ -55,18 +55,32 @@ class ActionFrameEvidence:
         self.base = base
         self.mean,self.scale = stats
 
-    @torch.no_grad()
-    def update(self, old, before, after, issued):
+    def initial(self, target):
+        return target.new_zeros((len(target),len(self.library)))
+
+    def forecasts(self, before, issued):
         action = torch.as_tensor(issued,device=before.device,dtype=before.dtype)
         effective = torch.einsum("bad,ked->bkae",action,self.library).clamp(-1,1)
         normalized = ((effective-self.mean)/self.scale).flatten(-2)[:,:,None]
-        forecasts = sv.rollout(self.base,before,normalized)[:,:,0]
-        error = (forecasts-after[:,None]).square().mean(-1)
+        return sv.rollout(self.base,before,normalized)[:,:,0]
+
+    @staticmethod
+    def accumulate(old, residual):
+        error = residual.square().mean(-1)
         minimum = error.min(-1,keepdim=True).values
-        return .9*old-2*(error-minimum)/minimum.clamp_min(1e-7)
+        scale = minimum.clamp_min(1e-7)
+        return .9*old-2*(error-minimum)/scale, scale
+
+    @torch.no_grad()
+    def update(self, old, before, after, issued):
+        score, _ = self.accumulate(old, self.forecasts(before, issued)-after[:,None])
+        return score
+
+    def choice(self, score):
+        return (score+self.prior).argmax(-1)
 
     def matrices(self, score):
-        return self.library[(score+self.prior).argmax(-1)]
+        return self.library[self.choice(score)]
 
 
 @torch.no_grad()
@@ -76,11 +90,15 @@ def evaluate(base, model, validation, args, profile, stats, seed, evidence):
     extra = 0
     search = 0
     selected = []
+    compare_frames = getattr(args, "compare_frames", False)
+    frame_error = []
     for start in range(0,len(goals),args.parallel):
         indices = range(start,min(start+args.parallel,len(goals)))
         plants = [visual.Plant(args.task,validation,index,profile) for index in indices]
         target = goals[indices.start:indices.stop]
-        weights = None if evidence is None else target.new_zeros((len(plants),len(evidence.library)))
+        weights = None if evidence is None else evidence.initial(target)
+        if compare_frames:
+            truth = target.new_tensor(np.asarray([plant.matrix for plant in plants]))
         try:
             for tick in range(0,sv.BUDGET,sv.BLOCK):
                 if all(plant.hit for plant in plants):
@@ -89,9 +107,14 @@ def evaluate(base, model, validation, args, profile, stats, seed, evidence):
                 planner = base if tick==0 else model
                 if tick and evidence is not None:
                     weights = evidence.update(weights,before,observed,last)
-                    planner = FramedPredictor(model,evidence.matrices(weights),stats)
+                    matrices = evidence.matrices(weights)
+                    planner = FramedPredictor(model,matrices,stats)
                     extra += len(plants)*len(evidence.library)
-                    selected.extend((weights+evidence.prior).argmax(-1).cpu().tolist())
+                    selected.extend(evidence.choice(weights).cpu().tolist())
+                    if compare_frames:
+                        active = [not plant.hit for plant in plants]
+                        error = (matrices - truth).square().sum(dim=(-1, -2)).sqrt()
+                        frame_error.extend(error[active].cpu().tolist())
                 horizon = min(sv.HORIZON,(sv.BUDGET-tick)//sv.BLOCK)
                 options = args
                 if tick and evidence is None and args.match_context_cost:
@@ -106,8 +129,11 @@ def evaluate(base, model, validation, args, profile, stats, seed, evidence):
         finally:
             for plant in plants:
                 plant.env.close()
-    return {"hit":outcomes,"evidence_transitions":extra,"search_transitions":search,
-            "mode_histogram":np.bincount(selected).tolist()}
+    result = {"hit":outcomes,"evidence_transitions":extra,"search_transitions":search,
+              "mode_histogram":np.bincount(selected).tolist()}
+    if compare_frames and evidence is not None:
+        result["calibration_frobenius_errors"] = frame_error
+    return result
 
 
 def trial(base, old, new, validation, args, stats, seed):

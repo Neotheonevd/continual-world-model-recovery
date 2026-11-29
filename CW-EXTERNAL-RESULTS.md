@@ -38,6 +38,29 @@ CW10r 的 Perfect Memory 首个正式种子已按每任务 100 万步、每 2 �
 
 切换前取 Hammer 的末五点评测。更新共享层在这个种子上带来明显的新任务学习收益，同时比同反馈冻结少保留 12.0 个百分点的末段 Hammer 成功率。相比 Perfect Memory，新任务 AUC 仅相差 0.7 个百分点，末段旧任务成功率低 6.0 个百分点。本轮已有 30 个评测点的完整曲线、运行配置与散列。外部确认仍按预设任务序列、种子和汇总规则，CW2 的成功率也没有给出动作级恢复标签。 [CW2 数据与核验](analysis/cw2_development_result.json)
 
+## CW-W1 同一场景下的早晚接管
+
+在 96 个独立 Hammer 起点上复用累计动作采样噪声，并用模拟器状态哈希验证重放前缀。终止时间为 200 步时，反馈更新与 Perfect Memory 均成功 83/96，冻结参考成功 95/96。将两组的同一执行轨迹截到 100 步时，两组成功分别为 58/96 和 40/96，36 个样本只有更新组成功，18 个样本只有 Perfect Memory 成功。这反映这一对训练完成的策略的完成速度差异。
+
+在 200 步的同一批场景中，两种被测策略各有 13 条参考成功、该策略失败的轨迹。让同一个参考控制器在第 25 或 50 步接管，各救回 13 条。第 100 步接管各救回 9 和 10 条，第 150 步各救回 2 和 1 条，第 175 步两组都是 0。旧任务的最终成功率相同，接管时机仍能决定具体轨迹是否完成。这里的未知包括参考控制器没救成的分支。比较依赖一组训练种子和一个可用参考策略。包含基准与所有重放的总环境步数为 91,602。 [96 场景及逐条见证](analysis/cw_hammer_witness.json) · [评测代码](src/cw_witness.py)
+
+## CW-W2 两项任务的完整接管曲线
+
+在两组各 128 个新场景上，对满足条件的初态逐个复跑所有预设接管时刻。已在接管前成功的前缀继续计为成功。表中 `起点` 表示参考策略从头执行，`不接管` 表示被测策略执行到底。Hammer 用已训练的同反馈冻结策略作参考，Push Wall 用更新策略作参考。评测时限为官方 200 步。
+
+| 任务与先执行的策略 | 起点 | 25 步 | 50 步 | 100 步 | 150 步 | 175 步 | 不接管 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hammer，反馈更新 | 128 | 128 | 125 | 115 | 108 | 108 | 108 |
+| Hammer，Perfect Memory | 128 | 122 | 127 | 121 | 114 | 111 | 111 |
+| Push Wall，同反馈冻结 | 115 | 107 | 88 | 36 | 8 | 1 | 0 |
+| Push Wall，Perfect Memory | 115 | 110 | 107 | 101 | 91 | 88 | 88 |
+
+Hammer 上复现了早期接管可以救回一部分落后的策略，后期空间缩小。Perfect Memory 前缀在 50 步接管比 25 步成功更多，说明同一参考的接管曲线可以不单调。100 步短期限两组分别完成 63/128 和 59/128，CW-W1 的短期限差在新场景减弱。两次试验复用同一训练种子的三个完整策略。Push Wall 的对照检查新任务适应不足的轨迹。没有出现成功后续的状态仍列为未知。 [Hammer 逐条记录](analysis/cw_hammer_witness_replication.json) · [Push Wall 逐条记录](analysis/cw_push_wall_witness.json) · [接管曲线推导](RECOVERY-TIMING.md#接管曲线与参数更新约束)
+
+## CW-A1 至 CW-A3 如何挑选需要保护的旧状态
+
+在真实 Hammer 动力学中，从同一个经成功见证的状态分别扰动每个动作坐标，接下来交给同一参考策略。预定的对照在相同探测步以及相近参考完工时刻匹配。对单步的扰动，98 个可评状态只找到 1 对高敏感和稳定对照。连续 5 步的扰动在 184 个状态找到 5 对。两次均未达到 24 对的训练前筛选门槛，保留所有未通过记录。下一版仍用同样的干预，按平均完工延迟找配对。蒸馏入口已通过独立的合成输入检查。合成数据仅检查梯度和断点恢复流程。 [单次动作数据](analysis/cw_anchor_single_action_support.json) · [持续偏差数据](analysis/cw_anchor_block_failure_support.json) · [开发协议](configs/cw10_external_validation.md#cw-a1-识别动作敏感的旧决策)
+
 ## 复现入口
 
 把固定代码、MuJoCo 2.0 和作者免费运行密钥放入 `bench/continual-world/upstream/`，解包目录名沿用官方归档。依赖装入独立 Python 3.10 环境。Linux 使用 OSMesa 编译 `mujoco-py`。先安装 NumPy、Cython、构建工具和其运行依赖，再加载 `src/cw_runtime.sh` 并以 `--no-build-isolation` 安装 `mujoco-py==2.0.2.13`。以 `CW_ENV` 指向目标环境。GPU 运行需要 TensorFlow 2.15.1 对应的 CUDA 动态库和 cuDNN 8，可通过 `CW_CUDA_SITE_PACKAGES` 加载已有 CUDA 库目录。 [作者安装说明](https://github.com/awarelab/continual_world#installation) · [MuJoCo 免费许可证](https://www.roboti.us/license.html)
