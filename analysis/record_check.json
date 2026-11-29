@@ -319,7 +319,22 @@
   "E17-pusht-fixed-candidate-ranking": {
     "ok": 1
   },
+  "E17-reacher-fixed-candidate-ranking": {
+    "ok": 1
+  },
+  "E18-pusht-independent-forks": {
+    "ok": 1
+  },
+  "E18-reacher-independent-forks": {
+    "ok": 1
+  },
   "E19-local-pair-variance": {
+    "ok": 1
+  },
+  "E20-pusht-feedback-conditioned": {
+    "ok": 1
+  },
+  "E20-reacher-feedback-conditioned": {
     "ok": 1
   },
   "Q00-closed-loop-recovery": {

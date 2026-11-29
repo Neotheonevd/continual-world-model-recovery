@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "lewm_feedback_conditioned_update.py": "3154285eed1e469c8577b8169ca53e25a8035a28bf6820b1141f255af9359991",
+    "lewm_visited_timing.py": "83b1c6bd69ca381764c34b1ddc939af257d7c7b3d2d0338b7736d5f23cec4efd",
+    "lewm_visual_conditional_replay.py": "b22eded32cbe2378de8600fdaa89600515ae66940357db9bf107500843a9b6fe",
+    "pusht_continual.py": "9db2f53d3faa5472d9fc1bcfbc28ea9e638ec2e3d86092a6653f0b6eff85d623",
+    "pusht_data_bridge.py": "3a3c76e453939b7826cbfa506a6e6bcd333ccaac577132704eddc3c2f08fa758",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "tworoom_recovery_suite.py": "449ba56d21bd91985f903b05a6e599a47986b4ed91b060e257da11c583ea006b",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f",
+    "tworoom_certificate.py": "8d607c40f943869d3e461737de4ec6c0dc0a5254e245560d9f7783af3174366c",
+    "tworoom_recovery.py": "c0983f7ecf954cf2d58798395c5e1b2fdd7c982bcba9413b495e62b4de878839"
+  },
+  "started": "2026-11-29T09:14:24.044297+00:00",
+  "status": "ok",
+  "command": [
+    "src/lewm_feedback_conditioned_update.py",
+    "--name",
+    "E20-reacher-feedback-conditioned",
+    "--task",
+    "reacher",
+    "--published-action-stats",
+    "bench/lewm/calibrated-update/reacher-stats.npz"
+  ],
+  "ended": "2026-11-29T09:20:09.623086+00:00"
+}

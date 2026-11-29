@@ -1,0 +1,296 @@
+{
+  "pusht_development": {
+    "scenes": 48,
+    "seeds": [
+      4703
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 44,
+          "new": 43
+        },
+        "evidence_transitions": {
+          "old": 9072,
+          "new": 9072
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 47,
+          "new": 36
+        },
+        "evidence_transitions": {
+          "old": 9072,
+          "new": 9072
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "mir": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 30,
+          "new": 27
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "slow_mir": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 39,
+          "new": 33
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      }
+    },
+    "paired": {
+      "frozen_context": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": -0.0625,
+          "interval95": [
+            -0.14583333333333334,
+            0.0
+          ],
+          "paired_wins": 0,
+          "paired_losses": 3
+        },
+        "new": {
+          "estimate": 0.14583333333333334,
+          "interval95": [
+            0.041666666666666664,
+            0.25
+          ],
+          "paired_wins": 7,
+          "paired_losses": 0
+        }
+      },
+      "mir": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": 0.2916666666666667,
+          "interval95": [
+            0.14583333333333334,
+            0.4375
+          ],
+          "paired_wins": 15,
+          "paired_losses": 1
+        },
+        "new": {
+          "estimate": 0.3333333333333333,
+          "interval95": [
+            0.20833333333333334,
+            0.4791666666666667
+          ],
+          "paired_wins": 16,
+          "paired_losses": 0
+        }
+      },
+      "slow_mir": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": 0.10416666666666667,
+          "interval95": [
+            -0.020833333333333332,
+            0.22916666666666666
+          ],
+          "paired_wins": 8,
+          "paired_losses": 3
+        },
+        "new": {
+          "estimate": 0.20833333333333334,
+          "interval95": [
+            0.10416666666666667,
+            0.3333333333333333
+          ],
+          "paired_wins": 10,
+          "paired_losses": 0
+        }
+      }
+    }
+  },
+  "reacher_development": {
+    "scenes": 48,
+    "seeds": [
+      4703
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 31,
+          "new": 39
+        },
+        "evidence_transitions": {
+          "old": 9072,
+          "new": 9072
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 36,
+          "new": 36
+        },
+        "evidence_transitions": {
+          "old": 9072,
+          "new": 9072
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "mir": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 12,
+          "new": 22
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      },
+      "slow_mir": {
+        "seeds": [
+          4703
+        ],
+        "success": {
+          "old": 25,
+          "new": 20
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": null,
+          "new": null
+        }
+      }
+    },
+    "paired": {
+      "frozen_context": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": -0.10416666666666667,
+          "interval95": [
+            -0.2916666666666667,
+            0.0625
+          ],
+          "paired_wins": 7,
+          "paired_losses": 12
+        },
+        "new": {
+          "estimate": 0.0625,
+          "interval95": [
+            -0.0625,
+            0.1875
+          ],
+          "paired_wins": 6,
+          "paired_losses": 3
+        }
+      },
+      "mir": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": 0.3958333333333333,
+          "interval95": [
+            0.20833333333333334,
+            0.5625
+          ],
+          "paired_wins": 23,
+          "paired_losses": 4
+        },
+        "new": {
+          "estimate": 0.3541666666666667,
+          "interval95": [
+            0.16666666666666666,
+            0.5208333333333334
+          ],
+          "paired_wins": 21,
+          "paired_losses": 4
+        }
+      },
+      "slow_mir": {
+        "seeds": [
+          4703
+        ],
+        "old": {
+          "estimate": 0.125,
+          "interval95": [
+            -0.0625,
+            0.3125
+          ],
+          "paired_wins": 15,
+          "paired_losses": 9
+        },
+        "new": {
+          "estimate": 0.3958333333333333,
+          "interval95": [
+            0.24947916666666684,
+            0.5416666666666666
+          ],
+          "paired_wins": 20,
+          "paired_losses": 1
+        }
+      }
+    }
+  }
+}

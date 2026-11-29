@@ -1,0 +1,2298 @@
+{
+  "methods": {
+    "mir": {
+      "old": [
+        0,
+        25,
+        0,
+        0,
+        50,
+        24,
+        43,
+        0,
+        49,
+        47,
+        14,
+        26,
+        17,
+        0,
+        49,
+        0,
+        0,
+        16,
+        0,
+        48,
+        0,
+        13,
+        0,
+        34,
+        43,
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        23,
+        0,
+        0,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        48,
+        46,
+        0,
+        0,
+        0
+      ],
+      "new": [
+        0,
+        0,
+        49,
+        45,
+        0,
+        0,
+        0,
+        37,
+        0,
+        40,
+        0,
+        22,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        49,
+        0,
+        15,
+        43,
+        49,
+        45,
+        46,
+        47,
+        0,
+        0,
+        0,
+        0,
+        50,
+        0,
+        0,
+        0,
+        48,
+        46,
+        0,
+        0,
+        46,
+        0,
+        0,
+        0,
+        0,
+        49,
+        49,
+        0,
+        46
+      ]
+    },
+    "single_pair": {
+      "old": [
+        0,
+        0,
+        0,
+        0,
+        49,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        44,
+        47,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        48,
+        0,
+        12,
+        0,
+        48,
+        0,
+        0,
+        17,
+        0,
+        46,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new": [
+        49,
+        48,
+        49,
+        47,
+        0,
+        50,
+        0,
+        49,
+        38,
+        0,
+        49,
+        0,
+        0,
+        48,
+        13,
+        45,
+        0,
+        0,
+        50,
+        0,
+        0,
+        43,
+        0,
+        50,
+        0,
+        22,
+        49,
+        44,
+        20,
+        49,
+        49,
+        0,
+        0,
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        49,
+        0,
+        49,
+        46,
+        0
+      ]
+    },
+    "repeated_pair": {
+      "old": [
+        0,
+        0,
+        0,
+        6,
+        12,
+        48,
+        38,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        46,
+        50,
+        49,
+        27,
+        38,
+        0,
+        50,
+        43,
+        37,
+        0,
+        0,
+        0,
+        49,
+        43,
+        49,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new": [
+        11,
+        47,
+        50,
+        49,
+        0,
+        13,
+        0,
+        0,
+        49,
+        49,
+        0,
+        39,
+        0,
+        0,
+        0,
+        49,
+        49,
+        0,
+        0,
+        41,
+        0,
+        48,
+        50,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        49,
+        0,
+        50,
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48
+      ]
+    }
+  },
+  "support": {
+    "eligible_pairs": 95,
+    "positive": 27,
+    "negative": 35
+  },
+  "labels": {
+    "rows": [
+      {
+        "episode": 5320,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          50,
+          44,
+          47
+        ],
+        "late_repeat_hits": [
+          0,
+          49,
+          48,
+          0
+        ]
+      },
+      {
+        "episode": 6047,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 28,
+        "early_repeat_hits": [
+          0,
+          0,
+          16,
+          0
+        ],
+        "late_repeat_hits": [
+          28,
+          42,
+          19,
+          0
+        ]
+      },
+      {
+        "episode": 6657,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 20,
+        "late_hit": 49,
+        "early_repeat_hits": [
+          20,
+          48,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          49,
+          36,
+          0,
+          20
+        ]
+      },
+      {
+        "episode": 4869,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 48,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          48,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          14,
+          0
+        ]
+      },
+      {
+        "episode": 2484,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 25,
+        "early_repeat_hits": [
+          0,
+          49,
+          45,
+          0
+        ],
+        "late_repeat_hits": [
+          25,
+          36,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 3294,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 26,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          26,
+          0,
+          49,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          47,
+          0
+        ]
+      },
+      {
+        "episode": 472,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 14,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          14,
+          0,
+          18,
+          31
+        ],
+        "late_repeat_hits": [
+          0,
+          24,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 4461,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          43,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          31,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9511,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 50,
+        "late_hit": 42,
+        "early_repeat_hits": [
+          50,
+          0,
+          47,
+          36
+        ],
+        "late_repeat_hits": [
+          42,
+          0,
+          45,
+          38
+        ]
+      },
+      {
+        "episode": 516,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 48,
+        "late_hit": 50,
+        "early_repeat_hits": [
+          48,
+          47,
+          31,
+          21
+        ],
+        "late_repeat_hits": [
+          50,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 7570,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          48
+        ],
+        "late_repeat_hits": [
+          0,
+          40,
+          27,
+          44
+        ]
+      },
+      {
+        "episode": 2310,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          47,
+          23,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          37,
+          31
+        ]
+      },
+      {
+        "episode": 8934,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 34,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          34,
+          45,
+          0,
+          25
+        ]
+      },
+      {
+        "episode": 6619,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          37,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          50,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9510,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          31
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          44,
+          19
+        ]
+      },
+      {
+        "episode": 6403,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 49,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          49,
+          0,
+          43,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          44,
+          27
+        ]
+      },
+      {
+        "episode": 3210,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 31,
+        "late_hit": 15,
+        "early_repeat_hits": [
+          31,
+          13,
+          29,
+          0
+        ],
+        "late_repeat_hits": [
+          15,
+          43,
+          24,
+          40
+        ]
+      },
+      {
+        "episode": 7201,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 29,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          44
+        ],
+        "late_repeat_hits": [
+          29,
+          49,
+          0,
+          48
+        ]
+      },
+      {
+        "episode": 9673,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 45,
+        "early_repeat_hits": [
+          0,
+          0,
+          32,
+          47
+        ],
+        "late_repeat_hits": [
+          45,
+          40,
+          0,
+          44
+        ]
+      },
+      {
+        "episode": 4356,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 7224,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 45,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          45,
+          31,
+          41,
+          47
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 3902,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          49,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          44,
+          22,
+          0
+        ]
+      },
+      {
+        "episode": 3316,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 44,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          44,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 748,
+        "tick": 5,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 46,
+        "early_repeat_hits": [
+          0,
+          0,
+          44,
+          44
+        ],
+        "late_repeat_hits": [
+          46,
+          50,
+          0,
+          50
+        ]
+      },
+      {
+        "episode": 3338,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 16,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          16,
+          16,
+          42,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "episode": 5745,
+        "tick": 10,
+        "prefix_hit": 7,
+        "transition_saved": false,
+        "early_hit": 7,
+        "late_hit": 7,
+        "early_repeat_hits": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "late_repeat_hits": [
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "episode": 712,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 49,
+        "early_repeat_hits": [
+          0,
+          0,
+          50,
+          0
+        ],
+        "late_repeat_hits": [
+          49,
+          45,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9184,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 26,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          26,
+          19,
+          0,
+          23
+        ],
+        "late_repeat_hits": [
+          0,
+          37,
+          24,
+          49
+        ]
+      },
+      {
+        "episode": 9349,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 5199,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 42,
+        "late_hit": 27,
+        "early_repeat_hits": [
+          42,
+          0,
+          46,
+          38
+        ],
+        "late_repeat_hits": [
+          27,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 5025,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          38,
+          47,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          19,
+          18,
+          48
+        ]
+      },
+      {
+        "episode": 5401,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 41,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          41,
+          0,
+          0,
+          28
+        ],
+        "late_repeat_hits": [
+          0,
+          49,
+          0,
+          42
+        ]
+      },
+      {
+        "episode": 5354,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 28,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          28,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 3196,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          28,
+          48
+        ],
+        "late_repeat_hits": [
+          0,
+          31,
+          0,
+          48
+        ]
+      },
+      {
+        "episode": 814,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 48,
+        "late_hit": 36,
+        "early_repeat_hits": [
+          48,
+          47,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          36,
+          46,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 393,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": false,
+        "early_hit": 13,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "late_repeat_hits": [
+          0,
+          32,
+          34,
+          42
+        ]
+      },
+      {
+        "episode": 8403,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 35,
+        "late_hit": 50,
+        "early_repeat_hits": [
+          35,
+          22,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          50,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9642,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          42,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          43
+        ]
+      },
+      {
+        "episode": 9757,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 39,
+        "early_repeat_hits": [
+          0,
+          0,
+          47,
+          24
+        ],
+        "late_repeat_hits": [
+          39,
+          37,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 7447,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 28,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          28,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 602,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          38
+        ]
+      },
+      {
+        "episode": 631,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          50,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 6984,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 47,
+        "late_hit": 42,
+        "early_repeat_hits": [
+          47,
+          0,
+          48,
+          0
+        ],
+        "late_repeat_hits": [
+          42,
+          48,
+          0,
+          41
+        ]
+      },
+      {
+        "episode": 1464,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 3929,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 45,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          45,
+          0,
+          0,
+          43
+        ]
+      },
+      {
+        "episode": 8400,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 44,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          44,
+          49,
+          0,
+          49
+        ],
+        "late_repeat_hits": [
+          0,
+          49,
+          49,
+          0
+        ]
+      },
+      {
+        "episode": 8320,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          45,
+          48
+        ],
+        "late_repeat_hits": [
+          0,
+          50,
+          28,
+          0
+        ]
+      },
+      {
+        "episode": 8718,
+        "tick": 10,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 46,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          46,
+          49,
+          47,
+          49
+        ],
+        "late_repeat_hits": [
+          0,
+          47,
+          23,
+          23
+        ]
+      },
+      {
+        "episode": 4807,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 25,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          25,
+          0,
+          49,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          48,
+          48
+        ]
+      },
+      {
+        "episode": 9984,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          49,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          29,
+          0
+        ]
+      },
+      {
+        "episode": 260,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 24,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          24,
+          50,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          47
+        ]
+      },
+      {
+        "episode": 1766,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          49,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "episode": 830,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 34,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          34,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          48,
+          0,
+          44,
+          0
+        ]
+      },
+      {
+        "episode": 1673,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 26,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          26,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          26,
+          0
+        ]
+      },
+      {
+        "episode": 2510,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 48,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          48,
+          0,
+          26,
+          0
+        ],
+        "late_repeat_hits": [
+          48,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 6141,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 31,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          31,
+          24,
+          31,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          50
+        ]
+      },
+      {
+        "episode": 2409,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 39,
+        "late_hit": 32,
+        "early_repeat_hits": [
+          39,
+          37,
+          0,
+          44
+        ],
+        "late_repeat_hits": [
+          32,
+          0,
+          43,
+          43
+        ]
+      },
+      {
+        "episode": 6607,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 46,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          46,
+          0,
+          50,
+          0
+        ]
+      },
+      {
+        "episode": 2693,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 22,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          22,
+          31,
+          34,
+          36
+        ],
+        "late_repeat_hits": [
+          48,
+          34,
+          34,
+          43
+        ]
+      },
+      {
+        "episode": 915,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 50,
+        "late_hit": 50,
+        "early_repeat_hits": [
+          50,
+          0,
+          0,
+          39
+        ],
+        "late_repeat_hits": [
+          50,
+          50,
+          49,
+          0
+        ]
+      },
+      {
+        "episode": 3837,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 43,
+        "late_hit": 47,
+        "early_repeat_hits": [
+          43,
+          45,
+          0,
+          50
+        ],
+        "late_repeat_hits": [
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 1170,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 30,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          30,
+          0,
+          0,
+          45
+        ],
+        "late_repeat_hits": [
+          0,
+          35,
+          0,
+          49
+        ]
+      },
+      {
+        "episode": 690,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 43,
+        "early_repeat_hits": [
+          0,
+          50,
+          28,
+          0
+        ],
+        "late_repeat_hits": [
+          43,
+          50,
+          48,
+          41
+        ]
+      },
+      {
+        "episode": 8291,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 37,
+        "late_hit": 44,
+        "early_repeat_hits": [
+          37,
+          47,
+          0,
+          44
+        ],
+        "late_repeat_hits": [
+          44,
+          0,
+          42,
+          39
+        ]
+      },
+      {
+        "episode": 6202,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 44,
+        "early_repeat_hits": [
+          0,
+          48,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          44,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 8979,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 41,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          41,
+          0,
+          48,
+          34
+        ]
+      },
+      {
+        "episode": 8858,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          47,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 8889,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          0,
+          0,
+          47,
+          0
+        ],
+        "late_repeat_hits": [
+          48,
+          0,
+          41,
+          50
+        ]
+      },
+      {
+        "episode": 6990,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          42,
+          31
+        ],
+        "late_repeat_hits": [
+          0,
+          47,
+          30,
+          29
+        ]
+      },
+      {
+        "episode": 4770,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 41,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          41,
+          0,
+          34,
+          0
+        ]
+      },
+      {
+        "episode": 202,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          50,
+          49,
+          46
+        ],
+        "late_repeat_hits": [
+          0,
+          47,
+          0,
+          47
+        ]
+      },
+      {
+        "episode": 715,
+        "tick": 15,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9251,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 37,
+        "early_repeat_hits": [
+          0,
+          48,
+          49,
+          0
+        ],
+        "late_repeat_hits": [
+          37,
+          29,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 1281,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 47,
+        "late_hit": 22,
+        "early_repeat_hits": [
+          47,
+          0,
+          41,
+          0
+        ],
+        "late_repeat_hits": [
+          22,
+          22,
+          22,
+          22
+        ]
+      },
+      {
+        "episode": 9461,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 49,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          49,
+          0,
+          0,
+          44
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          37,
+          0
+        ]
+      },
+      {
+        "episode": 3954,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          0,
+          0,
+          45,
+          0
+        ],
+        "late_repeat_hits": [
+          48,
+          0,
+          50,
+          50
+        ]
+      },
+      {
+        "episode": 8742,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          46,
+          0
+        ]
+      },
+      {
+        "episode": 8171,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          30,
+          44
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 7401,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          28,
+          26,
+          46
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          50
+        ]
+      },
+      {
+        "episode": 3561,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          31,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          42,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 5781,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 41,
+        "early_repeat_hits": [
+          0,
+          0,
+          45,
+          0
+        ],
+        "late_repeat_hits": [
+          41,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 9289,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          48,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          48,
+          43,
+          0
+        ]
+      },
+      {
+        "episode": 1184,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 37,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          37,
+          0,
+          0,
+          31
+        ],
+        "late_repeat_hits": [
+          0,
+          32,
+          49,
+          49
+        ]
+      },
+      {
+        "episode": 545,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          37,
+          42,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          34,
+          39,
+          0
+        ]
+      },
+      {
+        "episode": 3301,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 49,
+        "late_hit": 49,
+        "early_repeat_hits": [
+          49,
+          38,
+          50,
+          49
+        ],
+        "late_repeat_hits": [
+          49,
+          50,
+          37,
+          0
+        ]
+      },
+      {
+        "episode": 9223,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 49,
+        "late_hit": 34,
+        "early_repeat_hits": [
+          49,
+          47,
+          50,
+          0
+        ],
+        "late_repeat_hits": [
+          34,
+          0,
+          40,
+          0
+        ]
+      },
+      {
+        "episode": 6172,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 47,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          47,
+          43,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 4506,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          33,
+          30,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          27,
+          0
+        ]
+      },
+      {
+        "episode": 3952,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 1763,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 49,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          49,
+          47,
+          44,
+          49
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          48
+        ]
+      },
+      {
+        "episode": 7082,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 32,
+        "late_hit": 42,
+        "early_repeat_hits": [
+          32,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          42,
+          0,
+          46,
+          41
+        ]
+      },
+      {
+        "episode": 6943,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 42,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          42,
+          32,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          0,
+          50,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 5489,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 47,
+        "early_repeat_hits": [
+          0,
+          0,
+          47,
+          0
+        ],
+        "late_repeat_hits": [
+          47,
+          46,
+          48,
+          46
+        ]
+      },
+      {
+        "episode": 3393,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 48,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_repeat_hits": [
+          48,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "episode": 8771,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 47,
+        "late_hit": 47,
+        "early_repeat_hits": [
+          47,
+          38,
+          49,
+          42
+        ],
+        "late_repeat_hits": [
+          47,
+          0,
+          0,
+          47
+        ]
+      },
+      {
+        "episode": 4591,
+        "tick": 20,
+        "prefix_hit": 0,
+        "transition_saved": true,
+        "early_hit": 0,
+        "late_hit": 0,
+        "early_repeat_hits": [
+          0,
+          0,
+          0,
+          49
+        ],
+        "late_repeat_hits": [
+          0,
+          0,
+          0,
+          46
+        ]
+      }
+    ],
+    "costs": {
+      "early_rollout_steps": 5406720,
+      "late_rollout_steps": 5406720,
+      "target_rollout_steps": 0,
+      "rollin_rollout_steps": 1597440,
+      "physical_steps": 35787
+    }
+  },
+  "label_seconds": 426.5526069570333,
+  "episodes": [
+    462,
+    4182,
+    9419,
+    8917,
+    3023,
+    1550,
+    8807,
+    1481,
+    4332,
+    5833,
+    9397,
+    32,
+    7823,
+    8892,
+    1209,
+    8091,
+    8231,
+    4365,
+    304,
+    8025,
+    8590,
+    7806,
+    2876,
+    9879,
+    6318,
+    6041,
+    4274,
+    6602,
+    6474,
+    9228,
+    23,
+    5762,
+    9282,
+    7197,
+    1520,
+    902,
+    8050,
+    2658,
+    2271,
+    2622,
+    3924,
+    2133,
+    4092,
+    8288,
+    2607,
+    2897,
+    6077,
+    3833
+  ],
+  "seconds": 671.2867876384407
+}
