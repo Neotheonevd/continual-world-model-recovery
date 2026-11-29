@@ -17,12 +17,12 @@ PROBE_STEPS = (20, 40, 60, 80)
 PERTURBATION = 0.8
 
 
-def intervene(env, act, noise, scene, actions, states, step, index, delta, duration):
+def run_perturbation(env, act, noise, scene, actions, states, step, modify, duration):
     obs = replay_prefix(env, scene, actions, states, step)
     command = actions[step].copy()
     for time in range(step + 1, HORIZON + 1):
         if time <= step + duration:
-            command[index] = np.clip(command[index] + delta, env.action_space.low[index], env.action_space.high[index])
+            modify(command)
         obs, _, done, info = env.step(command)
         if info["success"]:
             return time
@@ -30,6 +30,13 @@ def intervene(env, act, noise, scene, actions, states, step, index, delta, durat
             break
         command = act(obs, noise[time]).numpy()
     return None
+
+
+def intervene(env, act, noise, scene, actions, states, step, index, delta, duration):
+    def shift(command):
+        command[index] = np.clip(command[index] + delta, env.action_space.low[index], env.action_space.high[index])
+
+    return run_perturbation(env, act, noise, scene, actions, states, step, shift, duration)
 
 
 def match(rows, sampler, criterion):

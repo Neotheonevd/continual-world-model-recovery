@@ -17,7 +17,33 @@ def stop_time(value, deadline):
     return min(value if value is not None else deadline + 1, deadline + 1)
 
 
-def statistics(record, deadline):
+def paired_intervals(labels, scenes, predictions, replicates):
+    """Resample scenes, keeping all decisions and out-of-fold scores together."""
+    group_indices = [np.flatnonzero(scenes == scene) for scene in np.unique(scenes)]
+    comparisons = [name for name in ("baseline", "with_repeated_reference") if name in predictions]
+    differences = {name: [] for name in comparisons}
+    rng = np.random.default_rng(20261213)
+    for sample in rng.integers(len(group_indices), size=(replicates, len(group_indices))):
+        selected = np.concatenate([group_indices[index] for index in sample])
+        truth = labels[selected]
+        if truth.min() == truth.max():
+            continue
+        treatment = predictions["with_interventions"][selected]
+        treatment_auc = roc_auc_score(truth, treatment)
+        treatment_brier = brier_score_loss(truth, treatment)
+        for name in comparisons:
+            control = predictions[name][selected]
+            differences[name].append((treatment_auc - roc_auc_score(truth, control),
+                                      brier_score_loss(truth, control) - treatment_brier))
+    return {
+        name: dict(auc_gain=np.quantile(values, (.025, .975), axis=0)[:, 0].tolist(),
+                   brier_reduction=np.quantile(values, (.025, .975), axis=0)[:, 1].tolist(),
+                   replicates=len(values))
+        for name, values in differences.items() if values
+    }
+
+
+def statistics(record, deadline, replicates=0):
     labels, scenes, predictors, trends = [], [], [], []
     repeated = []
     summary = {}
@@ -42,7 +68,13 @@ def statistics(record, deadline):
                 rows[block]["update_only"] += changed <= deadline < old
                 rows[block]["delta"] += change
                 changes.append(change)
-            predictors.append((step, np.log1p(max(decision["actor_kl"], 0)), decision["command_distance"], old - step))
+            features = (step, np.log1p(max(decision["actor_kl"], 0)), decision["command_distance"], old - step)
+            if record.get("critic_baseline"):
+                q_pair = np.asarray(decision["critic_values"])
+                if q_pair.shape != (2, 2, 2):
+                    raise ValueError("Expected old/new SAC critics evaluated at each of two actions")
+                features += tuple(q_pair.flat)
+            predictors.append(features)
             trends.append(changes)
             if record.get("equal_budget_reference"):
                 repeated.append([stop_time(value, deadline) - old for value in decision["reference_repetitions"]])
@@ -53,7 +85,7 @@ def statistics(record, deadline):
     known, measured = np.asarray(predictors), np.asarray(trends)
     labels, scenes = np.asarray(labels, dtype=int), np.asarray(scenes)
     group_summary = dict(decisions=len(labels), scenes=len(np.unique(scenes)), failures=int(labels.sum()))
-    models = {}
+    models, predictions = {}, {}
     if group_summary["scenes"] >= 5 and len(np.unique(labels)) == 2:
         split = tuple(GroupKFold(5).split(known, labels, scenes))
         inputs = {"baseline": known, "with_interventions": np.column_stack((known, measured))}
@@ -69,17 +101,24 @@ def statistics(record, deadline):
                 estimates[held] = model.predict_proba(features[held])[:, 1]
             else:
                 models[name] = dict(auc=roc_auc_score(labels, estimates), brier=brier_score_loss(labels, estimates))
-    return dict(summary=summary, diagnostics=group_summary, held_out_prediction=models)
+                predictions[name] = estimates
+    result = dict(summary=summary, diagnostics=group_summary, held_out_prediction=models)
+    if replicates and "with_interventions" in predictions:
+        result["paired_scene_intervals_fixed_predictions"] = paired_intervals(labels, scenes, predictions, replicates)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--bootstrap", type=int, default=0, metavar="REPLICATES")
     args = parser.parse_args()
+    if args.bootstrap < 0:
+        parser.error("bootstrap replicates must be nonnegative")
     raw = args.raw.read_bytes()
     record = json.loads(raw)
-    result = {str(deadline): statistics(record, deadline) for deadline in (100, 200)}
+    result = {str(deadline): statistics(record, deadline, args.bootstrap) for deadline in (100, 200)}
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(dict(results=result, raw_sha256=hashlib.sha256(raw).hexdigest(),
                        scenario_seed=record["scenario_seed"], task=record["task"]), stream, indent=2, allow_nan=False)

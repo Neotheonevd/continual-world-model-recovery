@@ -69,6 +69,8 @@ Hammer 上复现了早期接管可以救回一部分落后的策略，后期空�
 
 在真实 Hammer 动力学中，从同一个经成功见证的状态分别扰动每个动作坐标，接下来交给同一参考策略。预定的对照在相同探测步以及相近参考完工时刻匹配。对单步的扰动，98 个可评状态只找到 1 对高敏感和稳定对照。连续 5 步的扰动在 184 个状态找到 5 对。两次均未达到 24 对的训练前筛选门槛。用同样的五步干预改看平均完工延迟，在新场景的 192 个合格状态找到 25 对，敏感组延迟平均 6.47 步，对照延迟 0.72 步。这个开发结果检查了数据支持。训练数据仍需从 CW3 的训练前缀重新独立生成。蒸馏入口已通过独立的合成输入梯度和断点恢复检查。 [单步硬失败](analysis/cw_anchor_single_action_support.json) · [五步硬失败](analysis/cw_anchor_block_failure_support.json) · [五步完工延迟](analysis/cw_anchor_delay_support.json) · [开发协议](configs/cw10_external_validation.md#cw-a1-识别动作敏感的旧决策)
 
+从 CW3 第一个任务训练 30 万步的实际 Actor 生成了两组锚点。128 个训练专用场景中，87 个有参考成功见证。343 个合格状态中取出 56 对，每组由 47 个独立起点贡献。敏感组和匹配组的干预平均多耗费 8.42 和 2.72 步。两组蒸馏已从同一切换点启动。选择锚点共消耗 271,142 次旧域环境模拟，其中 136,000 步是各干预支对前缀的重复执行。蒸馏组共用同一建库成本。与未经建库的 Perfect Memory 比较时单独报告这个额外预算。 [原始方向与配对](analysis/cw_anchor_cw3_training.json) · [可复用锚点](analysis/cw_anchor_cw3_training.npz)
+
 ## 复现入口
 
 把固定代码、MuJoCo 2.0 和作者免费运行密钥放入 `bench/continual-world/upstream/`，解包目录名沿用官方归档。依赖装入独立 Python 3.10 环境。Linux 使用 OSMesa 编译 `mujoco-py`。先安装 NumPy、Cython、构建工具和其运行依赖，再加载 `src/cw_runtime.sh` 并以 `--no-build-isolation` 安装 `mujoco-py==2.0.2.13`。以 `CW_ENV` 指向目标环境。GPU 运行需要 TensorFlow 2.15.1 对应的 CUDA 动态库和 cuDNN 8，可通过 `CW_CUDA_SITE_PACKAGES` 加载已有 CUDA 库目录。 [作者安装说明](https://github.com/awarelab/continual_world#installation) · [MuJoCo 免费许可证](https://www.roboti.us/license.html)
