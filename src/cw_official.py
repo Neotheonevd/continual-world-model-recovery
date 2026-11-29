@@ -48,6 +48,10 @@ def main():
     sys.path.insert(0, str(upstream))
     engine = os.environ.get("CW_ENGINE")
     if engine == "recall":
+        # The author's entry also sets growth. Set the same value before
+        # importing modules that can initialize TensorFlow's GPU context.
+        for gpu in tf.config.list_physical_devices("GPU"):
+            tf.config.experimental.set_memory_growth(gpu, True)
         from continualworld.tasks import TASK_SEQS as original_sequences
 
         upstream = Path(os.environ["CW_RECALL_UPSTREAM"]).resolve(strict=True)

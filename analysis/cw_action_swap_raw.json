@@ -1,0 +1,3989 @@
+{
+  "reference": {
+    "run": "CW2-feedback-frozen-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "33e9444a167ef6d19bec4a71c27a695fae15448ae7b1bac847cd8460ea059347",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "candidate": {
+    "run": "CW2-feedback-update-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "41cbb65f350e1c21fda102f2177653b90de565360e2bd7e9819cd751ed07a791",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "task": "hammer-v1",
+  "scenario_seed": 20261211,
+  "horizon": 200,
+  "probe_steps": [
+    25,
+    50,
+    100
+  ],
+  "blocks": [
+    1,
+    5
+  ],
+  "environment_steps": 143233,
+  "results": [
+    {
+      "scene_seed": 32264942,
+      "native_candidate_first": 167,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 8.860143661499023,
+          "command_distance": 0.597974956035614,
+          "branch_sha256": "eb1af128d7479a878cb3314cf55d2d3127391d59a65701dd8a1dc93f401f3b3c"
+        },
+        "50": {
+          "reference_first": 175,
+          "replacements": {
+            "1": 117,
+            "5": 165
+          },
+          "actor_kl": 130.03533935546875,
+          "command_distance": 1.954580307006836,
+          "branch_sha256": "b3382fba482bcaf0c7f5d565c65a07142fd920693c3d5ef3a4e3996a01834403"
+        },
+        "100": {
+          "reference_first": 167,
+          "replacements": {
+            "1": 163,
+            "5": 174
+          },
+          "actor_kl": 3.844040870666504,
+          "command_distance": 0.3400817811489105,
+          "branch_sha256": "6d0e28b5086533c4410eb8fe31eb54d103526bfeb6dc34c19f29e55119b95dba"
+        }
+      }
+    },
+    {
+      "scene_seed": 80380623,
+      "native_candidate_first": 140,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 84,
+            "5": 135
+          },
+          "actor_kl": 44.785247802734375,
+          "command_distance": 0.6651984453201294,
+          "branch_sha256": "1a720be82c665a25e99de2a1d83da34c8817a3f66071b7347df9fc7734f0fc92"
+        },
+        "50": {
+          "reference_first": 136,
+          "replacements": {
+            "1": 129,
+            "5": 122
+          },
+          "actor_kl": 77.95720672607422,
+          "command_distance": 1.74248206615448,
+          "branch_sha256": "44d87763617cb844e64af49e2cedf6344291785f45d13b0b2a8b45bbecd5d552"
+        },
+        "100": {
+          "reference_first": 135,
+          "replacements": {
+            "1": 133,
+            "5": null
+          },
+          "actor_kl": 61.890174865722656,
+          "command_distance": 1.253328561782837,
+          "branch_sha256": "a8d052bb82ca0db15ded87dacf30c17fb0fe99317aa90e4e26746670d775b5fe"
+        }
+      }
+    },
+    {
+      "scene_seed": 695810026,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 4.160329818725586,
+          "command_distance": 0.5006999969482422,
+          "branch_sha256": "9265ca69579facf36dd22611dd8e1bbaa398a8a9c69f07801b2f8b78aeebc3b3"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 36.84736633300781,
+          "command_distance": 1.3644037246704102,
+          "branch_sha256": "41ed1862193bf0e402e6f46454deb37a7951e149049672da4990f48a129974f6"
+        }
+      }
+    },
+    {
+      "scene_seed": 2066155779,
+      "native_candidate_first": 84,
+      "decisions": {
+        "25": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 90,
+            "5": 83
+          },
+          "actor_kl": 9.714797973632812,
+          "command_distance": 0.3499799072742462,
+          "branch_sha256": "d7775faed3ede83425d7763234ff09a1d22feb6393e0d2b1ebe8160b4693ef32"
+        },
+        "50": {
+          "reference_first": 86,
+          "replacements": {
+            "1": 86,
+            "5": 85
+          },
+          "actor_kl": 59.26725769042969,
+          "command_distance": 1.1640526056289673,
+          "branch_sha256": "4a275a2320554d42ec9d764d1ffc1e2673299bffa38753ebc84d51261551907f"
+        }
+      }
+    },
+    {
+      "scene_seed": 1889047986,
+      "native_candidate_first": 125,
+      "decisions": {
+        "25": {
+          "reference_first": 109,
+          "replacements": {
+            "1": 124,
+            "5": 112
+          },
+          "actor_kl": 21.27704620361328,
+          "command_distance": 0.6166592240333557,
+          "branch_sha256": "93c7d833ee5e1413039051f55057744eb7d7aaf7e3165881e3fc891f394a96ae"
+        },
+        "50": {
+          "reference_first": 118,
+          "replacements": {
+            "1": 125,
+            "5": 150
+          },
+          "actor_kl": 36.6859016418457,
+          "command_distance": 1.4842864274978638,
+          "branch_sha256": "265f036e0a1fb1264cff903495cd79efbef32f64f67f84c0763eb9c6a37c9037"
+        },
+        "100": {
+          "reference_first": 129,
+          "replacements": {
+            "1": 128,
+            "5": 127
+          },
+          "actor_kl": 24.854663848876953,
+          "command_distance": 1.0198500156402588,
+          "branch_sha256": "d28e84c2ca7a747f4f88614d03cf7e66a0cb269cdb6dcd3584f91caa1bdaf4cd"
+        }
+      }
+    },
+    {
+      "scene_seed": 2013176175,
+      "native_candidate_first": 139,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 71
+          },
+          "actor_kl": 11.40880012512207,
+          "command_distance": 0.7546845078468323,
+          "branch_sha256": "44db0aade73a96cf699a31eb830f333f350924a1957e56a3617fb744e5cf0499"
+        },
+        "50": {
+          "reference_first": 167,
+          "replacements": {
+            "1": 176,
+            "5": 132
+          },
+          "actor_kl": 105.47386169433594,
+          "command_distance": 1.370531678199768,
+          "branch_sha256": "1015d48359c88f45a74e655c9021f313cc7509fdf2335bfa0a266906eed89c06"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": 134
+          },
+          "actor_kl": 42.22517013549805,
+          "command_distance": 0.7860512733459473,
+          "branch_sha256": "9cbd601446df68196cdfe6c3f82c9b89e48d4ada32351638e1538db5646fcc28"
+        }
+      }
+    },
+    {
+      "scene_seed": 1926357774,
+      "native_candidate_first": 164,
+      "decisions": {
+        "25": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 8.667756080627441,
+          "command_distance": 0.6886357665061951,
+          "branch_sha256": "5cd5fbee91e70f852859bbb12cb078695d0d65ec62f296b6277cca4762edf01e"
+        },
+        "50": {
+          "reference_first": 184,
+          "replacements": {
+            "1": 185,
+            "5": 117
+          },
+          "actor_kl": 56.160369873046875,
+          "command_distance": 1.3078687191009521,
+          "branch_sha256": "af06816b4a339d8dc37a8696fdb9eab49c993512c8b9588a951f25668fee4c58"
+        },
+        "100": {
+          "reference_first": 194,
+          "replacements": {
+            "1": 179,
+            "5": 178
+          },
+          "actor_kl": 25.575057983398438,
+          "command_distance": 1.365355134010315,
+          "branch_sha256": "7ed7ff22ed200a15efcd2e44c3b8ab57105cd9a1f8bab00e001b9aa662461e5e"
+        }
+      }
+    },
+    {
+      "scene_seed": 343658118,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 6.846551418304443,
+          "command_distance": 0.43811294436454773,
+          "branch_sha256": "2262f7a94c95013c82697bdb43c108ab37c928dd31a3bb837b73fc3784240443"
+        },
+        "50": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 71
+          },
+          "actor_kl": 9.004192352294922,
+          "command_distance": 0.5783607959747314,
+          "branch_sha256": "9061ba4c908677bc414a7d037c79f9d7f88efe52270828dc59564cacdc7129f0"
+        }
+      }
+    },
+    {
+      "scene_seed": 2008762606,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 72
+          },
+          "actor_kl": 12.438687324523926,
+          "command_distance": 0.6378108263015747,
+          "branch_sha256": "1416c7846ffd98a2fda0f7da3d78c7949da2d23848845a94e8a3c7472406e42e"
+        },
+        "50": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 160
+          },
+          "actor_kl": 41.383033752441406,
+          "command_distance": 1.4625297784805298,
+          "branch_sha256": "662e10704752ed5b5d0ad25d6419d9a89c52cf01ae9200bacac0f2f1de177a23"
+        }
+      }
+    },
+    {
+      "scene_seed": 24203617,
+      "native_candidate_first": 68,
+      "decisions": {
+        "25": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 70
+          },
+          "actor_kl": 1.7018914222717285,
+          "command_distance": 0.23298753798007965,
+          "branch_sha256": "f9eb634019ed675e593cc6a5f98aad79dfb556a2d5389fb0e87ca9e948b42a7b"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 68
+          },
+          "actor_kl": 56.014381408691406,
+          "command_distance": 1.3508780002593994,
+          "branch_sha256": "ec11303ca7569fdad62022528ae982358288c6d3536376c320b6f44fc1455b2e"
+        }
+      }
+    },
+    {
+      "scene_seed": 315573347,
+      "native_candidate_first": 86,
+      "decisions": {
+        "25": {
+          "reference_first": 113,
+          "replacements": {
+            "1": 82,
+            "5": 81
+          },
+          "actor_kl": 5.100868225097656,
+          "command_distance": 0.2411896139383316,
+          "branch_sha256": "6efc3b9f40e4396a9088cc65dabec35956eebe2c91aed17e5e51b6c3d5a8915d"
+        },
+        "50": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 89,
+            "5": 89
+          },
+          "actor_kl": 32.779117584228516,
+          "command_distance": 0.6774628758430481,
+          "branch_sha256": "94c97d56f34ead594ec5f6a75e4b96f8a9ac05256a6e35bd53f6ccdeba1c0048"
+        }
+      }
+    },
+    {
+      "scene_seed": 628458789,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 76,
+          "replacements": {
+            "1": 84,
+            "5": 135
+          },
+          "actor_kl": 24.19959831237793,
+          "command_distance": 0.9784546494483948,
+          "branch_sha256": "1a72375e798372f7ea04c7b58b0b4f0e38b8c1be6a081406024eb37aa8cd6b94"
+        },
+        "50": {
+          "reference_first": 115,
+          "replacements": {
+            "1": 114,
+            "5": 111
+          },
+          "actor_kl": 6.8573832511901855,
+          "command_distance": 0.5560396909713745,
+          "branch_sha256": "79ad4fafcfa6cd82f1f4f58ccc7ab6f8c16950ddc167a7a0b297f4b745a3e2e2"
+        },
+        "100": {
+          "reference_first": 193,
+          "replacements": {
+            "1": 185,
+            "5": 193
+          },
+          "actor_kl": 27.491588592529297,
+          "command_distance": 1.3235907554626465,
+          "branch_sha256": "072049ab7cdca64ae72c8e6e8d563a67ffca975caa1be7c763cdafe1567bf917"
+        }
+      }
+    },
+    {
+      "scene_seed": 1799440576,
+      "native_candidate_first": 82,
+      "decisions": {
+        "25": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 100,
+            "5": 113
+          },
+          "actor_kl": 10.297281265258789,
+          "command_distance": 0.6466169357299805,
+          "branch_sha256": "861ab6cda059a60c2ce781898617a07f62062af330d4509403b302a25a608d05"
+        },
+        "50": {
+          "reference_first": 81,
+          "replacements": {
+            "1": 81,
+            "5": 81
+          },
+          "actor_kl": 14.526145935058594,
+          "command_distance": 0.8321013450622559,
+          "branch_sha256": "37d572037404bebaad28a11db9cae93ed94642841fe4c6d780049ff655422c6a"
+        }
+      }
+    },
+    {
+      "scene_seed": 655704216,
+      "native_candidate_first": 120,
+      "decisions": {
+        "25": {
+          "reference_first": 93,
+          "replacements": {
+            "1": 123,
+            "5": 86
+          },
+          "actor_kl": 1.916598916053772,
+          "command_distance": 0.06361085921525955,
+          "branch_sha256": "e58c2557a3b979743468f02e4f48f6ed1aa65abd20db4be9b2752fc20ff4caf3"
+        },
+        "50": {
+          "reference_first": 135,
+          "replacements": {
+            "1": 108,
+            "5": 117
+          },
+          "actor_kl": 8.919354438781738,
+          "command_distance": 0.8094557523727417,
+          "branch_sha256": "66cd1893844d74f55b151fad60ab2252ebda8559edbf5f850e6db9836d73a43e"
+        },
+        "100": {
+          "reference_first": 123,
+          "replacements": {
+            "1": 123,
+            "5": 123
+          },
+          "actor_kl": 49.271080017089844,
+          "command_distance": 1.3719897270202637,
+          "branch_sha256": "458800df4c04f66eab267e6b5e5e15857c72474d48663db97530eb506d9e19ca"
+        }
+      }
+    },
+    {
+      "scene_seed": 201223279,
+      "native_candidate_first": 68,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 1.860410451889038,
+          "command_distance": 0.12200841307640076,
+          "branch_sha256": "a70e9dfb60b2d18e0efa7abd1a1168d7a1e54dffc6765733cf355aa01c098bc8"
+        },
+        "50": {
+          "reference_first": 68,
+          "replacements": {
+            "1": 68,
+            "5": 68
+          },
+          "actor_kl": 2.5498857498168945,
+          "command_distance": 0.45847180485725403,
+          "branch_sha256": "279eaa0de0e9e352ed1affbc4e2c3b98ece22898eddc80d0a6c396af8a4811c4"
+        }
+      }
+    },
+    {
+      "scene_seed": 1183142348,
+      "native_candidate_first": 102,
+      "decisions": {
+        "25": {
+          "reference_first": 109,
+          "replacements": {
+            "1": 85,
+            "5": 85
+          },
+          "actor_kl": 11.233105659484863,
+          "command_distance": 0.39602506160736084,
+          "branch_sha256": "5c801522af56602138b8af05bd7d6a653676eb24afcb50429ea79eebcd4e6079"
+        },
+        "50": {
+          "reference_first": 112,
+          "replacements": {
+            "1": 114,
+            "5": 106
+          },
+          "actor_kl": 8.768397331237793,
+          "command_distance": 0.5607448816299438,
+          "branch_sha256": "f1e8d69e16a60c1b29543017ea368463ea0758ff689308cf03d0b1020eed0e63"
+        },
+        "100": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 102,
+            "5": 102
+          },
+          "actor_kl": 5.030345439910889,
+          "command_distance": 0.2973698079586029,
+          "branch_sha256": "767857f32160b59bbf4421aad384a2998bbe0fcc42cc9a924ec8ae71e941f763"
+        }
+      }
+    },
+    {
+      "scene_seed": 1383937098,
+      "native_candidate_first": 68,
+      "decisions": {
+        "25": {
+          "reference_first": 68,
+          "replacements": {
+            "1": 68,
+            "5": 71
+          },
+          "actor_kl": 34.6015739440918,
+          "command_distance": 0.944055438041687,
+          "branch_sha256": "6e5f5c073e2fcec587a60b479ae9886486044d6d5e47c6070f06dc6d40df73f0"
+        },
+        "50": {
+          "reference_first": 76,
+          "replacements": {
+            "1": 78,
+            "5": 127
+          },
+          "actor_kl": 86.49221801757812,
+          "command_distance": 1.8712695837020874,
+          "branch_sha256": "ba53f195aec608ac34b09cd73a48125fc00d9ab5629e6ee743f0b4fafa5d56d7"
+        }
+      }
+    },
+    {
+      "scene_seed": 1191683468,
+      "native_candidate_first": 66,
+      "decisions": {
+        "25": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 68,
+            "5": 68
+          },
+          "actor_kl": 39.235748291015625,
+          "command_distance": 0.6391322612762451,
+          "branch_sha256": "e69b459da44fa4c9713b25e7bafed07e8fb8635711aa83139fa6948553ad3f78"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 68
+          },
+          "actor_kl": 35.06357955932617,
+          "command_distance": 1.4117012023925781,
+          "branch_sha256": "e842e23e9c73f456ca05bdc09d23aa073602048a9e68dc1493ec824e221b6585"
+        }
+      }
+    },
+    {
+      "scene_seed": 461334096,
+      "native_candidate_first": 75,
+      "decisions": {
+        "25": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 76,
+            "5": 76
+          },
+          "actor_kl": 12.456401824951172,
+          "command_distance": 0.5375630259513855,
+          "branch_sha256": "5a9cbad9b58501ca473c6264f298f24b0c7c1a39e0795a29aa60b3104ff52d07"
+        },
+        "50": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 74
+          },
+          "actor_kl": 5.049410820007324,
+          "command_distance": 0.3546965420246124,
+          "branch_sha256": "167aa173809ce26d264e625cc8a8d0db77c298a3e09485ea392cef0830be1d51"
+        }
+      }
+    },
+    {
+      "scene_seed": 1952980478,
+      "native_candidate_first": 129,
+      "decisions": {
+        "25": {
+          "reference_first": 96,
+          "replacements": {
+            "1": 95,
+            "5": 97
+          },
+          "actor_kl": 41.30514144897461,
+          "command_distance": 0.6277350783348083,
+          "branch_sha256": "37a1efec2c074e16bac316050e178e6726cbf0fc746bf0acb7ebf0470ad412cd"
+        },
+        "50": {
+          "reference_first": 135,
+          "replacements": {
+            "1": 147,
+            "5": 159
+          },
+          "actor_kl": 6.557218074798584,
+          "command_distance": 0.4162675142288208,
+          "branch_sha256": "0b0a636b5dd772ea62d84ef34cc806e284e6710edf4002399ccb5c9ba29a0113"
+        },
+        "100": {
+          "reference_first": 130,
+          "replacements": {
+            "1": 129,
+            "5": 129
+          },
+          "actor_kl": 29.114334106445312,
+          "command_distance": 0.5331003665924072,
+          "branch_sha256": "2d7bb0e5dead403f51f41f7756cc6d78774828a6d0468c6beea014b45161a38d"
+        }
+      }
+    },
+    {
+      "scene_seed": 1511755979,
+      "native_candidate_first": 160,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 76,
+            "5": 73
+          },
+          "actor_kl": 7.9573845863342285,
+          "command_distance": 0.6733829975128174,
+          "branch_sha256": "2b9c43864600da8f061d1e62cd4b2b0ed9d8c8e8a570b49bcc6c84e3ba4102d1"
+        },
+        "50": {
+          "reference_first": 187,
+          "replacements": {
+            "1": 182,
+            "5": 143
+          },
+          "actor_kl": 100.17694091796875,
+          "command_distance": 1.6486361026763916,
+          "branch_sha256": "2bb5db7f56202dcd49e3438e21a290ac0117cf0caad2cfb7abbd6ba50bf6c950"
+        },
+        "100": {
+          "reference_first": 148,
+          "replacements": {
+            "1": 150,
+            "5": 153
+          },
+          "actor_kl": 63.22187042236328,
+          "command_distance": 1.7398256063461304,
+          "branch_sha256": "2950f8bdf374cbeee68e91b3f14ad28775880cd76856ebc5ab6140b6a6e331ce"
+        }
+      }
+    },
+    {
+      "scene_seed": 199193741,
+      "native_candidate_first": 122,
+      "decisions": {
+        "25": {
+          "reference_first": 85,
+          "replacements": {
+            "1": 85,
+            "5": 88
+          },
+          "actor_kl": 15.307572364807129,
+          "command_distance": 0.2941587269306183,
+          "branch_sha256": "21193cc3bcb20932805da05be70c5056de2c32094f072c30f03ec21b74a1f9f4"
+        },
+        "50": {
+          "reference_first": 104,
+          "replacements": {
+            "1": 105,
+            "5": 107
+          },
+          "actor_kl": 22.276409149169922,
+          "command_distance": 0.7034721374511719,
+          "branch_sha256": "6d3e69f0cab017a838729b6eb86acfc4fd186a51827f6b12980dce217d82d322"
+        },
+        "100": {
+          "reference_first": 122,
+          "replacements": {
+            "1": 122,
+            "5": 122
+          },
+          "actor_kl": 19.405385971069336,
+          "command_distance": 0.5031328201293945,
+          "branch_sha256": "dbbfbca0886d5940ad8721aba27749e09487b73cf2b8bd5a365b665e96a9ab1e"
+        }
+      }
+    },
+    {
+      "scene_seed": 941199186,
+      "native_candidate_first": 86,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 82,
+            "5": 83
+          },
+          "actor_kl": 7.176466941833496,
+          "command_distance": 0.19835010170936584,
+          "branch_sha256": "c31b2e51ed38e0f1a70ed9fd669db1c99f5d3def964e9254d7a2a7b0e2b8d466"
+        },
+        "50": {
+          "reference_first": 85,
+          "replacements": {
+            "1": 86,
+            "5": 144
+          },
+          "actor_kl": 129.509765625,
+          "command_distance": 1.6042014360427856,
+          "branch_sha256": "287b645c4db961e0b16826716d3607f6f32a1108162cb8be41036bec080d19fc"
+        }
+      }
+    },
+    {
+      "scene_seed": 1884284684,
+      "native_candidate_first": 138,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 72
+          },
+          "actor_kl": 7.5957536697387695,
+          "command_distance": 0.650946319103241,
+          "branch_sha256": "1227c4593d8fde2696cb17e7a62cd17b5380e74d1966fd888078c6878caec7fb"
+        },
+        "50": {
+          "reference_first": 131,
+          "replacements": {
+            "1": 129,
+            "5": 127
+          },
+          "actor_kl": 49.757652282714844,
+          "command_distance": 1.5172650814056396,
+          "branch_sha256": "063ea8d94c10a21295669bf97db69b676c8378cfb231b252a6bc8bb75a422466"
+        },
+        "100": {
+          "reference_first": 138,
+          "replacements": {
+            "1": 138,
+            "5": 134
+          },
+          "actor_kl": 16.436546325683594,
+          "command_distance": 0.4947253167629242,
+          "branch_sha256": "6492708851ba1dfc15372a91a783a8a40f82528efa8fbdf6a568e920748c7245"
+        }
+      }
+    },
+    {
+      "scene_seed": 1369838781,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 0.5625098943710327,
+          "command_distance": 0.0983535498380661,
+          "branch_sha256": "126045333d6c375a29513d3da9990fc589c54f076bd5367fa7b5d3dc753946e4"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 31.643505096435547,
+          "command_distance": 1.3608379364013672,
+          "branch_sha256": "f0cdb7c8b065470901ed973c7227e97e3f60e59ecbe4bd70f479545fdb0bb5c5"
+        }
+      }
+    },
+    {
+      "scene_seed": 687250789,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 104,
+            "5": 102
+          },
+          "actor_kl": 9.971405982971191,
+          "command_distance": 0.26366546750068665,
+          "branch_sha256": "3557cd2ce2ad3763aaf97e16d57beacd94e4934254554100001f726570f54650"
+        },
+        "50": {
+          "reference_first": 106,
+          "replacements": {
+            "1": 104,
+            "5": 108
+          },
+          "actor_kl": 5.975234031677246,
+          "command_distance": 0.7008761167526245,
+          "branch_sha256": "6f40ef3710ac77ed5eb5bb5060c1cfcf5eb0d4beef2f36174154901430d09b6f"
+        },
+        "100": {
+          "reference_first": 117,
+          "replacements": {
+            "1": 190,
+            "5": null
+          },
+          "actor_kl": 49.900535583496094,
+          "command_distance": 1.6712044477462769,
+          "branch_sha256": "0d024bf45ac5c286140255853200e093440d1c10c861f3c56f183cee7b2b0632"
+        }
+      }
+    },
+    {
+      "scene_seed": 705558107,
+      "native_candidate_first": 171,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 84,
+            "5": 95
+          },
+          "actor_kl": 32.910099029541016,
+          "command_distance": 0.4574595093727112,
+          "branch_sha256": "c03abb330f6a4c3485a538f56ad992c3b9675591f46a5120c5f1d82080b9e60f"
+        },
+        "50": {
+          "reference_first": 108,
+          "replacements": {
+            "1": 108,
+            "5": 111
+          },
+          "actor_kl": 7.276095867156982,
+          "command_distance": 0.3414948582649231,
+          "branch_sha256": "b40179ecdc1e3ad89f359c991786694eb655fd00b73f83c75b4d330b0ff023cb"
+        },
+        "100": {
+          "reference_first": 171,
+          "replacements": {
+            "1": 174,
+            "5": 195
+          },
+          "actor_kl": 30.270597457885742,
+          "command_distance": 1.699957251548767,
+          "branch_sha256": "68fbf652333d49540e45ff7a281cfc9a4951f68727abe7fb167864ffce083c04"
+        }
+      }
+    },
+    {
+      "scene_seed": 1219868144,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 68,
+            "5": 68
+          },
+          "actor_kl": 2.735018253326416,
+          "command_distance": 0.18211843073368073,
+          "branch_sha256": "3d522836adc75a09697cf88bdaa7665b3c5c23fed7fe13ccbe0408961e82ace9"
+        },
+        "50": {
+          "reference_first": 110,
+          "replacements": {
+            "1": 110,
+            "5": 114
+          },
+          "actor_kl": 39.74742889404297,
+          "command_distance": 1.4168050289154053,
+          "branch_sha256": "7b316e03313844821363a4152c5a81423960d33f1f3541de8ed9492b83d0ed1c"
+        },
+        "100": {
+          "reference_first": 185,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 40.91297149658203,
+          "command_distance": 0.6909673810005188,
+          "branch_sha256": "d5dd5baf23a7dd89be0671e4f62b60c492542d73e2d3125d50618a061f3238c3"
+        }
+      }
+    },
+    {
+      "scene_seed": 975352728,
+      "native_candidate_first": 87,
+      "decisions": {
+        "25": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 84,
+            "5": 80
+          },
+          "actor_kl": 28.6390438079834,
+          "command_distance": 0.6789234280586243,
+          "branch_sha256": "512b7631c33fccf331d9905e3a00adf178af0c1773da0e9b93dd5b9a6299ca7d"
+        },
+        "50": {
+          "reference_first": 91,
+          "replacements": {
+            "1": 90,
+            "5": 90
+          },
+          "actor_kl": 77.52506256103516,
+          "command_distance": 0.6270406246185303,
+          "branch_sha256": "e38378195dbf7594ed75003d644a5299c8ffd1a67e54943ef60c48332779f705"
+        }
+      }
+    },
+    {
+      "scene_seed": 877051715,
+      "native_candidate_first": 117,
+      "decisions": {
+        "25": {
+          "reference_first": 98,
+          "replacements": {
+            "1": 103,
+            "5": 127
+          },
+          "actor_kl": 12.192075729370117,
+          "command_distance": 0.24774488806724548,
+          "branch_sha256": "262c100c6c6a67a3eaa4366ee6b80644b33322f3c173dfaabfb27f4d4ac70acb"
+        },
+        "50": {
+          "reference_first": 138,
+          "replacements": {
+            "1": 127,
+            "5": 131
+          },
+          "actor_kl": 8.67411994934082,
+          "command_distance": 0.2228073626756668,
+          "branch_sha256": "bac8cfe21d8404e2bfc717311939af8c960c417654d15e681d347c1eb6cbcdd9"
+        },
+        "100": {
+          "reference_first": 126,
+          "replacements": {
+            "1": 125,
+            "5": 121
+          },
+          "actor_kl": 51.256553649902344,
+          "command_distance": 1.4708741903305054,
+          "branch_sha256": "b79b20ad79710c5aa65d55ed11d4e5ec0a6260ec5bab0e14a0b71f0daf1ae711"
+        }
+      }
+    },
+    {
+      "scene_seed": 376912764,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 71
+          },
+          "actor_kl": 7.702170372009277,
+          "command_distance": 0.12306878715753555,
+          "branch_sha256": "d181e908432a29da76876078e124df639f54dfd62f3ea7b95499dd0dcd4cbd8d"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 12.348526954650879,
+          "command_distance": 0.5712176561355591,
+          "branch_sha256": "62d3a70b5a664f291a254b723b2d32fd4874e44f5dcd3f6ec749c441869a6fad"
+        }
+      }
+    },
+    {
+      "scene_seed": 1784191017,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 85,
+            "5": 115
+          },
+          "actor_kl": 43.08870315551758,
+          "command_distance": 0.7467790246009827,
+          "branch_sha256": "e1f6a52efb63c89ae60d201976d45ecddbacc79b4c7f898f4ab6e1a1c7ecb22a"
+        },
+        "50": {
+          "reference_first": 113,
+          "replacements": {
+            "1": 113,
+            "5": 117
+          },
+          "actor_kl": 87.81919860839844,
+          "command_distance": 1.5794085264205933,
+          "branch_sha256": "f233cf5b124f23bb4795250427e31f3e63b5446b1fc485db877d841f91cc63d1"
+        },
+        "100": {
+          "reference_first": 174,
+          "replacements": {
+            "1": 188,
+            "5": 199
+          },
+          "actor_kl": 34.48504638671875,
+          "command_distance": 0.7980797290802002,
+          "branch_sha256": "69fe81aff36ec812070366217505abbd3adaa701fd0328de85f52f74e777bc59"
+        }
+      }
+    },
+    {
+      "scene_seed": 784791647,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 73
+          },
+          "actor_kl": 12.333054542541504,
+          "command_distance": 0.5475897789001465,
+          "branch_sha256": "008cc72ea60e0c8c4b0a421ffa8031f7dfa833b4195cc4c22d8f5c62d70d9ef6"
+        },
+        "50": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 72
+          },
+          "actor_kl": 4.734893798828125,
+          "command_distance": 0.3509652614593506,
+          "branch_sha256": "63b692878682ecc3c6967037fb5b048d7b380e22bb2fd2d58bdd4099a79278ec"
+        }
+      }
+    },
+    {
+      "scene_seed": 931529403,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 101,
+          "replacements": {
+            "1": 106,
+            "5": 86
+          },
+          "actor_kl": 14.922632217407227,
+          "command_distance": 0.31031715869903564,
+          "branch_sha256": "e262b7313098ea9aaea86835c406bde44dd88c17cbd0f1987bdba21497a72c31"
+        },
+        "50": {
+          "reference_first": 119,
+          "replacements": {
+            "1": 113,
+            "5": 115
+          },
+          "actor_kl": 39.90116500854492,
+          "command_distance": 0.8386947512626648,
+          "branch_sha256": "85b26b11881c6b1af9e5206e6ba765bb8d715620f66254eb958fbb58ac266a2b"
+        },
+        "100": {
+          "reference_first": 190,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 10.605310440063477,
+          "command_distance": 0.571984052658081,
+          "branch_sha256": "da2134346471bdd666300e27b6d05bfbde122b05ab79ceb640ad3bf917961446"
+        }
+      }
+    },
+    {
+      "scene_seed": 400706018,
+      "native_candidate_first": 77,
+      "decisions": {
+        "25": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 77,
+            "5": 76
+          },
+          "actor_kl": 14.866559982299805,
+          "command_distance": 0.6421428322792053,
+          "branch_sha256": "bfcdcd8cf284a6a4962484cde02e5ba4056d4ef32741f539f9f1aa1cbb37e662"
+        },
+        "50": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 75
+          },
+          "actor_kl": 10.518901824951172,
+          "command_distance": 0.49788329005241394,
+          "branch_sha256": "807d40f0a75fb14e45a776f2f84e22220ec23adbcb4794e479d9da629e44527c"
+        }
+      }
+    },
+    {
+      "scene_seed": 1540621310,
+      "native_candidate_first": 74,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 73,
+            "5": 76
+          },
+          "actor_kl": 24.654525756835938,
+          "command_distance": 0.9229274392127991,
+          "branch_sha256": "0135ddc74b3aaa127d92fe7e9e1f570024d05febc7e0154a5876f588738a9205"
+        },
+        "50": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 77,
+            "5": 77
+          },
+          "actor_kl": 68.86888885498047,
+          "command_distance": 1.7198289632797241,
+          "branch_sha256": "3fcabbc1a01c923401e45bc99db452b7b0b58d12306381d293e94062d8186f92"
+        }
+      }
+    },
+    {
+      "scene_seed": 439212336,
+      "native_candidate_first": 101,
+      "decisions": {
+        "25": {
+          "reference_first": 95,
+          "replacements": {
+            "1": 85,
+            "5": 90
+          },
+          "actor_kl": 41.13682174682617,
+          "command_distance": 1.173231840133667,
+          "branch_sha256": "8695082794f581ec37aa380216389685d92ba58697d55f724634fd3a0f7b18c9"
+        },
+        "50": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 101,
+            "5": 102
+          },
+          "actor_kl": 2.579404354095459,
+          "command_distance": 0.257747083902359,
+          "branch_sha256": "7235c75065b56912ca30e6ada072d8a9c6f4da09f426f5bda31043ee8a14ce3e"
+        },
+        "100": {
+          "reference_first": 101,
+          "replacements": {
+            "1": 101,
+            "5": 101
+          },
+          "actor_kl": 9.105569839477539,
+          "command_distance": 0.5422143936157227,
+          "branch_sha256": "0c2be630de89ed50bb47c595b7184e4f64fa44eb8e8fe773e52fe0cb18c16e38"
+        }
+      }
+    },
+    {
+      "scene_seed": 252512131,
+      "native_candidate_first": 85,
+      "decisions": {
+        "25": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 80,
+            "5": 82
+          },
+          "actor_kl": 42.19820785522461,
+          "command_distance": 1.156669020652771,
+          "branch_sha256": "37a667e5b8b2c380ac30c2d38754bb79a0cad6126b70b4172eafd834f82f2676"
+        },
+        "50": {
+          "reference_first": 88,
+          "replacements": {
+            "1": 88,
+            "5": 88
+          },
+          "actor_kl": 36.503414154052734,
+          "command_distance": 0.6726230978965759,
+          "branch_sha256": "583e6a7dd7de3ad10ddb7828be035221a891fbfcc33ee1348a86c998cfe58fbd"
+        }
+      }
+    },
+    {
+      "scene_seed": 768869487,
+      "native_candidate_first": 70,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 72,
+            "5": 71
+          },
+          "actor_kl": 13.979406356811523,
+          "command_distance": 0.6279771327972412,
+          "branch_sha256": "9578f226982a79103a1c9cff6ea213015951dfbd1016f87532c66d7fc0f552e2"
+        },
+        "50": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 70
+          },
+          "actor_kl": 28.722322463989258,
+          "command_distance": 1.1295900344848633,
+          "branch_sha256": "4e475caca3c831c2a045cef0ccc65879bf7223802307365dab5eea98ac5d5399"
+        }
+      }
+    },
+    {
+      "scene_seed": 1065995639,
+      "native_candidate_first": 128,
+      "decisions": {
+        "25": {
+          "reference_first": 154,
+          "replacements": {
+            "1": 90,
+            "5": 87
+          },
+          "actor_kl": 13.027525901794434,
+          "command_distance": 0.4795769453048706,
+          "branch_sha256": "2adf54b3f469ecfe25a35bc015a1ef8d7793acdad0cf20c088b0ebaa7586430a"
+        },
+        "50": {
+          "reference_first": 113,
+          "replacements": {
+            "1": 157,
+            "5": 122
+          },
+          "actor_kl": 7.4274797439575195,
+          "command_distance": 0.8825690746307373,
+          "branch_sha256": "3da543b6aae4245f27f780620d9d4d0ea0c174a7d1b9dcc3d39f6e226609275e"
+        },
+        "100": {
+          "reference_first": 127,
+          "replacements": {
+            "1": 127,
+            "5": 127
+          },
+          "actor_kl": 23.8919734954834,
+          "command_distance": 0.8030140995979309,
+          "branch_sha256": "cbc22dfd11d7e115af4218a302d1384a8f183dddcbd1fab9bf3eb7e87b6ee167"
+        }
+      }
+    },
+    {
+      "scene_seed": 57019368,
+      "native_candidate_first": 191,
+      "decisions": {
+        "25": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 73,
+            "5": 99
+          },
+          "actor_kl": 8.072408676147461,
+          "command_distance": 0.20506897568702698,
+          "branch_sha256": "d976bb639031da2c4c1c726be699353b06837e8830a04d5c1afd2153fea60941"
+        },
+        "50": {
+          "reference_first": 141,
+          "replacements": {
+            "1": 141,
+            "5": 129
+          },
+          "actor_kl": 17.959213256835938,
+          "command_distance": 1.0674575567245483,
+          "branch_sha256": "c809342f6ae0123739a7e97b85924e8938545229e4ba19eb8e38008909ce3877"
+        },
+        "100": {
+          "reference_first": 196,
+          "replacements": {
+            "1": 189,
+            "5": 186
+          },
+          "actor_kl": 19.022003173828125,
+          "command_distance": 1.0128929615020752,
+          "branch_sha256": "505c2988bb0f9a76daf212fd4527af3c229dba831464fbecdc160cf4d43999f2"
+        }
+      }
+    },
+    {
+      "scene_seed": 596829796,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 176,
+          "replacements": {
+            "1": 84,
+            "5": 86
+          },
+          "actor_kl": 25.18588638305664,
+          "command_distance": 0.49787431955337524,
+          "branch_sha256": "b635d7d018940eaa130dc4d4247546fc921ec728bcce6cf199c0298f4ce84770"
+        },
+        "50": {
+          "reference_first": 99,
+          "replacements": {
+            "1": 101,
+            "5": 115
+          },
+          "actor_kl": 115.9460678100586,
+          "command_distance": 1.0970087051391602,
+          "branch_sha256": "8059b8770a7f63a9166141eb7faa9e4a631f05bd3859a6eeb1fb0f5c5b6f16ea"
+        },
+        "100": {
+          "reference_first": 180,
+          "replacements": {
+            "1": 189,
+            "5": 182
+          },
+          "actor_kl": 26.027297973632812,
+          "command_distance": 0.9353590607643127,
+          "branch_sha256": "35a74b377d44c2aadca8ed6c54d20c331f16efffa24a1f38b6f191e53747a1f2"
+        }
+      }
+    },
+    {
+      "scene_seed": 1950682134,
+      "native_candidate_first": 70,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 70,
+            "5": 71
+          },
+          "actor_kl": 5.66900634765625,
+          "command_distance": 0.5027436017990112,
+          "branch_sha256": "b00e25f589e8158cacc4f4976a9fd2890ae4e8a47529003bdc51f7e79e2d9256"
+        },
+        "50": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 42.6129150390625,
+          "command_distance": 1.1065483093261719,
+          "branch_sha256": "11aa367122d5140f6c5ad4f6435d14b2604f449cbf02f6e645c0cd81e286b073"
+        }
+      }
+    },
+    {
+      "scene_seed": 133155041,
+      "native_candidate_first": 129,
+      "decisions": {
+        "25": {
+          "reference_first": 90,
+          "replacements": {
+            "1": 90,
+            "5": 93
+          },
+          "actor_kl": 25.756311416625977,
+          "command_distance": 0.5162173509597778,
+          "branch_sha256": "450f95040b46891a3f82ff271122bffb694466e917073728a2106e7d873cfd96"
+        },
+        "50": {
+          "reference_first": 166,
+          "replacements": {
+            "1": 170,
+            "5": 164
+          },
+          "actor_kl": 33.348167419433594,
+          "command_distance": 0.6271970272064209,
+          "branch_sha256": "cb4d075e55df230ae98b08c3ae156e94c7ccbbb06802051040b40cace898f889"
+        },
+        "100": {
+          "reference_first": 131,
+          "replacements": {
+            "1": 130,
+            "5": 131
+          },
+          "actor_kl": 14.987894058227539,
+          "command_distance": 0.4599754810333252,
+          "branch_sha256": "11577e9d92671ae37d9be519e701db3f121617be06cc3cde959c6b720cd21f61"
+        }
+      }
+    },
+    {
+      "scene_seed": 624412208,
+      "native_candidate_first": 170,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 13.96247386932373,
+          "command_distance": 0.8942657113075256,
+          "branch_sha256": "527bd984c7307f691a4bc3e80a318299468a236a63d93c091d561700c8f1e5d1"
+        },
+        "50": {
+          "reference_first": 123,
+          "replacements": {
+            "1": 169,
+            "5": 119
+          },
+          "actor_kl": 64.42218780517578,
+          "command_distance": 1.4728888273239136,
+          "branch_sha256": "012f0733dd092f7dba84f8c2ff9994ef03616aa8f46c5588f092d92b0cbb123a"
+        },
+        "100": {
+          "reference_first": 150,
+          "replacements": {
+            "1": 151,
+            "5": null
+          },
+          "actor_kl": 24.689456939697266,
+          "command_distance": 0.7360762357711792,
+          "branch_sha256": "46e2a70efe36ad84043edd35a2e1890bc77040940176df373592667759a08018"
+        }
+      }
+    },
+    {
+      "scene_seed": 2055730950,
+      "native_candidate_first": 73,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 30.80626106262207,
+          "command_distance": 0.40918323397636414,
+          "branch_sha256": "91b7029a61ec180155b779296bce0b33fb8b2e3f96f2bb8e92f85ea71d4adc3c"
+        },
+        "50": {
+          "reference_first": 76,
+          "replacements": {
+            "1": 76,
+            "5": 75
+          },
+          "actor_kl": 37.90553665161133,
+          "command_distance": 1.4354276657104492,
+          "branch_sha256": "d19ed49c0244b02afadfebe4b4e14bd8798b469cd962ebfa151e5da21505d955"
+        }
+      }
+    },
+    {
+      "scene_seed": 570903552,
+      "native_candidate_first": 101,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 85,
+            "5": 195
+          },
+          "actor_kl": 17.586551666259766,
+          "command_distance": 0.7133280038833618,
+          "branch_sha256": "3301e3058758d12c835f144568ab0e8274de9b17768b624ca8f60e191de4cadf"
+        },
+        "50": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 103,
+            "5": 103
+          },
+          "actor_kl": 45.20992660522461,
+          "command_distance": 1.6236056089401245,
+          "branch_sha256": "70c2fd6bd148f5523a6732f97c1b81db2e265ca2d6b66a988390dbff300fa95a"
+        },
+        "100": {
+          "reference_first": 101,
+          "replacements": {
+            "1": 101,
+            "5": 101
+          },
+          "actor_kl": 2.7215144634246826,
+          "command_distance": 0.27063626050949097,
+          "branch_sha256": "9b795b3f1fbbd56e7bfeca9f42c8aa0be1a2d599a639271e10731018d7da7414"
+        }
+      }
+    },
+    {
+      "scene_seed": 265592623,
+      "native_candidate_first": 84,
+      "decisions": {
+        "25": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 82,
+            "5": 84
+          },
+          "actor_kl": 69.60407257080078,
+          "command_distance": 0.5907211303710938,
+          "branch_sha256": "55860c5a533281d003b13a1848a5b1087c57352f77ad140c87fbbfddc59b2e06"
+        },
+        "50": {
+          "reference_first": 85,
+          "replacements": {
+            "1": 84,
+            "5": 84
+          },
+          "actor_kl": 41.79365539550781,
+          "command_distance": 1.0557116270065308,
+          "branch_sha256": "bf8c76a8e86f3df89fbd7e324190ce39256c1494188bfeb43b7503d7cef89d63"
+        }
+      }
+    },
+    {
+      "scene_seed": 1262165431,
+      "native_candidate_first": 67,
+      "decisions": {
+        "25": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 68,
+            "5": 73
+          },
+          "actor_kl": 29.565109252929688,
+          "command_distance": 0.61241215467453,
+          "branch_sha256": "431c46bcaad94fbb6237939ba2245d3356660fadae6a32cc054fc3eefd4e5485"
+        },
+        "50": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 75,
+            "5": 71
+          },
+          "actor_kl": 78.65956115722656,
+          "command_distance": 1.7783957719802856,
+          "branch_sha256": "d147862b42e0cb6446e96004e8665b07a959cbe437ff2992e876fd61c6d47d5f"
+        }
+      }
+    },
+    {
+      "scene_seed": 1391052182,
+      "native_candidate_first": 153,
+      "decisions": {
+        "25": {
+          "reference_first": 92,
+          "replacements": {
+            "1": 115,
+            "5": 94
+          },
+          "actor_kl": 5.371950149536133,
+          "command_distance": 0.5899277925491333,
+          "branch_sha256": "d8c872857ec4a4a35633913ed4717652f30ec43fc53a842b38234121170a5a84"
+        },
+        "50": {
+          "reference_first": 108,
+          "replacements": {
+            "1": 108,
+            "5": 108
+          },
+          "actor_kl": 67.7942123413086,
+          "command_distance": 0.5176280736923218,
+          "branch_sha256": "1b2acccb54e2c17ddd21b5c466c75e0551bbaf4b1e0460af9f5293861a90e51f"
+        },
+        "100": {
+          "reference_first": 149,
+          "replacements": {
+            "1": 150,
+            "5": 152
+          },
+          "actor_kl": 32.3131217956543,
+          "command_distance": 0.6939085125923157,
+          "branch_sha256": "5b6e8b1ce8ad2d8b04160a15cd34df87cdbc49396c7a0db9f9f63a05a657f6bd"
+        }
+      }
+    },
+    {
+      "scene_seed": 1235229227,
+      "native_candidate_first": 138,
+      "decisions": {
+        "25": {
+          "reference_first": 84,
+          "replacements": {
+            "1": 92,
+            "5": 84
+          },
+          "actor_kl": 28.678401947021484,
+          "command_distance": 1.1682723760604858,
+          "branch_sha256": "6ab9994bf0c864fea8000dedf67b13ff85e2ed46050f3ccb85251c5e9623074a"
+        },
+        "50": {
+          "reference_first": 115,
+          "replacements": {
+            "1": 114,
+            "5": 129
+          },
+          "actor_kl": 51.98625183105469,
+          "command_distance": 0.9998292922973633,
+          "branch_sha256": "65ac1569ee7c3d1c2505a72cbe82ff87dab06ad1fb37e04e8a9381d739d9a530"
+        },
+        "100": {
+          "reference_first": 146,
+          "replacements": {
+            "1": 143,
+            "5": 142
+          },
+          "actor_kl": 118.25090026855469,
+          "command_distance": 1.1184004545211792,
+          "branch_sha256": "788db596c0f27fa9b82bfea3b7ac396764b6719b0d0f6ee051d34d54b50c85ba"
+        }
+      }
+    },
+    {
+      "scene_seed": 522834987,
+      "native_candidate_first": 199,
+      "decisions": {
+        "25": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 89,
+            "5": 84
+          },
+          "actor_kl": 5.91275691986084,
+          "command_distance": 0.33116450905799866,
+          "branch_sha256": "f0b3e528be71c9440edeb2dc095d6076c6126b0ec38a9730200036becb7904c3"
+        },
+        "50": {
+          "reference_first": 117,
+          "replacements": {
+            "1": 126,
+            "5": 178
+          },
+          "actor_kl": 429.63818359375,
+          "command_distance": 1.8110628128051758,
+          "branch_sha256": "b9a5cbaeffb38c107f4c7534cbdb1313dc70eb0176cada939be69d723c0e3e72"
+        },
+        "100": {
+          "reference_first": 179,
+          "replacements": {
+            "1": 166,
+            "5": 165
+          },
+          "actor_kl": 41.330833435058594,
+          "command_distance": 0.4135306477546692,
+          "branch_sha256": "08746bf366152d276046f96ddad4a7821797c7ee0362346ff81b585ec4fd40ba"
+        }
+      }
+    },
+    {
+      "scene_seed": 1840813888,
+      "native_candidate_first": 84,
+      "decisions": {
+        "25": {
+          "reference_first": 86,
+          "replacements": {
+            "1": 86,
+            "5": 84
+          },
+          "actor_kl": 29.068809509277344,
+          "command_distance": 0.6507701277732849,
+          "branch_sha256": "3392b7f7fe53675e94309314b789497d5853ac9df79e4429c1ee645dcfa5aed0"
+        },
+        "50": {
+          "reference_first": 84,
+          "replacements": {
+            "1": 84,
+            "5": 82
+          },
+          "actor_kl": 21.374046325683594,
+          "command_distance": 0.601080596446991,
+          "branch_sha256": "69078c41ae042685c0b9e7d748581a6f70f292efa04c44cb2d026f48c203f692"
+        }
+      }
+    },
+    {
+      "scene_seed": 1855608218,
+      "native_candidate_first": 97,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 2.6261274814605713,
+          "command_distance": 0.07346171140670776,
+          "branch_sha256": "2d85bb7b0ff6692c3d82f424f406d35747679882303b9cf499e525682ff36b70"
+        },
+        "50": {
+          "reference_first": 80,
+          "replacements": {
+            "1": 80,
+            "5": 149
+          },
+          "actor_kl": 38.447479248046875,
+          "command_distance": 1.440050482749939,
+          "branch_sha256": "4c3605985fdd1d977ecb6eda08cbf8e40bfe5205d584a4ecf4fd4f668937df5b"
+        }
+      }
+    },
+    {
+      "scene_seed": 1604236022,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 71,
+            "5": 72
+          },
+          "actor_kl": 12.291045188903809,
+          "command_distance": 0.6699355840682983,
+          "branch_sha256": "86a20b2a52d7bed894c5cb753ef935823a147750e97eff13fed4bb159e207686"
+        },
+        "50": {
+          "reference_first": 78,
+          "replacements": {
+            "1": 80,
+            "5": 80
+          },
+          "actor_kl": 75.59239196777344,
+          "command_distance": 1.7750229835510254,
+          "branch_sha256": "e6409cf6678d7610b688b9ac2a8a20c1d550bdbb348092f571ab7f39ddfb6de6"
+        }
+      }
+    },
+    {
+      "scene_seed": 1654735774,
+      "native_candidate_first": 85,
+      "decisions": {
+        "25": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 78,
+            "5": 102
+          },
+          "actor_kl": 97.53187561035156,
+          "command_distance": 1.2244945764541626,
+          "branch_sha256": "aa88f16f32e50833aaa01976bd3dc036d60687679daddad8b381f04482d4cd64"
+        },
+        "50": {
+          "reference_first": 88,
+          "replacements": {
+            "1": 88,
+            "5": 88
+          },
+          "actor_kl": 19.504486083984375,
+          "command_distance": 0.5710633397102356,
+          "branch_sha256": "12a631a437f33ed466ebe283955f5467f5dac6d3df5ca7f2a4f64b0c4fc235c7"
+        }
+      }
+    },
+    {
+      "scene_seed": 1054666327,
+      "native_candidate_first": 88,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 81,
+            "5": 81
+          },
+          "actor_kl": 9.385653495788574,
+          "command_distance": 0.36908525228500366,
+          "branch_sha256": "598aa8a458c032ed0b1dbe6fef5e0d921b8d57270569bf8d56938d297f4057d3"
+        },
+        "50": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 89,
+            "5": 88
+          },
+          "actor_kl": 23.555767059326172,
+          "command_distance": 0.5317704081535339,
+          "branch_sha256": "af59d0de1f1b951c44076a44ff8857815f58ef0c0304c71bcad8ad5ec590349a"
+        }
+      }
+    },
+    {
+      "scene_seed": 896478814,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 86,
+            "5": 96
+          },
+          "actor_kl": 19.962257385253906,
+          "command_distance": 0.8650612831115723,
+          "branch_sha256": "e9d22a4402cde57e526b5d73d291e130fcfcf822434ff5c49ca38860a8292409"
+        },
+        "50": {
+          "reference_first": 134,
+          "replacements": {
+            "1": 133,
+            "5": 133
+          },
+          "actor_kl": 60.121612548828125,
+          "command_distance": 0.608612060546875,
+          "branch_sha256": "680f1de96886a7ea5df5472dcf4a10b41ef816844db31954be7e32af343ca542"
+        },
+        "100": {
+          "reference_first": 179,
+          "replacements": {
+            "1": 188,
+            "5": 194
+          },
+          "actor_kl": 24.40540313720703,
+          "command_distance": 1.332001805305481,
+          "branch_sha256": "84c49497638ebddf4bd913ac20faca652b224d85a8dd3a342b32157cfea26bdc"
+        }
+      }
+    },
+    {
+      "scene_seed": 1365634278,
+      "native_candidate_first": 103,
+      "decisions": {
+        "25": {
+          "reference_first": 97,
+          "replacements": {
+            "1": null,
+            "5": 147
+          },
+          "actor_kl": 31.637964248657227,
+          "command_distance": 0.4330774247646332,
+          "branch_sha256": "f44a207c19cad82590746cfa3ae491316751f947a3c94a9c79b4a15ebc46fd78"
+        },
+        "50": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 102,
+            "5": 104
+          },
+          "actor_kl": 1.6544389724731445,
+          "command_distance": 0.5940375328063965,
+          "branch_sha256": "359b51eebe4c413ddde2eec86f247f78abe83ecdef22a1cb86f909188848c0f1"
+        },
+        "100": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 103,
+            "5": 103
+          },
+          "actor_kl": 18.9771728515625,
+          "command_distance": 1.1230087280273438,
+          "branch_sha256": "95ac7d65a71623f5f3de9248c477727bcfef53bdd83aaf3ae91ecbe7214d3be1"
+        }
+      }
+    },
+    {
+      "scene_seed": 1693992936,
+      "native_candidate_first": 117,
+      "decisions": {
+        "25": {
+          "reference_first": 100,
+          "replacements": {
+            "1": 104,
+            "5": 101
+          },
+          "actor_kl": 30.8172550201416,
+          "command_distance": 0.35356405377388,
+          "branch_sha256": "dd2efcf1a5ec8dbfcac7f5c124653eaf4a472554189ab291b31ecad2bfda366e"
+        },
+        "50": {
+          "reference_first": 122,
+          "replacements": {
+            "1": 107,
+            "5": 111
+          },
+          "actor_kl": 42.97983169555664,
+          "command_distance": 0.49862080812454224,
+          "branch_sha256": "62fd19ea2794e01d47775a46dc4035d252fef80f3304652a69a32ee3a8dec77d"
+        },
+        "100": {
+          "reference_first": 119,
+          "replacements": {
+            "1": 118,
+            "5": 118
+          },
+          "actor_kl": 21.701074600219727,
+          "command_distance": 0.8121237754821777,
+          "branch_sha256": "4e03c22c98a9f81b3e8b2d60129993fc11e8f3d4bb8b14efdc2bca2c0c23e7b8"
+        }
+      }
+    },
+    {
+      "scene_seed": 1249807533,
+      "native_candidate_first": 137,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 73,
+            "5": 73
+          },
+          "actor_kl": 3.5927584171295166,
+          "command_distance": 0.2505776882171631,
+          "branch_sha256": "d09cd3a999f7b0990514507b2b8e40fd943be21f8dc710c906bea085d81ef630"
+        },
+        "50": {
+          "reference_first": 162,
+          "replacements": {
+            "1": 119,
+            "5": 148
+          },
+          "actor_kl": 48.900596618652344,
+          "command_distance": 1.3904130458831787,
+          "branch_sha256": "4288253469b612ccb85f55217317af9fd2d94f1a5a1231e2eb8fd7c8d958aac9"
+        },
+        "100": {
+          "reference_first": 145,
+          "replacements": {
+            "1": 145,
+            "5": 140
+          },
+          "actor_kl": 41.1341552734375,
+          "command_distance": 0.6869297027587891,
+          "branch_sha256": "a11a4bb53a08b5ad92e54d37b13347aa2ba2727f753694a14a6f4c09d286bcb2"
+        }
+      }
+    },
+    {
+      "scene_seed": 577796095,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 12.427619934082031,
+          "command_distance": 0.3582233786582947,
+          "branch_sha256": "48ad442b4785db8429c777d4fe68f89cb11143cc5d37f8dd73cc7cdde3588e74"
+        },
+        "50": {
+          "reference_first": 68,
+          "replacements": {
+            "1": 68,
+            "5": 69
+          },
+          "actor_kl": 3.419593095779419,
+          "command_distance": 0.2798439860343933,
+          "branch_sha256": "4223d068c5943e86d85977093d5d6c6da4234f99ced18e55f67cc80639e26cbb"
+        }
+      }
+    },
+    {
+      "scene_seed": 1560413841,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 7.515964508056641,
+          "command_distance": 0.495768278837204,
+          "branch_sha256": "0d31820053bfa72ad53cb30ca7533934f0f0068a1dd42e6632059fe39a98afdc"
+        },
+        "50": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 164
+          },
+          "actor_kl": 37.31939697265625,
+          "command_distance": 1.3912768363952637,
+          "branch_sha256": "a4fa40de6140f1046633b5c521e47e8c462e142c88d56177677fcfc36256a759"
+        }
+      }
+    },
+    {
+      "scene_seed": 1028580975,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 0.5050473213195801,
+          "command_distance": 0.04496275261044502,
+          "branch_sha256": "99ef18c588338c3281ef1cb14f7b882c7acf54e3e9e57781d20a76428a5b17a8"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 11.09528923034668,
+          "command_distance": 0.9961193203926086,
+          "branch_sha256": "a3a0b227ba0e4b890605261e62d430fc9241366a3d5b02c6a3aded4b500cd4dd"
+        }
+      }
+    },
+    {
+      "scene_seed": 1563826732,
+      "native_candidate_first": 128,
+      "decisions": {
+        "25": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 109,
+            "5": 105
+          },
+          "actor_kl": 92.00736999511719,
+          "command_distance": 0.6399020552635193,
+          "branch_sha256": "60d5b5634748cb86b1c3b17e1c8d88a11473e8b938738e052c8c30f575d5b8c0"
+        },
+        "50": {
+          "reference_first": 141,
+          "replacements": {
+            "1": 140,
+            "5": 143
+          },
+          "actor_kl": 9.167951583862305,
+          "command_distance": 0.2216663956642151,
+          "branch_sha256": "a5e5598092afeada496266abec69b784d82a9b86eeddae96a75d2ea849bbaf33"
+        },
+        "100": {
+          "reference_first": 129,
+          "replacements": {
+            "1": 128,
+            "5": 128
+          },
+          "actor_kl": 15.500616073608398,
+          "command_distance": 0.5826417207717896,
+          "branch_sha256": "52db2c3d6d54e0a3ee9b578c5675d499e9ba92fa21ad77c3dd19a768eceb388c"
+        }
+      }
+    },
+    {
+      "scene_seed": 1031016747,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 91,
+          "replacements": {
+            "1": 105,
+            "5": 106
+          },
+          "actor_kl": 4.580906391143799,
+          "command_distance": 0.18298135697841644,
+          "branch_sha256": "2b3a03a2627315d6ac29b7de0407fdf8fd3865c5a6d1012cbe9bbed01f8a0924"
+        },
+        "50": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 104,
+            "5": 114
+          },
+          "actor_kl": 82.45269775390625,
+          "command_distance": 1.1188396215438843,
+          "branch_sha256": "35db8e13cd8aa77938eebda9b156e55c6f3220a1e35bee4d9b35893e5a1031ea"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": 198,
+            "5": 200
+          },
+          "actor_kl": 109.14002227783203,
+          "command_distance": 1.6653859615325928,
+          "branch_sha256": "1a77720d2efcced4a7ed43b56b8036ef3b090aeffcd504af864110a26e916a1c"
+        }
+      }
+    },
+    {
+      "scene_seed": 285629646,
+      "native_candidate_first": 136,
+      "decisions": {
+        "25": {
+          "reference_first": 107,
+          "replacements": {
+            "1": 119,
+            "5": 145
+          },
+          "actor_kl": 4.66048002243042,
+          "command_distance": 0.46806299686431885,
+          "branch_sha256": "a62bc5443c6952a4e1af6a4302026547f1ab5b410e49a790fb6297ee5a41aad9"
+        },
+        "50": {
+          "reference_first": 157,
+          "replacements": {
+            "1": 193,
+            "5": 138
+          },
+          "actor_kl": 156.16966247558594,
+          "command_distance": 1.6984063386917114,
+          "branch_sha256": "5a811d9f550a53076a872ddb118803648c5b52a947869f657998ef431cd2cfff"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": 142,
+            "5": 138
+          },
+          "actor_kl": 31.624530792236328,
+          "command_distance": 0.661188006401062,
+          "branch_sha256": "e759d0d847b27e7a0e3d17caef98f2b5730a320a7ada130fa7a7de5ba6e92685"
+        }
+      }
+    },
+    {
+      "scene_seed": 2015433811,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 9.648172378540039,
+          "command_distance": 0.6304957270622253,
+          "branch_sha256": "4c0e5c4c696d34b8eb5f4a736b74f75129b02b0e030733392609b856a5ce14b1"
+        },
+        "50": {
+          "reference_first": 184,
+          "replacements": {
+            "1": 143,
+            "5": 144
+          },
+          "actor_kl": 124.7830810546875,
+          "command_distance": 1.9394950866699219,
+          "branch_sha256": "9de6fb1614f569143ee6e3be5d6c8a0a2fa032cf64072ed701a33f225a18b4b7"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": 163,
+            "5": null
+          },
+          "actor_kl": 9.90066909790039,
+          "command_distance": 0.4614991247653961,
+          "branch_sha256": "546423463854f3de9928678c3d4f7c709e5de8bb6cd7586ed6c45de1937b2060"
+        }
+      }
+    },
+    {
+      "scene_seed": 200081370,
+      "native_candidate_first": 168,
+      "decisions": {
+        "25": {
+          "reference_first": 109,
+          "replacements": {
+            "1": 147,
+            "5": 126
+          },
+          "actor_kl": 27.676816940307617,
+          "command_distance": 0.4026811420917511,
+          "branch_sha256": "ea38b53b1f6bccf1b222637566ef7ff43645f0d777ba6b042cb98d6915d2ae25"
+        },
+        "50": {
+          "reference_first": 105,
+          "replacements": {
+            "1": 108,
+            "5": 144
+          },
+          "actor_kl": 10.980045318603516,
+          "command_distance": 0.5502647757530212,
+          "branch_sha256": "70f6d6d53f789a65f3ef11131c386ad6d88687b26e6b2e8b34caf66af872478b"
+        },
+        "100": {
+          "reference_first": 150,
+          "replacements": {
+            "1": 150,
+            "5": 182
+          },
+          "actor_kl": 35.18583297729492,
+          "command_distance": 1.5217783451080322,
+          "branch_sha256": "f66803b2983918277001a6b8315f6cb99ededad7b341368dbdfd10727a2fac78"
+        }
+      }
+    },
+    {
+      "scene_seed": 2104451766,
+      "native_candidate_first": 123,
+      "decisions": {
+        "25": {
+          "reference_first": 85,
+          "replacements": {
+            "1": 86,
+            "5": 87
+          },
+          "actor_kl": 11.855705261230469,
+          "command_distance": 0.2998627722263336,
+          "branch_sha256": "cf7d6a7c89d3d89a0570cb7e10e6481e1509e73c1d9bc1ab2dddb7f94aefc48e"
+        },
+        "50": {
+          "reference_first": 143,
+          "replacements": {
+            "1": 127,
+            "5": 112
+          },
+          "actor_kl": 8.036701202392578,
+          "command_distance": 0.09866385161876678,
+          "branch_sha256": "c98ffbb1a3c5e35c09130baa5a398818388662b290808322a913f168cdb570e2"
+        },
+        "100": {
+          "reference_first": 127,
+          "replacements": {
+            "1": 126,
+            "5": 126
+          },
+          "actor_kl": 90.02168273925781,
+          "command_distance": 1.8460983037948608,
+          "branch_sha256": "f4d016dea5a6c85f52f78a93b1c9f427f204585332896b0fc18bace7da921abc"
+        }
+      }
+    },
+    {
+      "scene_seed": 1631696345,
+      "native_candidate_first": 85,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 83,
+            "5": 85
+          },
+          "actor_kl": 42.22224426269531,
+          "command_distance": 0.7465517520904541,
+          "branch_sha256": "ad84b278cb555f8c082d0e84494eab1fc6241be01f55b5fb13cb2250be943cc2"
+        },
+        "50": {
+          "reference_first": 86,
+          "replacements": {
+            "1": 86,
+            "5": 85
+          },
+          "actor_kl": 40.49256896972656,
+          "command_distance": 0.6367259621620178,
+          "branch_sha256": "e75a40bf13b97eed9be1e7c49e7d508e0bd2d3a17a47514bb156ea58cd1a2338"
+        }
+      }
+    },
+    {
+      "scene_seed": 463512270,
+      "native_candidate_first": 180,
+      "decisions": {
+        "25": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 127,
+            "5": 99
+          },
+          "actor_kl": 117.61796569824219,
+          "command_distance": 1.028499960899353,
+          "branch_sha256": "199c864f03173dd09f2c38990ace0539345bd0f0149a4d8a8d0d52fe68a871d8"
+        },
+        "50": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 107,
+            "5": 128
+          },
+          "actor_kl": 172.0940704345703,
+          "command_distance": 1.389154076576233,
+          "branch_sha256": "d2246b9da73a0e0eec9ddbc4b765e771ffbcd37c701d3cbc2d5b3397fb6c11dd"
+        },
+        "100": {
+          "reference_first": 158,
+          "replacements": {
+            "1": 184,
+            "5": null
+          },
+          "actor_kl": 51.80931091308594,
+          "command_distance": 1.5546742677688599,
+          "branch_sha256": "f67fa6e6938f4c6790c49b63ce77858843e321f1c0daed2d5136005f893d79d3"
+        }
+      }
+    },
+    {
+      "scene_seed": 887159733,
+      "native_candidate_first": 94,
+      "decisions": {
+        "25": {
+          "reference_first": 84,
+          "replacements": {
+            "1": 104,
+            "5": 103
+          },
+          "actor_kl": 87.28407287597656,
+          "command_distance": 0.8386538028717041,
+          "branch_sha256": "27bfc80e8ceca1ab53689f1319556ab8709ecc8c2d1d339fa7c949c38a5dc285"
+        },
+        "50": {
+          "reference_first": 113,
+          "replacements": {
+            "1": 122,
+            "5": 157
+          },
+          "actor_kl": 314.58843994140625,
+          "command_distance": 2.235271692276001,
+          "branch_sha256": "2f1ddd4a17d278c7a83021e4d2e6ee86b12891f39a5fae49396b4dba977bca62"
+        }
+      }
+    },
+    {
+      "scene_seed": 2045131673,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 115,
+          "replacements": {
+            "1": 98,
+            "5": 99
+          },
+          "actor_kl": 31.989261627197266,
+          "command_distance": 0.3658939599990845,
+          "branch_sha256": "71b7fc0bdbc43ba3e43937d49954436ea2237d5377477796fbc55aca1bf74dca"
+        },
+        "50": {
+          "reference_first": 143,
+          "replacements": {
+            "1": 154,
+            "5": 157
+          },
+          "actor_kl": 45.20631790161133,
+          "command_distance": 0.45301344990730286,
+          "branch_sha256": "2f7d44fa4b29a6d909f3b8fefb05a1d73751b2f16875ea42d1e52a85fc62e4b3"
+        },
+        "100": {
+          "reference_first": 182,
+          "replacements": {
+            "1": 177,
+            "5": 179
+          },
+          "actor_kl": 17.292903900146484,
+          "command_distance": 1.0042123794555664,
+          "branch_sha256": "71a3b7412f8753292393a8fa9ef9653bd7af51da443c576ec48545adfb1fbc3b"
+        }
+      }
+    },
+    {
+      "scene_seed": 114113684,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 7.777666091918945,
+          "command_distance": 0.3582363724708557,
+          "branch_sha256": "120e9a0aaaef1ed6d12b3533e68b3b284478eab9ab94258a6102ce42643e6203"
+        },
+        "50": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 73,
+            "5": 72
+          },
+          "actor_kl": 25.233089447021484,
+          "command_distance": 1.3244160413742065,
+          "branch_sha256": "b6e597b82e8b9d4f1e4eccae09288a6aa0d13c4ea87a64f8df4884ac6a36ca89"
+        }
+      }
+    },
+    {
+      "scene_seed": 937050660,
+      "native_candidate_first": 88,
+      "decisions": {
+        "25": {
+          "reference_first": 84,
+          "replacements": {
+            "1": 82,
+            "5": 84
+          },
+          "actor_kl": 81.58841705322266,
+          "command_distance": 0.9566561579704285,
+          "branch_sha256": "be8366bea18494a9d24dd1e7ebebd73d09f59893474451001b51ed44d5708a55"
+        },
+        "50": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 87,
+            "5": 87
+          },
+          "actor_kl": 24.54146957397461,
+          "command_distance": 0.6418596506118774,
+          "branch_sha256": "ebee9c9559abdf8bc2797686122d669f37a58ebd8a2e5b432983f47fb841f850"
+        }
+      }
+    },
+    {
+      "scene_seed": 2018976747,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 8.141975402832031,
+          "command_distance": 0.4254162311553955,
+          "branch_sha256": "7c43df009a8e7ebc390c07ebe91b3404518d5dd8f6d02245efac09499731027a"
+        },
+        "50": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 19.009952545166016,
+          "command_distance": 1.094991683959961,
+          "branch_sha256": "7524209ff1e30e49e7d729717e4342640372c35144a46ba46ae00616163b6184"
+        }
+      }
+    },
+    {
+      "scene_seed": 931929544,
+      "native_candidate_first": 169,
+      "decisions": {
+        "25": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 2.5157077312469482,
+          "command_distance": 0.29733559489250183,
+          "branch_sha256": "ad7ad45d80995a617537418b013051258a0d97ae557474cb9c3eac0e99778029"
+        },
+        "50": {
+          "reference_first": 127,
+          "replacements": {
+            "1": 128,
+            "5": 124
+          },
+          "actor_kl": 54.93051528930664,
+          "command_distance": 1.5134257078170776,
+          "branch_sha256": "2846bf733125fe0daa9b343003992581aceafe8e16f8a645e1f185bcc03f76a5"
+        },
+        "100": {
+          "reference_first": 174,
+          "replacements": {
+            "1": 164,
+            "5": null
+          },
+          "actor_kl": 4.942679405212402,
+          "command_distance": 1.020300269126892,
+          "branch_sha256": "a61dcf69fcf46cdcfcc04669240cad1f0d2c5dc0cdd2f5bdf36051220ed30a55"
+        }
+      }
+    },
+    {
+      "scene_seed": 1570137471,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 81,
+            "5": 95
+          },
+          "actor_kl": 6.455291748046875,
+          "command_distance": 0.1740109771490097,
+          "branch_sha256": "6277859dbd24bbbc06c8e7130b006c420a2e8e3122338af9dcbb808531f81592"
+        },
+        "50": {
+          "reference_first": 160,
+          "replacements": {
+            "1": 141,
+            "5": 153
+          },
+          "actor_kl": 30.200469970703125,
+          "command_distance": 1.4728820323944092,
+          "branch_sha256": "f0dd0de6044d24230d6659702151c22b283ec1252ab58fec8c2bfea0f3afd722"
+        },
+        "100": {
+          "reference_first": 194,
+          "replacements": {
+            "1": 193,
+            "5": 185
+          },
+          "actor_kl": 13.304178237915039,
+          "command_distance": 0.1994035691022873,
+          "branch_sha256": "962341bbcff4c3c31b6daff4e4e2252bb46fd37749ed998031892a3d1a914ba0"
+        }
+      }
+    },
+    {
+      "scene_seed": 1802626210,
+      "native_candidate_first": 128,
+      "decisions": {
+        "25": {
+          "reference_first": 96,
+          "replacements": {
+            "1": 117,
+            "5": 101
+          },
+          "actor_kl": 11.409710884094238,
+          "command_distance": 0.5552159547805786,
+          "branch_sha256": "f11c8dff5ded013a31b55c6b0c2087533096854866c2c34c2ce11df1c354d83f"
+        },
+        "50": {
+          "reference_first": 145,
+          "replacements": {
+            "1": 166,
+            "5": 144
+          },
+          "actor_kl": 51.64695358276367,
+          "command_distance": 1.4116438627243042,
+          "branch_sha256": "1017758081a9753500e4735bf83f07c19bacbc4a1cfffcee0e2c3cffb2270b26"
+        },
+        "100": {
+          "reference_first": 129,
+          "replacements": {
+            "1": 129,
+            "5": 129
+          },
+          "actor_kl": 18.730735778808594,
+          "command_distance": 0.6822613477706909,
+          "branch_sha256": "d73485644fb83d42c8509e11e66140860a72331d547b3d98442383d1dd469495"
+        }
+      }
+    },
+    {
+      "scene_seed": 500365231,
+      "native_candidate_first": 81,
+      "decisions": {
+        "25": {
+          "reference_first": 95,
+          "replacements": {
+            "1": 97,
+            "5": 79
+          },
+          "actor_kl": 8.238409042358398,
+          "command_distance": 0.37481188774108887,
+          "branch_sha256": "cf97b0a0a339994e7365bd8131dd08108d0007a717ed456ae706ea55dda819e9"
+        },
+        "50": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 79,
+            "5": 78
+          },
+          "actor_kl": 8.987493515014648,
+          "command_distance": 0.5744091272354126,
+          "branch_sha256": "403c57d3aa8714e5b8f8877df61addcaa7ec824f6ac8a339c846789487e7ac1b"
+        }
+      }
+    },
+    {
+      "scene_seed": 1262244295,
+      "native_candidate_first": 171,
+      "decisions": {
+        "25": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 79,
+            "5": 83
+          },
+          "actor_kl": 20.324199676513672,
+          "command_distance": 0.939809262752533,
+          "branch_sha256": "5a45381b9fc95076eb4acd6843395ab2475eccd864657f0a2989a7b9b6c403c7"
+        },
+        "50": {
+          "reference_first": 103,
+          "replacements": {
+            "1": 103,
+            "5": 113
+          },
+          "actor_kl": 28.444042205810547,
+          "command_distance": 0.4930175244808197,
+          "branch_sha256": "3df38cb6258cf31146a5671a46674fa76232af80ffe6eac2a5fe73819fdeec00"
+        },
+        "100": {
+          "reference_first": 154,
+          "replacements": {
+            "1": 157,
+            "5": 158
+          },
+          "actor_kl": 20.02679443359375,
+          "command_distance": 1.168982744216919,
+          "branch_sha256": "585b1e24605dbb967759c46920df03792b44829c2f203baf2b5d1813b4e20a8a"
+        }
+      }
+    },
+    {
+      "scene_seed": 2002049019,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 133,
+            "5": 86
+          },
+          "actor_kl": 6.565546989440918,
+          "command_distance": 0.1867961436510086,
+          "branch_sha256": "1d761712c3a42738777fa6a8faf2fca4994db875d32cb2ba79c3f52595decfc3"
+        },
+        "50": {
+          "reference_first": 90,
+          "replacements": {
+            "1": 85,
+            "5": 85
+          },
+          "actor_kl": 53.351505279541016,
+          "command_distance": 1.6876978874206543,
+          "branch_sha256": "e296ce69cea4c81e33ab39cadf11ab904bc3becdd8be18c48af9250a5fb21704"
+        },
+        "100": {
+          "reference_first": 198,
+          "replacements": {
+            "1": 196,
+            "5": 174
+          },
+          "actor_kl": 94.5394287109375,
+          "command_distance": 1.6891142129898071,
+          "branch_sha256": "3635a4f503ff64b0bfb04c86d570b7f38a240c612c1f0f729b1b3e47723727fb"
+        }
+      }
+    },
+    {
+      "scene_seed": 1636220033,
+      "native_candidate_first": 83,
+      "decisions": {
+        "25": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 82,
+            "5": 81
+          },
+          "actor_kl": 27.64788055419922,
+          "command_distance": 0.5984077453613281,
+          "branch_sha256": "8636bf2f00f944fffd4f3e7aeae1ba974827073e5d13f34a829a807f5373c6ed"
+        },
+        "50": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 83,
+            "5": 92
+          },
+          "actor_kl": 19.1184024810791,
+          "command_distance": 0.6727610230445862,
+          "branch_sha256": "9103361bd2db55cf9b9d8200dc4e62705bdff8feb69484834db60a598cdae7bd"
+        }
+      }
+    },
+    {
+      "scene_seed": 1843988970,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 74,
+            "5": 74
+          },
+          "actor_kl": 7.644357681274414,
+          "command_distance": 0.5006041526794434,
+          "branch_sha256": "3d3fedfa27513109018ec70e25b5f15ce20460ceee8a523b5777311275f815c9"
+        },
+        "50": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 72
+          },
+          "actor_kl": 3.343613862991333,
+          "command_distance": 0.2463829219341278,
+          "branch_sha256": "5fbda60e82e128e3746f38a46aba5e893c89b9a72de82d80ed9b31710e888d0b"
+        }
+      }
+    },
+    {
+      "scene_seed": 1416958882,
+      "native_candidate_first": 154,
+      "decisions": {
+        "25": {
+          "reference_first": 84,
+          "replacements": {
+            "1": 86,
+            "5": 84
+          },
+          "actor_kl": 4.724100112915039,
+          "command_distance": 0.304688960313797,
+          "branch_sha256": "3038d8966ff25379a2f11792f8e8d2d64fc2723f4cc040fb726ceffaae164dbb"
+        },
+        "50": {
+          "reference_first": 110,
+          "replacements": {
+            "1": 110,
+            "5": 150
+          },
+          "actor_kl": 102.24992370605469,
+          "command_distance": 1.6397448778152466,
+          "branch_sha256": "e302dabb37f3a1c928a233ada2b9cde5c9954b6b45974a1c1955e3f028368e42"
+        },
+        "100": {
+          "reference_first": 158,
+          "replacements": {
+            "1": 167,
+            "5": 155
+          },
+          "actor_kl": 8.418262481689453,
+          "command_distance": 0.5035603642463684,
+          "branch_sha256": "698666240547f8ad99c41298f764c0391323bb7ad69f2a673fe86109e69fb942"
+        }
+      }
+    },
+    {
+      "scene_seed": 401095426,
+      "native_candidate_first": 75,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 76
+          },
+          "actor_kl": 44.93355178833008,
+          "command_distance": 1.3683348894119263,
+          "branch_sha256": "5f790ca2d66fec9f66b39e4cb6578dd1b363c34ad4553c2fae260b4226d14d4f"
+        },
+        "50": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 79,
+            "5": 79
+          },
+          "actor_kl": 76.97805786132812,
+          "command_distance": 1.7788822650909424,
+          "branch_sha256": "f41025e474bcb410445028302e12a8916c975f59de66834dda550a964f50cf74"
+        }
+      }
+    },
+    {
+      "scene_seed": 631451714,
+      "native_candidate_first": 87,
+      "decisions": {
+        "25": {
+          "reference_first": 80,
+          "replacements": {
+            "1": 80,
+            "5": 83
+          },
+          "actor_kl": 2.388733386993408,
+          "command_distance": 0.11856286972761154,
+          "branch_sha256": "2a8ac26f8506c1c1787d551f758ada81eabfd11a039f1fe6dca682baa7839f1b"
+        },
+        "50": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 89,
+            "5": 88
+          },
+          "actor_kl": 43.18610763549805,
+          "command_distance": 0.9385859966278076,
+          "branch_sha256": "bae13ac1976b9959f2fbf9c6cbb422396d6764f14c7aeff56750bbaa32c14710"
+        }
+      }
+    },
+    {
+      "scene_seed": 1752142145,
+      "native_candidate_first": 150,
+      "decisions": {
+        "25": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 84,
+            "5": 84
+          },
+          "actor_kl": 15.472046852111816,
+          "command_distance": 0.8228663206100464,
+          "branch_sha256": "fb78a91f0b9dd0b15f6ef7802d402c4b7345642c87adfcd23faacc0f7d6cc6b1"
+        },
+        "50": {
+          "reference_first": 105,
+          "replacements": {
+            "1": 109,
+            "5": 136
+          },
+          "actor_kl": 251.15826416015625,
+          "command_distance": 1.9385775327682495,
+          "branch_sha256": "06245abcc12ab9e8da460391901f414f19cd95fe7b861a992ba172c81284bffb"
+        },
+        "100": {
+          "reference_first": 154,
+          "replacements": {
+            "1": 156,
+            "5": 157
+          },
+          "actor_kl": 31.303359985351562,
+          "command_distance": 1.3229424953460693,
+          "branch_sha256": "f367185a5ab570dd600a6eb9563f4c9317eecf0abc13c6fd42b0f1055f99db0d"
+        }
+      }
+    },
+    {
+      "scene_seed": 11820410,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 71,
+            "5": 70
+          },
+          "actor_kl": 2.5223231315612793,
+          "command_distance": 0.15786047279834747,
+          "branch_sha256": "9311d81a7bc367b0d23fd87a516ff24f1696dcb461fde90efa8ad2f88133f719"
+        },
+        "50": {
+          "reference_first": 68,
+          "replacements": {
+            "1": 68,
+            "5": 69
+          },
+          "actor_kl": 2.856177806854248,
+          "command_distance": 0.2998979687690735,
+          "branch_sha256": "4201dea543c8773cba442ec2faa8f68d355b138323159d252f5a425c67433b77"
+        }
+      }
+    },
+    {
+      "scene_seed": 1451635962,
+      "native_candidate_first": 80,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 82,
+            "5": 82
+          },
+          "actor_kl": 15.35820484161377,
+          "command_distance": 0.43846818804740906,
+          "branch_sha256": "8d7f1c149f97a58fec6c4b4c5a95f852f3f150552850e398ba34f9810a18d48b"
+        },
+        "50": {
+          "reference_first": 95,
+          "replacements": {
+            "1": 81,
+            "5": 80
+          },
+          "actor_kl": 18.32281494140625,
+          "command_distance": 0.9292770624160767,
+          "branch_sha256": "4c81d27276700d5f782d90c536d4635695bba538a99ec45b76c61bcf80df97b6"
+        }
+      }
+    },
+    {
+      "scene_seed": 986816537,
+      "native_candidate_first": 95,
+      "decisions": {
+        "25": {
+          "reference_first": 128,
+          "replacements": {
+            "1": 76,
+            "5": 89
+          },
+          "actor_kl": 13.583624839782715,
+          "command_distance": 0.6380470395088196,
+          "branch_sha256": "98792120da7965ad91d442d4d739baf71ab9fa1854a9d826d0658bf34e8866cb"
+        },
+        "50": {
+          "reference_first": 94,
+          "replacements": {
+            "1": 94,
+            "5": 96
+          },
+          "actor_kl": 26.290388107299805,
+          "command_distance": 0.4078894257545471,
+          "branch_sha256": "3e2bc96533741beda10e10f14c51a589ea006705653bd5fb607c99e6ac3affab"
+        }
+      }
+    },
+    {
+      "scene_seed": 1488645665,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 73,
+            "5": 77
+          },
+          "actor_kl": 5.7069830894470215,
+          "command_distance": 0.3440229296684265,
+          "branch_sha256": "eacfa2959a1d21c93ef14cc607893d1953d77bb79f96c30204b4865c4ccb5f45"
+        },
+        "50": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 77,
+            "5": 75
+          },
+          "actor_kl": 44.51445770263672,
+          "command_distance": 1.7043675184249878,
+          "branch_sha256": "2e0f1aa1858aed4cedeb8c8c36063e6968f2c7114815c8190bb6a3f35e83580b"
+        }
+      }
+    },
+    {
+      "scene_seed": 2078103743,
+      "native_candidate_first": 83,
+      "decisions": {
+        "25": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 84,
+            "5": 82
+          },
+          "actor_kl": 44.92732620239258,
+          "command_distance": 0.6443907618522644,
+          "branch_sha256": "82ec34ef8b770f7d5e23a257699d0921da301aebb0fb578879cd36118e371bc9"
+        },
+        "50": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 83,
+            "5": 83
+          },
+          "actor_kl": 13.850086212158203,
+          "command_distance": 0.6721993088722229,
+          "branch_sha256": "e2a675cbce4822071b2bc556a939a5dab4b5dbe844ff125d117bdcda713256ba"
+        }
+      }
+    },
+    {
+      "scene_seed": 241657047,
+      "native_candidate_first": 77,
+      "decisions": {
+        "25": {
+          "reference_first": 78,
+          "replacements": {
+            "1": 93,
+            "5": 77
+          },
+          "actor_kl": 6.92283296585083,
+          "command_distance": 0.5475180745124817,
+          "branch_sha256": "2f326a06d099aa9fcfbda85187e391a2948a2a927b81b91ef6f784c849818207"
+        },
+        "50": {
+          "reference_first": 76,
+          "replacements": {
+            "1": 76,
+            "5": 76
+          },
+          "actor_kl": 5.165227890014648,
+          "command_distance": 0.6362160444259644,
+          "branch_sha256": "8ef7eb5b56eb12163b360b88fba47db9afc8e3c85ca4af49583d24f5d19c80e3"
+        }
+      }
+    },
+    {
+      "scene_seed": 545522558,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 88,
+          "replacements": {
+            "1": 87,
+            "5": 103
+          },
+          "actor_kl": 38.23646926879883,
+          "command_distance": 0.4824289083480835,
+          "branch_sha256": "27e4cb55ddad802678b1b0d3612669daded048d10a2a0d6edeed3a668ad7ed2d"
+        },
+        "50": {
+          "reference_first": 164,
+          "replacements": {
+            "1": 194,
+            "5": 162
+          },
+          "actor_kl": 14.839288711547852,
+          "command_distance": 0.5937348008155823,
+          "branch_sha256": "29e63381a87b7303be1debb1c5e764b4f745405e87d31193d8b8cd403c387295"
+        },
+        "100": {
+          "reference_first": 176,
+          "replacements": {
+            "1": 178,
+            "5": null
+          },
+          "actor_kl": 31.961265563964844,
+          "command_distance": 1.1864792108535767,
+          "branch_sha256": "b20e8817e744ae643ff468d4f7ef7b33bfe9b64ccaf76f4d589d432a6b633123"
+        }
+      }
+    },
+    {
+      "scene_seed": 1235551043,
+      "native_candidate_first": 87,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 85,
+            "5": 85
+          },
+          "actor_kl": 27.496301651000977,
+          "command_distance": 0.7325329780578613,
+          "branch_sha256": "d6cb441d83d259c1d2b089402a06788ad4991755ee40f687ccf1e1d6b2ac4438"
+        },
+        "50": {
+          "reference_first": 88,
+          "replacements": {
+            "1": 88,
+            "5": 87
+          },
+          "actor_kl": 35.006866455078125,
+          "command_distance": 0.4449835419654846,
+          "branch_sha256": "131fc37972acf18cf86fdeb9ca3bb2bf7cc30e3b46b4c52f3722b41de8c19251"
+        }
+      }
+    },
+    {
+      "scene_seed": 330854785,
+      "native_candidate_first": 183,
+      "decisions": {
+        "25": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 74
+          },
+          "actor_kl": 12.839714050292969,
+          "command_distance": 0.8490780591964722,
+          "branch_sha256": "162d37187841fa932a70d0d94c2343eee7ca89e3bcdc2bdbf1a8dc0a876aa3ff"
+        },
+        "50": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 73,
+            "5": 74
+          },
+          "actor_kl": 25.854764938354492,
+          "command_distance": 0.8931245803833008,
+          "branch_sha256": "9fa72f1c3797acf46ae770e784683ae9ad730cddc80c46a92ebb77a1609ce32b"
+        },
+        "100": {
+          "reference_first": 144,
+          "replacements": {
+            "1": 145,
+            "5": null
+          },
+          "actor_kl": 12.538480758666992,
+          "command_distance": 1.4547226428985596,
+          "branch_sha256": "0f6845f4039c1e24c2e2af47edd70f89843f9698fe61288e17d47bb7e46b5046"
+        }
+      }
+    },
+    {
+      "scene_seed": 594395456,
+      "native_candidate_first": 68,
+      "decisions": {
+        "25": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 69
+          },
+          "actor_kl": 5.684073448181152,
+          "command_distance": 0.24693742394447327,
+          "branch_sha256": "97fc46118be0a5c9e5f639b6c190b455ffc3f999f09dc791229ce5587b8bddd1"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 68
+          },
+          "actor_kl": 22.276662826538086,
+          "command_distance": 0.6035473346710205,
+          "branch_sha256": "6b0a66fe406aace1875f8faccd01974c6cc443d0ebe40d192c9809d0f8a5882f"
+        }
+      }
+    },
+    {
+      "scene_seed": 2064781603,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 146,
+          "replacements": {
+            "1": 72,
+            "5": 74
+          },
+          "actor_kl": 9.779036521911621,
+          "command_distance": 0.4329749643802643,
+          "branch_sha256": "6e1809497739ecdcc318a32976f275f32d172c9f3a810bce5c278961bac8b55b"
+        },
+        "50": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 78,
+            "5": 80
+          },
+          "actor_kl": 63.84961700439453,
+          "command_distance": 1.659327507019043,
+          "branch_sha256": "b8697b492b09950b998574dd8a3dabdf61a0d6b870dfaac38f4b78291bee94dc"
+        }
+      }
+    },
+    {
+      "scene_seed": 915835790,
+      "native_candidate_first": 106,
+      "decisions": {
+        "25": {
+          "reference_first": 86,
+          "replacements": {
+            "1": 115,
+            "5": 170
+          },
+          "actor_kl": 51.845703125,
+          "command_distance": 0.9483507871627808,
+          "branch_sha256": "a49cf1535a14b17553dcd23829058467b6e3948d8708b1d9efd4900a9e1caab1"
+        },
+        "50": {
+          "reference_first": 112,
+          "replacements": {
+            "1": 116,
+            "5": 119
+          },
+          "actor_kl": 70.09303283691406,
+          "command_distance": 1.0567723512649536,
+          "branch_sha256": "17985d956b214da9fdf70034e10972a1014425b4e0690e6b80623170edc8366c"
+        },
+        "100": {
+          "reference_first": 106,
+          "replacements": {
+            "1": 106,
+            "5": 106
+          },
+          "actor_kl": 5.415856838226318,
+          "command_distance": 0.3335500955581665,
+          "branch_sha256": "f3068adbc1b93872642cec9f3371ad1f7ec5c93b128ed0adc2155e46a07d3680"
+        }
+      }
+    },
+    {
+      "scene_seed": 295487135,
+      "native_candidate_first": 85,
+      "decisions": {
+        "25": {
+          "reference_first": 89,
+          "replacements": {
+            "1": 86,
+            "5": 104
+          },
+          "actor_kl": 63.427955627441406,
+          "command_distance": 0.7741478681564331,
+          "branch_sha256": "e8d80549b711df8b227062414e5392188594775449f58ec27ed289eec9267cd0"
+        },
+        "50": {
+          "reference_first": 90,
+          "replacements": {
+            "1": 90,
+            "5": 87
+          },
+          "actor_kl": 24.473251342773438,
+          "command_distance": 0.5463569760322571,
+          "branch_sha256": "03f146dcdae592a9306d8ab93600d40878342249b00424cdb22f3e9903061e3b"
+        }
+      }
+    },
+    {
+      "scene_seed": 14557172,
+      "native_candidate_first": 70,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 0.1931711733341217,
+          "command_distance": 0.05478984862565994,
+          "branch_sha256": "0a915b400ee0d83315332ba402bb94b52403e1e343975f086713dd3742c45171"
+        },
+        "50": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 69,
+            "5": 70
+          },
+          "actor_kl": 20.733020782470703,
+          "command_distance": 1.2143447399139404,
+          "branch_sha256": "73aedf5bf530ea16377752d3664d8319f43cec8baf58f1724e8df08429d129bd"
+        }
+      }
+    },
+    {
+      "scene_seed": 1134447678,
+      "native_candidate_first": 77,
+      "decisions": {
+        "25": {
+          "reference_first": 76,
+          "replacements": {
+            "1": 79,
+            "5": 77
+          },
+          "actor_kl": 16.42132568359375,
+          "command_distance": 0.5903990864753723,
+          "branch_sha256": "a7b3330ada6d9371041f7dbe325715f870b56d743e37c6cbef9b8701b173a84c"
+        },
+        "50": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 75,
+            "5": 75
+          },
+          "actor_kl": 3.671328544616699,
+          "command_distance": 0.25553998351097107,
+          "branch_sha256": "64b3dae1f511937eee0a5f395be4ad424b6133c7d43993886f53e3495c988d12"
+        }
+      }
+    },
+    {
+      "scene_seed": 1087218007,
+      "native_candidate_first": 153,
+      "decisions": {
+        "25": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 100,
+            "5": 96
+          },
+          "actor_kl": 20.633384704589844,
+          "command_distance": 0.38886016607284546,
+          "branch_sha256": "d17ef470add4286dbe44c8c463d19d804bbdc02b38da5c72275760b0f04b0ad6"
+        },
+        "50": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 119,
+            "5": 125
+          },
+          "actor_kl": 92.04750061035156,
+          "command_distance": 1.5368242263793945,
+          "branch_sha256": "758fa3653522c1929cf7db2cc3ca59a7c5d3aec434d5a2f4655725b7118258f0"
+        },
+        "100": {
+          "reference_first": 153,
+          "replacements": {
+            "1": 153,
+            "5": 153
+          },
+          "actor_kl": 26.453872680664062,
+          "command_distance": 0.9392277598381042,
+          "branch_sha256": "273d03907086e3cbb4d1627c397273de609ea71037aa81ba3ac0f363d1231977"
+        }
+      }
+    },
+    {
+      "scene_seed": 1582431221,
+      "native_candidate_first": 146,
+      "decisions": {
+        "25": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 74,
+            "5": 75
+          },
+          "actor_kl": 25.71415138244629,
+          "command_distance": 1.114631175994873,
+          "branch_sha256": "b080f7eb85405c06f490fa0f18cd98d42eb463ab8ad4c4b7b71032ceb08a2f65"
+        },
+        "50": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 85,
+            "5": 91
+          },
+          "actor_kl": 74.43244934082031,
+          "command_distance": 1.5942182540893555,
+          "branch_sha256": "cb1fd02b7d363865b4fdd7f4d1f08743334559a95359a3906a0afc40dfa48436"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 10.072166442871094,
+          "command_distance": 0.9956390857696533,
+          "branch_sha256": "d52fe7cdc2e4c38b3a155a50864e0a71a2bdc32ecb65e462c811318ebaeb0a17"
+        }
+      }
+    },
+    {
+      "scene_seed": 1261707922,
+      "native_candidate_first": 76,
+      "decisions": {
+        "25": {
+          "reference_first": 94,
+          "replacements": {
+            "1": 134,
+            "5": 75
+          },
+          "actor_kl": 13.004480361938477,
+          "command_distance": 0.5840395092964172,
+          "branch_sha256": "1ef6b577252157af79dc0eac00b707ad69bfe4547c6c96e8a921a929c0ce415e"
+        },
+        "50": {
+          "reference_first": 74,
+          "replacements": {
+            "1": 74,
+            "5": 75
+          },
+          "actor_kl": 6.20924186706543,
+          "command_distance": 0.34279561042785645,
+          "branch_sha256": "a50857dc1cacb2d64f97324f282291694b6337a712d58795d4b1286d0dd23f45"
+        }
+      }
+    },
+    {
+      "scene_seed": 1986183584,
+      "native_candidate_first": 133,
+      "decisions": {
+        "25": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 79,
+            "5": 84
+          },
+          "actor_kl": 13.632865905761719,
+          "command_distance": 0.5805689692497253,
+          "branch_sha256": "81b9d416c9d9f2036d755b1f33ac4aee47d040b2b5fa5e8b0aa5dea8646fbe8c"
+        },
+        "50": {
+          "reference_first": 131,
+          "replacements": {
+            "1": 131,
+            "5": 136
+          },
+          "actor_kl": 31.005447387695312,
+          "command_distance": 0.39721617102622986,
+          "branch_sha256": "830dd015b1e18d08c2f1dade5b23c6204c51212a1cc14a73fee1c666bd30fd06"
+        },
+        "100": {
+          "reference_first": 137,
+          "replacements": {
+            "1": 137,
+            "5": 135
+          },
+          "actor_kl": 41.304405212402344,
+          "command_distance": 0.626384973526001,
+          "branch_sha256": "9976e8a6f47e00bfb0b8bed058ac907f0c1c0438f07de80ca80496789d8c4e42"
+        }
+      }
+    },
+    {
+      "scene_seed": 855705363,
+      "native_candidate_first": 71,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 72,
+            "5": 71
+          },
+          "actor_kl": 5.287777900695801,
+          "command_distance": 0.2510547935962677,
+          "branch_sha256": "41891987f99efdd46536a205ac22192085977de2e3e7fff77824443f906164f8"
+        },
+        "50": {
+          "reference_first": 70,
+          "replacements": {
+            "1": 70,
+            "5": 70
+          },
+          "actor_kl": 3.8372247219085693,
+          "command_distance": 0.3313375413417816,
+          "branch_sha256": "c136cfcaa3bd374c719136b4541a7a1c3174eb776a54aef6109145afd2264cec"
+        }
+      }
+    },
+    {
+      "scene_seed": 1821592748,
+      "native_candidate_first": 122,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 91,
+            "5": 87
+          },
+          "actor_kl": 36.96742630004883,
+          "command_distance": 0.5744603276252747,
+          "branch_sha256": "a36afd6d0c76861ce8572dd5192a76869ee3cce8da54ac26f42f10edcaabc08e"
+        },
+        "50": {
+          "reference_first": 127,
+          "replacements": {
+            "1": 127,
+            "5": 133
+          },
+          "actor_kl": 12.392251968383789,
+          "command_distance": 0.09905914962291718,
+          "branch_sha256": "89602d5594ae18280b0d71cfeeadf024c262969bcd3a82340285433ba5cc7c9b"
+        },
+        "100": {
+          "reference_first": 123,
+          "replacements": {
+            "1": 123,
+            "5": 123
+          },
+          "actor_kl": 31.652740478515625,
+          "command_distance": 1.549566388130188,
+          "branch_sha256": "6f11e845147a6a2be4fb347787f5162f57435cdcc0472bc548d3420a82883c11"
+        }
+      }
+    },
+    {
+      "scene_seed": 1738269641,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 73,
+            "5": 73
+          },
+          "actor_kl": 11.131617546081543,
+          "command_distance": 0.5083066821098328,
+          "branch_sha256": "334a1fb4398504134a9d7b36950d707736cdedcd41ac739e9672b6566bbcf105"
+        },
+        "50": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 1.045149564743042,
+          "command_distance": 0.19029070436954498,
+          "branch_sha256": "a9e95ecbf889e8367826dd547f5e77c40fe8af5c78f5c34b5eddbf7747685168"
+        }
+      }
+    },
+    {
+      "scene_seed": 249820567,
+      "native_candidate_first": 131,
+      "decisions": {
+        "25": {
+          "reference_first": 115,
+          "replacements": {
+            "1": 122,
+            "5": 107
+          },
+          "actor_kl": 29.462295532226562,
+          "command_distance": 0.673478901386261,
+          "branch_sha256": "4ec32ec587f255e1c1401d259e05dfa87ffcd2281203cd026abd878df3386243"
+        },
+        "50": {
+          "reference_first": 126,
+          "replacements": {
+            "1": 111,
+            "5": 138
+          },
+          "actor_kl": 41.81281280517578,
+          "command_distance": 1.5553704500198364,
+          "branch_sha256": "ffb1d3d485749eb6f695a8bbd643a65026af29428cc7503bf1cfe8ac3bda5973"
+        },
+        "100": {
+          "reference_first": 133,
+          "replacements": {
+            "1": 133,
+            "5": 132
+          },
+          "actor_kl": 45.10727310180664,
+          "command_distance": 0.8435991406440735,
+          "branch_sha256": "6d5933fc72f2969e6483b6107414c26fd46e1c97f6521c27dc39f9cb21e61d4e"
+        }
+      }
+    },
+    {
+      "scene_seed": 742354921,
+      "native_candidate_first": null,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 83,
+            "5": 85
+          },
+          "actor_kl": 17.76310920715332,
+          "command_distance": 0.5682846307754517,
+          "branch_sha256": "f2ad11835a773238c191e409d418fae4f73d6970d2c47702e4206223b9d8bd4a"
+        },
+        "50": {
+          "reference_first": 90,
+          "replacements": {
+            "1": 89,
+            "5": 84
+          },
+          "actor_kl": 54.58213424682617,
+          "command_distance": 1.6173577308654785,
+          "branch_sha256": "02342cf8b1b83250bc4907a851ae1171d97b57aa0d7857ae269d604e2f297fe6"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 51.58065414428711,
+          "command_distance": 1.223863959312439,
+          "branch_sha256": "1a5821821e8699641ee0723eeb2f12944c1086ea0d9182f643980cf1e66fa094"
+        }
+      }
+    },
+    {
+      "scene_seed": 2086053465,
+      "native_candidate_first": 96,
+      "decisions": {
+        "25": {
+          "reference_first": 91,
+          "replacements": {
+            "1": 91,
+            "5": 91
+          },
+          "actor_kl": 35.143131256103516,
+          "command_distance": 0.4796117842197418,
+          "branch_sha256": "a830b136d41a36844e66fb19d5b21fda789836d1bfa39a34569c8b61206fafdc"
+        },
+        "50": {
+          "reference_first": 98,
+          "replacements": {
+            "1": 98,
+            "5": 99
+          },
+          "actor_kl": 8.249356269836426,
+          "command_distance": 1.0502434968948364,
+          "branch_sha256": "6462883d9d5488e8d1007ca3b42d88982cfe3743273c39b8e24d98e6b9f6b4e0"
+        }
+      }
+    },
+    {
+      "scene_seed": 117260495,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 72,
+            "5": 75
+          },
+          "actor_kl": 8.295198440551758,
+          "command_distance": 0.41810980439186096,
+          "branch_sha256": "29d0b040613e97202a9ca4eeac01823a5e80ddd57b7acddbf379c6e4375efe43"
+        },
+        "50": {
+          "reference_first": 75,
+          "replacements": {
+            "1": 75,
+            "5": 74
+          },
+          "actor_kl": 28.32901382446289,
+          "command_distance": 0.9354287981987,
+          "branch_sha256": "e023fc08e57f3c9075c335a4caeeee2e3d0856a710441c09e865d8b339dcb543"
+        }
+      }
+    },
+    {
+      "scene_seed": 935599225,
+      "native_candidate_first": 82,
+      "decisions": {
+        "25": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 128,
+            "5": 79
+          },
+          "actor_kl": 9.68825912475586,
+          "command_distance": 0.5442495346069336,
+          "branch_sha256": "4cd2dc5330a4d1fb748cf700d9ea45a17c165e991d44f12a5e3691c3073421f2"
+        },
+        "50": {
+          "reference_first": 80,
+          "replacements": {
+            "1": 82,
+            "5": 81
+          },
+          "actor_kl": 14.65842056274414,
+          "command_distance": 0.8525521159172058,
+          "branch_sha256": "32b0b79ba62fa2967ae39fa270f5889706385dadefbc1ec15bd8873d4e74808d"
+        }
+      }
+    },
+    {
+      "scene_seed": 1730399663,
+      "native_candidate_first": 91,
+      "decisions": {
+        "25": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 85,
+            "5": 94
+          },
+          "actor_kl": 26.133304595947266,
+          "command_distance": 0.3265353739261627,
+          "branch_sha256": "71c5419dce6675c226fe86affc4b913d49f84c534e30fc6232b49466ee93afb4"
+        },
+        "50": {
+          "reference_first": 100,
+          "replacements": {
+            "1": 96,
+            "5": 96
+          },
+          "actor_kl": 61.16221618652344,
+          "command_distance": 1.1765974760055542,
+          "branch_sha256": "d97533a05065a30387f30510601b9cbcb7e62e5d1616cdcd335129a712234130"
+        }
+      }
+    },
+    {
+      "scene_seed": 1601157243,
+      "native_candidate_first": 69,
+      "decisions": {
+        "25": {
+          "reference_first": 71,
+          "replacements": {
+            "1": 71,
+            "5": 71
+          },
+          "actor_kl": 3.986603260040283,
+          "command_distance": 0.4302186369895935,
+          "branch_sha256": "c4a8b45451581092c221789b952b7493b28815adba287396b84f2134067101ba"
+        },
+        "50": {
+          "reference_first": 69,
+          "replacements": {
+            "1": 69,
+            "5": 69
+          },
+          "actor_kl": 9.936089515686035,
+          "command_distance": 0.8271999359130859,
+          "branch_sha256": "01a5f636b3f06a0965e65d6b65b1b7c5adbc5bfe92fd48bc06bec0e38b4049c1"
+        }
+      }
+    },
+    {
+      "scene_seed": 1667112172,
+      "native_candidate_first": 104,
+      "decisions": {
+        "25": {
+          "reference_first": 77,
+          "replacements": {
+            "1": 96,
+            "5": 90
+          },
+          "actor_kl": 32.442222595214844,
+          "command_distance": 1.146499752998352,
+          "branch_sha256": "1b4b83f200229b6eac3a643247000dc51d44001d19e086144f87207568e5766b"
+        },
+        "50": {
+          "reference_first": 118,
+          "replacements": {
+            "1": 117,
+            "5": 108
+          },
+          "actor_kl": 4.451045989990234,
+          "command_distance": 0.33812543749809265,
+          "branch_sha256": "dc51cad62baed0542298231e436f75b9c3f5f2ec07cf8d2da66c0f605e461270"
+        },
+        "100": {
+          "reference_first": 104,
+          "replacements": {
+            "1": 104,
+            "5": 104
+          },
+          "actor_kl": 27.732677459716797,
+          "command_distance": 1.1486623287200928,
+          "branch_sha256": "ed15ddfa6ca7b2d1a872e72c1ebe1fcba3564ec245c62948f027a40d5f4fcd54"
+        }
+      }
+    },
+    {
+      "scene_seed": 895715514,
+      "native_candidate_first": 88,
+      "decisions": {
+        "25": {
+          "reference_first": 83,
+          "replacements": {
+            "1": 84,
+            "5": 86
+          },
+          "actor_kl": 28.927358627319336,
+          "command_distance": 0.7939969897270203,
+          "branch_sha256": "1a9f5194e644d13333fe609eb7395b8475866ca441cb42cc6cdfde0db51e7654"
+        },
+        "50": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 87,
+            "5": 86
+          },
+          "actor_kl": 36.58674240112305,
+          "command_distance": 0.5642113089561462,
+          "branch_sha256": "95ead7924b16fe92ea31990dc7387b7afbdc4244df87be8d1b107d90344dee27"
+        }
+      }
+    },
+    {
+      "scene_seed": 186661468,
+      "native_candidate_first": 189,
+      "decisions": {
+        "25": {
+          "reference_first": 79,
+          "replacements": {
+            "1": 79,
+            "5": 113
+          },
+          "actor_kl": 2.173774242401123,
+          "command_distance": 0.15444353222846985,
+          "branch_sha256": "6238c90aa3ff84ab5c3722e63416cb15bc19058b11647946a60068cec12408cd"
+        },
+        "50": {
+          "reference_first": 122,
+          "replacements": {
+            "1": null,
+            "5": 149
+          },
+          "actor_kl": 85.31788635253906,
+          "command_distance": 1.691813588142395,
+          "branch_sha256": "f94f287d8a3ccb870668dede4c16f3307f7216346f4aa41757e31acefb13073b"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": 139
+          },
+          "actor_kl": 16.170398712158203,
+          "command_distance": 0.33406999707221985,
+          "branch_sha256": "64eaa3bb713e5eb1c24c7997172053426263a1d06db130883a39e5a58c9801cf"
+        }
+      }
+    },
+    {
+      "scene_seed": 1769162180,
+      "native_candidate_first": 131,
+      "decisions": {
+        "25": {
+          "reference_first": 93,
+          "replacements": {
+            "1": 93,
+            "5": 88
+          },
+          "actor_kl": 11.757678031921387,
+          "command_distance": 0.502141535282135,
+          "branch_sha256": "c8bc6b7621d27aef93349af537f13af1022127c4ffd2db3809db02e94f63b6ef"
+        },
+        "50": {
+          "reference_first": 136,
+          "replacements": {
+            "1": 168,
+            "5": 145
+          },
+          "actor_kl": 28.189817428588867,
+          "command_distance": 0.7977626323699951,
+          "branch_sha256": "0ea2295210715c25d4d7727d29886123206f0ad07dfb69f339b8439c96a5121e"
+        },
+        "100": {
+          "reference_first": 133,
+          "replacements": {
+            "1": 132,
+            "5": 131
+          },
+          "actor_kl": 44.08185577392578,
+          "command_distance": 0.5798166990280151,
+          "branch_sha256": "e6211ed77d38b5eac8e555f1d3d5ca7b802a8168e04c4029dd3fd802d7619d48"
+        }
+      }
+    },
+    {
+      "scene_seed": 1488363838,
+      "native_candidate_first": 72,
+      "decisions": {
+        "25": {
+          "reference_first": 73,
+          "replacements": {
+            "1": 72,
+            "5": 73
+          },
+          "actor_kl": 8.996147155761719,
+          "command_distance": 0.7134168148040771,
+          "branch_sha256": "7d76bd32d6f207af9d7337d4612fd206a3c2c0c0cc34ef355afe1b5c086e99f1"
+        },
+        "50": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 72
+          },
+          "actor_kl": 57.36711883544922,
+          "command_distance": 1.5318961143493652,
+          "branch_sha256": "ae0e605645874c3f35add7e7da860dedfad884208e791f65b1fa699f75278ea5"
+        }
+      }
+    },
+    {
+      "scene_seed": 466552355,
+      "native_candidate_first": 83,
+      "decisions": {
+        "25": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 83,
+            "5": 82
+          },
+          "actor_kl": 25.089149475097656,
+          "command_distance": 0.41357871890068054,
+          "branch_sha256": "b878350f3d95df683c1b6d2bf4010a227feb9ecc8ae3db600d16c90a104c8cee"
+        },
+        "50": {
+          "reference_first": 85,
+          "replacements": {
+            "1": 85,
+            "5": 85
+          },
+          "actor_kl": 139.068115234375,
+          "command_distance": 1.4089725017547607,
+          "branch_sha256": "5d0cd51397a4c0dcd316469a3da1ac362f4e09bfb260f7110945bdfcf586304b"
+        }
+      }
+    },
+    {
+      "scene_seed": 1878613542,
+      "native_candidate_first": 119,
+      "decisions": {
+        "25": {
+          "reference_first": 87,
+          "replacements": {
+            "1": 88,
+            "5": 98
+          },
+          "actor_kl": 33.211212158203125,
+          "command_distance": 0.7263979315757751,
+          "branch_sha256": "f9070d7627eab785d31bc2a95a0787028e5dd2edbb448d35e84bf98d56ce5b60"
+        },
+        "50": {
+          "reference_first": 102,
+          "replacements": {
+            "1": 103,
+            "5": 109
+          },
+          "actor_kl": 16.567594528198242,
+          "command_distance": 0.7897359132766724,
+          "branch_sha256": "e7fdd74e1e46e6ecf8754996fdc4bd3c7365ed7b930e7687a6b2f6615c875c11"
+        },
+        "100": {
+          "reference_first": 121,
+          "replacements": {
+            "1": 121,
+            "5": 119
+          },
+          "actor_kl": 30.127290725708008,
+          "command_distance": 1.1139416694641113,
+          "branch_sha256": "749ede8d52f7e53882c5a724b161873dbeeae37b85260b03d6563a5bd02f218c"
+        }
+      }
+    },
+    {
+      "scene_seed": 328581046,
+      "native_candidate_first": 107,
+      "decisions": {
+        "25": {
+          "reference_first": 88,
+          "replacements": {
+            "1": 97,
+            "5": 92
+          },
+          "actor_kl": 26.520183563232422,
+          "command_distance": 0.7673592567443848,
+          "branch_sha256": "1489a592e73976dc22f69feec474d86393c0937a63355131d94898f7c2499e82"
+        },
+        "50": {
+          "reference_first": 105,
+          "replacements": {
+            "1": 103,
+            "5": 105
+          },
+          "actor_kl": 34.340789794921875,
+          "command_distance": 1.327652931213379,
+          "branch_sha256": "bf7edb2f71fd6b4580c6da8665f407aa437fcabe961b25da6e37de423977f933"
+        },
+        "100": {
+          "reference_first": 107,
+          "replacements": {
+            "1": 107,
+            "5": 107
+          },
+          "actor_kl": 32.20256423950195,
+          "command_distance": 1.26909601688385,
+          "branch_sha256": "1440cba261827d9bf82429cf3192aa499315abc8c2d50a7dd4e159c58cd679c7"
+        }
+      }
+    },
+    {
+      "scene_seed": 639175228,
+      "native_candidate_first": 174,
+      "decisions": {
+        "25": {
+          "reference_first": 68,
+          "replacements": {
+            "1": 159,
+            "5": 130
+          },
+          "actor_kl": 63.182701110839844,
+          "command_distance": 1.324784278869629,
+          "branch_sha256": "88802f9eed9503216ebe9adf10ade21e21bedf348056cdd65b6f0f59dfbe0207"
+        },
+        "50": {
+          "reference_first": 144,
+          "replacements": {
+            "1": 136,
+            "5": 137
+          },
+          "actor_kl": 102.41093444824219,
+          "command_distance": 1.9830992221832275,
+          "branch_sha256": "d4a19f1dc1d89fdbf7a0b1f1acc3a9ed37eed93f027ebc33f178971d0d38b6f2"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 7.0674519538879395,
+          "command_distance": 1.0137931108474731,
+          "branch_sha256": "2b460286e2d33fab091fffc834a6aa29b3dc4847cfdad6c09db1581ecabb51e6"
+        }
+      }
+    },
+    {
+      "scene_seed": 594234045,
+      "native_candidate_first": 147,
+      "decisions": {
+        "25": {
+          "reference_first": 72,
+          "replacements": {
+            "1": 72,
+            "5": 74
+          },
+          "actor_kl": 6.700746536254883,
+          "command_distance": 0.307396799325943,
+          "branch_sha256": "683a9bcf6f8f84919ce7fe175cbf2f9e3bf6e17ce9ddf931a9d5ccc4ef3b01b7"
+        },
+        "50": {
+          "reference_first": 82,
+          "replacements": {
+            "1": 83,
+            "5": 141
+          },
+          "actor_kl": 53.472530364990234,
+          "command_distance": 1.4258249998092651,
+          "branch_sha256": "15d1aeb1bfae758b9a7a2605378aad3bc25568b69d2635ba112bc37e7aba68c2"
+        },
+        "100": {
+          "reference_first": null,
+          "replacements": {
+            "1": null,
+            "5": null
+          },
+          "actor_kl": 13.529329299926758,
+          "command_distance": 0.8125590085983276,
+          "branch_sha256": "f57cef5919987f2ac45904f0886eff56cc6c5257e3b38c45ec62f48446ff1196"
+        }
+      }
+    }
+  ]
+}

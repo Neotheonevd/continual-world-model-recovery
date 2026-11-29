@@ -1,0 +1,140 @@
+{
+  "results": {
+    "100": {
+      "summary": {
+        "25": {
+          "states": 128,
+          "blocks": {
+            "1": {
+              "early": 33,
+              "late": 48,
+              "ref_only": 14,
+              "update_only": 9,
+              "delta": 166
+            },
+            "5": {
+              "early": 34,
+              "late": 57,
+              "ref_only": 18,
+              "update_only": 11,
+              "delta": 268
+            }
+          }
+        },
+        "50": {
+          "states": 128,
+          "blocks": {
+            "1": {
+              "early": 8,
+              "late": 8,
+              "ref_only": 1,
+              "update_only": 0,
+              "delta": -17
+            },
+            "5": {
+              "early": 24,
+              "late": 22,
+              "ref_only": 7,
+              "update_only": 0,
+              "delta": 115
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "decisions": 256,
+        "scenes": 128,
+        "failures": 126
+      },
+      "held_out_prediction": {
+        "baseline": {
+          "auc": 0.8431623931623932,
+          "brier": 0.15378925582156022
+        },
+        "with_interventions": {
+          "auc": 0.8836996336996337,
+          "brier": 0.1321475305205259
+        }
+      }
+    },
+    "200": {
+      "summary": {
+        "25": {
+          "states": 128,
+          "blocks": {
+            "1": {
+              "early": 33,
+              "late": 55,
+              "ref_only": 1,
+              "update_only": 0,
+              "delta": 370
+            },
+            "5": {
+              "early": 35,
+              "late": 60,
+              "ref_only": 0,
+              "update_only": 0,
+              "delta": 468
+            }
+          }
+        },
+        "50": {
+          "states": 128,
+          "blocks": {
+            "1": {
+              "early": 31,
+              "late": 33,
+              "ref_only": 1,
+              "update_only": 0,
+              "delta": 87
+            },
+            "5": {
+              "early": 50,
+              "late": 50,
+              "ref_only": 0,
+              "update_only": 0,
+              "delta": 500
+            }
+          }
+        },
+        "100": {
+          "states": 63,
+          "blocks": {
+            "1": {
+              "early": 22,
+              "late": 16,
+              "ref_only": 2,
+              "update_only": 3,
+              "delta": 4
+            },
+            "5": {
+              "early": 24,
+              "late": 19,
+              "ref_only": 9,
+              "update_only": 4,
+              "delta": 197
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "decisions": 319,
+        "scenes": 128,
+        "failures": 42
+      },
+      "held_out_prediction": {
+        "baseline": {
+          "auc": 0.6802475502836514,
+          "brier": 0.1050112490367102
+        },
+        "with_interventions": {
+          "auc": 0.7183255973869693,
+          "brier": 0.10446345040871848
+        }
+      }
+    }
+  },
+  "raw_sha256": "f6415c1dba7e379334aaff21417b78cffb66c67e9da6c66c4ba231a18c885ee4",
+  "scenario_seed": 20261211,
+  "task": "hammer-v1"
+}
