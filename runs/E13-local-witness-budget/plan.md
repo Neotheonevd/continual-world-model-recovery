@@ -1,0 +1,3 @@
+# E13 Exact calibration of limited continuation search
+
+Use the frozen v1 validation states for CartPole and Acrobot, with all registered dynamics and deadlines. Enumerate every sequence of native action choices, count successful suffixes conditional on each first action and check that positive counts reproduce the stored exact labels. For each truly feasible state–action pair, use the exact probability of seeing zero successes in 4, 16 and 64 independently sampled uniform suffixes. Report by task, dynamics, deadline and over all feasible pairs. This measures the failure mode of a finite uniform search against known truth, without fitting a model. Its probabilities do not estimate the miss rate of visual CEM.

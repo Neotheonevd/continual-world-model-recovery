@@ -1,0 +1,272 @@
+{
+  "pusht": {
+    "seeds": [
+      4703,
+      4711
+    ],
+    "executions_per_domain": 96,
+    "success": {
+      "old": {
+        "mir": 61,
+        "uniform": 55,
+        "success": 60,
+        "intervention": 61
+      },
+      "new": {
+        "mir": 69,
+        "uniform": 73,
+        "success": 72,
+        "intervention": 73
+      }
+    },
+    "intervention_minus_control": {
+      "old": {
+        "mir": {
+          "estimate": 0.0,
+          "episode_bootstrap95": [
+            -0.08333333333333333,
+            0.08333333333333333
+          ],
+          "wins": 10,
+          "losses": 10
+        },
+        "uniform": {
+          "estimate": 0.0625,
+          "episode_bootstrap95": [
+            -0.03125,
+            0.15625
+          ],
+          "wins": 13,
+          "losses": 7
+        },
+        "success": {
+          "estimate": 0.010416666666666666,
+          "episode_bootstrap95": [
+            -0.08333333333333333,
+            0.10416666666666667
+          ],
+          "wins": 12,
+          "losses": 11
+        }
+      },
+      "new": {
+        "mir": {
+          "estimate": 0.041666666666666664,
+          "episode_bootstrap95": [
+            -0.0625,
+            0.14583333333333334
+          ],
+          "wins": 14,
+          "losses": 10
+        },
+        "uniform": {
+          "estimate": 0.0,
+          "episode_bootstrap95": [
+            -0.09375,
+            0.09375
+          ],
+          "wins": 10,
+          "losses": 10
+        },
+        "success": {
+          "estimate": 0.010416666666666666,
+          "episode_bootstrap95": [
+            -0.07291666666666667,
+            0.09375
+          ],
+          "wins": 9,
+          "losses": 8
+        }
+      }
+    },
+    "support": [
+      {
+        "total": 95,
+        "success": 64,
+        "intervention": 11
+      },
+      {
+        "total": 91,
+        "success": 65,
+        "intervention": 14
+      }
+    ],
+    "label_seconds": [
+      56.35443474166095,
+      69.34564750641584
+    ],
+    "costs": [
+      {
+        "early_rollout_steps": 1351680,
+        "late_rollout_steps": 1351680,
+        "target_rollout_steps": 0,
+        "rollin_rollout_steps": 1597440,
+        "physical_steps": 10022
+      },
+      {
+        "early_rollout_steps": 1351680,
+        "late_rollout_steps": 1351680,
+        "target_rollout_steps": 0,
+        "rollin_rollout_steps": 1597440,
+        "physical_steps": 9699
+      }
+    ],
+    "sampled": [
+      {
+        "mir": null,
+        "uniform": [
+          512,
+          344,
+          59
+        ],
+        "success": [
+          512,
+          430,
+          81
+        ],
+        "intervention": [
+          512,
+          410,
+          276
+        ]
+      },
+      {
+        "mir": null,
+        "uniform": [
+          512,
+          373,
+          97
+        ],
+        "success": [
+          512,
+          453,
+          95
+        ],
+        "intervention": [
+          512,
+          444,
+          305
+        ]
+      }
+    ]
+  },
+  "reacher": {
+    "seeds": [
+      4703
+    ],
+    "executions_per_domain": 48,
+    "success": {
+      "old": {
+        "mir": 21,
+        "uniform": 14,
+        "success": 16,
+        "intervention": 21
+      },
+      "new": {
+        "mir": 20,
+        "uniform": 19,
+        "success": 22,
+        "intervention": 20
+      }
+    },
+    "intervention_minus_control": {
+      "old": {
+        "mir": {
+          "estimate": 0.0,
+          "episode_bootstrap95": [
+            -0.16666666666666666,
+            0.16666666666666666
+          ],
+          "wins": 9,
+          "losses": 9
+        },
+        "uniform": {
+          "estimate": 0.14583333333333334,
+          "episode_bootstrap95": [
+            -0.041666666666666664,
+            0.3338541666666638
+          ],
+          "wins": 15,
+          "losses": 8
+        },
+        "success": {
+          "estimate": 0.10416666666666667,
+          "episode_bootstrap95": [
+            -0.04218749999999997,
+            0.25
+          ],
+          "wins": 10,
+          "losses": 5
+        }
+      },
+      "new": {
+        "mir": {
+          "estimate": 0.0,
+          "episode_bootstrap95": [
+            -0.1875,
+            0.1875
+          ],
+          "wins": 11,
+          "losses": 11
+        },
+        "uniform": {
+          "estimate": 0.020833333333333332,
+          "episode_bootstrap95": [
+            -0.16666666666666666,
+            0.1875
+          ],
+          "wins": 10,
+          "losses": 9
+        },
+        "success": {
+          "estimate": -0.041666666666666664,
+          "episode_bootstrap95": [
+            -0.22916666666666666,
+            0.125
+          ],
+          "wins": 9,
+          "losses": 11
+        }
+      }
+    },
+    "support": [
+      {
+        "total": 94,
+        "success": 40,
+        "intervention": 20
+      }
+    ],
+    "label_seconds": [
+      140.33717680349946
+    ],
+    "costs": [
+      {
+        "early_rollout_steps": 1351680,
+        "late_rollout_steps": 1351680,
+        "target_rollout_steps": 0,
+        "rollin_rollout_steps": 1597440,
+        "physical_steps": 9803
+      }
+    ],
+    "sampled": [
+      {
+        "mir": null,
+        "uniform": [
+          512,
+          215,
+          116
+        ],
+        "success": [
+          512,
+          351,
+          179
+        ],
+        "intervention": [
+          512,
+          366,
+          323
+        ]
+      }
+    ]
+  }
+}

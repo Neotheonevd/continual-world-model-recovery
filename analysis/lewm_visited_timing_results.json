@@ -1,0 +1,418 @@
+{
+  "E12-pusht-visited-timing": {
+    "seeds": [
+      4703,
+      4711
+    ],
+    "profiles": {
+      "nominal": {
+        "assigned": 96,
+        "eligible": 92,
+        "early_only": 5,
+        "late_only": 9,
+        "episodes": 47,
+        "success": {
+          "early": 56,
+          "late": 60,
+          "target": 60,
+          "terminal": 34
+        },
+        "by_tick": {
+          "5": {
+            "eligible": 23,
+            "early_only": 0,
+            "late_only": 4
+          },
+          "10": {
+            "eligible": 24,
+            "early_only": 3,
+            "late_only": 2
+          },
+          "15": {
+            "eligible": 23,
+            "early_only": 1,
+            "late_only": 0
+          },
+          "20": {
+            "eligible": 22,
+            "early_only": 1,
+            "late_only": 3
+          }
+        },
+        "same_delay_seed_disagreement": 20,
+        "intervention_label_repeat": {
+          "original": 5,
+          "repeat": 9,
+          "both": 3
+        },
+        "costs": {
+          "early_rollout_steps": 1351680,
+          "late_rollout_steps": 1351680,
+          "target_rollout_steps": 1351680,
+          "rollin_rollout_steps": 1597440,
+          "physical_steps": 16165
+        },
+        "prediction": {
+          "mean_log_loss": {
+            "baseline": 0.577803870651805,
+            "paired_endpoints": 0.5065741022407099,
+            "paired_timing": 0.4963332599720596,
+            "shuffled_timing": 0.5828118044384647
+          },
+          "timing_improvement": {
+            "baseline": {
+              "lower_log_loss_by": 0.08147061067974541,
+              "episode_bootstrap95": [
+                0.001077014221620191,
+                0.1581421981632389
+              ]
+            },
+            "paired_endpoints": {
+              "lower_log_loss_by": 0.0102408422686503,
+              "episode_bootstrap95": [
+                -0.004858293261159149,
+                0.02854243087569
+              ]
+            },
+            "shuffled_timing": {
+              "lower_log_loss_by": 0.08647854446640527,
+              "episode_bootstrap95": [
+                0.008125733258251241,
+                0.15953955049407814
+              ]
+            }
+          }
+        }
+      },
+      "rotation_35": {
+        "assigned": 96,
+        "eligible": 95,
+        "early_only": 13,
+        "late_only": 12,
+        "episodes": 48,
+        "success": {
+          "early": 62,
+          "late": 61,
+          "target": 65,
+          "terminal": 18
+        },
+        "by_tick": {
+          "5": {
+            "eligible": 24,
+            "early_only": 2,
+            "late_only": 2
+          },
+          "10": {
+            "eligible": 24,
+            "early_only": 3,
+            "late_only": 3
+          },
+          "15": {
+            "eligible": 23,
+            "early_only": 4,
+            "late_only": 2
+          },
+          "20": {
+            "eligible": 24,
+            "early_only": 4,
+            "late_only": 5
+          }
+        },
+        "same_delay_seed_disagreement": 18,
+        "intervention_label_repeat": {
+          "original": 13,
+          "repeat": 11,
+          "both": 7
+        },
+        "costs": {
+          "early_rollout_steps": 1351680,
+          "late_rollout_steps": 1351680,
+          "target_rollout_steps": 1351680,
+          "rollin_rollout_steps": 1597440,
+          "physical_steps": 17147
+        },
+        "prediction": {
+          "mean_log_loss": {
+            "baseline": 0.6578778140146297,
+            "paired_endpoints": 0.5419685744060737,
+            "paired_timing": 0.5527862511026672,
+            "shuffled_timing": 0.6604695055965855
+          },
+          "timing_improvement": {
+            "baseline": {
+              "lower_log_loss_by": 0.10509156291196242,
+              "episode_bootstrap95": [
+                -0.022455332261732314,
+                0.21548446812614916
+              ]
+            },
+            "paired_endpoints": {
+              "lower_log_loss_by": -0.01081767669659347,
+              "episode_bootstrap95": [
+                -0.01901813871682683,
+                -0.0033921085824137787
+              ]
+            },
+            "shuffled_timing": {
+              "lower_log_loss_by": 0.10768325449391822,
+              "episode_bootstrap95": [
+                -0.012091008220103805,
+                0.21456172539462895
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "E12-reacher-visited-timing": {
+    "seeds": [
+      4703,
+      4711
+    ],
+    "profiles": {
+      "nominal": {
+        "assigned": 96,
+        "eligible": 94,
+        "early_only": 14,
+        "late_only": 13,
+        "episodes": 48,
+        "success": {
+          "early": 34,
+          "late": 33,
+          "target": 41,
+          "terminal": 21
+        },
+        "by_tick": {
+          "5": {
+            "eligible": 24,
+            "early_only": 4,
+            "late_only": 3
+          },
+          "10": {
+            "eligible": 24,
+            "early_only": 2,
+            "late_only": 3
+          },
+          "15": {
+            "eligible": 23,
+            "early_only": 3,
+            "late_only": 4
+          },
+          "20": {
+            "eligible": 23,
+            "early_only": 5,
+            "late_only": 3
+          }
+        },
+        "same_delay_seed_disagreement": 42,
+        "intervention_label_repeat": {
+          "original": 14,
+          "repeat": 19,
+          "both": 8
+        },
+        "costs": {
+          "early_rollout_steps": 1351680,
+          "late_rollout_steps": 1351680,
+          "target_rollout_steps": 1351680,
+          "rollin_rollout_steps": 1597440,
+          "physical_steps": 16994
+        },
+        "prediction": {
+          "mean_log_loss": {
+            "baseline": 0.7780873731875986,
+            "paired_endpoints": 0.7968983662486692,
+            "paired_timing": 0.7847517427042493,
+            "shuffled_timing": 0.8015806454856067
+          },
+          "timing_improvement": {
+            "baseline": {
+              "lower_log_loss_by": -0.006664369516650782,
+              "episode_bootstrap95": [
+                -0.04668227289287817,
+                0.03098946117716202
+              ]
+            },
+            "paired_endpoints": {
+              "lower_log_loss_by": 0.012146623544419822,
+              "episode_bootstrap95": [
+                -0.025654922065861875,
+                0.050735241862773325
+              ]
+            },
+            "shuffled_timing": {
+              "lower_log_loss_by": 0.01682890278135731,
+              "episode_bootstrap95": [
+                -0.026531520659555656,
+                0.059171022420823796
+              ]
+            }
+          }
+        }
+      },
+      "rotation_35": {
+        "assigned": 96,
+        "eligible": 94,
+        "early_only": 22,
+        "late_only": 16,
+        "episodes": 48,
+        "success": {
+          "early": 47,
+          "late": 41,
+          "target": 41,
+          "terminal": 14
+        },
+        "by_tick": {
+          "5": {
+            "eligible": 24,
+            "early_only": 5,
+            "late_only": 5
+          },
+          "10": {
+            "eligible": 24,
+            "early_only": 8,
+            "late_only": 3
+          },
+          "15": {
+            "eligible": 23,
+            "early_only": 4,
+            "late_only": 3
+          },
+          "20": {
+            "eligible": 23,
+            "early_only": 5,
+            "late_only": 5
+          }
+        },
+        "same_delay_seed_disagreement": 38,
+        "intervention_label_repeat": {
+          "original": 22,
+          "repeat": 22,
+          "both": 12
+        },
+        "costs": {
+          "early_rollout_steps": 1351680,
+          "late_rollout_steps": 1351680,
+          "target_rollout_steps": 1351680,
+          "rollin_rollout_steps": 1597440,
+          "physical_steps": 17177
+        },
+        "prediction": {
+          "mean_log_loss": {
+            "baseline": 0.7441709841837596,
+            "paired_endpoints": 0.7767269792163682,
+            "paired_timing": 0.7950571877927936,
+            "shuffled_timing": 0.7703744773886514
+          },
+          "timing_improvement": {
+            "baseline": {
+              "lower_log_loss_by": -0.05088620360903391,
+              "episode_bootstrap95": [
+                -0.10477222501474405,
+                0.0008491395360226291
+              ]
+            },
+            "paired_endpoints": {
+              "lower_log_loss_by": -0.01833020857642514,
+              "episode_bootstrap95": [
+                -0.04290977806956933,
+                0.005542509649057044
+              ]
+            },
+            "shuffled_timing": {
+              "lower_log_loss_by": -0.024682710404141963,
+              "episode_bootstrap95": [
+                -0.08074060516821258,
+                0.03047866933259888
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "E15-pusht-visited-delay": {
+    "4703": {
+      "nominal": {
+        "eligible": 46,
+        "success": {
+          "early": 26,
+          "delay_5": 28,
+          "delay_15": 28
+        },
+        "delay_5_only": 4,
+        "delay_15_only": 4,
+        "intervention_labels": {
+          "delay_5": 3,
+          "delay_15": 3,
+          "both": 1
+        },
+        "delay_5_minus_15_bootstrap95": [
+          -0.13043478260869565,
+          0.13043478260869565
+        ]
+      },
+      "rotation_35": {
+        "eligible": 48,
+        "success": {
+          "early": 30,
+          "delay_5": 31,
+          "delay_15": 25
+        },
+        "delay_5_only": 7,
+        "delay_15_only": 1,
+        "intervention_labels": {
+          "delay_5": 7,
+          "delay_15": 9,
+          "both": 6
+        },
+        "delay_5_minus_15_bootstrap95": [
+          0.020833333333333332,
+          0.22916666666666666
+        ]
+      }
+    }
+  },
+  "E15-reacher-visited-delay": {
+    "4703": {
+      "nominal": {
+        "eligible": 47,
+        "success": {
+          "early": 16,
+          "delay_5": 20,
+          "delay_15": 21
+        },
+        "delay_5_only": 10,
+        "delay_15_only": 11,
+        "intervention_labels": {
+          "delay_5": 4,
+          "delay_15": 6,
+          "both": 2
+        },
+        "delay_5_minus_15_bootstrap95": [
+          -0.2127659574468085,
+          0.1702127659574468
+        ]
+      },
+      "rotation_35": {
+        "eligible": 48,
+        "success": {
+          "early": 24,
+          "delay_5": 19,
+          "delay_15": 26
+        },
+        "delay_5_only": 5,
+        "delay_15_only": 12,
+        "intervention_labels": {
+          "delay_5": 10,
+          "delay_15": 10,
+          "both": 6
+        },
+        "delay_5_minus_15_bootstrap95": [
+          -0.3125,
+          0.020833333333333332
+        ]
+      }
+    }
+  }
+}

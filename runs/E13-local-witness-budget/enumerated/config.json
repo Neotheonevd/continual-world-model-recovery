@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176",
+  "split": "validation",
+  "draws": [
+    4,
+    16,
+    64
+  ]
+}

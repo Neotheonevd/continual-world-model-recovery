@@ -1,0 +1,239 @@
+"""Measure paired correction at decision states visited by an updated visual planner."""
+
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+import torch
+
+import lewm_visual_conditional_replay as visual
+import pusht_continual as replay
+import pusht_data_bridge as bridge
+import standard_visual as sv
+from run import write_json
+
+
+def images(plants):
+    return [sv.shown_frame(plant.env) for plant in plants]
+
+
+def apply(plants, commands):
+    for plant, block in zip(plants, commands, strict=True):
+        plant.execute(block)
+
+
+def encode(base, plants, args):
+    return visual.batch_encode(base, images(plants), args.device)
+
+
+def reconstruct(args, validation, indices, profile, history, reference):
+    plants = [visual.Plant(args.task, validation, index, profile) for index in indices]
+    for block in history:
+        apply(plants, block)
+    if any(not np.array_equal(a,b) for a,b in zip(images(plants), reference, strict=True)):
+        for plant in plants:
+            plant.env.close()
+        raise ValueError("Paired reconstruction changed the physical observation at the fork")
+    return plants
+
+
+def simulate(base, model, validation, indices, profile, history, reference, observed,
+             goal, pending, args, stats, seed, tick, wait, keep_transition=False):
+    plants = reconstruct(args, validation, indices, profile, history, reference)
+    first_plan = None
+    first_target = None
+    rollout_steps = 0
+    try:
+        for step in range(tick, sv.BUDGET, sv.BLOCK):
+            current = observed if step==tick else encode(base, plants, args)
+            if keep_transition and step==tick+sv.BLOCK:
+                first_target = current
+            horizon = min(sv.HORIZON, (sv.BUDGET-step)//sv.BLOCK)
+            proposed = visual.planner(model, current, goal, args, seed+step, stats, horizon)
+            rollout_steps += len(plants)*args.samples*args.rounds*horizon
+            if step==tick:
+                first_plan = proposed
+            commands = pending if wait and step==tick else proposed
+            apply(plants, commands[:,:sv.BLOCK])
+        return np.array([p.hit for p in plants]), first_plan, rollout_steps, sum(p.elapsed for p in plants), first_target
+    finally:
+        for plant in plants:
+            plant.env.close()
+
+
+def normalized(commands, stats):
+    command = torch.as_tensor(commands, dtype=stats[0].dtype, device=stats[0].device)
+    return ((command-stats[0])/stats[1]).reshape(len(command),-1,sv.BLOCK*2)
+
+
+def score(base, observed, goal, commands, stats):
+    prediction = sv.rollout(base, observed, normalized(commands, stats)[:,None])[:,0,-1]
+    return (prediction-goal).square().mean(-1).cpu().numpy()
+
+
+@torch.no_grad()
+def collect(base, model, validation, args, profile, stats, seed, replay_bank=None):
+    goal_embeddings = visual.batch_encode(base, validation["frames"], args.device)
+    count = min(len(goal_embeddings), args.limit) if args.limit is not None else len(goal_embeddings)
+    first_options = argparse.Namespace(**{**vars(args), "samples":160, "rounds":16})
+    rows = []
+    costs = dict(early_rollout_steps=0, late_rollout_steps=0, target_rollout_steps=0,
+                 rollin_rollout_steps=0, physical_steps=0)
+    for tick in (5,10,15,20):
+        assigned = list(range(tick//5-1,count,4))
+        for offset in range(0,len(assigned),args.parallel):
+            indices = assigned[offset:offset+args.parallel]
+            goal = goal_embeddings[indices]
+            plants = [visual.Plant(args.task,validation,index,profile) for index in indices]
+            stream = seed*90739+tick*239+offset*67
+            history = []
+            try:
+                for step in range(0,tick,sv.BLOCK):
+                    before = encode(base,plants,args)
+                    options = first_options if step==0 else args
+                    plan = visual.planner(base if step==0 else model,before,goal,options,
+                                          stream+step,stats,sv.HORIZON)
+                    costs["rollin_rollout_steps"] += len(plants)*options.samples*options.rounds*sv.HORIZON
+                    block = plan[:,:sv.BLOCK]
+                    apply(plants,block)
+                    history.append(block)
+                reference = images(plants)
+                observed = visual.batch_encode(base,reference,args.device)
+                initial_hits = [p.hit for p in plants]
+                costs["physical_steps"] += sum(p.elapsed for p in plants)
+            finally:
+                for plant in plants:
+                    plant.env.close()
+
+            pending = plan[:,sv.BLOCK:]
+            branch_hits = {}
+            branches = [("early",stream+900,False),("late",stream+900,True)]
+            if replay_bank is None:
+                branches.append(("target",stream+500009,True))
+            for arm,branch_seed,wait in branches:
+                keep_transition = replay_bank is not None and arm=="early"
+                hits, proposed, steps, physical, target = simulate(base,model,validation,indices,profile,history,
+                    reference,observed,goal,pending,args,stats,branch_seed,tick,wait,keep_transition)
+                if arm=="early":
+                    fresh = proposed[:,:pending.shape[1]]
+                    early_target = target
+                branch_hits[arm] = hits
+                costs[f"{arm}_rollout_steps"] += steps
+                costs["physical_steps"] += physical
+            if replay_bank is not None:
+                # Skip incomplete transitions stopped by earlier physical success.
+                early = branch_hits["early"]
+                keep = (np.asarray(initial_hits)==0)&((early==0)|(early>=tick+sv.BLOCK))
+                controls = normalized(fresh[:,:sv.BLOCK],stats)[:,0]
+                for i in np.flatnonzero(keep):
+                    replay_bank.append((observed[i],controls[i],early_target[i],early[i]>0,branch_hits["late"][i]==0))
+                for i,index in enumerate(indices):
+                    rows.append({"episode":int(validation["episode"][index]),"tick":tick,
+                                 "prefix_hit":initial_hits[i],"transition_saved":bool(keep[i]),
+                                 **{f"{arm}_hit":int(values[i]) for arm,values in branch_hits.items()}})
+                continue
+            witness = reconstruct(args,validation,indices,profile,history,reference)
+            try:
+                apply(witness,pending)
+                terminal = [p.hit for p in witness]
+                costs["physical_steps"] += sum(p.elapsed for p in witness)
+            finally:
+                for plant in witness:
+                    plant.env.close()
+            predicted = sv.rollout(base,before,normalized(history[-1],stats)[:,None])[:,0,0]
+            prior_error = (predicted-observed).square().mean(-1).cpu().numpy()
+            goal_distance = (goal-observed).square().mean(-1).cpu().numpy()
+            old_margin = score(base,observed,goal,pending,stats)-score(base,observed,goal,fresh,stats)
+            for i,index in enumerate(indices):
+                rows.append({"episode":int(validation["episode"][index]),"tick":tick,
+                             "prefix_hit":initial_hits[i],"terminal_hit":terminal[i],
+                             "prior_error":float(prior_error[i]),"old_margin":float(old_margin[i]),
+                             "goal_distance":float(goal_distance[i]),
+                             **{f"{arm}_hit":int(values[i]) for arm,values in branch_hits.items()}})
+    if len(rows)!=count or len({r["episode"] for r in rows})!=count:
+        raise ValueError("Decision sampling must produce exactly one row per source episode")
+    compared = ("early","late","target") if replay_bank is None else ("early","late")
+    if len({costs[f"{arm}_rollout_steps"] for arm in compared})!=1:
+        raise ValueError("Paired branches must use identical realized search budgets")
+    return {"rows":rows,"costs":costs}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name",required=True)
+    parser.add_argument("--task",choices=("pusht","reacher"),required=True)
+    parser.add_argument("--seeds",type=int,nargs="+",default=(4703,4711))
+    parser.add_argument("--data",type=Path,default=Path("bench/v1"))
+    parser.add_argument("--bundle",type=Path,default=Path("bench/lewm"))
+    parser.add_argument("--published-action-stats",type=Path,required=True)
+    parser.add_argument("--device",choices=("cpu","cuda"),default="cuda")
+    parser.add_argument("--limit",type=int)
+    parser.add_argument("--samples",type=int,default=64)
+    parser.add_argument("--rounds",type=int,default=8)
+    parser.add_argument("--parallel",type=int,default=6)
+    parser.add_argument("--updates",type=int,default=64)
+    parser.add_argument("--batch",type=int,default=16)
+    parser.add_argument("--lr",type=float,default=.0003)
+    args = parser.parse_args()
+    torch.set_num_threads(2)
+    torch.set_float32_matmul_precision("high")
+    manifest = args.data/"MANIFEST.json"
+    definitions = json.loads(manifest.read_bytes())["tasks"][args.task]["splits"]
+    sets = {}
+    for role in ("train","validation"):
+        path = args.data/definitions[role]["file"]
+        if digest(path)!=definitions[role]["sha256"]:
+            raise ValueError(f"Frozen {role} hash mismatch")
+        sets[role] = bridge.load_windows(path)
+    with np.load(args.published_action_stats,allow_pickle=False) as calibration:
+        stats = tuple(torch.as_tensor(calibration[k],device=args.device,dtype=torch.float32)
+                      for k in ("norm_mean","norm_std"))
+    root = Path("runs")/args.name
+    root.mkdir(parents=True,exist_ok=False)
+    sources = {}
+    for name in (Path(__file__).name,*visual.SOURCES,"tworoom_certificate.py","tworoom_recovery.py"):
+        source = Path(__file__).with_name(name)
+        (root/name).write_bytes(source.read_bytes())
+        sources[name] = digest(source)
+    (root/"plan.md").write_bytes(Path("configs/lewm_visited_timing.md").read_bytes())
+    base = sv.load_model(args.bundle,args.task,args.device)
+    old = visual.collect(base,sets["train"],args,"nominal",stats)
+    new = visual.collect(base,sets["train"],args,"rotation_35",stats)
+    for seed in args.seeds:
+        output = root/str(seed)
+        output.mkdir()
+        config = {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}
+        write_json(output/"config.json",{**config,"seed":seed,"manifest_sha256":digest(manifest),
+            "action_scaler_sha256":digest(args.published_action_stats)})
+        meta = {"sources":sources,"started":datetime.now(timezone.utc).isoformat(),"status":"running",
+                "command":sys.argv}
+        write_json(output/"metadata.json",meta)
+        start = time.perf_counter()
+        try:
+            model = deepcopy(base)
+            replay.train(model,new,old,"mir",args,seed+1253)
+            result = {p:collect(base,model,sets["validation"],args,p,stats,seed)
+                      for p in ("nominal","rotation_35")}
+            write_json(output/"metrics.json",{"profiles":result,"seconds":time.perf_counter()-start})
+            print(args.task,seed,{p:len(y["rows"]) for p,y in result.items()},flush=True)
+            meta["status"] = "ok"
+        except Exception as error:
+            meta.update(status="error",error=repr(error))
+            raise
+        finally:
+            meta["ended"] = datetime.now(timezone.utc).isoformat()
+            write_json(output/"metadata.json",meta)
+
+
+if __name__ == "__main__":
+    main()

@@ -140,3 +140,16 @@ python analysis/summarize_lewm_visual.py runs/E01-replication-pusht-rotation run
 ```
 
 复跑 Reacher 时把任务以及 checkpoint 路径替换成 `reacher`，设置 `MUJOCO_GL=egl`。用 `--policy random` 跑随机对照。原始归档可由 `src/lewm_native_archive.py` 校验并提取，输出目录单独指定为 `bench/lewm/official-native`。独立留出数据可直接从 `benchmark/lewm-author-v1` 按清单读取。各轮完整命令优先以相应 `metadata.json` 为准。 [数据规格](benchmark/lewm-author-v1/README.md)
+
+## 已访问状态分叉和本机精确标定
+
+E12、E14 和 E15 使用公开全量数据的动作均值和尺度。可按已存的数值重建运行所需的 NPZ。重建文件与原缓存的容器哈希可能不同。实例权重、原生环境和 EGL 配置沿用上一节。复跑 Reacher 时替换任务和统计文件，E15 加 `--wait-blocks 3`。 [全量动作统计](analysis/lewm_action_scalers.json)
+
+```bash
+python -c "import json,numpy as np; from pathlib import Path; d=json.loads(Path('analysis/lewm_action_scalers.json').read_bytes()); np.savez('pusht-stats.npz', norm_mean=d['pusht']['official']['mean'], norm_std=d['pusht']['official']['scale'])"
+python src/lewm_visited_timing.py --name R12-pusht --task pusht --data benchmark/v1 --published-action-stats pusht-stats.npz
+python src/lewm_visited_replay.py --name R14-pusht --task pusht --data benchmark/v1 --published-action-stats pusht-stats.npz
+python src/benchmark_v1_witness_budget.py --name R13-witness-budget --data benchmark/v1
+```
+
+E13 可在本机 CPU 运行，实测使用 Windows、Python 3.12.10、Gymnasium 1.1.1、MuJoCo 3.3.7、NumPy 2.5.3 与 PyTorch 2.14.0 CPU。它只加载 v1 验证集。 [本机记录](runs/E13-local-witness-budget)

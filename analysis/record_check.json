@@ -274,6 +274,36 @@
   "E11-reacher-shadow-timing": {
     "ok": 1
   },
+  "E12-pusht-visited-timing": {
+    "ok": 2
+  },
+  "E12-reacher-visited-timing": {
+    "ok": 2
+  },
+  "E12s-pusht-visited-timing": {
+    "ok": 1
+  },
+  "E12s-reacher-visited-timing": {
+    "ok": 1
+  },
+  "E13-local-witness-budget": {
+    "ok": 1
+  },
+  "E14-pusht-visited-replay": {
+    "ok": 1
+  },
+  "E14-reacher-visited-replay": {
+    "ok": 1
+  },
+  "E14b-pusht-visited-replay": {
+    "ok": 1
+  },
+  "E15-pusht-visited-delay": {
+    "ok": 1
+  },
+  "E15-reacher-visited-delay": {
+    "ok": 1
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

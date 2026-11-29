@@ -1,0 +1,219 @@
+{
+  "profiles": {
+    "nominal": {
+      "rows": [
+        {
+          "episode": 15029,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.019007084891200066,
+          "old_margin": -0.793346107006073,
+          "goal_distance": 1.7752841711044312,
+          "early_hit": 25,
+          "late_hit": 34,
+          "target_hit": 32
+        },
+        {
+          "episode": 13850,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 20,
+          "prior_error": 0.010086913593113422,
+          "old_margin": -0.21074716746807098,
+          "goal_distance": 0.7396494746208191,
+          "early_hit": 0,
+          "late_hit": 50,
+          "target_hit": 0
+        },
+        {
+          "episode": 8388,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.005706659518182278,
+          "old_margin": -0.5595639944076538,
+          "goal_distance": 1.847317099571228,
+          "early_hit": 48,
+          "late_hit": 0,
+          "target_hit": 0
+        },
+        {
+          "episode": 4666,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.014736558310687542,
+          "old_margin": 0.06334388256072998,
+          "goal_distance": 1.9976924657821655,
+          "early_hit": 0,
+          "late_hit": 0,
+          "target_hit": 49
+        },
+        {
+          "episode": 7427,
+          "tick": 15,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.008973137475550175,
+          "old_margin": -0.009638585150241852,
+          "goal_distance": 0.11413326114416122,
+          "early_hit": 47,
+          "late_hit": 46,
+          "target_hit": 32
+        },
+        {
+          "episode": 1298,
+          "tick": 15,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.012713117524981499,
+          "old_margin": 0.050052955746650696,
+          "goal_distance": 0.659548282623291,
+          "early_hit": 49,
+          "late_hit": 49,
+          "target_hit": 50
+        },
+        {
+          "episode": 16466,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.003688662312924862,
+          "old_margin": 0.012012988328933716,
+          "goal_distance": 1.049057960510254,
+          "early_hit": 0,
+          "late_hit": 47,
+          "target_hit": 47
+        },
+        {
+          "episode": 9726,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.016415821388363838,
+          "old_margin": 0.6133643388748169,
+          "goal_distance": 0.9965700507164001,
+          "early_hit": 48,
+          "late_hit": 50,
+          "target_hit": 49
+        }
+      ],
+      "costs": {
+        "early_rollout_steps": 112640,
+        "late_rollout_steps": 112640,
+        "target_rollout_steps": 112640,
+        "rollin_rollout_steps": 133120,
+        "physical_steps": 1457
+      }
+    },
+    "rotation_35": {
+      "rows": [
+        {
+          "episode": 15029,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.1284717619419098,
+          "old_margin": -0.5877624750137329,
+          "goal_distance": 1.7393341064453125,
+          "early_hit": 25,
+          "late_hit": 0,
+          "target_hit": 40
+        },
+        {
+          "episode": 13850,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.15836387872695923,
+          "old_margin": 0.44198620319366455,
+          "goal_distance": 0.7971609830856323,
+          "early_hit": 46,
+          "late_hit": 0,
+          "target_hit": 0
+        },
+        {
+          "episode": 8388,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.007997807115316391,
+          "old_margin": -0.7619077563285828,
+          "goal_distance": 1.7348239421844482,
+          "early_hit": 46,
+          "late_hit": 49,
+          "target_hit": 50
+        },
+        {
+          "episode": 4666,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.01896173506975174,
+          "old_margin": -0.8882151246070862,
+          "goal_distance": 2.033822536468506,
+          "early_hit": 0,
+          "late_hit": 50,
+          "target_hit": 50
+        },
+        {
+          "episode": 7427,
+          "tick": 15,
+          "prefix_hit": 0,
+          "terminal_hit": 27,
+          "prior_error": 0.009566261433064938,
+          "old_margin": 0.0313800647854805,
+          "goal_distance": 0.3613567352294922,
+          "early_hit": 29,
+          "late_hit": 49,
+          "target_hit": 29
+        },
+        {
+          "episode": 1298,
+          "tick": 15,
+          "prefix_hit": 0,
+          "terminal_hit": 28,
+          "prior_error": 0.012595358304679394,
+          "old_margin": -0.09126287698745728,
+          "goal_distance": 1.259969711303711,
+          "early_hit": 0,
+          "late_hit": 48,
+          "target_hit": 49
+        },
+        {
+          "episode": 16466,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 37,
+          "prior_error": 0.009085338562726974,
+          "old_margin": -0.06135006248950958,
+          "goal_distance": 0.6177154183387756,
+          "early_hit": 46,
+          "late_hit": 46,
+          "target_hit": 46
+        },
+        {
+          "episode": 9726,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 39,
+          "prior_error": 0.006096107419580221,
+          "old_margin": 0.4150961935520172,
+          "goal_distance": 1.2890467643737793,
+          "early_hit": 44,
+          "late_hit": 47,
+          "target_hit": 47
+        }
+      ],
+      "costs": {
+        "early_rollout_steps": 112640,
+        "late_rollout_steps": 112640,
+        "target_rollout_steps": 112640,
+        "rollin_rollout_steps": 133120,
+        "physical_steps": 1427
+      }
+    }
+  },
+  "seconds": 33.30647466145456
+}
