@@ -71,10 +71,6 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_pro
                     or actor_source["run"] != anchor_source
                     or actor_source["checkpoint"] != f"training-checkpoints/{anchor_generation}/weights"):
                 raise ValueError("Anchor data must pass the support gate and come from this exact checkpoint")
-            if anchor_mode.startswith("quadratic") and (
-                not anchor_step_projection or "curvature_support_sha256" not in metadata
-            ):
-                raise ValueError("Quadratic anchors require passed curvature support and step projection")
             change = dict(anchor_mode=anchor_mode, anchor_sha256=digest, anchor_weight=0.5)
         if anchor_step_projection:
             change["anchor_step_projection"] = True
@@ -99,8 +95,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--core-step-scale", type=float)
     mode.add_argument("--freeze-core", action="store_true")
-    mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled",
-                                                "quadratic", "quadratic-shuffled"))
+    mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled"))
     parser.add_argument("--anchor-data", type=Path)
     parser.add_argument("--anchor-step-projection", action="store_true")
     parser.add_argument("--from-checkpoint", type=Path, help="saved second-task generation of the source run")

@@ -9,11 +9,11 @@
 \renewcommand{\fnum@table}{表~\thetable}
 \makeatother
 \renewenvironment{abstract}{\centerline{\large\bfseries 摘要}\vspace{-0.12in}\begin{quote}}{\par\end{quote}\vskip 0.12in}
-\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{世界模型更新与补救机会}}
+\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{持续学习与补救机会}}
 
 \begin{document}
 \twocolumn[
-\icmltitle{世界模型更新后，控制器何时失去补救机会？}
+\icmltitle{持续学习后，控制器何时失去补救机会？}
 \begin{icmlauthorlist}\icmlauthor{Anonymous Author}{anon}\end{icmlauthorlist}
 \icmlaffiliation{anon}{Anonymous Institution}
 \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
@@ -23,7 +23,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-机器人学会控制换过的电机，再用回原来的电机时，却可能做不好原来会做的事。学习后的哪一步，让它用完了在截止前补救的机会？我们让新旧控制器在同一试次中途交接，以定位损失发生的决策。在可以穷举后续动作的视觉 CartPole 中，73 个最初有解但更新后失败的试次里，有 69 个在实际越界前至少两步已失去最后一条成功后续。根据同样的反馈提前纠正，效果随任务与动力学改变。我们进一步用实际运动推断指令怎样执行，再更新共享预测器。在 PushT 和 Reacher 的五种子留出试验中，相比计算量匹配的回放，旧动力学下的成功率平均提高 23.6 个百分点，两项任务在执行器旋转后也有所提高。同反馈冻结对照中，参数更新本身的额外收益尚未得到稳定证据。
+机器人学会控制换过的电机，再用回原来的电机时，却可能做不好原来会做的事。我们让新旧控制器在同一试次中途交接，定位哪些决策使补救变难。在可以穷举后续动作的视觉 CartPole 中，73 个最初有解但更新后失败的试次里，有 69 个在实际越界前至少两步已失去最后一条成功后续。在 Continual World 的 Hammer 中，25 个因更新而失败的场景里，旧策略第 25 步接手救回 23 个，第 150 步接手救回零个。我们进一步用实际运动推断指令怎样执行，再更新共享预测器。在 PushT 和 Reacher 的五种子留出试验中，相比计算量匹配的回放，旧动力学下的成功率平均提高 23.6 个百分点，两项任务在执行器旋转后也有所提高。同反馈冻结对照中，参数更新本身的额外收益尚未得到稳定证据。
 \end{abstract}
 
 \section{先看一个例子}
@@ -144,20 +144,30 @@ Continual World \citep{wolczyk21cw} 改变的是任务。我们按顺序训练�
 
 \begin{table}[t]
 \centering\small
-\caption{Continual World 双任务单训练种子实验。成功率取最后五次评测的平均值，新任务 AUC 取切换后全部 15 次评测的平均值。每次对每项任务随机评测十个回合。}
+\caption{Continual World 双任务开发实验。旧任务为 Hammer，新任务为 Push Wall。数值均为百分比。成功率取末五次评测的平均值，新任务 AUC 取切换后全部 15 次，每次对每项任务随机评测十局。}
 \label{tab:cw-pilot}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-方法 & Hammer & Push Wall AUC & Push Wall \\
+种子 & 方法 & 旧任务 & 新 AUC & 新任务 \\
 \midrule
-同反馈，更新 & 88.0 & 40.7 & 78.0 \\
-同反馈，冻结 & 100.0 & 0.7 & 0.0 \\
-Perfect Memory & 94.0 & 40.0 & 72.0 \\
+107 & 更新 & 88.0 & 40.7 & 78.0 \\
+    & 冻结 & 100.0 & 0.7 & 0.0 \\
+    & Perfect Memory & 94.0 & 40.0 & 72.0 \\
+\midrule
+113 & 更新 & 50.0 & 61.3 & 96.0 \\
+    & 冻结 & 98.0 & 35.3 & 42.0 \\
+    & Perfect Memory & 96.0 & 0.0 & 0.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-这一次运行中，更新共享层使新任务 AUC 比同反馈冻结高 40.0 个百分点，同时让旧任务末段成功率低 12.0 个百分点（表~\ref{tab:cw-pilot}）。两种可更新方法的新任务 AUC 接近，Perfect Memory 在末段保住了更多 Hammer 成功率。切换前，三组在最近五次评测中的 Hammer 成功率分别为 100\%、100\% 和 90\%。这里测的是任务成功和学习进度。缺少动作级可行性标签，因此无法据此判断哪种方法更容易关闭恢复窗口。
+两个种子中，共享层更新都加快了 Push Wall 学习，同时降低了 Hammer 的末段成功率（表~\ref{tab:cw-pilot}）。在当前预算下，Perfect Memory 在种子 107 学会了 Push Wall，在种子 113 的各次评测均未成功。同反馈的冻结对照单独检验更新共享层的作用。
+
+在另一组任务 Faucet Close 到 Push Back 上，更新和冻结组经过 30 万步训练，仍未在新任务评测中成功。回放组在 150 局新任务评测中仅完成 1 局。需要更长的训练才能检验这组任务的保留与适应权衡。
+
+我们用切换任务前保留的策略重回 Hammer。在 128 个新场景里，原策略成功 111 个，更新后成功 100 个。其中有 25 个原来成功而现在失败。用更新后的策略重放完全相同的前缀，到第 25、50、100、150、175 步分别交还原策略，在 200 步期限内救回 23、13、10、零、零个。接手越晚，剩余时间越少，起点也更受更新后动作的影响。接手失败的状态仍可能存在别的成功后续。
+
+更新时能否保住这些机会？我们根据真实动作干预的效果，对优化器实际提出的参数步作有界校正。在每项任务另取 128 个场景复跑终局，方向约束完成了 123 个 Hammer 和 110 个 Push Wall，打乱方向后的对应结果为 83 和 122。方向约束也减慢了 Push Wall 的学习。外部实验支持补救对接手时机敏感这条机制，通用方法仍需改善保留与适应的折中。
 
 \section{本研究的增量与边界}
 

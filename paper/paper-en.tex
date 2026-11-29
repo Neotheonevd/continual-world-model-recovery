@@ -1,11 +1,11 @@
 \documentclass{article}
 \input{common}
 \newtheorem{proposition}{Proposition}
-\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{World Model Updates and Recovery}}
+\icmltitlerunning{\raisebox{0pt}[6.2pt][1.8pt]{Continual Learning and Recovery}}
 
 \begin{document}
 \twocolumn[
-\icmltitle{When Do World Model Updates Take Away the Chance to Recover?}
+\icmltitle{When Does Continual Learning Take Away the Chance to Recover?}
 \begin{icmlauthorlist}\icmlauthor{Anonymous Author}{anon}\end{icmlauthorlist}
 \icmlaffiliation{anon}{Anonymous Institution}
 \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
@@ -15,7 +15,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A robot can learn to control a changed motor and then struggle when its original motor returns. We ask which decision after learning first leaves the robot without a way to finish by the deadline. We use matched controller takeovers to locate where failure becomes hard to reverse, and exhaustive search to verify physical infeasibility when possible. In visual CartPole, 69 of 73 initially feasible trials that fail after an update lose their last successful continuation at least two steps before the pole crosses the failure limit. The benefit of correcting early varies across tasks and dynamics. In PushT and Reacher, we use observed motion to infer how commands are executed before replanning. On held-out scenes with five training seeds per task, the feedback-conditioned update improves old-dynamics success over compute-matched replay by 23.6 percentage points on average and improves success under actuator rotation in both tasks. The matched frozen-model comparison leaves the independent benefit of updating the model uncertain.
+A robot can learn to control a changed motor and then struggle when its original motor returns. We use matched controller takeovers to locate decisions after which recovery becomes difficult, and exhaustive search to verify physical infeasibility when possible. In visual CartPole, 69 of 73 initially feasible trials that fail after an update lose their last successful continuation at least two steps before the pole crosses the failure limit. In Continual World Hammer, the original policy rescues 23 of 25 regressions when it takes over at step 25 and zero when it takes over at step 150. In PushT and Reacher, we use observed motion to infer how commands are executed before replanning. On held-out scenes with five training seeds per task, the feedback-conditioned update improves old-dynamics success over compute-matched replay by 23.6 percentage points on average and improves success under actuator rotation in both tasks. The matched frozen-model comparison leaves the independent benefit of updating the model uncertain.
 \end{abstract}
 
 \section{The Problem in One Example}
@@ -136,20 +136,30 @@ Continual World \citep{wolczyk21cw} changes the task instead of rotating an actu
 
 \begin{table}[t]
 \centering\small
-\caption{Continual World two-task pilot at one training seed. Success percentages aggregate the last five checkpoints, or all 15 after the switch for new-task AUC. Each checkpoint evaluates ten stochastic episodes per task.}
+\caption{Continual World two-task pilot with separate training seeds. All entries are percentages. Success rates average the final five evaluations. New-task AUC averages all 15 after the switch. Each point evaluates ten stochastic episodes per task.}
 \label{tab:cw-pilot}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Agent & Hammer & Push Wall AUC & Push Wall \\
+Seed & Agent & Old & New AUC & New \\
 \midrule
-Feedback, update & 88.0 & 40.7 & 78.0 \\
-Feedback, freeze & 100.0 & 0.7 & 0.0 \\
-Perfect Memory & 94.0 & 40.0 & 72.0 \\
+107 & Update & 88.0 & 40.7 & 78.0 \\
+    & Freeze & 100.0 & 0.7 & 0.0 \\
+    & Perfect Memory & 94.0 & 40.0 & 72.0 \\
+\midrule
+113 & Update & 50.0 & 61.3 & 96.0 \\
+    & Freeze & 98.0 & 35.3 & 42.0 \\
+    & Perfect Memory & 96.0 & 0.0 & 0.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-In this run, updating the shared actor raises new-task AUC by 40.0 points over the same-feedback frozen arm and lowers old-task success by 12.0 points (Table~\ref{tab:cw-pilot}). Its new-task AUC is close to Perfect Memory, which retains more old-task success at the end. Before the switch, the three arms averaged 100\%, 100\%, and 90\% Hammer success over their last five evaluations. This pilot measures success and adaptation. It has no action-level feasibility labels and cannot establish whether either learner closes recovery windows more often.
+Updating the shared actor speeds up learning Push Wall and lowers Hammer success in both seeds (Table~\ref{tab:cw-pilot}). The replay agent learns Push Wall in seed 107 and has zero measured success in seed 113 at this budget. The same-feedback comparison isolates the effect of updating the shared actor in these runs.
+
+In a second sequence, Faucet Close followed by Push Back, neither feedback arm succeeds on the new task during 300,000 steps of training. At that point the replay agent completes one out of 150 new-task evaluation episodes. This sequence needs longer training to test the retention and adaptation trade-off.
+
+We return to Hammer with the actor saved immediately before the switch. In 128 new scenes, it succeeds in 111, and the updated actor succeeds in 100. In 25 scenes the original actor succeeds and the updated actor fails. Replaying the updated actor's exact prefix and handing control back to the original actor at steps 25, 50, 100, 150, and 175 rescues 23, 13, 10, zero, and zero of those scenes within the 200-step deadline. Later takeovers have less time and start from a state reached by more of the updated policy's actions. Failure after takeover leaves other continuations open.
+
+Can an update protect those opportunities? We test a bounded correction to the actual optimizer step, using the effect of physical action perturbations to identify harmful action shifts. In a separate final evaluation with 128 scenes per task, the direction-based update solves 123 Hammer scenes and 110 Push Wall scenes. The same correction with shuffled directions solves 83 and 122, respectively. The direction-based update also slows learning Push Wall. The external evidence supports a time-sensitive failure mechanism and leaves the protection-versus-adaptation trade-off open.
 
 \section{What Is New and What Remains Open}
 

@@ -1,0 +1,52 @@
+{
+  "states": 270,
+  "scenarios": 125,
+  "simulation_steps": 130915,
+  "target_noise_seed": 20261264,
+  "target_mean_delay": 2.096296296296296,
+  "target_mean_95": [
+    1.2249003623188406,
+    3.044311131386861
+  ],
+  "endpoint_overlap": 0.005498062732103191,
+  "middle_effective_fraction": 0.002009640290831003,
+  "middle_log_weight_max": 2.8889586046069624,
+  "middle_clipped_count": 2,
+  "predictors": {
+    "clipped_mixture": {
+      "mean_predicted": -0.4230877980300182,
+      "bias_95": [
+        -3.464409455179477,
+        -1.6166799271431953
+      ],
+      "mae": 4.633741136587066
+    },
+    "training_fraction": {
+      "mean_predicted": 1.9555555555555555,
+      "bias_95": [
+        -0.8631734882606179,
+        0.5249949684690723
+      ],
+      "mae": 4.171604938271605
+    },
+    "coordinate_direction": {
+      "mean_predicted": -1.6985386820584305,
+      "bias_95": [
+        -4.822075972539554,
+        -2.836221060177318
+      ],
+      "mae": 5.480355715527083
+    }
+  },
+  "mixture_improvement_95": {
+    "training_fraction": [
+      -1.1216133720141048,
+      0.08878878594342318
+    ],
+    "coordinate_direction": [
+      0.3183333102043672,
+      1.3923699553338333
+    ]
+  },
+  "passes_development_gate": false
+}

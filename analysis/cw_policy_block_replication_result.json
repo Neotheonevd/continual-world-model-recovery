@@ -1,0 +1,60 @@
+{
+  "task": "hammer-v1",
+  "reference": {
+    "run": "CW3-feedback-prefix-s113",
+    "checkpoint": "training-checkpoints/300000-794b4ed6997046a1b0c422892c7bc881/weights",
+    "sha256": "923af5bd76522db88ed4bca5d9bf86c979f2fed38c0216e71695aa16f8f13748",
+    "training_seed": 113,
+    "feedback": true
+  },
+  "scenario_seed": 20261263,
+  "source_sha256": "fcbec28b78aeb9d4d014d7027874c93b4566a402ebb75dbd1da31ff83bd46fbf",
+  "steps": 51244,
+  "states": 270,
+  "scenarios": 125,
+  "effects": {
+    "mean": {
+      "mean_steps": 3.683333333333333,
+      "paired_95": [
+        2.844064138143694,
+        4.615821461397058
+      ],
+      "harmful": 247,
+      "beneficial": 98,
+      "unchanged": 195
+    },
+    "exploration": {
+      "mean_steps": -0.016666666666666666,
+      "paired_95": [
+        -0.25350304640912624,
+        0.21096127338365578
+      ],
+      "harmful": 62,
+      "beneficial": 68,
+      "unchanged": 410
+    }
+  },
+  "curvature_prediction": {
+    "mae": {
+      "base": 5.0363006347199795,
+      "plus_direction": 5.042379697632124
+    },
+    "harmful_auc": {
+      "base": 0.6520382235969951,
+      "plus_direction": 0.6499944763588157
+    },
+    "mae_improvement": -0.0060790629121441255,
+    "scene_interval_95": [
+      -0.025448361227477692,
+      0.01327496154612342
+    ]
+  },
+  "curvature_slopes": [
+    -0.08591703472024088,
+    0.08790583851601276,
+    0.07077746157011514,
+    -0.01676890989965575,
+    0.0011030260675339266
+  ],
+  "passes_curvature_gate": false
+}
