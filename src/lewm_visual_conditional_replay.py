@@ -300,6 +300,7 @@ def main():
     p.add_argument("--bundle",type=Path,default=Path("bench/lewm"))
     p.add_argument("--external-cases",type=Path,help="Evaluate on the frozen author-sampled holdout")
     p.add_argument("--export-models",type=Path,help="Export fitted weights for published-planner evaluation")
+    p.add_argument("--published-action-stats",type=Path,help="Use the original checkpoint's action scaler throughout")
     p.add_argument("--device",default="cuda",choices=("cpu","cuda"))
     p.add_argument("--seeds",nargs="+",type=int,default=(4201,4211))
     p.add_argument("--samples",type=int,default=160)
@@ -326,6 +327,8 @@ def main():
         p.error("The choice audit uses frozen validation and at least three candidates")
     if args.export_models is not None and (args.external_cases is None or not args.late_correction):
         p.error("Published-planner exports require the registered author-holdout update")
+    if args.published_action_stats is not None and (args.external_cases is not None or not args.paired_proposals):
+        p.error("Matched action scaling is a validation comparison of paired proposals")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     manifest = (args.data/"MANIFEST.json").read_bytes()
@@ -338,6 +341,12 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
             raise ValueError(f"Frozen {role} data hash mismatch")
         splits[role] = bridge.load_windows(path)
+    calibration_sha256 = None
+    if args.published_action_stats is not None:
+        calibration_sha256 = hashlib.sha256(args.published_action_stats.read_bytes()).hexdigest()
+        with np.load(args.published_action_stats,allow_pickle=False) as calibration:
+            for key in ("norm_mean","norm_std"):
+                splits["train"][key] = calibration[key]
     external = None
     if args.external_cases is not None:
         path = args.external_cases/f"{args.task}.npz"
@@ -358,6 +367,8 @@ def main():
     plan = "lewm_visual_late_correction" if args.late_correction else "lewm_visual_conditional_replay"
     if args.paired_proposals:
         plan = "lewm_visual_paired_proposals"
+    if args.published_action_stats is not None:
+        plan = "lewm_official_stats_update"
     if args.choice_audit:
         plan = "lewm_visual_choice_audit"
     if args.export_models is not None:
@@ -374,7 +385,7 @@ def main():
         output.mkdir()
         config = {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}
         write_json(output/"config.json",{**config,"seed":seed,"manifest_sha256":hashlib.sha256(manifest).hexdigest(),
-                                         "author_holdout":external})
+                                         "author_holdout":external,"action_scaler_sha256":calibration_sha256})
         meta = {"sources":sources,"started":datetime.now(timezone.utc).isoformat(),"status":"running","command":sys.argv}
         write_json(output/"metadata.json",meta)
         start = time.perf_counter()

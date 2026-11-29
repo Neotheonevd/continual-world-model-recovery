@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "run_lewm_official.py": "45bad7f77870bc45ee6e2070b897e3324dc282c419ae85b6d03dc1b31a511c70",
+    "prepare_lewm_official_eval.py": "4a3d6b0e6bf9f61e5937d803339d9ea1f8d70ae3c21e775056ef127cbb75fa75",
+    "eval.py": "6584f009b40550fa0df2f8dee22b9329fbfacdfaf74464aa4fd105f464795245"
+  },
+  "started": "2026-11-29T05:04:16.954871+00:00",
+  "status": "ok",
+  "command": [
+    "src/run_lewm_official.py",
+    "--name",
+    "E08-pusht-full_mir-nominal",
+    "--task",
+    "pusht",
+    "--policy",
+    "frozen",
+    "--upstream",
+    "bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+    "--data",
+    "bench/lewm/official-lance",
+    "--checkpoint",
+    "bench/lewm/E08-models/pusht/4603/full_mir/weights.pt",
+    "--cohort",
+    "bench/lewm/author-holdout/pusht.json",
+    "--profile",
+    "nominal"
+  ],
+  "ended": "2026-11-29T05:05:58.061297+00:00"
+}

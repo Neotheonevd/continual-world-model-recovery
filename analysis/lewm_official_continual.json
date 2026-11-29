@@ -1,0 +1,194 @@
+{
+  "E00b-pusht-frozen-lance": {
+    "count": 50,
+    "success": 49,
+    "heldout_count": 47,
+    "heldout_success": 46
+  },
+  "E00b-pusht-random-lance": {
+    "count": 50,
+    "success": 0,
+    "heldout_count": 47,
+    "heldout_success": 0
+  },
+  "E00b-reacher-frozen-lance": {
+    "count": 50,
+    "success": 43,
+    "heldout_count": 42,
+    "heldout_success": 37
+  },
+  "E00b-reacher-random-lance": {
+    "count": 50,
+    "success": 5,
+    "heldout_count": 42,
+    "heldout_success": 4
+  },
+  "E00n-pusht-frozen-native": {
+    "count": 50,
+    "success": 45,
+    "heldout_count": 47,
+    "heldout_success": 44
+  },
+  "E00n-pusht-random-native": {
+    "count": 50,
+    "success": 3,
+    "heldout_count": 47,
+    "heldout_success": 3
+  },
+  "E00r-pusht-frozen-lance": {
+    "count": 50,
+    "success": 50,
+    "heldout_count": 47,
+    "heldout_success": 47
+  },
+  "E00r-pusht-frozen-native": {
+    "count": 50,
+    "success": 46,
+    "heldout_count": 47,
+    "heldout_success": 45
+  },
+  "E08-pusht-conditional-nominal": {
+    "count": 50,
+    "success": 11,
+    "heldout_count": 47,
+    "heldout_success": 10
+  },
+  "E08-pusht-conditional-rotation_35": {
+    "count": 50,
+    "success": 10,
+    "heldout_count": 47,
+    "heldout_success": 9
+  },
+  "E08-pusht-er-nominal": {
+    "count": 50,
+    "success": 12,
+    "heldout_count": 47,
+    "heldout_success": 11
+  },
+  "E08-pusht-er-rotation_35": {
+    "count": 50,
+    "success": 19,
+    "heldout_count": 47,
+    "heldout_success": 18
+  },
+  "E08-pusht-frozen-rotation_35": {
+    "count": 50,
+    "success": 10,
+    "heldout_count": 47,
+    "heldout_success": 10
+  },
+  "E08-pusht-full_mir-nominal": {
+    "count": 50,
+    "success": 13,
+    "heldout_count": 47,
+    "heldout_success": 13
+  },
+  "E08-pusht-full_mir-rotation_35": {
+    "count": 50,
+    "success": 19,
+    "heldout_count": 47,
+    "heldout_success": 18
+  },
+  "E08-pusht-terminal-nominal": {
+    "count": 50,
+    "success": 15,
+    "heldout_count": 47,
+    "heldout_success": 15
+  },
+  "E08-pusht-terminal-rotation_35": {
+    "count": 50,
+    "success": 12,
+    "heldout_count": 47,
+    "heldout_success": 11
+  },
+  "E08-reacher-conditional-nominal": {
+    "count": 50,
+    "success": 12,
+    "heldout_count": 42,
+    "heldout_success": 10
+  },
+  "E08-reacher-conditional-rotation_35": {
+    "count": 50,
+    "success": 19,
+    "heldout_count": 42,
+    "heldout_success": 15
+  },
+  "E08-reacher-er-nominal": {
+    "count": 50,
+    "success": 14,
+    "heldout_count": 42,
+    "heldout_success": 12
+  },
+  "E08-reacher-er-rotation_35": {
+    "count": 50,
+    "success": 25,
+    "heldout_count": 42,
+    "heldout_success": 19
+  },
+  "E08-reacher-frozen-rotation_35": {
+    "count": 50,
+    "success": 7,
+    "heldout_count": 42,
+    "heldout_success": 5
+  },
+  "E08-reacher-full_mir-nominal": {
+    "count": 50,
+    "success": 18,
+    "heldout_count": 42,
+    "heldout_success": 14
+  },
+  "E08-reacher-full_mir-rotation_35": {
+    "count": 50,
+    "success": 24,
+    "heldout_count": 42,
+    "heldout_success": 19
+  },
+  "E08-reacher-terminal-nominal": {
+    "count": 50,
+    "success": 16,
+    "heldout_count": 42,
+    "heldout_success": 14
+  },
+  "E08-reacher-terminal-rotation_35": {
+    "count": 50,
+    "success": 16,
+    "heldout_count": 42,
+    "heldout_success": 12
+  },
+  "E09-pusht-both": {
+    "count": 50,
+    "success": 25,
+    "heldout_count": 47,
+    "heldout_success": 24
+  },
+  "E09-pusht-budget": {
+    "count": 50,
+    "success": 43,
+    "heldout_count": 47,
+    "heldout_success": 41
+  },
+  "E09-pusht-calibration": {
+    "count": 50,
+    "success": 32,
+    "heldout_count": 47,
+    "heldout_success": 31
+  },
+  "E09-reacher-both": {
+    "count": 50,
+    "success": 28,
+    "heldout_count": 42,
+    "heldout_success": 22
+  },
+  "E09-reacher-budget": {
+    "count": 50,
+    "success": 36,
+    "heldout_count": 42,
+    "heldout_success": 31
+  },
+  "E09-reacher-calibration": {
+    "count": 50,
+    "success": 37,
+    "heldout_count": 42,
+    "heldout_success": 31
+  }
+}

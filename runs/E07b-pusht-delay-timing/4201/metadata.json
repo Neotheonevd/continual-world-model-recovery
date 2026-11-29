@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "lewm_visual_feedback_history.py": "82e2b3c8d85a3123bd000300cd59d09cf6f2e589f4e7c4952be23e4db8a5f036",
+    "lewm_visual_conditional_replay.py": "fc6ade1c70106457764f31cd90206d98f709acb1e6ffbb7883a8deb30f98dfeb",
+    "pusht_continual.py": "9db2f53d3faa5472d9fc1bcfbc28ea9e638ec2e3d86092a6653f0b6eff85d623",
+    "pusht_data_bridge.py": "3a3c76e453939b7826cbfa506a6e6bcd333ccaac577132704eddc3c2f08fa758",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "tworoom_recovery_suite.py": "449ba56d21bd91985f903b05a6e599a47986b4ed91b060e257da11c583ea006b",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "started": "2026-11-29T05:09:28.309364+00:00",
+  "status": "ok",
+  "command": [
+    "bench/lewm/timing-visual/lewm_visual_feedback_history.py",
+    "--name",
+    "E07b-pusht-delay-timing",
+    "--task",
+    "pusht",
+    "--profile",
+    "delay_2",
+    "--timing-audit"
+  ],
+  "ended": "2026-11-29T05:11:16.540111+00:00"
+}

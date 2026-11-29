@@ -1,0 +1,15 @@
+{
+  "task": "pusht",
+  "verified_archive_sha256": "7cfbd6d90fa2f27876379a5ff169715a36ed82edbda64f9e5b5bfa34d212f318",
+  "source_rows": 2336736,
+  "eligibility_count": 1869611,
+  "identical_full_numeric_columns": [
+    "action",
+    "state",
+    "proprio"
+  ],
+  "identical_sampled_rows": 50,
+  "decoded_goal_rgb_mean_absolute_difference": 0.10774195194244385,
+  "native_view_sha256": "17db2b56d46d846944a8e5d8a0633e8da577693a5f1d30a0b24d8ec2cfa34206",
+  "lance_view_sha256": "95b69e1d64efad9c64a520894257a3fb0c1a43936e5d827353e6f43ea8f02fa3"
+}

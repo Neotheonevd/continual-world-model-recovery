@@ -114,6 +114,18 @@
   "E00b-reacher-random-lance": {
     "ok": 1
   },
+  "E00n-pusht-frozen-native": {
+    "ok": 1
+  },
+  "E00n-pusht-random-native": {
+    "ok": 1
+  },
+  "E00r-pusht-frozen-lance": {
+    "ok": 1
+  },
+  "E00r-pusht-frozen-native": {
+    "ok": 1
+  },
   "E01-pusht-delay_2": {
     "ok": 2
   },
@@ -139,6 +151,9 @@
     "ok": 1,
     "interrupted": 1
   },
+  "E02b-reacher-rotation_35": {
+    "ok": 1
+  },
   "E03-pusht-rotation_35": {
     "ok": 2
   },
@@ -146,6 +161,9 @@
     "ok": 2
   },
   "E04-pusht-author-holdout": {
+    "ok": 2
+  },
+  "E04-reacher-author-holdout": {
     "ok": 2
   },
   "E05-pusht-rotation_35": {
@@ -156,6 +174,105 @@
   },
   "E07-pusht-equal-budget-timing": {
     "ok": 2
+  },
+  "E07-reacher-equal-budget-timing": {
+    "ok": 2
+  },
+  "E07b-pusht-delay-timing": {
+    "ok": 2
+  },
+  "E07b-reacher-delay-timing": {
+    "ok": 2
+  },
+  "E08-fit-pusht": {
+    "ok": 1
+  },
+  "E08-fit-reacher": {
+    "ok": 1
+  },
+  "E08-pusht-conditional-nominal": {
+    "ok": 1
+  },
+  "E08-pusht-conditional-rotation_35": {
+    "ok": 1
+  },
+  "E08-pusht-er-nominal": {
+    "ok": 1
+  },
+  "E08-pusht-er-rotation_35": {
+    "ok": 1
+  },
+  "E08-pusht-frozen-rotation_35": {
+    "ok": 1
+  },
+  "E08-pusht-full_mir-nominal": {
+    "ok": 1
+  },
+  "E08-pusht-full_mir-rotation_35": {
+    "ok": 1
+  },
+  "E08-pusht-terminal-nominal": {
+    "ok": 1
+  },
+  "E08-pusht-terminal-rotation_35": {
+    "ok": 1
+  },
+  "E08-reacher-conditional-nominal": {
+    "ok": 1
+  },
+  "E08-reacher-conditional-rotation_35": {
+    "ok": 1
+  },
+  "E08-reacher-er-nominal": {
+    "ok": 1
+  },
+  "E08-reacher-er-rotation_35": {
+    "ok": 1
+  },
+  "E08-reacher-frozen-rotation_35": {
+    "ok": 1
+  },
+  "E08-reacher-full_mir-nominal": {
+    "ok": 1
+  },
+  "E08-reacher-full_mir-rotation_35": {
+    "ok": 1
+  },
+  "E08-reacher-terminal-nominal": {
+    "ok": 1
+  },
+  "E08-reacher-terminal-rotation_35": {
+    "ok": 1
+  },
+  "E09-pusht-both": {
+    "ok": 1
+  },
+  "E09-pusht-budget": {
+    "ok": 1
+  },
+  "E09-pusht-calibration": {
+    "ok": 1
+  },
+  "E09-reacher-both": {
+    "ok": 1
+  },
+  "E09-reacher-budget": {
+    "ok": 1
+  },
+  "E09-reacher-calibration": {
+    "ok": 1
+  },
+  "E10-pusht-calibrated-update": {
+    "ok": 1
+  },
+  "E10-reacher-calibrated-update": {
+    "ok": 1
+  },
+  "E11-pusht-shadow-timing": {
+    "ok": 1
+  },
+  "E11-reacher-shadow-timing": {
+    "ok": 1
   },
   "Q00-closed-loop-recovery": {
     "ok": 8

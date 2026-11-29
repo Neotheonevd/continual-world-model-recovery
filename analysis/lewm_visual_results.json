@@ -3778,6 +3778,155 @@
       }
     }
   },
+  "E02b-reacher-rotation_35": {
+    "task": "reacher",
+    "profile": "rotation_35",
+    "seeds": 1,
+    "scenes": 48,
+    "seconds": [
+      866.0507879825309
+    ],
+    "methods": {
+      "frozen": {
+        "single": {
+          "old": 33,
+          "new": 10
+        },
+        "feedback": {
+          "old": 47,
+          "new": 13
+        }
+      },
+      "mir": {
+        "single": {
+          "old": 17,
+          "new": 25
+        },
+        "feedback": {
+          "old": 22,
+          "new": 30
+        }
+      },
+      "terminal": {
+        "single": {
+          "old": 10,
+          "new": 6
+        },
+        "feedback": {
+          "old": 18,
+          "new": 3
+        }
+      },
+      "conditional": {
+        "single": {
+          "old": 14,
+          "new": 13
+        },
+        "feedback": {
+          "old": 19,
+          "new": 8
+        }
+      }
+    },
+    "history_vs_single": {
+      "frozen": {
+        "old": {
+          "estimate": 0.2916666666666667,
+          "bootstrap95": [
+            0.16666666666666666,
+            0.4166666666666667
+          ]
+        },
+        "new": {
+          "estimate": 0.0625,
+          "bootstrap95": [
+            -0.10416666666666667,
+            0.22916666666666666
+          ]
+        }
+      },
+      "mir": {
+        "old": {
+          "estimate": 0.10416666666666667,
+          "bootstrap95": [
+            -0.08333333333333333,
+            0.2916666666666667
+          ]
+        },
+        "new": {
+          "estimate": 0.10416666666666667,
+          "bootstrap95": [
+            -0.0625,
+            0.2708333333333333
+          ]
+        }
+      },
+      "terminal": {
+        "old": {
+          "estimate": 0.16666666666666666,
+          "bootstrap95": [
+            0.0,
+            0.3333333333333333
+          ]
+        },
+        "new": {
+          "estimate": -0.0625,
+          "bootstrap95": [
+            -0.15885416666666666,
+            0.020833333333333332
+          ]
+        }
+      },
+      "conditional": {
+        "old": {
+          "estimate": 0.10416666666666667,
+          "bootstrap95": [
+            -0.0546875,
+            0.25
+          ]
+        },
+        "new": {
+          "estimate": -0.10416666666666667,
+          "bootstrap95": [
+            -0.22916666666666666,
+            0.020833333333333332
+          ]
+        }
+      }
+    },
+    "feedback_conditional_vs_mir": {
+      "old": {
+        "estimate": -0.0625,
+        "bootstrap95": [
+          -0.25,
+          0.125
+        ]
+      },
+      "new": {
+        "estimate": -0.4583333333333333,
+        "bootstrap95": [
+          -0.625,
+          -0.2708333333333333
+        ]
+      }
+    },
+    "feedback_conditional_vs_terminal": {
+      "old": {
+        "estimate": 0.020833333333333332,
+        "bootstrap95": [
+          -0.16666666666666666,
+          0.20833333333333334
+        ]
+      },
+      "new": {
+        "estimate": 0.10416666666666667,
+        "bootstrap95": [
+          -0.020833333333333332,
+          0.22916666666666666
+        ]
+      }
+    }
+  },
   "E03-pusht-rotation_35": {
     "task": "pusht",
     "profile": "rotation_35",
@@ -5214,6 +5363,631 @@
       "full_mir"
     ]
   },
+  "E04-reacher-author-holdout": {
+    "task": "reacher",
+    "profile": "rotation_35",
+    "scenes": 42,
+    "seeds": 2,
+    "branches": [
+      {
+        "anchors": 24,
+        "with_witness": 24,
+        "different_witness_times": 22,
+        "labeling_seconds": 74.19992451649159,
+        "env_steps": 5267,
+        "active_correction_rows": 13,
+        "selected_witnesses": {
+          "warmup": 13,
+          "frozen": 17,
+          "mir": 13,
+          "terminal": 19,
+          "conditional": 19,
+          "er": 11,
+          "full_mir": 13
+        },
+        "conditional_earlier_than_terminal": 2,
+        "conditional_later_than_terminal": 0,
+        "common_witness": 18
+      },
+      {
+        "anchors": 24,
+        "with_witness": 24,
+        "different_witness_times": 24,
+        "labeling_seconds": 67.6851752968505,
+        "env_steps": 4914,
+        "active_correction_rows": 15,
+        "selected_witnesses": {
+          "warmup": 10,
+          "frozen": 18,
+          "mir": 9,
+          "terminal": 17,
+          "conditional": 17,
+          "er": 12,
+          "full_mir": 11
+        },
+        "conditional_earlier_than_terminal": 2,
+        "conditional_later_than_terminal": 2,
+        "common_witness": 17
+      }
+    ],
+    "seconds": [
+      479.9942982615903,
+      478.988816765137
+    ],
+    "methods": {
+      "frozen": {
+        "old": {
+          "all": {
+            "success": 56,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 56,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 22,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 30,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 27,
+            "35": 38,
+            "50": 56
+          }
+        },
+        "new": {
+          "all": {
+            "success": 14,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 12,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 9,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 5,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 0,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 7,
+            "35": 11,
+            "50": 14
+          }
+        },
+        "old_lost": 0,
+        "old_recovered": 0,
+        "new_mse": [
+          0.24883660674095154,
+          0.24883660674095154
+        ],
+        "training_seconds": [
+          7.310882210731506e-07,
+          4.936009645462036e-07
+        ]
+      },
+      "mir": {
+        "old": {
+          "all": {
+            "success": 29,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 29,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 16,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 12,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 14,
+            "35": 16,
+            "50": 29
+          }
+        },
+        "new": {
+          "all": {
+            "success": 41,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 32,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 24,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 15,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 2,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 21,
+            "35": 31,
+            "50": 41
+          }
+        },
+        "old_lost": 32,
+        "old_recovered": 5,
+        "new_mse": [
+          0.08441827446222305,
+          0.08419330418109894
+        ],
+        "training_seconds": [
+          1.8910618806257844,
+          1.883873068727553
+        ]
+      },
+      "terminal": {
+        "old": {
+          "all": {
+            "success": 28,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 28,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 14,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 13,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 13,
+            "35": 18,
+            "50": 28
+          }
+        },
+        "new": {
+          "all": {
+            "success": 36,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 29,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 20,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 15,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 22,
+            "35": 24,
+            "50": 36
+          }
+        },
+        "old_lost": 34,
+        "old_recovered": 6,
+        "new_mse": [
+          0.10084464401006699,
+          0.10378646850585938
+        ],
+        "training_seconds": [
+          2.751554621383548,
+          2.9049275517463684
+        ]
+      },
+      "conditional": {
+        "old": {
+          "all": {
+            "success": 31,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 31,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 16,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 14,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 14,
+            "35": 23,
+            "50": 31
+          }
+        },
+        "new": {
+          "all": {
+            "success": 33,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 28,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 18,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 14,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 19,
+            "35": 23,
+            "50": 33
+          }
+        },
+        "old_lost": 32,
+        "old_recovered": 7,
+        "new_mse": [
+          0.10120578110218048,
+          0.10670184344053268
+        ],
+        "training_seconds": [
+          2.6882137451320887,
+          2.7155738594010472
+        ]
+      },
+      "er": {
+        "old": {
+          "all": {
+            "success": 31,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 31,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 21,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 9,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 18,
+            "35": 22,
+            "50": 31
+          }
+        },
+        "new": {
+          "all": {
+            "success": 39,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 33,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 20,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 17,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 2,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 21,
+            "35": 26,
+            "50": 39
+          }
+        },
+        "old_lost": 33,
+        "old_recovered": 8,
+        "new_mse": [
+          0.0690765529870987,
+          0.06816371530294418
+        ],
+        "training_seconds": [
+          4.717828650958836,
+          4.7506395587697625
+        ]
+      },
+      "full_mir": {
+        "old": {
+          "all": {
+            "success": 26,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 26,
+            "executions": 84
+          },
+          "stratum_0": {
+            "success": 20,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 6,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 0,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 10,
+            "35": 16,
+            "50": 26
+          }
+        },
+        "new": {
+          "all": {
+            "success": 34,
+            "executions": 84
+          },
+          "source_witness": {
+            "success": 30,
+            "executions": 66
+          },
+          "stratum_0": {
+            "success": 19,
+            "executions": 38
+          },
+          "stratum_1": {
+            "success": 14,
+            "executions": 38
+          },
+          "stratum_2": {
+            "success": 1,
+            "executions": 8
+          },
+          "first_hit_counts": {
+            "25": 21,
+            "35": 31,
+            "50": 34
+          }
+        },
+        "old_lost": 38,
+        "old_recovered": 8,
+        "new_mse": [
+          0.08308110386133194,
+          0.08333834260702133
+        ],
+        "training_seconds": [
+          7.652606808580458,
+          7.5518021853640676
+        ]
+      }
+    },
+    "paired": {
+      "conditional_vs_mir": {
+        "old": {
+          "all": {
+            "estimate": 0.023809523809523808,
+            "bootstrap95": [
+              -0.11904761904761904,
+              0.19047619047619047
+            ],
+            "paired_wins": 13,
+            "paired_losses": 11
+          },
+          "source_witness": {
+            "estimate": 0.023809523809523808,
+            "bootstrap95": [
+              -0.11904761904761904,
+              0.19047619047619047
+            ],
+            "paired_wins": 13,
+            "paired_losses": 11
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.09523809523809523,
+            "bootstrap95": [
+              -0.30952380952380953,
+              0.14285714285714285
+            ],
+            "paired_wins": 15,
+            "paired_losses": 23
+          },
+          "source_witness": {
+            "estimate": -0.06060606060606061,
+            "bootstrap95": [
+              -0.3333333333333333,
+              0.24242424242424243
+            ],
+            "paired_wins": 13,
+            "paired_losses": 17
+          }
+        }
+      },
+      "conditional_vs_terminal": {
+        "old": {
+          "all": {
+            "estimate": 0.03571428571428571,
+            "bootstrap95": [
+              -0.21428571428571427,
+              0.2857142857142857
+            ],
+            "paired_wins": 12,
+            "paired_losses": 9
+          },
+          "source_witness": {
+            "estimate": 0.03571428571428571,
+            "bootstrap95": [
+              -0.21428571428571427,
+              0.2857142857142857
+            ],
+            "paired_wins": 12,
+            "paired_losses": 9
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.03571428571428571,
+            "bootstrap95": [
+              -0.2619047619047619,
+              0.21428571428571427
+            ],
+            "paired_wins": 13,
+            "paired_losses": 16
+          },
+          "source_witness": {
+            "estimate": -0.015151515151515152,
+            "bootstrap95": [
+              -0.2857142857142857,
+              0.3093501326259947
+            ],
+            "paired_wins": 11,
+            "paired_losses": 12
+          }
+        }
+      },
+      "conditional_vs_er": {
+        "old": {
+          "all": {
+            "estimate": 0.0,
+            "bootstrap95": [
+              -0.11904761904761904,
+              0.13095238095238096
+            ],
+            "paired_wins": 11,
+            "paired_losses": 11
+          },
+          "source_witness": {
+            "estimate": 0.0,
+            "bootstrap95": [
+              -0.13095238095238096,
+              0.13095238095238096
+            ],
+            "paired_wins": 11,
+            "paired_losses": 11
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.07142857142857142,
+            "bootstrap95": [
+              -0.23809523809523808,
+              0.11904761904761904
+            ],
+            "paired_wins": 13,
+            "paired_losses": 19
+          },
+          "source_witness": {
+            "estimate": -0.07575757575757576,
+            "bootstrap95": [
+              -0.2574134199134199,
+              0.10810810810810811
+            ],
+            "paired_wins": 9,
+            "paired_losses": 14
+          }
+        }
+      },
+      "conditional_vs_full_mir": {
+        "old": {
+          "all": {
+            "estimate": 0.05952380952380952,
+            "bootstrap95": [
+              -0.20982142857142858,
+              0.2857142857142857
+            ],
+            "paired_wins": 19,
+            "paired_losses": 14
+          },
+          "source_witness": {
+            "estimate": 0.05952380952380952,
+            "bootstrap95": [
+              -0.19047619047619047,
+              0.30952380952380953
+            ],
+            "paired_wins": 19,
+            "paired_losses": 14
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.011904761904761904,
+            "bootstrap95": [
+              -0.21428571428571427,
+              0.16666666666666666
+            ],
+            "paired_wins": 14,
+            "paired_losses": 15
+          },
+          "source_witness": {
+            "estimate": -0.030303030303030304,
+            "bootstrap95": [
+              -0.29411764705882354,
+              0.2222222222222222
+            ],
+            "paired_wins": 11,
+            "paired_losses": 13
+          }
+        }
+      }
+    },
+    "pareto_front": [
+      "frozen",
+      "mir",
+      "er"
+    ]
+  },
   "E05-pusht-rotation_35": {
     "task": "pusht",
     "profile": "rotation_35",
@@ -6041,6 +6815,10 @@
           "early": 64,
           "late": 66
         },
+        "both_success": 47,
+        "either_success": 83,
+        "oracle_max_gain_over_best_fixed": 17,
+        "median_early_minus_late_hit_step": 1.0,
         "realized_rollout_steps": {
           "early": 3225600,
           "late": 3207680
@@ -6060,9 +6838,1033 @@
           "early": 80,
           "late": 45
         },
+        "both_success": 40,
+        "either_success": 85,
+        "oracle_max_gain_over_best_fixed": 5,
+        "median_early_minus_late_hit_step": -1.0,
         "realized_rollout_steps": {
           "early": 3225600,
           "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      }
+    }
+  },
+  "E07-reacher-equal-budget-timing": {
+    "task": "reacher",
+    "profile": "rotation_35",
+    "seeds": 2,
+    "timing": {
+      "nominal": {
+        "executions": 96,
+        "estimate": -0.21875,
+        "bootstrap95": [
+          -0.375,
+          -0.041666666666666664
+        ],
+        "paired_wins": 13,
+        "paired_losses": 34,
+        "success": {
+          "early": 43,
+          "late": 64
+        },
+        "both_success": 30,
+        "either_success": 77,
+        "oracle_max_gain_over_best_fixed": 13,
+        "median_early_minus_late_hit_step": 0.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      },
+      "rotation_35": {
+        "executions": 96,
+        "estimate": -0.041666666666666664,
+        "bootstrap95": [
+          -0.25,
+          0.14583333333333334
+        ],
+        "paired_wins": 20,
+        "paired_losses": 24,
+        "success": {
+          "early": 39,
+          "late": 43
+        },
+        "both_success": 19,
+        "either_success": 63,
+        "oracle_max_gain_over_best_fixed": 20,
+        "median_early_minus_late_hit_step": 0.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      }
+    }
+  },
+  "E07b-pusht-delay-timing": {
+    "task": "pusht",
+    "profile": "delay_2",
+    "seeds": 2,
+    "timing": {
+      "nominal": {
+        "executions": 96,
+        "estimate": 0.10416666666666667,
+        "bootstrap95": [
+          -0.041666666666666664,
+          0.22916666666666666
+        ],
+        "paired_wins": 18,
+        "paired_losses": 8,
+        "success": {
+          "early": 84,
+          "late": 74
+        },
+        "both_success": 66,
+        "either_success": 92,
+        "oracle_max_gain_over_best_fixed": 8,
+        "median_early_minus_late_hit_step": 1.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      },
+      "delay_2": {
+        "executions": 96,
+        "estimate": -0.052083333333333336,
+        "bootstrap95": [
+          -0.20833333333333334,
+          0.10416666666666667
+        ],
+        "paired_wins": 13,
+        "paired_losses": 18,
+        "success": {
+          "early": 61,
+          "late": 66
+        },
+        "both_success": 48,
+        "either_success": 79,
+        "oracle_max_gain_over_best_fixed": 13,
+        "median_early_minus_late_hit_step": 7.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3171840
+        },
+        "additional_cap_per_scene": 33600
+      }
+    }
+  },
+  "E07b-reacher-delay-timing": {
+    "task": "reacher",
+    "profile": "delay_2",
+    "seeds": 2,
+    "timing": {
+      "nominal": {
+        "executions": 96,
+        "estimate": -0.14583333333333334,
+        "bootstrap95": [
+          -0.3541666666666667,
+          0.08333333333333333
+        ],
+        "paired_wins": 6,
+        "paired_losses": 20,
+        "success": {
+          "early": 75,
+          "late": 89
+        },
+        "both_success": 69,
+        "either_success": 95,
+        "oracle_max_gain_over_best_fixed": 6,
+        "median_early_minus_late_hit_step": 4.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      },
+      "delay_2": {
+        "executions": 96,
+        "estimate": -0.19791666666666666,
+        "bootstrap95": [
+          -0.3541666666666667,
+          -0.041666666666666664
+        ],
+        "paired_wins": 11,
+        "paired_losses": 30,
+        "success": {
+          "early": 52,
+          "late": 71
+        },
+        "both_success": 41,
+        "either_success": 82,
+        "oracle_max_gain_over_best_fixed": 11,
+        "median_early_minus_late_hit_step": 10.0,
+        "realized_rollout_steps": {
+          "early": 3225600,
+          "late": 3225600
+        },
+        "additional_cap_per_scene": 33600
+      }
+    }
+  },
+  "E10-pusht-calibrated-update": {
+    "task": "pusht",
+    "profile": "rotation_35",
+    "scenes": 48,
+    "seeds": 1,
+    "branches": [
+      {
+        "anchors": 24,
+        "with_witness": 24,
+        "different_witness_times": 22,
+        "labeling_seconds": 29.11807228345424,
+        "env_steps": 4990,
+        "active_correction_rows": 17,
+        "selected_witnesses": {
+          "warmup": 9,
+          "frozen": 21,
+          "mir": 10,
+          "terminal": 19,
+          "conditional": 21
+        },
+        "conditional_earlier_than_terminal": 2,
+        "conditional_later_than_terminal": 2,
+        "common_witness": 19
+      }
+    ],
+    "seconds": [
+      155.2109448686242
+    ],
+    "methods": {
+      "frozen": {
+        "old": {
+          "all": {
+            "success": 39,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 39,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 16,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 13,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 10,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 32,
+            "35": 33,
+            "50": 39
+          }
+        },
+        "new": {
+          "all": {
+            "success": 10,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 10,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 3,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 3,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 2,
+            "35": 6,
+            "50": 10
+          }
+        },
+        "old_lost": 0,
+        "old_recovered": 0,
+        "new_mse": [
+          0.10905526578426361
+        ],
+        "training_seconds": [
+          5.094334483146667e-07
+        ]
+      },
+      "mir": {
+        "old": {
+          "all": {
+            "success": 16,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 16,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 7,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 11,
+            "35": 14,
+            "50": 16
+          }
+        },
+        "new": {
+          "all": {
+            "success": 13,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 13,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 8,
+            "35": 11,
+            "50": 13
+          }
+        },
+        "old_lost": 26,
+        "old_recovered": 3,
+        "new_mse": [
+          0.06191595643758774
+        ],
+        "training_seconds": [
+          1.8352333381772041
+        ]
+      },
+      "terminal": {
+        "old": {
+          "all": {
+            "success": 17,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 17,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 8,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 11,
+            "35": 12,
+            "50": 17
+          }
+        },
+        "new": {
+          "all": {
+            "success": 11,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 11,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 2,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 4,
+            "35": 7,
+            "50": 11
+          }
+        },
+        "old_lost": 23,
+        "old_recovered": 1,
+        "new_mse": [
+          0.07417859137058258
+        ],
+        "training_seconds": [
+          2.72578813880682
+        ]
+      },
+      "conditional": {
+        "old": {
+          "all": {
+            "success": 14,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 14,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 8,
+            "35": 12,
+            "50": 14
+          }
+        },
+        "new": {
+          "all": {
+            "success": 7,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 7,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 3,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 0,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 4,
+            "35": 6,
+            "50": 7
+          }
+        },
+        "old_lost": 26,
+        "old_recovered": 1,
+        "new_mse": [
+          0.07579752802848816
+        ],
+        "training_seconds": [
+          2.797519854269922
+        ]
+      }
+    },
+    "paired": {
+      "conditional_vs_mir": {
+        "old": {
+          "all": {
+            "estimate": -0.041666666666666664,
+            "bootstrap95": [
+              -0.1875,
+              0.10416666666666667
+            ],
+            "paired_wins": 5,
+            "paired_losses": 7
+          },
+          "source_witness": {
+            "estimate": -0.041666666666666664,
+            "bootstrap95": [
+              -0.1875,
+              0.10416666666666667
+            ],
+            "paired_wins": 5,
+            "paired_losses": 7
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.125,
+            "bootstrap95": [
+              -0.25,
+              0.0
+            ],
+            "paired_wins": 2,
+            "paired_losses": 8
+          },
+          "source_witness": {
+            "estimate": -0.125,
+            "bootstrap95": [
+              -0.25,
+              0.0
+            ],
+            "paired_wins": 2,
+            "paired_losses": 8
+          }
+        }
+      },
+      "conditional_vs_terminal": {
+        "old": {
+          "all": {
+            "estimate": -0.0625,
+            "bootstrap95": [
+              -0.16666666666666666,
+              0.020833333333333332
+            ],
+            "paired_wins": 1,
+            "paired_losses": 4
+          },
+          "source_witness": {
+            "estimate": -0.0625,
+            "bootstrap95": [
+              -0.16666666666666666,
+              0.020833333333333332
+            ],
+            "paired_wins": 1,
+            "paired_losses": 4
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": -0.08333333333333333,
+            "bootstrap95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ],
+            "paired_wins": 0,
+            "paired_losses": 4
+          },
+          "source_witness": {
+            "estimate": -0.08333333333333333,
+            "bootstrap95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ],
+            "paired_wins": 0,
+            "paired_losses": 4
+          }
+        }
+      }
+    },
+    "pareto_front": [
+      "frozen",
+      "mir",
+      "terminal"
+    ]
+  },
+  "E10-reacher-calibrated-update": {
+    "task": "reacher",
+    "profile": "rotation_35",
+    "scenes": 48,
+    "seeds": 1,
+    "branches": [
+      {
+        "anchors": 24,
+        "with_witness": 24,
+        "different_witness_times": 24,
+        "labeling_seconds": 64.94216144271195,
+        "env_steps": 5222,
+        "active_correction_rows": 17,
+        "selected_witnesses": {
+          "warmup": 12,
+          "frozen": 20,
+          "mir": 11,
+          "terminal": 20,
+          "conditional": 20
+        },
+        "conditional_earlier_than_terminal": 8,
+        "conditional_later_than_terminal": 1,
+        "common_witness": 20
+      }
+    ],
+    "seconds": [
+      371.4435033239424
+    ],
+    "methods": {
+      "frozen": {
+        "old": {
+          "all": {
+            "success": 36,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 36,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 15,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 15,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 6,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 20,
+            "35": 27,
+            "50": 36
+          }
+        },
+        "new": {
+          "all": {
+            "success": 9,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 7,
+            "executions": 41
+          },
+          "stratum_0": {
+            "success": 7,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 2,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 0,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 2,
+            "35": 4,
+            "50": 9
+          }
+        },
+        "old_lost": 0,
+        "old_recovered": 0,
+        "new_mse": [
+          0.2709966003894806
+        ],
+        "training_seconds": [
+          7.282942533493042e-07
+        ]
+      },
+      "mir": {
+        "old": {
+          "all": {
+            "success": 16,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 16,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 7,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 6,
+            "35": 9,
+            "50": 16
+          }
+        },
+        "new": {
+          "all": {
+            "success": 17,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 16,
+            "executions": 41
+          },
+          "stratum_0": {
+            "success": 10,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 3,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 5,
+            "35": 7,
+            "50": 17
+          }
+        },
+        "old_lost": 23,
+        "old_recovered": 3,
+        "new_mse": [
+          0.09487708657979965
+        ],
+        "training_seconds": [
+          1.8181297145783901
+        ]
+      },
+      "terminal": {
+        "old": {
+          "all": {
+            "success": 15,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 15,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 8,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 3,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 5,
+            "35": 11,
+            "50": 15
+          }
+        },
+        "new": {
+          "all": {
+            "success": 13,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 13,
+            "executions": 41
+          },
+          "stratum_0": {
+            "success": 6,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 4,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 3,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 4,
+            "35": 7,
+            "50": 13
+          }
+        },
+        "old_lost": 25,
+        "old_recovered": 4,
+        "new_mse": [
+          0.10877674072980881
+        ],
+        "training_seconds": [
+          2.906080455519259
+        ]
+      },
+      "conditional": {
+        "old": {
+          "all": {
+            "success": 20,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 20,
+            "executions": 48
+          },
+          "stratum_0": {
+            "success": 12,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 6,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 2,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 9,
+            "35": 14,
+            "50": 20
+          }
+        },
+        "new": {
+          "all": {
+            "success": 19,
+            "executions": 48
+          },
+          "source_witness": {
+            "success": 19,
+            "executions": 41
+          },
+          "stratum_0": {
+            "success": 10,
+            "executions": 16
+          },
+          "stratum_1": {
+            "success": 5,
+            "executions": 16
+          },
+          "stratum_2": {
+            "success": 4,
+            "executions": 16
+          },
+          "first_hit_counts": {
+            "25": 6,
+            "35": 9,
+            "50": 19
+          }
+        },
+        "old_lost": 18,
+        "old_recovered": 2,
+        "new_mse": [
+          0.11002253741025925
+        ],
+        "training_seconds": [
+          2.831460260786116
+        ]
+      }
+    },
+    "paired": {
+      "conditional_vs_mir": {
+        "old": {
+          "all": {
+            "estimate": 0.08333333333333333,
+            "bootstrap95": [
+              -0.10416666666666667,
+              0.2708333333333333
+            ],
+            "paired_wins": 12,
+            "paired_losses": 8
+          },
+          "source_witness": {
+            "estimate": 0.08333333333333333,
+            "bootstrap95": [
+              -0.10416666666666667,
+              0.2708333333333333
+            ],
+            "paired_wins": 12,
+            "paired_losses": 8
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": 0.041666666666666664,
+            "bootstrap95": [
+              -0.14583333333333334,
+              0.22916666666666666
+            ],
+            "paired_wins": 11,
+            "paired_losses": 9
+          },
+          "source_witness": {
+            "estimate": 0.07317073170731707,
+            "bootstrap95": [
+              -0.13267543859649122,
+              0.27906976744186046
+            ],
+            "paired_wins": 11,
+            "paired_losses": 8
+          }
+        }
+      },
+      "conditional_vs_terminal": {
+        "old": {
+          "all": {
+            "estimate": 0.10416666666666667,
+            "bootstrap95": [
+              -0.0625,
+              0.2708333333333333
+            ],
+            "paired_wins": 11,
+            "paired_losses": 6
+          },
+          "source_witness": {
+            "estimate": 0.10416666666666667,
+            "bootstrap95": [
+              -0.0625,
+              0.2708333333333333
+            ],
+            "paired_wins": 11,
+            "paired_losses": 6
+          }
+        },
+        "new": {
+          "all": {
+            "estimate": 0.125,
+            "bootstrap95": [
+              -0.020833333333333332,
+              0.2708333333333333
+            ],
+            "paired_wins": 10,
+            "paired_losses": 4
+          },
+          "source_witness": {
+            "estimate": 0.14634146341463414,
+            "bootstrap95": [
+              -0.024771341463414635,
+              0.3181818181818182
+            ],
+            "paired_wins": 10,
+            "paired_losses": 4
+          }
+        }
+      }
+    },
+    "pareto_front": [
+      "frozen",
+      "conditional"
+    ]
+  },
+  "E11-pusht-shadow-timing": {
+    "task": "pusht",
+    "profile": "rotation_35",
+    "seeds": 1,
+    "timing": {
+      "nominal": {
+        "executions": 48,
+        "estimate": -0.020833333333333332,
+        "bootstrap95": [
+          -0.20833333333333334,
+          0.16666666666666666
+        ],
+        "paired_wins": 11,
+        "paired_losses": 12,
+        "success": {
+          "early": 31,
+          "late": 32
+        },
+        "both_success": 20,
+        "either_success": 43,
+        "oracle_max_gain_over_best_fixed": 11,
+        "median_early_minus_late_hit_step": 2.0,
+        "realized_rollout_steps": {
+          "early": 1612800,
+          "late": 1612800
+        },
+        "additional_cap_per_scene": 33600
+      },
+      "rotation_35": {
+        "executions": 48,
+        "estimate": 0.4375,
+        "bootstrap95": [
+          0.2916666666666667,
+          0.5833333333333334
+        ],
+        "paired_wins": 22,
+        "paired_losses": 1,
+        "success": {
+          "early": 40,
+          "late": 19
+        },
+        "both_success": 18,
+        "either_success": 41,
+        "oracle_max_gain_over_best_fixed": 1,
+        "median_early_minus_late_hit_step": -1.5,
+        "realized_rollout_steps": {
+          "early": 1612800,
+          "late": 1612800
+        },
+        "additional_cap_per_scene": 33600
+      }
+    }
+  },
+  "E11-reacher-shadow-timing": {
+    "task": "reacher",
+    "profile": "rotation_35",
+    "seeds": 1,
+    "timing": {
+      "nominal": {
+        "executions": 48,
+        "estimate": -0.2916666666666667,
+        "bootstrap95": [
+          -0.4583333333333333,
+          -0.125
+        ],
+        "paired_wins": 3,
+        "paired_losses": 17,
+        "success": {
+          "early": 19,
+          "late": 33
+        },
+        "both_success": 16,
+        "either_success": 36,
+        "oracle_max_gain_over_best_fixed": 3,
+        "median_early_minus_late_hit_step": 5.5,
+        "realized_rollout_steps": {
+          "early": 1612800,
+          "late": 1612800
+        },
+        "additional_cap_per_scene": 33600
+      },
+      "rotation_35": {
+        "executions": 48,
+        "estimate": 0.08333333333333333,
+        "bootstrap95": [
+          -0.08333333333333333,
+          0.25
+        ],
+        "paired_wins": 12,
+        "paired_losses": 8,
+        "success": {
+          "early": 21,
+          "late": 17
+        },
+        "both_success": 9,
+        "either_success": 29,
+        "oracle_max_gain_over_best_fixed": 8,
+        "median_early_minus_late_hit_step": 2.0,
+        "realized_rollout_steps": {
+          "early": 1612800,
+          "late": 1612800
         },
         "additional_cap_per_scene": 33600
       }

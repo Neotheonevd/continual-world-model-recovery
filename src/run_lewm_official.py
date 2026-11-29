@@ -43,6 +43,14 @@ def evaluate(args, capture, config_record):
     spec.loader.exec_module(published)
     inputs = json.loads((args.data / f"{args.task}-inputs.json").read_text())
     cohort = json.loads(args.cohort.read_bytes()) if args.cohort is not None else None
+    calibration = None
+    if args.calibration is not None:
+        with np.load(args.calibration,allow_pickle=False) as train:
+            center = train["norm_mean"].astype(np.float64)
+            scale = train["norm_std"].astype(np.float64)
+            calibration = np.stack((center-scale,center+scale))
+        config_record["replacement_action_calibration"] = {"mean":center.tolist(),"scale":scale.tolist(),
+                                                            "source_sha256":digest(args.calibration)}
     dataset_file = args.data / "datasets" / (inputs["dataset_name"]+".h5")
     if digest(dataset_file)!=inputs["file_sha256"]:
         raise ValueError("Prepared inputs do not match their evaluation manifest")
@@ -54,6 +62,7 @@ def evaluate(args, capture, config_record):
         dataset = fit_dataset(cfg,dataset_name)
         get_row = dataset.get_row_data
         get_slice = dataset._load_slice
+        get_column = dataset.get_col_data
 
         def checked_rows(rows):
             if any(int(row) not in required for row in np.atleast_1d(rows)):
@@ -68,6 +77,9 @@ def evaluate(args, capture, config_record):
 
         dataset.get_row_data = checked_rows
         dataset._load_slice = checked_slice
+        if calibration is not None:
+            # The upstream scaler's fit receives two values with the frozen mean and variance.
+            dataset.get_col_data = lambda name: calibration if name=="action" else get_column(name)
         return dataset
 
     class CheckedWorld(fit_world):
@@ -108,6 +120,8 @@ def evaluate(args, capture, config_record):
     model = str(args.checkpoint.resolve()) if args.policy=="frozen" else "random"
     overrides = [f"seed={inputs['seed']}",f"eval.num_eval={inputs['count']}",
                  f"policy={model}", f"output.filename={args.name}-upstream.txt"]
+    if args.reduced_cem:
+        overrides.extend(("solver.num_samples=160","solver.n_steps=16","solver.topk=16"))
     with hydra.initialize_config_dir(config_dir=str((args.upstream/"config/eval").resolve()),version_base=None):
         cfg = hydra.compose(config_name=args.task,overrides=overrides)
         cfg.world.max_episode_steps = 2*cfg.eval.eval_budget
@@ -133,6 +147,8 @@ def main():
     p.add_argument("--checkpoint",type=Path)
     p.add_argument("--profile",choices=("nominal","rotation_35"),default="nominal")
     p.add_argument("--cohort",type=Path)
+    p.add_argument("--calibration",type=Path,help="Substitute the frozen training action calibration only")
+    p.add_argument("--reduced-cem",action="store_true",help="Use the 160-by-16 search budget in the official solver")
     p.add_argument("--video",action="store_true")
     args = p.parse_args()
     if args.policy=="frozen" and args.checkpoint is None:
@@ -144,6 +160,8 @@ def main():
     for source in files:
         (root/source.name).write_bytes(source.read_bytes())
     plan = "lewm_official_continual_check" if args.cohort is not None else "lewm_official_baseline"
+    if args.calibration is not None or args.reduced_cem:
+        plan = "lewm_official_calibration_check"
     (root/"plan.md").write_bytes((PROJECT/f"configs/{plan}.md").read_bytes())
     meta = {"sources":{source.name:digest(source) for source in files},
             "started":datetime.now(timezone.utc).isoformat(),"status":"running","command":sys.argv}

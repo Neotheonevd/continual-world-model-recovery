@@ -1,0 +1,3 @@
+# E09 Calibration and search-budget check with frozen published weights
+
+The original all-row PushT action scales are 0.20847 and 0.20675. The frozen v1 training calibration uses 0.17279 and 0.18736. Both the input action normalizer and the local planning budget may help explain the difference between nominal E00 and E04. Keep the published checkpoint, official evaluator, row selection, initial/goal states, renderer and episode mask fixed. Compare the existing official weights and budget with a replacement of the action scaler only, and with reducing the CEM candidates/iterations only. If time permits, test both simultaneously. Score all 50 and the locked author subset. These are method-independent evaluation controls on nominal dynamics.

@@ -68,11 +68,19 @@ def summarize_timing(observed, config):
     for profile in observed[0]["timing"]:
         rows = [r["timing"][profile] for r in observed]
         hit = {m:np.asarray([r[m]["hit"] for r in rows]) for m in ("early","late")}
-        delta = (hit["early"]>0).astype(int)-(hit["late"]>0)
+        early = hit["early"]>0
+        late = hit["late"]>0
+        delta = early.astype(int)-late
+        joint_hit = early&late
+        hit_time_delta = (hit["early"]-hit["late"])[joint_hit]
         result["timing"][profile] = {"executions":delta.size,"estimate":float(delta.mean()),
                          "bootstrap95":interval(delta,np.ones_like(delta,dtype=bool),rng),
                          "paired_wins":int((delta>0).sum()),"paired_losses":int((delta<0).sum()),
                          "success":{m:int((x>0).sum()) for m,x in hit.items()},
+                         "both_success":int(joint_hit.sum()),
+                         "either_success":int((early|late).sum()),
+                         "oracle_max_gain_over_best_fixed":int(min((delta>0).sum(),(delta<0).sum())),
+                         "median_early_minus_late_hit_step":float(np.median(hit_time_delta)) if len(hit_time_delta) else None,
                          "realized_rollout_steps":{m:sum(r[m]["rollout_steps"] for r in rows) for m in hit},
                          "additional_cap_per_scene":rows[0]["additional_cap_per_scene"]}
     return result

@@ -81,7 +81,10 @@ def correction_timing(base,model,data,args,profile,stats,seed):
     rates = {"early":{"hit":[],"rollout_steps":0},"late":{"hit":[],"rollout_steps":0}}
     shared = argparse.Namespace(**{**vars(args),"samples":160,"rounds":16})
     schedules = (("early",5,96),("late",25,224))
-    caps = {draws*10*sum(min(5,(50-t)//5) for t in range(first,50,5)) for _,first,draws in schedules}
+    if args.shadow_timing_audit:
+        schedules = (("early",5,96),("late",25,96))
+    caps = {draws*10*sum(min(5,(50-t)//5) for t in range(5 if args.shadow_timing_audit else first,50,5))
+            for _,first,draws in schedules}
     if len(caps)!=1:
         raise ValueError("The control schedules have different total search allowances")
     shared_steps = 0
@@ -90,6 +93,7 @@ def correction_timing(base,model,data,args,profile,stats,seed):
         targets = goals[indices.start:indices.stop]
         saved = None
         for arm,first,draws in schedules:
+            search_start = 5 if args.shadow_timing_audit else first
             plants = [visual.Plant(args.task,data,index,profile) for index in indices]
             options = argparse.Namespace(**{**vars(args),"samples":draws,"rounds":10})
             try:
@@ -99,15 +103,16 @@ def correction_timing(base,model,data,args,profile,stats,seed):
                     saved = visual.planner(base,observed,targets,shared,seed*20173+offset,stats,5)
                     shared_steps += len(plants)*shared.samples*shared.rounds*5
                 for p,plan in zip(plants,saved,strict=True):
-                    p.execute(plan[:first])
-                for t in range(first,50,5):
-                    if all(p.hit for p in plants):
+                    p.execute(plan[:search_start])
+                for t in range(search_start,50,5):
+                    if not args.shadow_timing_audit and all(p.hit for p in plants):
                         break
                     observed = visual.batch_encode(base,[sv.shown_frame(p.env) for p in plants],args.device)
                     horizon = min(5,(50-t)//5)
                     actions = visual.planner(model,observed,targets,options,seed*43867+offset*107+t,stats,horizon)
-                    for p,plan in zip(plants,actions,strict=True):
-                        p.execute(plan[:5])
+                    physical = saved[:,t:t+5] if t<first else actions[:,:5]
+                    for p,plan in zip(plants,physical,strict=True):
+                        p.execute(plan)
                     rates[arm]["rollout_steps"] += len(plants)*draws*options.rounds*horizon
                 rates[arm]["hit"].extend(p.hit for p in plants)
             finally:
@@ -123,7 +128,7 @@ def trial(base, train, validation, args, seed):
     stats = tuple(torch.as_tensor(train[k],device=args.device,dtype=torch.float32) for k in ("norm_mean","norm_std"))
     old = visual.collect(base,train,args,"nominal",stats)
     fresh = visual.collect(base,train,args,args.profile,stats)
-    if args.timing_audit:
+    if args.timing_audit or args.shadow_timing_audit:
         model = deepcopy(base)
         replay.train(model,fresh,old,"mir",args,seed+1253)
         return {"timing":{p:correction_timing(base,model,validation,args,p,stats,seed)
@@ -168,7 +173,9 @@ def main():
     p.add_argument("--branch-batch",type=int,default=5)
     p.add_argument("--lr",type=float,default=.0003)
     p.add_argument("--weight",type=float,default=.2)
-    p.add_argument("--timing-audit",action="store_true",help="Match the total latent-transition budget across two correction schedules")
+    timing = p.add_mutually_exclusive_group()
+    timing.add_argument("--timing-audit",action="store_true",help="Match the total latent-transition budget across two correction schedules")
+    timing.add_argument("--shadow-timing-audit",action="store_true",help="Match every search call and withhold the late arm's first four replans")
     args = p.parse_args()
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -189,6 +196,8 @@ def main():
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
     plan = "lewm_visual_equal_budget_timing" if args.timing_audit else "lewm_visual_feedback_history"
+    if args.shadow_timing_audit:
+        plan = "lewm_visual_shadow_timing"
     (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     base = sv.load_model(args.bundle,args.task,args.device)
     for seed in args.seeds:
@@ -203,7 +212,7 @@ def main():
             result = trial(base,sets["train"],sets["validation"],args,seed)
             write_json(output/"metrics.json",{**result,"seconds":time.perf_counter()-start})
             meta["status"] = "ok"
-            if args.timing_audit:
+            if args.timing_audit or args.shadow_timing_audit:
                 print(args.task,seed,{p:{m:np.count_nonzero(data[m]["hit"]) for m in ("early","late")}
                                       for p,data in result["timing"].items()},flush=True)
             else:

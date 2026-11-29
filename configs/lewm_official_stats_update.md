@@ -1,0 +1,3 @@
+# E10 Match the published action scaling during both fitting and planning
+
+In E09, replacing only the action scaler substantially reduced frozen PushT success. E10 repeats the E05 proposal-aligned training on the same frozen v1 train/validation windows, using the full-data action scaler computed by the authors at both training and evaluation. The checkpoint, paired CEM seeds, roster, budget, and environment remain fixed. Use the first preregistered seed 4201 as a development diagnostic. Prioritize PushT because the scaler mismatch is larger, and report Reacher separately if completed. The action statistics are fixed public preprocessing metadata. No held-out outcome or label enters the fit.

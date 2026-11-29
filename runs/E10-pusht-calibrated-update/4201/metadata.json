@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "lewm_visual_conditional_replay.py": "5a053654bf774b7a50646dddfe2899f724ea80d00b45ac8c1464aef843a8429e",
+    "pusht_continual.py": "9db2f53d3faa5472d9fc1bcfbc28ea9e638ec2e3d86092a6653f0b6eff85d623",
+    "pusht_data_bridge.py": "3a3c76e453939b7826cbfa506a6e6bcd333ccaac577132704eddc3c2f08fa758",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "tworoom_recovery_suite.py": "449ba56d21bd91985f903b05a6e599a47986b4ed91b060e257da11c583ea006b",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "started": "2026-11-29T05:37:59.013065+00:00",
+  "status": "ok",
+  "command": [
+    "bench/lewm/calibrated-update/lewm_visual_conditional_replay.py",
+    "--name",
+    "E10-pusht-calibrated-update",
+    "--task",
+    "pusht",
+    "--profile",
+    "rotation_35",
+    "--late-correction",
+    "--paired-proposals",
+    "--weight",
+    ".05",
+    "--published-action-stats",
+    "bench/lewm/calibrated-update/pusht-stats.npz",
+    "--seeds",
+    "4201"
+  ],
+  "ended": "2026-11-29T05:40:34.225305+00:00"
+}

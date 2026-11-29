@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "run_lewm_calibration.py": "0e6976ea4cc24546dbf14f575ff6c37d35e52676003d15eec470f65a6da0b7df",
+    "prepare_lewm_official_eval.py": "4a3d6b0e6bf9f61e5937d803339d9ea1f8d70ae3c21e775056ef127cbb75fa75",
+    "eval.py": "6584f009b40550fa0df2f8dee22b9329fbfacdfaf74464aa4fd105f464795245"
+  },
+  "started": "2026-11-29T05:29:54.787129+00:00",
+  "status": "ok",
+  "command": [
+    "src/run_lewm_calibration.py",
+    "--name",
+    "E09-pusht-both",
+    "--task",
+    "pusht",
+    "--policy",
+    "frozen",
+    "--upstream",
+    "bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+    "--data",
+    "bench/lewm/official-lance",
+    "--checkpoint",
+    "bench/lewm/pusht/weights.pt",
+    "--cohort",
+    "bench/lewm/author-holdout/pusht.json",
+    "--calibration",
+    "bench/v1/pusht/train.npz",
+    "--reduced-cem"
+  ],
+  "ended": "2026-11-29T05:31:07.400186+00:00"
+}
