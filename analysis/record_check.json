@@ -114,10 +114,47 @@
   "E00b-reacher-random-lance": {
     "ok": 1
   },
+  "E01-pusht-delay_2": {
+    "ok": 2
+  },
+  "E01-pusht-gain_075": {
+    "ok": 2
+  },
   "E01-pusht-rotation_35": {
     "ok": 2
   },
+  "E01-reacher-delay_2": {
+    "ok": 2
+  },
+  "E01-reacher-gain_075": {
+    "ok": 2
+  },
+  "E01-reacher-rotation_35": {
+    "ok": 2
+  },
+  "E02-pusht-rotation_35": {
+    "ok": 2
+  },
+  "E02-reacher-rotation_35": {
+    "ok": 1,
+    "interrupted": 1
+  },
   "E03-pusht-rotation_35": {
+    "ok": 2
+  },
+  "E03-reacher-rotation_35": {
+    "ok": 2
+  },
+  "E04-pusht-author-holdout": {
+    "ok": 2
+  },
+  "E05-pusht-rotation_35": {
+    "ok": 2
+  },
+  "E05-reacher-rotation_35": {
+    "ok": 2
+  },
+  "E07-pusht-equal-budget-timing": {
     "ok": 2
   },
   "Q00-closed-loop-recovery": {

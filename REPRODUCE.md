@@ -127,3 +127,16 @@ python analysis/check_records.py
 S20b 和 S25 保存每个物理配置和期限的初始标签、实际可重复的布局、执行五步反事实分支后的证书、真实成功见证和未知标签。S24 的统计按训练种子配对重采样。公开数据与检查点入口见 [LeWorldModel TwoRoom](https://huggingface.co/collections/quentinll/lewm)，证书与评测约定见 [闭环恢复协议](BENCHMARK-UPDATE.md)。
 
 原始轨迹核查先解包发布的归档，然后在含 h5py 和 hdf5plugin 的环境用 tworoom_official_windows.py 导出动作和对应图像。将导出的 NPZ 移到实验机的 bench/lewm/tworoom/official_windows，再运行 tworoom_official_benchmark.py。验证过程会逐步比较真实模拟状态与数据中的位置。 [作者发布数据](https://huggingface.co/datasets/quentinll/lewm-tworooms/tree/6903a2d) · [导出脚本](src/tworoom_official_windows.py) · [评测脚本](src/tworoom_official_benchmark.py)
+## LeWorldModel 官方入口和视觉持续更新
+
+E00b 使用发布仓库提交 `8edfeb336732b5f3ce7b8b210d0ba370a09e2cac`。Linux 环境是 Python 3.12、PyTorch 2.8.0+cu128、stable-worldmodel 0.1.1、stable-pretraining 0.1.7、Transformers 4.57.1、MuJoCo 3.3.7 和 dm-control 1.0.34。评测额外需要 Hydra、scikit-learn、h5py、imageio 和对应任务的原生环境依赖。源 checkpoint 与 `config.json` 放到 `bench/lewm/<task>`，官方发布仓库解包到 `bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac`。数据源及软件配置记录在各次运行的 `config.json`。 [官方代码](https://github.com/lucas-maes/le-wm/tree/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac) · [结果](LEWM-EXTERNAL-RESULTS.md)
+
+```bash
+python src/prepare_lewm_official_eval.py --task pusht --output bench/lewm/official-lance
+SDL_VIDEODRIVER=dummy python src/run_lewm_official.py --name E00-replication-pusht --task pusht --policy frozen --upstream bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac --data bench/lewm/official-lance --checkpoint bench/lewm/pusht/weights.pt
+python src/lewm_visual_conditional_replay.py --name E01-replication-pusht-rotation --task pusht --profile rotation_35 --data benchmark/v1
+python src/lewm_visual_conditional_replay.py --name E05-replication-pusht-rotation --task pusht --profile rotation_35 --late-correction --paired-proposals --weight .05 --data benchmark/v1
+python analysis/summarize_lewm_visual.py runs/E01-replication-pusht-rotation runs/E05-replication-pusht-rotation
+```
+
+复跑 Reacher 时把任务以及 checkpoint 路径替换成 `reacher`，设置 `MUJOCO_GL=egl`。用 `--policy random` 跑随机对照。原始归档可由 `src/lewm_native_archive.py` 校验并提取，输出目录单独指定为 `bench/lewm/official-native`。独立留出数据可直接从 `benchmark/lewm-author-v1` 按清单读取。各轮完整命令优先以相应 `metadata.json` 为准。 [数据规格](benchmark/lewm-author-v1/README.md)

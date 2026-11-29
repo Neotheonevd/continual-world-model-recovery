@@ -76,10 +76,58 @@ def evaluate(base, model, data, args, profile, stats, seed, use_history):
     return hits
 
 
+def correction_timing(base,model,data,args,profile,stats,seed):
+    goals = visual.batch_encode(base,data["frames"],args.device)
+    rates = {"early":{"hit":[],"rollout_steps":0},"late":{"hit":[],"rollout_steps":0}}
+    shared = argparse.Namespace(**{**vars(args),"samples":160,"rounds":16})
+    schedules = (("early",5,96),("late",25,224))
+    caps = {draws*10*sum(min(5,(50-t)//5) for t in range(first,50,5)) for _,first,draws in schedules}
+    if len(caps)!=1:
+        raise ValueError("The control schedules have different total search allowances")
+    shared_steps = 0
+    for offset in range(0,len(goals),args.parallel):
+        indices = range(offset,min(offset+args.parallel,len(goals)))
+        targets = goals[indices.start:indices.stop]
+        saved = None
+        for arm,first,draws in schedules:
+            plants = [visual.Plant(args.task,data,index,profile) for index in indices]
+            options = argparse.Namespace(**{**vars(args),"samples":draws,"rounds":10})
+            try:
+                if saved is None:
+                    images = [sv.shown_frame(p.env) for p in plants]
+                    observed = visual.batch_encode(base,images,args.device)
+                    saved = visual.planner(base,observed,targets,shared,seed*20173+offset,stats,5)
+                    shared_steps += len(plants)*shared.samples*shared.rounds*5
+                for p,plan in zip(plants,saved,strict=True):
+                    p.execute(plan[:first])
+                for t in range(first,50,5):
+                    if all(p.hit for p in plants):
+                        break
+                    observed = visual.batch_encode(base,[sv.shown_frame(p.env) for p in plants],args.device)
+                    horizon = min(5,(50-t)//5)
+                    actions = visual.planner(model,observed,targets,options,seed*43867+offset*107+t,stats,horizon)
+                    for p,plan in zip(plants,actions,strict=True):
+                        p.execute(plan[:5])
+                    rates[arm]["rollout_steps"] += len(plants)*draws*options.rounds*horizon
+                rates[arm]["hit"].extend(p.hit for p in plants)
+            finally:
+                for p in plants:
+                    p.env.close()
+    for first,second in zip(rates["early"]["hit"],rates["late"]["hit"],strict=True):
+        if (0<first<=5 or 0<second<=5) and first!=second:
+            raise ValueError("The matched first five steps led to different physical results")
+    return {**rates,"common_rollout_steps":shared_steps,"additional_cap_per_scene":caps.pop()}
+
+
 def trial(base, train, validation, args, seed):
     stats = tuple(torch.as_tensor(train[k],device=args.device,dtype=torch.float32) for k in ("norm_mean","norm_std"))
     old = visual.collect(base,train,args,"nominal",stats)
     fresh = visual.collect(base,train,args,args.profile,stats)
+    if args.timing_audit:
+        model = deepcopy(base)
+        replay.train(model,fresh,old,"mir",args,seed+1253)
+        return {"timing":{p:correction_timing(base,model,validation,args,p,stats,seed)
+                          for p in ("nominal",args.profile)},"episodes":validation["episode"].tolist()}
     old_validation = visual.collect(base,validation,args,"nominal",stats)
     new_validation = visual.collect(base,validation,args,args.profile,stats)
     started = time.perf_counter()
@@ -120,6 +168,7 @@ def main():
     p.add_argument("--branch-batch",type=int,default=5)
     p.add_argument("--lr",type=float,default=.0003)
     p.add_argument("--weight",type=float,default=.2)
+    p.add_argument("--timing-audit",action="store_true",help="Match the total latent-transition budget across two correction schedules")
     args = p.parse_args()
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -139,7 +188,8 @@ def main():
         raw = Path(__file__).with_name(name).read_bytes()
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
-    (root/"plan.md").write_bytes(Path("configs/lewm_visual_feedback_history.md").read_bytes())
+    plan = "lewm_visual_equal_budget_timing" if args.timing_audit else "lewm_visual_feedback_history"
+    (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     base = sv.load_model(args.bundle,args.task,args.device)
     for seed in args.seeds:
         output = root/str(seed)
@@ -153,9 +203,13 @@ def main():
             result = trial(base,sets["train"],sets["validation"],args,seed)
             write_json(output/"metrics.json",{**result,"seconds":time.perf_counter()-start})
             meta["status"] = "ok"
-            for name,methods in result["methods"].items():
-                print(args.task,seed,name,{key:(np.count_nonzero(value["old_hit"]),np.count_nonzero(value["new_hit"]))
-                                          for key,value in methods.items()},flush=True)
+            if args.timing_audit:
+                print(args.task,seed,{p:{m:np.count_nonzero(data[m]["hit"]) for m in ("early","late")}
+                                      for p,data in result["timing"].items()},flush=True)
+            else:
+                for name,methods in result["methods"].items():
+                    print(args.task,seed,name,{key:(np.count_nonzero(value["old_hit"]),np.count_nonzero(value["new_hit"]))
+                                              for key,value in methods.items()},flush=True)
         except Exception as error:
             meta.update(status="error",error=repr(error))
             raise

@@ -25,11 +25,11 @@ BLOCK = 8 * 1024**2
 class BlockArchive(io.RawIOBase):
     """Seekable stream indexed by independently compressed temporary blocks."""
 
-    def __init__(self, source, temporary):
+    def __init__(self, source, temporary, compression_level=1):
         self.file = temporary
         self.blocks = [0]
         self.position = self.size = 0
-        codec = zstd.ZstdCompressor(level=1)
+        codec = zstd.ZstdCompressor(level=compression_level)
         while payload := self.read_block(source):
             self.size += len(payload)
             self.file.write(codec.compress(payload))
@@ -91,7 +91,7 @@ class BlockArchive(io.RawIOBase):
 def materialize(task, output, source, source_name, seed, count, offset):
     output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryFile(dir=output) as temporary:
-        stream = BlockArchive(source,temporary)
+        stream = BlockArchive(source,temporary,compression_level=3 if task=="reacher" else 1)
         try:
             with h5py.File(stream,"r",driver="fileobj") as hdf:
                 native_view(task,output,seed,count,offset,hdf,source_name)

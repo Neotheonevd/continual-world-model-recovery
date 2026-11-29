@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "lewm_visual_conditional_replay.py": "0636f8f64a5b0ec4ea56cf69121c6a5e991b2a105ad4de74ad9c62da523bc5b9",
+    "pusht_continual.py": "9db2f53d3faa5472d9fc1bcfbc28ea9e638ec2e3d86092a6653f0b6eff85d623",
+    "pusht_data_bridge.py": "ba0c227f378d50ae0f300a4c8d4d0359c7c41d08e65c870bc7f4069fbc227b2d",
+    "standard_visual.py": "380ef889d7fe9d789c711e7dcdce64777f15a9e1f434feb4e221b4e1860cc308",
+    "tworoom_recovery_suite.py": "449ba56d21bd91985f903b05a6e599a47986b4ed91b060e257da11c583ea006b",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "started": "2026-11-29T04:37:57.010984+00:00",
+  "status": "ok",
+  "command": [
+    "src/lewm_visual_conditional_replay.py",
+    "--name",
+    "E01-reacher-delay_2",
+    "--task",
+    "reacher",
+    "--profile",
+    "delay_2"
+  ],
+  "ended": "2026-11-29T04:48:25.308094+00:00"
+}

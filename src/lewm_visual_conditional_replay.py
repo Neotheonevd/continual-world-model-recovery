@@ -98,14 +98,14 @@ def evaluate(base,model,data,args,profile,stats,seed):
     return hits
 
 
-def branch_bank(base,train,args,stats,seed,commit_blocks=1,challenger=None):
+def branch_bank(base,train,args,stats,seed,commit_blocks=1,challenger=None,profile="nominal"):
     rng = np.random.default_rng(seed+30477)
     case = sorted(rng.choice(len(train["episode"]),args.anchors,replace=False))
     goal = batch_encode(base,[train["frames"][i] for i in case],args.device)
     bank, states, times = [], [], []
     simulation_steps = 0
     for j,index in enumerate(case):
-        plants = [Plant(args.task,train,index,"nominal") for _ in range(args.candidates)]
+        plants = [Plant(args.task,train,index,profile) for _ in range(args.candidates)]
         try:
             start = batch_encode(base,[sv.shown_frame(plants[0].env)],args.device)
             generator_seed = seed*7975+j*37
@@ -193,7 +193,34 @@ def affected_branches(base,preview,bank,use_planner_means=False):
     return (old>0) & ((new==0)|((new-old)>=5))
 
 
+def choice_audit(base,train,validation,args,seed):
+    stats = tuple(torch.as_tensor(train[k],device=args.device,dtype=torch.float32) for k in ("norm_mean","norm_std"))
+    old = collect(base,train,args,"nominal",stats)
+    fresh = collect(base,train,args,args.profile,stats)
+    preview = deepcopy(base)
+    warm = argparse.Namespace(**{**vars(args),"updates":args.warmup})
+    options = argparse.Namespace(**{**vars(args),"anchors":len(validation["episode"])})
+    replay.train(preview,fresh,old,"mir",warm,seed+37492)
+    groups = {}
+    for profile in ("nominal",args.profile):
+        bank = branch_bank(base,validation,options,stats,seed,commit_blocks=5,challenger=preview,profile=profile)
+        values = bank[3].cpu().numpy()
+        planner = values[:,:-1]
+        best = np.where(planner>0,planner,51).min(-1)
+        a,b = planner[:,0],planner[:,1]
+        early = (b>0)&(best < b)
+        groups[profile] = {"frozen_success":int((a>0).sum()),"preview_success":int((b>0).sum()),
+                           "lost":int(((a>0)&(b==0)).sum()),"gained":int(((a==0)&(b>0)).sum()),
+                           "bank_success":int((best<=50).sum()),"bank_rescues":int(((b==0)&(best<=50)).sum()),
+                           "earlier_successes_available":int(early.sum()),"sum_earlier_steps":int((b-best)[early].sum()),
+                           "hits":values.tolist(),"episodes":validation["episode"][bank[4]].tolist(),
+                           "physical_steps":bank[5]}
+    return {"groups":groups}
+
+
 def run_trial(base,train,validation,args,seed):
+    if args.choice_audit:
+        return choice_audit(base,train,validation,args,seed)
     stats = tuple(torch.as_tensor(train[k],device=args.device,dtype=torch.float32) for k in ("norm_mean","norm_std"))
     old = collect(base,train,args,"nominal",stats)
     fresh = collect(base,train,args,args.profile,stats)
@@ -206,6 +233,8 @@ def run_trial(base,train,validation,args,seed):
     update_args = args
     if args.late_correction:
         methods = ("frozen","mir","terminal","conditional")
+        if args.external_cases is not None:
+            methods += ("er","full_mir")
         teacher_start = deepcopy(base)
         warm = argparse.Namespace(**{**vars(args),"updates":args.warmup})
         update_args = argparse.Namespace(**{**vars(args),"updates":args.updates-args.warmup})
@@ -229,20 +258,29 @@ def run_trial(base,train,validation,args,seed):
             decisions["warmup"] = scores(teacher_start,*bank[:3]).argmax(-1).cpu().tolist()
     selected_bank = (*[values[active] for values in bank[:4]],bank[4][active.cpu().numpy()],bank[5])
     for method in methods:
-        model = base if method=="frozen" else deepcopy(teacher_start)
+        uninterrupted = args.late_correction and method in ("er","full_mir")
+        model = base if method=="frozen" else deepcopy(base if uninterrupted else teacher_start)
         correction = (WitnessDistillation(base,selected_bank,update_args,seed,method=="conditional")
                       if method in ("terminal","conditional") and bool(active.any()) else None)
         started = time.perf_counter()
         if method!="frozen":
-            baseline = "mir" if method in ("terminal","conditional") else method
-            replay.train(model,fresh,old,baseline,update_args,seed+1253,additional_loss=correction)
+            baseline = "mir" if method in ("terminal","conditional","full_mir") else method
+            replay.train(model,fresh,old,baseline,args if uninterrupted else update_args,seed+1253,additional_loss=correction)
         training_seconds = time.perf_counter()-started
         with torch.no_grad():
             decisions[method] = scores(model,*bank[:3]).argmax(-1).cpu().tolist()
-        old_hit = evaluate(base,model,validation,args,"nominal",stats,seed)
-        new_hit = evaluate(base,model,validation,args,args.profile,stats,seed)
-        outcomes[method] = {"old_hit":old_hit,"new_hit":new_hit,"training_seconds":training_seconds,
-                            "new_mse":replay.loss_on(model,new_validation)}
+        result = {"training_seconds":training_seconds,"new_mse":replay.loss_on(model,new_validation)}
+        if args.export_models is None:
+            result["old_hit"] = evaluate(base,model,validation,args,"nominal",stats,seed)
+            result["new_hit"] = evaluate(base,model,validation,args,args.profile,stats,seed)
+        elif method!="frozen":
+            target = args.export_models/str(seed)/method/"weights.pt"
+            target.parent.mkdir(parents=True,exist_ok=True)
+            torch.save(model.state_dict(),target)
+            (target.parent/"config.json").write_bytes((args.bundle/args.task/"config.json").read_bytes())
+            with target.open("rb") as checkpoint:
+                result["weights_sha256"] = hashlib.file_digest(checkpoint,"sha256").hexdigest()
+        outcomes[method] = result
         if args.late_correction:
             outcomes[method]["old_mse"] = replay.loss_on(model,old_validation)
     return {"methods":outcomes,"episodes":validation["episode"].tolist(),"stratum":validation["stratum"].tolist(),
@@ -261,6 +299,7 @@ def main():
     p.add_argument("--data",type=Path,default=Path("bench/v1"))
     p.add_argument("--bundle",type=Path,default=Path("bench/lewm"))
     p.add_argument("--external-cases",type=Path,help="Evaluate on the frozen author-sampled holdout")
+    p.add_argument("--export-models",type=Path,help="Export fitted weights for published-planner evaluation")
     p.add_argument("--device",default="cuda",choices=("cpu","cuda"))
     p.add_argument("--seeds",nargs="+",type=int,default=(4201,4211))
     p.add_argument("--samples",type=int,default=160)
@@ -276,12 +315,17 @@ def main():
     p.add_argument("--weight",type=float,default=.2)
     p.add_argument("--late-correction",action="store_true",help="Match the deployed commitment and correct regressions after a shared MIR warm-up")
     p.add_argument("--paired-proposals",action="store_true",help="Include mean plans from both frozen and adapted planners")
+    p.add_argument("--choice-audit",action="store_true",help="Measure physical headroom of actual planner proposals on validation")
     p.add_argument("--warmup",type=int,default=48)
     args = p.parse_args()
     if args.late_correction and not 0<args.warmup<args.updates:
         p.error("The warm-up must leave some late correction updates")
     if args.paired_proposals and (not args.late_correction or args.candidates<3):
         p.error("Paired proposals require late correction and at least three candidates")
+    if args.choice_audit and (args.external_cases is not None or args.candidates<3):
+        p.error("The choice audit uses frozen validation and at least three candidates")
+    if args.export_models is not None and (args.external_cases is None or not args.late_correction):
+        p.error("Published-planner exports require the registered author-holdout update")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     manifest = (args.data/"MANIFEST.json").read_bytes()
@@ -314,7 +358,12 @@ def main():
     plan = "lewm_visual_late_correction" if args.late_correction else "lewm_visual_conditional_replay"
     if args.paired_proposals:
         plan = "lewm_visual_paired_proposals"
-    if external is None:
+    if args.choice_audit:
+        plan = "lewm_visual_choice_audit"
+    if args.export_models is not None:
+        (root/"plan.md").write_bytes(Path("configs/lewm_official_continual_check.md").read_bytes())
+        (root/"method.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
+    elif external is None:
         (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     else:
         (root/"plan.md").write_bytes(Path("configs/lewm_author_holdout.md").read_bytes())
@@ -333,8 +382,14 @@ def main():
             result = run_trial(base,splits["train"],splits["validation"],args,seed)
             write_json(output/"metrics.json",{**result,"seconds":time.perf_counter()-start})
             meta["status"] = "ok"
-            print(args.task,args.profile,seed,{k:(np.count_nonzero(v["old_hit"]),np.count_nonzero(v["new_hit"]))
-                                               for k,v in result["methods"].items()},flush=True)
+            if args.choice_audit:
+                print(args.task,args.profile,seed,{p:{k:v[k] for k in ("frozen_success","preview_success","bank_success")}
+                                                   for p,v in result["groups"].items()},flush=True)
+            elif args.export_models is None:
+                print(args.task,args.profile,seed,{k:(np.count_nonzero(v["old_hit"]),np.count_nonzero(v["new_hit"]))
+                                                   for k,v in result["methods"].items()},flush=True)
+            else:
+                print(args.task,args.profile,seed,list(result["methods"]),flush=True)
         except Exception as error:
             meta.update(status="error",error=repr(error))
             raise

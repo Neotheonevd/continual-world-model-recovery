@@ -1,0 +1,222 @@
+{
+  "selected": "E05",
+  "cleared_development_gate": false,
+  "seeds": [
+    4603,
+    4619
+  ],
+  "validation": {
+    "E03": {
+      "pusht": {
+        "rows": [
+          {
+            "seed": 4201,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 18,
+                "new": 20
+              },
+              "terminal": {
+                "old": 14,
+                "new": 13
+              },
+              "conditional": {
+                "old": 16,
+                "new": 12
+              }
+            }
+          },
+          {
+            "seed": 4211,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 16,
+                "new": 13
+              },
+              "terminal": {
+                "old": 17,
+                "new": 15
+              },
+              "conditional": {
+                "old": 14,
+                "new": 15
+              }
+            }
+          }
+        ],
+        "passes": false,
+        "new_delta_vs_mir": -0.0625,
+        "old_delta_per_seed": {
+          "mir": [
+            -2,
+            -2
+          ],
+          "terminal": [
+            2,
+            -3
+          ]
+        }
+      },
+      "reacher": {
+        "rows": [
+          {
+            "seed": 4201,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 19,
+                "new": 15
+              },
+              "terminal": {
+                "old": 15,
+                "new": 14
+              },
+              "conditional": {
+                "old": 18,
+                "new": 19
+              }
+            }
+          },
+          {
+            "seed": 4211,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 20,
+                "new": 16
+              },
+              "terminal": {
+                "old": 16,
+                "new": 16
+              },
+              "conditional": {
+                "old": 14,
+                "new": 19
+              }
+            }
+          }
+        ],
+        "passes": false,
+        "new_delta_vs_mir": 0.07291666666666667,
+        "old_delta_per_seed": {
+          "mir": [
+            -1,
+            -6
+          ],
+          "terminal": [
+            3,
+            -2
+          ]
+        }
+      }
+    },
+    "E05": {
+      "pusht": {
+        "rows": [
+          {
+            "seed": 4201,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 18,
+                "new": 20
+              },
+              "terminal": {
+                "old": 14,
+                "new": 19
+              },
+              "conditional": {
+                "old": 10,
+                "new": 18
+              }
+            }
+          },
+          {
+            "seed": 4211,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 16,
+                "new": 13
+              },
+              "terminal": {
+                "old": 19,
+                "new": 11
+              },
+              "conditional": {
+                "old": 15,
+                "new": 10
+              }
+            }
+          }
+        ],
+        "passes": false,
+        "new_delta_vs_mir": -0.052083333333333336,
+        "old_delta_per_seed": {
+          "mir": [
+            -8,
+            -1
+          ],
+          "terminal": [
+            -4,
+            -4
+          ]
+        }
+      },
+      "reacher": {
+        "rows": [
+          {
+            "seed": 4201,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 19,
+                "new": 15
+              },
+              "terminal": {
+                "old": 17,
+                "new": 13
+              },
+              "conditional": {
+                "old": 14,
+                "new": 16
+              }
+            }
+          },
+          {
+            "seed": 4211,
+            "n": 48,
+            "counts": {
+              "mir": {
+                "old": 20,
+                "new": 16
+              },
+              "terminal": {
+                "old": 16,
+                "new": 20
+              },
+              "conditional": {
+                "old": 12,
+                "new": 15
+              }
+            }
+          }
+        ],
+        "passes": false,
+        "new_delta_vs_mir": 0.0,
+        "old_delta_per_seed": {
+          "mir": [
+            -5,
+            -8
+          ],
+          "terminal": [
+            -3,
+            -4
+          ]
+        }
+      }
+    }
+  }
+}

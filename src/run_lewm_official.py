@@ -42,6 +42,7 @@ def evaluate(args, capture, config_record):
     published = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(published)
     inputs = json.loads((args.data / f"{args.task}-inputs.json").read_text())
+    cohort = json.loads(args.cohort.read_bytes()) if args.cohort is not None else None
     dataset_file = args.data / "datasets" / (inputs["dataset_name"]+".h5")
     if digest(dataset_file)!=inputs["file_sha256"]:
         raise ValueError("Prepared inputs do not match their evaluation manifest")
@@ -70,6 +71,21 @@ def evaluate(args, capture, config_record):
         return dataset
 
     class CheckedWorld(fit_world):
+        def __init__(self,*values,**kwargs):
+            super().__init__(*values,**kwargs)
+            if args.profile == "rotation_35":
+                angle = np.deg2rad(35.)
+                c,s = np.cos(angle),np.sin(angle)
+                matrix = np.asarray([[c,s],[-s,c]],dtype=np.float32)
+                for wrapped in self.envs.envs:
+                    env = wrapped.unwrapped
+                    original = env.step
+
+                    def rotated(action, step=original):
+                        return step(np.clip(np.asarray(action,dtype=np.float32)@matrix.T,-1,1))
+
+                    env.step = rotated
+
         def evaluate(self, **kwargs):
             if kwargs["episodes_idx"]!=inputs["selected_episode"] or kwargs["start_steps"]!=inputs["selected_steps"]:
                 raise ValueError("Official sampler did not match recorded scene indices")
@@ -78,6 +94,13 @@ def evaluate(args, capture, config_record):
             measure = time.perf_counter()
             output = super().evaluate(**kwargs)
             capture.update(metrics=plain(output), seconds=time.perf_counter()-measure)
+            if cohort is not None:
+                use = np.isin(kwargs["episodes_idx"],cohort["kept_episode"])
+                if cohort["task"]!=args.task or int(use.sum())!=cohort["rows_held"]:
+                    raise ValueError("The registered disjoint cohort does not match evaluation episodes")
+                success = np.asarray(output["episode_successes"])[use]
+                capture["heldout"] = {"episodes":np.asarray(kwargs["episodes_idx"])[use].tolist(),
+                                      "successes":success.tolist(),"success":int(success.sum()),"count":len(success)}
             return output
 
     swm.World = CheckedWorld
@@ -108,6 +131,8 @@ def main():
     p.add_argument("--upstream",type=Path,required=True)
     p.add_argument("--data",type=Path,required=True)
     p.add_argument("--checkpoint",type=Path)
+    p.add_argument("--profile",choices=("nominal","rotation_35"),default="nominal")
+    p.add_argument("--cohort",type=Path)
     p.add_argument("--video",action="store_true")
     args = p.parse_args()
     if args.policy=="frozen" and args.checkpoint is None:
@@ -118,7 +143,8 @@ def main():
     files = [Path(__file__),PROJECT/"src/prepare_lewm_official_eval.py", args.upstream/"eval.py"]
     for source in files:
         (root/source.name).write_bytes(source.read_bytes())
-    (root/"plan.md").write_bytes((PROJECT/"configs/lewm_official_baseline.md").read_bytes())
+    plan = "lewm_official_continual_check" if args.cohort is not None else "lewm_official_baseline"
+    (root/"plan.md").write_bytes((PROJECT/f"configs/{plan}.md").read_bytes())
     meta = {"sources":{source.name:digest(source) for source in files},
             "started":datetime.now(timezone.utc).isoformat(),"status":"running","command":sys.argv}
     config = {key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}

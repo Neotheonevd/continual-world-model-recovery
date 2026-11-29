@@ -41,7 +41,7 @@ def branch_choices(observed):
 def summarize_history(observed, config):
     result = {"task":config["task"],"profile":config["profile"],"seeds":len(observed),
               "scenes":len(observed[0]["episodes"]),"seconds":[row["seconds"] for row in observed],
-              "methods":{},"history_vs_single":{},"feedback_conditional_vs_mir":{}}
+              "methods":{},"history_vs_single":{},"feedback_conditional_vs_mir":{},"feedback_conditional_vs_terminal":{}}
     rng = np.random.default_rng(69021)
     for method in observed[0]["methods"]["single"]:
         masks = {mode:{name:np.asarray([row["methods"][mode][method][f"{name}_hit"] for row in observed])>0
@@ -52,12 +52,29 @@ def summarize_history(observed, config):
         result["history_vs_single"][method] = {domain:{"estimate":float(d.mean()),
                                                        "bootstrap95":interval(d,np.ones_like(d,dtype=bool),rng)}
                                                 for domain,d in deltas.items()}
-    for domain in ("old","new"):
-        hits = {m:np.asarray([r["methods"]["feedback"][m][f"{domain}_hit"] for r in observed])>0
-                for m in ("mir","conditional")}
-        delta = hits["conditional"].astype(int)-hits["mir"]
-        result["feedback_conditional_vs_mir"][domain] = {"estimate":float(delta.mean()),
+    for baseline in ("mir","terminal"):
+        for domain in ("old","new"):
+            hits = {m:np.asarray([r["methods"]["feedback"][m][f"{domain}_hit"] for r in observed])>0
+                    for m in (baseline,"conditional")}
+            delta = hits["conditional"].astype(int)-hits[baseline]
+            result[f"feedback_conditional_vs_{baseline}"][domain] = {"estimate":float(delta.mean()),
                                                    "bootstrap95":interval(delta,np.ones_like(delta,dtype=bool),rng)}
+    return result
+
+
+def summarize_timing(observed, config):
+    rng = np.random.default_rng(69021)
+    result = {"task":config["task"],"profile":config["profile"],"seeds":len(observed),"timing":{}}
+    for profile in observed[0]["timing"]:
+        rows = [r["timing"][profile] for r in observed]
+        hit = {m:np.asarray([r[m]["hit"] for r in rows]) for m in ("early","late")}
+        delta = (hit["early"]>0).astype(int)-(hit["late"]>0)
+        result["timing"][profile] = {"executions":delta.size,"estimate":float(delta.mean()),
+                         "bootstrap95":interval(delta,np.ones_like(delta,dtype=bool),rng),
+                         "paired_wins":int((delta>0).sum()),"paired_losses":int((delta<0).sum()),
+                         "success":{m:int((x>0).sum()) for m,x in hit.items()},
+                         "realized_rollout_steps":{m:sum(r[m]["rollout_steps"] for r in rows) for m in hit},
+                         "additional_cap_per_scene":rows[0]["additional_cap_per_scene"]}
     return result
 
 
@@ -70,9 +87,16 @@ def summarize(folder):
     if not observed:
         return None
     example=observed[0]
+    config=json.loads(next(folder.glob("*/config.json")).read_bytes())
+    if "groups" in example:
+        return {"task":config["task"],"seeds":len(observed),"groups":{
+            name:{key:sum(r["groups"][name][key] for r in observed)
+                  for key,value in row.items() if isinstance(value,int)}
+            for name,row in example["groups"].items()}}
     if any(row["episodes"]!=example["episodes"] for row in observed):
         raise ValueError("Scene order changes between paired runs")
-    config=json.loads(next(folder.glob("*/config.json")).read_bytes())
+    if "timing" in example:
+        return summarize_timing(observed,config)
     if "feedback" in example["methods"]:
         return summarize_history(observed,config)
     masks = {method:{domain:np.asarray([row["methods"][method][f"{domain}_hit"] for row in observed])
@@ -101,8 +125,12 @@ def summarize(folder):
                                    "old_recovered":int((~success_before&success_after).sum()),
                                    "new_mse":[row["methods"][method]["new_mse"] for row in observed],
                                    "training_seconds":[row["methods"][method]["training_seconds"] for row in observed]}
+    achieved = {method:np.array([groups[domain]["all"]["success"] for domain in ("old","new")])
+                for method,groups in result["methods"].items()}
+    result["pareto_front"] = [method for method,value in achieved.items()
+                              if not any(np.all(other>=value) and np.any(other>value) for other in achieved.values())]
     rng=np.random.default_rng(69021)
-    for baseline in ("mir","terminal"):
+    for baseline in (m for m in ("mir","terminal","er","full_mir") if m in masks):
         outputs={}
         for domain in domain_profile:
             a=masks["conditional"][domain]>0

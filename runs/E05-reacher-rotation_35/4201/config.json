@@ -1,0 +1,30 @@
+{
+  "name": "E05-reacher-rotation_35",
+  "task": "reacher",
+  "profile": "rotation_35",
+  "data": "bench/v1",
+  "bundle": "bench/lewm",
+  "external_cases": null,
+  "device": "cuda",
+  "seeds": [
+    4201,
+    4211
+  ],
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "execute_blocks": 5,
+  "anchors": 24,
+  "candidates": 6,
+  "updates": 64,
+  "batch": 16,
+  "branch_batch": 5,
+  "lr": 0.0003,
+  "weight": 0.05,
+  "late_correction": true,
+  "paired_proposals": true,
+  "warmup": 48,
+  "seed": 4201,
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176",
+  "author_holdout": null
+}
