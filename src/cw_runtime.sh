@@ -18,6 +18,12 @@ if [[ -n "${CW_CUDA_SITE_PACKAGES:-}" ]]; then
 fi
 export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-2}"
 export TF_FORCE_GPU_ALLOW_GROWTH=true
+if [[ "${CW_LEARNER:-official}" == "xla" && -n "${CW_CHECKPOINT_EVERY:-}" ]]; then
+    if [[ -z "${XLA_FLAGS:-}" ]]; then
+        export XLA_FLAGS='--xla_gpu_autotune_level=0 --xla_gpu_deterministic_ops=true'
+    fi
+    export TF_DETERMINISTIC_OPS="${TF_DETERMINISTIC_OPS:-1}"
+fi
 export TF_NUM_INTRAOP_THREADS="${TF_NUM_INTRAOP_THREADS:-2}"
 export TF_NUM_INTEROP_THREADS="${TF_NUM_INTEROP_THREADS:-2}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"

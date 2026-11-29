@@ -43,15 +43,26 @@ if [[ ! "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]; then
 fi
 
 output="$project/runs/$run_id"
-mkdir "$output"
+if [[ "${CW_RESUME:-0}" == "1" ]]; then
+    [[ -f "$output/training-checkpoints/latest" && ! -f "$output/status.txt" ]]
+else
+    mkdir "$output"
+fi
 cd "$output"
+exec 9>run.lock
+flock -n 9
 command=("$CW_ENV/bin/python" -u "$project/src/$runner" "$@")
-printf '%q ' "${command[@]}" > invocation.txt
-printf '\n' >> invocation.txt
+segment=resources
+if [[ "${CW_RESUME:-0}" == "1" ]]; then
+    segment="resume-resources-$(date +%s)"
+else
+    printf '%q ' "${command[@]}" > invocation.txt
+    printf '\n' >> invocation.txt
+fi
 
 if [[ -x /usr/bin/time ]]; then
-    /usr/bin/time -v -o resources.txt "${command[@]}" > console.log 2>&1
+    /usr/bin/time -v -o "$segment.txt" "${command[@]}" >> console.log 2>&1
 else
-    { time "${command[@]}" > console.log 2>&1; } 2> resources.txt
+    { time "${command[@]}" >> console.log 2>&1; } 2> "$segment.txt"
 fi
 printf 'complete\n' > status.txt

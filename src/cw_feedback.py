@@ -64,6 +64,8 @@ def main():
     from continualworld import envs
     from continualworld.sac import models
     from continualworld.sac.sac import SAC
+    from cw_checkpoint import build_logger
+    from cw_resumable import enable
 
     tf.keras.optimizers.Adam = tf.keras.optimizers.legacy.Adam
 
@@ -101,13 +103,26 @@ def main():
     if options["cl_method"] is not None or not options["multihead_archs"]:
         parser.error("the feedback comparison requires the official multi-head SAC architecture")
 
+    mode = os.environ.get("CW_LEARNER", "official")
+    if mode not in ("official", "seeded-graph", "xla"):
+        parser.error(f"unknown learner mode {mode}")
+    if mode != "official":
+        if options["seed"] is None:
+            parser.error("the compiled learner requires an explicit seed")
+        from cw_accelerated import configure
+
+        run_cl.MlpActor = configure(options["seed"], mode == "xla")
+    Path("learner_mode.txt").write_text(mode + "\n", encoding="utf-8")
+
     # Preserve the official one-hot suffix and its use only for selecting the head.
     models.MW_OBS_LEN = envs.MW_OBS_LEN + envs.MW_ACT_LEN + 3
     run_cl.get_cl_env = wrap(run_cl.get_cl_env)
     run_cl.get_single_env = wrap(run_cl.get_single_env)
-    run_cl.get_sac_class = lambda unused_method: FeedbackSAC
+    agent_cls = enable(FeedbackSAC)
+    run_cl.get_sac_class = lambda unused_method: agent_cls
 
-    logger = run_cl.EpochLogger(
+    logger = build_logger(
+        run_cl.EpochLogger,
         options.pop("logger_output"),
         config={**options, "feedback_arm": experiment.feedback_arm},
         group_id=options.pop("group_id"),

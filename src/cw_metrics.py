@@ -53,16 +53,34 @@ def summarize(run, steps_per_task=1_000_000, task_count=10, log_every=20_000):
     final = [fmean(point[idx] for point in curves[-5:]) for idx, _ in columns]
     own_task_end = [fmean(scores[-5:]) for scores in active_scores]
     auc = [fmean(scores) for scores in active_scores]
+    task_names = [name.split("/")[3] for _, name in columns]
+    evaluation_kinds = [("stochastic", 10)]
+    if "test/deterministic/average_success" in rows[0]:
+        evaluation_kinds.append(("deterministic", 1))
+    evaluation_steps = sum(
+        round(float(row[f"test/{mode}/{task_idx}/{task}/ep_length"]) * episodes)
+        for row in rows
+        for task_idx, task in enumerate(task_names)
+        for mode, episodes in evaluation_kinds
+    )
+    probe_logs = list((run / "logs").rglob("transfer_probes.jsonl"))
+    if len(probe_logs) > 1:
+        raise ValueError(f"Multiple transfer-probe logs: {run}")
+    probe_steps = sum(json.loads(line)["steps"] for path in probe_logs for line in path.read_text().splitlines())
+    forgetting = [prior - end for prior, end in zip(own_task_end, final)]
     return dict(
-        task_names=[name.split("/")[3] for _, name in columns],
+        task_names=task_names,
         env_steps=total_steps,
+        evaluation_steps=evaluation_steps,
+        transfer_probe_steps=probe_steps,
         evaluations=len(rows),
         final_success=fmean(final),
         old_success=fmean(final[:-1]),
         new_auc=fmean(auc[1:]),
         final_per_task=final,
         auc_per_task=auc,
-        forgetting_per_task=[prior - end for prior, end in zip(own_task_end, final)],
+        forgetting=fmean(forgetting),
+        forgetting_per_task=forgetting,
         walltime_s=float(rows[-1]["walltime"]),
     )
 
@@ -117,9 +135,11 @@ def main():
     arms = (args.reference, "feedback-update", "feedback-frozen")
     results = {arm: {} for arm in arms}
     core_audit = {}
+    runtime_modes_across_seeds = set()
     single_task_auc = json.loads(args.official_single_task_auc.read_text(encoding="utf-8"))["single_task_auc"]
     for seed in range(5):
         directories = {arm: args.runs / f"{args.prefix}-{arm}-s{seed}" for arm in arms}
+        matched_runtime_modes = set()
         for arm, directory in directories.items():
             config = json.loads(unique_log(directory, "config.json").read_text(encoding="utf-8"))
             if config.get("seed") != seed or config.get("tasks") != "CW10":
@@ -127,6 +147,19 @@ def main():
             result = summarize(directory)
             if tuple(result["task_names"]) != CW10_TASKS:
                 raise ValueError(f"Unexpected task order: {directory}")
+            learner_path = directory / "learner_mode.txt"
+            learner = learner_path.read_text().strip() if learner_path.is_file() else "official"
+            cadence_path = directory / "checkpoint_cadence.txt"
+            cadence = int(cadence_path.read_text()) if cadence_path.is_file() else 0
+            compiler_path = directory / "compiler_flags.json"
+            compiler = json.loads(compiler_path.read_text()) if compiler_path.is_file() else {}
+            result["learner_mode"] = learner
+            result["checkpoint_cadence"] = cadence
+            result["compiler_flags"] = compiler
+            if arm in ("perfect-memory", "feedback-update", "feedback-frozen"):
+                runtime = (learner, cadence, tuple(sorted(compiler.items())))
+                matched_runtime_modes.add(runtime)
+                runtime_modes_across_seeds.add(runtime)
             reference_auc = [float(single_task_auc[task]) for task in result["task_names"]]
             if any(not 0 <= value < 1 for value in reference_auc):
                 raise ValueError("Official reference AUC must lie in [0, 1)")
@@ -134,8 +167,13 @@ def main():
                 (value - baseline) / (1 - baseline)
                 for value, baseline in zip(result["auc_per_task"], reference_auc)
             ]
+            result["forward_transfer"] = fmean(result["forward_transfer_per_task"])
             results[arm][seed] = result
+        if len(matched_runtime_modes) != 1:
+            raise ValueError(f"SAC comparisons use unmatched learner modes for seed {seed}")
         core_audit[seed] = audit_core(directories["feedback-update"], directories["feedback-frozen"], 10)
+    if len(runtime_modes_across_seeds) != 1:
+        raise ValueError("SAC comparisons use unmatched learner modes across seeds")
     comparisons = {
         control: {
             metric: paired_interval([

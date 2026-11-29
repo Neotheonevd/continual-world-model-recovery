@@ -18,6 +18,16 @@
 
 RECALL 原作者入口也完成 4,000 训练步。本项目沿用 CW 固定的 MetaWorld 环境和 RECALL 作者 CW6 配置。审计发现，作者用评测环境额外选择一个旧策略头，成功计数会保留在第一次正式评测里。接入层为探测单列步数和局数，并在正式评测前清空这部分累积计数。修正接入后的双任务短测达到 4,000 训练步，另记录 2,000 探测步和 10 局。主要比较统一用随机策略评测。 [作者实现](https://github.com/Sweety-dm/RECALL/blob/55770cc2d711353d78c8b476a32acf0298570d7c/myrecall/methods/recall.py) · [接入与计数](src/cw_official.py)
 
+## GPU 吞吐与跨租期执行
+
+固定网络和反馈方式的 CWX1 双任务短测使用种子 107 和相同的 8,000 训练步。显式随机数流的 TensorFlow 图用时 187 秒，XLA 编译的更新组用时 131 秒。两次均在 GPU 上运行，与其他实验共享显卡。编译的更新和冻结组在任务 1 结束时共享层哈希一致，任务 2 后冻结组哈希保持。CW2 用同一编译模式运行反馈更新、同反馈冻结与 Perfect Memory。每组每任务 300,000 步，从第 1 项保留早期学习曲线。 [编译入口](src/cw_accelerated.py)
+
+CW2 的 80,000 步检查点，反馈更新、同反馈冻结与 Perfect Memory 在 hammer 的随机评测分别成功 7/10、7/10、0/10。到 120,000 步，三组都是 10/10。此时仍在训练第一项任务，反馈两组执行同样的更新。等切换到 push-wall 后，再评估旧任务保留、新任务适应和更新相对冻结的收益。
+
+正式主比较至少有 1.5 亿训练环境步，另计全任务评测和强对照。续跑模式在回合边界保存 Actor、Critic、目标网络、优化器、回放和随机数状态。CWR1 与 CWR2 恢复了进度，重编译后的参数仍有数值漂移。CWR3 审计把差异定位到恢复后的第一次更新。同一批数据和更新前状态逐值一致，更新后的损失出现浮点差异。CWR4 将优化器变量的创建移到统一位置，并在两条路径使用相同的编译设置和时机。6,000 步中断后恢复到 8,000 步，与一次跑完的对照相比，评测日志除计时外一致，Actor、两套 Critic、两套目标网络共 63 个张量逐值一致。当前设备上的短测已经验收，进入策略控制后的续跑另有 CWR5 正在检验。 [审计数据](analysis/cw_runtime_validation.json) · [续跑代码](src/cw_resumable.py) · [OpenXLA GPU 确定性说明](https://openxla.org/xla/determinism)
+
+CW10r 的 Perfect Memory 首个正式种子已按每任务 100 万步、每 2 万步评测启动。另启用回合边界检查点。续跑版本只在保存检查点的步数上把下个回合的 reset 移到评测后，保持中断和不中断的顺序一致。确认矩阵的 SAC 各组统一编译选项和保存间隔。旧版未编译的 GPU 回放保留早期曲线，暂停让出计算资源，CPU 微调沿原作者入口运行。
+
 ## 复现入口
 
 把固定代码、MuJoCo 2.0 和作者免费运行密钥放入 `bench/continual-world/upstream/`，解包目录名沿用官方归档。依赖装入独立 Python 3.10 环境。Linux 使用 OSMesa 编译 `mujoco-py`。先安装 NumPy、Cython、构建工具和其运行依赖，再加载 `src/cw_runtime.sh` 并以 `--no-build-isolation` 安装 `mujoco-py==2.0.2.13`。以 `CW_ENV` 指向目标环境。GPU 运行需要 TensorFlow 2.15.1 对应的 CUDA 动态库和 cuDNN 8，可通过 `CW_CUDA_SITE_PACKAGES` 加载已有 CUDA 库目录。 [作者安装说明](https://github.com/awarelab/continual_world#installation) · [MuJoCo 免费许可证](https://www.roboti.us/license.html)
@@ -31,6 +41,14 @@ bash src/cw_run.sh CW10-perfect-memory-s0 perfect-memory --tasks CW10 --seed 0 \
   --replay_size 10000000 --group_id cw10
 python src/cw_archive_reference.py bench/continual-world/upstream/cw-logs.zip \
   analysis/cw_official_archive_reference.json
+```
+
+正式训练启用续跑时，保持同一命令和编译环境。中断后加 `CW_RESUME=1` 继续最近的完整检查点。
+
+```bash
+CW_LEARNER=xla CW_CHECKPOINT_EVERY=20000 bash src/cw_run.sh \
+  CW10r-perfect-memory-s0 perfect-memory --tasks CW10 --seed 0 \
+  --replay_size 10000000 --group_id cw10r
 ```
 
 完整结果的审计会检查每种子 500 个评测点、正式任务顺序和同反馈分组的参数哈希，并计算配对区间。 [审计代码](src/cw_metrics.py)

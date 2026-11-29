@@ -46,7 +46,8 @@ def account_for_recall_probes():
 def main():
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
     sys.path.insert(0, str(upstream))
-    if os.environ.get("CW_ENGINE") == "recall":
+    engine = os.environ.get("CW_ENGINE")
+    if engine == "recall":
         from continualworld.tasks import TASK_SEQS as original_sequences
 
         upstream = Path(os.environ["CW_RECALL_UPSTREAM"]).resolve(strict=True)
@@ -63,7 +64,30 @@ def main():
     # CW's 2021 SAC reuses one Adam instance across disjoint parameter sets.
     # The modern optimizer API rejects that; legacy.Adam retains the old API.
     tf.keras.optimizers.Adam = tf.keras.optimizers.legacy.Adam
-    runpy.run_path(str(upstream / "run_cl.py"), run_name="__main__")
+    mode = os.environ.get("CW_LEARNER", "official")
+    if mode not in ("official", "seeded-graph", "xla"):
+        raise ValueError(f"Unknown learner mode {mode}")
+    Path("learner_mode.txt").write_text(mode + "\n", encoding="utf-8")
+    if mode != "official":
+        if engine == "recall":
+            raise ValueError("The optional compiled learner is implemented for CW SAC")
+        import run_cl
+        from cw_accelerated import configure
+        from cw_checkpoint import build_logger
+        from cw_resumable import enable
+        from continualworld.sac.sac import SAC
+
+        options = vars(run_cl.cl_parse_args())
+        if options["cl_method"] is not None or options["seed"] is None:
+            raise ValueError("Compiled CW SAC requires plain SAC and an explicit seed")
+        run_cl.MlpActor = configure(options["seed"], mode == "xla")
+        agent_cls = enable(SAC)
+        run_cl.get_sac_class = lambda unused_method: agent_cls
+        logger = build_logger(run_cl.EpochLogger, options["logger_output"], options, options["group_id"])
+        del options["logger_output"], options["group_id"]
+        run_cl.main(logger, **options)
+    else:
+        runpy.run_path(str(upstream / "run_cl.py"), run_name="__main__")
 
 
 if __name__ == "__main__":
