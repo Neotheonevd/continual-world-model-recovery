@@ -9,7 +9,7 @@ import numpy as np
 
 from cw_anchor_data import HORIZON, PERTURBATION, PROBE_STEPS, intervene, run_perturbation
 from cw_feedback import feedback_wrapper
-from cw_witness import FINGERPRINT_SCHEME, load_policy, rollout
+from cw_witness import FINGERPRINT_SCHEME, load_policy, reset_protocol, rollout
 
 
 def capped(value):
@@ -128,7 +128,8 @@ def main():
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(dict(source=source, task=tasks[index], scenario_seed=args.scenario_seed, horizon=HORIZON, probes=probes,
                        intervention_steps=5, environment_steps=steps, summary=summary, results=results,
-                       independent_joint_noise=args.independent_joint_noise, fingerprint_scheme=FINGERPRINT_SCHEME),
+                       independent_joint_noise=args.independent_joint_noise, fingerprint_scheme=FINGERPRINT_SCHEME,
+                       reset_protocol=reset_protocol(tasks[index])),
                   stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(json.dumps(summary, indent=2))

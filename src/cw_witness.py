@@ -40,9 +40,22 @@ def fingerprint(env, obs):
 
 
 def reset(env, seed):
+    if getattr(env, "name", None) == "faucet-close-v1":
+        # The pinned simulator warms up the robot with the preceding scene's faucet pose.
+        # Restore the model defaults before a counterfactual reset of a saved scene.
+        model = env.unwrapped.sim.model
+        if not hasattr(env, "_initial_faucet_positions"):
+            ids = [model.body_name2id(name) for name in ("faucet", "faucetBase")]
+            env._initial_faucet_positions = ids, model.body_pos[ids].copy()
+        ids, positions = env._initial_faucet_positions
+        model.body_pos[ids] = positions
     np.random.seed(int(seed))
     random.seed(int(seed))
     return env.reset()
+
+
+def reset_protocol(task):
+    return "restore_original_faucet_pose" if task == "faucet-close-v1" else "seeded_upstream_reset"
 
 
 def load_policy(run, env, task_names, checkpoint=None):
@@ -222,7 +235,8 @@ def main():
                   candidates=models, environment_steps=steps, all_branches=args.all_branches,
                   summary={name: summarize(rows, deadlines, takeovers, args.all_branches)
                            for name, rows in records.items()},
-                  trials=records, upstream=Path(os.environ["CW_UPSTREAM"]).name, fingerprint_scheme=FINGERPRINT_SCHEME)
+                  trials=records, upstream=Path(os.environ["CW_UPSTREAM"]).name, fingerprint_scheme=FINGERPRINT_SCHEME,
+                  reset_protocol=reset_protocol(task_name))
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write("\n")

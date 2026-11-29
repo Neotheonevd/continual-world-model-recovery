@@ -1,0 +1,107 @@
+{
+  "paired_states": 381,
+  "paired_scenes": 96,
+  "historical_sha256": "905df36ad799fdcf1e468a85ed2575cee989f83fdf6b7393317e5a31a8245c11",
+  "query_sha256": "9158a0a5538cb5f8f3279c648bec2af6bd50cdbd64925239716c213ababcb4e9",
+  "thresholds_by_step": {
+    "20": 2.0152957178281077,
+    "40": 1.7821096561949195,
+    "60": 1.4824093723741303,
+    "80": 0.9264520191909259
+  },
+  "covered": {
+    "reference": 291,
+    "updated": 91
+  },
+  "median_distances": {
+    "reference": 1.0697603116064334,
+    "updated": 2.706013236206798
+  },
+  "coverage_difference": -0.5249343832020997,
+  "coverage_difference_95": [
+    -0.5968586387434555,
+    -0.45
+  ],
+  "outcomes": {
+    "reference": {
+      "time_only": {
+        "vector_rmse": 4.550192369038945,
+        "mean_direction_cosine": 0.5096454393103647,
+        "defined_cosines": 227,
+        "expected_time": 84.62307692307692,
+        "steps_saved_vs_uniform": 2.6668269230769233
+      },
+      "state": {
+        "vector_rmse": 3.6171007385137552,
+        "mean_direction_cosine": 0.786725679648735,
+        "defined_cosines": 227,
+        "expected_time": 83.83076923076923,
+        "steps_saved_vs_uniform": 3.4591346153846154
+      },
+      "state_over_time_steps": 0.7923076923076923,
+      "paired_95": [
+        0.47244094488188976,
+        1.1439699403268078
+      ],
+      "coverage_subsets": {
+        "covered": {
+          "states": 252,
+          "state_over_time_steps": 0.8253968253968254,
+          "paired_95": [
+            0.4873895712131006,
+            1.1811031050363987
+          ]
+        },
+        "outside": {
+          "states": 8,
+          "state_over_time_steps": -0.25,
+          "paired_95": [
+            -0.6,
+            0.0
+          ]
+        }
+      },
+      "labeled_queries": 260
+    },
+    "updated": {
+      "time_only": {
+        "vector_rmse": 5.4187545902822505,
+        "mean_direction_cosine": 0.5042650047602933,
+        "defined_cosines": 189,
+        "expected_time": 86.36315789473684,
+        "steps_saved_vs_uniform": 3.5210526315789474
+      },
+      "state": {
+        "vector_rmse": 4.788086202571436,
+        "mean_direction_cosine": 0.6348263899982758,
+        "defined_cosines": 189,
+        "expected_time": 85.94736842105263,
+        "steps_saved_vs_uniform": 3.9368421052631577
+      },
+      "state_over_time_steps": 0.41578947368421054,
+      "paired_95": [
+        0.057276900773195874,
+        0.828776077046161
+      ],
+      "coverage_subsets": {
+        "covered": {
+          "states": 84,
+          "state_over_time_steps": 0.25,
+          "paired_95": [
+            -0.17862521514629948,
+            0.7631578947368421
+          ]
+        },
+        "outside": {
+          "states": 106,
+          "state_over_time_steps": 0.5471698113207547,
+          "paired_95": [
+            -0.09013375620518477,
+            1.2164809139035928
+          ]
+        }
+      },
+      "labeled_queries": 190
+    }
+  }
+}

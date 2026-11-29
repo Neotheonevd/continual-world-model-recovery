@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from cw_feedback import feedback_wrapper
-from cw_witness import FINGERPRINT_SCHEME, load_policy, rollout
+from cw_witness import FINGERPRINT_SCHEME, load_policy, reset_protocol, rollout
 
 
 def summarize(episodes, comparisons, horizon, sampler):
@@ -83,7 +83,7 @@ def main():
         finally:
             env.close()
         records[task] = dict(actors=sources, episodes=episodes, summary=summarize(episodes, comparisons, horizon, sampler),
-                             environment_steps=args.scenarios * len(paths) * horizon)
+                             environment_steps=args.scenarios * len(paths) * horizon, reset_protocol=reset_protocol(task))
         print(task, json.dumps(records[task]["summary"]), flush=True)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(dict(scenario_seed=args.scenario_seed, horizon=horizon, scenarios_per_task=args.scenarios,

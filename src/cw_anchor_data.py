@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from cw_feedback import feedback_wrapper
-from cw_witness import FINGERPRINT_SCHEME, load_policy, replay_prefix, rollout
+from cw_witness import FINGERPRINT_SCHEME, load_policy, replay_prefix, reset_protocol, rollout
 
 
 HORIZON = 100
@@ -153,7 +153,8 @@ def main():
                   environment_steps=steps, candidate_states=len(rows),
                   pairs=len(pairs), scenes_per_matched_arm=unique_scenes, passes_support=source_matches,
                   pair_indices=selections.tolist(), dataset_sha256=digest, trials=rows,
-                  fingerprint_scheme=FINGERPRINT_SCHEME, snapshot=bool(capture), avoided_prefix_steps=avoided_prefix_steps)
+                  fingerprint_scheme=FINGERPRINT_SCHEME, snapshot=bool(capture), avoided_prefix_steps=avoided_prefix_steps,
+                  reset_protocol=reset_protocol(args.task_list[args.task_index]))
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write("\n")

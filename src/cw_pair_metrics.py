@@ -45,7 +45,9 @@ def load(run, names, seed, switch, cadence):
     fork = run / "fork.json"
     if fork.is_file():
         provenance = json.loads(fork.read_text(encoding="utf-8"))
-        if ("actor_core" not in record or provenance["shared_steps"] != switch
+        shared_steps = provenance["shared_steps"]
+        if ("actor_core" not in record or not switch <= shared_steps < 2 * switch or shared_steps % cadence
+                or (shared_steps > switch) != ("mid_task_sha256" in provenance)
                 or provenance["actor_core_sha256"] != record["actor_core"][1]["sha256"]):
             raise ValueError(f"Task switch differs from the recorded source: {run}")
         record["fork"] = provenance
@@ -60,6 +62,7 @@ def main():
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--switch", type=int, default=300_000)
     parser.add_argument("--cadence", type=int, default=20_000)
+    parser.add_argument("--after-step", type=int, help="also compare learning after a within-task fork")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.cadence <= 0 or args.switch < 5 * args.cadence or args.switch % args.cadence or args.out.exists():
@@ -83,10 +86,29 @@ def main():
         parser.error("the reference arm must appear in the run list")
     reference = results[args.reference]
     metrics = ("old_success", "new_auc", "new_last_five", "old_after_switch_mean")
+    mid_task = [row["fork"] for row in feedback if "mid_task_sha256" in row.get("fork", {})]
+    if mid_task and args.after_step is None:
+        raise ValueError("A within-task comparison needs its common fork step")
+    if args.after_step is not None:
+        after = args.after_step
+        if len(mid_task) < 2 or not args.switch < after < 2 * args.switch or after % args.cadence:
+            raise ValueError("A within-task comparison needs two or more arms from a common logged checkpoint")
+        identity = ("source", "source_generation", "mid_task_sha256")
+        if any(fork["shared_steps"] != after or any(fork[key] != mid_task[0][key] for key in identity)
+               for fork in mid_task):
+            raise ValueError("Within-task arms did not start from the same stored state")
+        for row in results.values():
+            boundary = after // args.cadence
+            if row["learning_curve"][:boundary] != reference["learning_curve"][:boundary]:
+                raise ValueError("Evaluation histories differ before the within-task intervention")
+            row["new_auc_after_fork"] = fmean(row_at_time[2] for row_at_time in row["learning_curve"][boundary:])
+        metrics = (*metrics, "new_auc_after_fork")
     deltas = {name: {metric: row[metric] - reference[metric] for metric in metrics}
               for name, row in results.items() if name != args.reference}
     output = dict(tasks=args.tasks, seed=args.seed, switch=args.switch, cadence=args.cadence,
                   reference=args.reference, arms=results, differences=deltas)
+    if args.after_step is not None:
+        output["after_step"] = args.after_step
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(output, stream, indent=2, allow_nan=False)
         stream.write("\n")

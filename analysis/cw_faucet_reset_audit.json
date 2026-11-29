@@ -1,0 +1,211 @@
+{
+  "fingerprint_scheme": "cw_physics_v2",
+  "upstream": [
+    {
+      "scene": 1726903300,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1368955348,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 516581015,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1558756644,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 2076090570,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 730897173,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 49788439,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1841587174,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1485066641,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 4281199,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 427128962,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 363653177,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1519264250,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1585915498,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 103149906,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 675863343,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    },
+    {
+      "scene": 371242270,
+      "initial_changes": [
+        "observation"
+      ],
+      "first_changed_step": null
+    }
+  ],
+  "canonical": [
+    {
+      "scene": 1726903300,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1368955348,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 516581015,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1558756644,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 2076090570,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 730897173,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 49788439,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1841587174,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1485066641,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 4281199,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 427128962,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 363653177,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1519264250,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 1585915498,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 103149906,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 675863343,
+      "initial_changes": [],
+      "first_changed_step": null
+    },
+    {
+      "scene": 371242270,
+      "initial_changes": [],
+      "first_changed_step": null
+    }
+  ]
+}
