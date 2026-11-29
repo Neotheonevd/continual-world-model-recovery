@@ -1,0 +1,20 @@
+{
+  "name": "S62-tworoom-reachability-replay",
+  "device": "cuda",
+  "seeds": [
+    2953,
+    2971
+  ],
+  "train_scenes": 16,
+  "trials": 16,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "updates": 60,
+  "budget": 25,
+  "batch": 24,
+  "lr": 0.00035,
+  "weight": 0.5,
+  "refined_labels": true,
+  "seed": 2971
+}

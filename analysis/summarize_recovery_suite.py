@@ -408,6 +408,11 @@ def main():
         "S56-acrobot-rollin":lambda rows:delay_supervision(rows,6),
         "S57-tworoom-recovery-delay":visual_delay_supervision,
         "S59-tworoom-moderate":visual_delay_supervision,
+        "S60-tworoom-feedback-replay":visual_delay_supervision,
+        "S61-cartpole-timing-allocation":lambda rows:delay_supervision(rows,5),
+        "S61-acrobot-timing-allocation":lambda rows:delay_supervision(rows,6),
+        "S62-tworoom-reachability-replay":visual_delay_supervision,
+        "S64-tworoom-guarded-replay":visual_delay_supervision,
     }
     for name, summarize in jobs.items():
         data = records(name)

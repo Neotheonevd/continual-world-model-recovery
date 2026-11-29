@@ -13,7 +13,7 @@ import torch
 from torch import nn
 
 import acrobot_recovery as base
-from cartpole_recovery_delay import SOURCES, matched_rollin_controls, repair
+from cartpole_recovery_delay import SOURCES, allocation_controls, matched_rollin_controls, repair
 from run import write_json
 
 
@@ -49,7 +49,7 @@ def fork_costs(env, state, left, preview, device):
     return np.stack((active,active/base.HORIZON,loss),axis=1).reshape(n,3,3)
 
 
-def archive(env, rollin, preview, args, seed):
+def archive(env, rollin, preview, args, seed, *, full=False):
     pools = ([],[])
     counts = [0,0]
     for chunk in range(24):
@@ -92,7 +92,7 @@ def archive(env, rollin, preview, args, seed):
     evidence = {"fork_states":len(costs),"terminal_tie":int((stronger & (used[:,None,1]==costs[:,:,1])).any(-1).sum()),
                 "immediate_tie":int((stronger & (used[:,None,0]==costs[:,:,0])).any(-1).sum()),
                 "mean_oracle_improvement":float((used[:,-1]-costs[:,:,-1].min(-1)).mean())}
-    order = np.random.default_rng(seed+129).permutation(len(costs))[:args.memory]
+    order = np.arange(len(costs)) if full else np.random.default_rng(seed+129).permutation(len(costs))[:args.memory]
     return (torch.as_tensor(observations[order],dtype=torch.float32,device=args.device),
             torch.as_tensor(costs[order],dtype=torch.float32,device=args.device),
             torch.as_tensor(selected[order],device=args.device)),evidence
@@ -112,11 +112,14 @@ def trial(args,seed):
         preview = deepcopy(reference)
         base.train(preview,new,None,"pretrain",argparse.Namespace(**{**vars(args),"warmup":args.preview}),seed+593)
         memory,evidence = archive(old_env,preview,preview,args,seed+41521)
-        previous,old_evidence = archive(old_env,reference,preview,args,seed+41521)
+        previous,old_evidence = archive(old_env,reference,preview,args,seed+41521,full=args.allocation_study)
         fits = {"frozen":reference,"preview":preview}
         methods = [("ft","ft",memory)]
         objectives = ("distill","terminal_tilt","recovery_time_tilt")
-        if args.rollin_study:
+        allocations = {}
+        if args.allocation_study:
+            methods,allocations = allocation_controls(previous,reference,preview,args,seed+7101)
+        elif args.rollin_study:
             for rollin,data in matched_rollin_controls(memory,previous).items():
                 methods.extend((f"{rollin}_{m}",m,data) for m in objectives)
         else:
@@ -131,7 +134,7 @@ def trial(args,seed):
                   "frontier":(old_env,base.frontier_starts(old_env,args.frontier_trials,seed+386033))}
         outcomes = {split:{name:base.evaluate(actor,plant,starts,args,seed+717) for name,actor in fits.items()}
                     for split,(plant,starts) in splits.items()}
-        return {"trials":outcomes,"coverage":{"preview":evidence,"reference":old_evidence},"integration_error":error}
+        return {"trials":outcomes,"coverage":{"preview":evidence,"reference":old_evidence,"allocations":allocations},"integration_error":error}
     finally:
         old_env.close()
         new_env.close()
@@ -154,10 +157,13 @@ def main():
     parser.add_argument("--tilt",type=float,default=3.)
     parser.add_argument("--weight",type=float,default=1.)
     parser.add_argument("--rollin-study",action="store_true")
+    parser.add_argument("--allocation-study",action="store_true")
     args = parser.parse_args()
     args.observation_noise = 0.
     if not 0<args.preview<args.updates or args.memory<2 or args.memory%2 or not 0<=args.tilt<np.inf:
         parser.error("Ensure a nonnegative finite tilt, a positive even memory, and preview below total updates")
+    if args.rollin_study and args.allocation_study:
+        parser.error("Choose one matched study per run")
     torch.set_num_threads(2)
     root = Path("runs")/args.name
     root.mkdir(parents=True,exist_ok=False)
@@ -167,6 +173,8 @@ def main():
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
     plan = "recovery_delay_rollin" if args.rollin_study else "recovery_delay_distillation"
+    if args.allocation_study:
+        plan = "recovery_timing_allocation"
     (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         part = root/str(seed)

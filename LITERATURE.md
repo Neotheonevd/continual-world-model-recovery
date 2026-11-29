@@ -98,3 +98,5 @@
 | [CLEAR](https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html) · [RECALL](https://arxiv.org/abs/2311.11557) | 两者都有旧策略保留机制，CLEAR 结合回放与行为克隆，RECALL 通过旧策略蒸馏和目标尺度适配改善折中 | S32 和 S39 比较同记忆预算下的简化蒸馏对照，需要与完整算法逐项比较才能宣称持续强化学习优势 |
 
 2026-11-29 查新补充。 [SafeAdapt §4](https://arxiv.org/html/2604.09452v1) 已用不安全状态动作标签和参数集合投影约束持续更新。在现有声明范围内，区别应落在有截止的目标恢复、预览策略访问分布和多步物理证据，而非更新约束本身。 [Safe Continual RL §6.1](https://arxiv.org/html/2604.19737v1) 已给出三类任务的安全与持续学习基准，评价包括任务回报、累计代价、遗忘和成功率。 [DAgger 摘要](https://proceedings.mlr.press/v15/ross11a.html)、[AggreVaTe 摘要](https://arxiv.org/abs/1406.5979) 和 [LOLS 摘要](https://proceedings.mlr.press/v37/changb15.html) 已给出学习者访问分布或动作后续代价的重要先例。 [相关对照方案](RECOVERY-UPDATE-DESIGN.md)
+
+2026-11-29 核对了回到真实转移训练的近邻。VAML 已按任务价值改变动力学损失。TOM 已以策略的真实／想象转移分布匹配得到加权模型学习。S60/S62 的增量假设来自终局相同的配对动作之间、可验证的关闭时刻差。优越性要由同样的视觉状态、采样预算和预测目标上的终局加权对照来说明。 [VAML](https://proceedings.mlr.press/v54/farahmand17a.html) · [TOM](https://proceedings.mlr.press/v211/ma23a.html)

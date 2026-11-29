@@ -1,0 +1,13 @@
+{
+  "outer_merges": 0,
+  "inner_trim": 0,
+  "steps": 1280,
+  "outer_impossible": 689,
+  "folded_impossible": 642,
+  "outer_only_impossible": 48,
+  "route_checks": 320,
+  "route_search_steps": 1299,
+  "inner_witnesses": 142,
+  "native_source_sha256": "5e1d392de5b02472062dbe872aded67fd465fcc8f7eaa1c02a753b2fc31c61f0",
+  "seconds": 1.7757698195055127
+}

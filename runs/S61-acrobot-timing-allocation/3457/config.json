@@ -1,0 +1,26 @@
+{
+  "name": "S61-acrobot-timing-allocation",
+  "device": "cpu",
+  "seeds": [
+    3457,
+    3461,
+    3463,
+    3467
+  ],
+  "examples": 3200,
+  "trials": 300,
+  "frontier_trials": 128,
+  "warmup": 900,
+  "preview": 250,
+  "updates": 500,
+  "memory": 256,
+  "lr": 0.001,
+  "batch": 48,
+  "tilt": 3.0,
+  "weight": 1.0,
+  "rollin_study": false,
+  "allocation_study": true,
+  "observation_noise": 0.0,
+  "seed": 3457,
+  "deadline": 6
+}

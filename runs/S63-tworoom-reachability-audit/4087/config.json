@@ -1,0 +1,10 @@
+{
+  "name": "S63-tworoom-reachability-audit",
+  "seeds": [
+    4087,
+    4091
+  ],
+  "transitions": 640,
+  "deadline": 25,
+  "seed": 4087
+}

@@ -1,0 +1,19 @@
+{
+  "name": "S60-tworoom-feedback-replay",
+  "device": "cuda",
+  "seeds": [
+    2953,
+    2969
+  ],
+  "train_scenes": 16,
+  "trials": 16,
+  "samples": 128,
+  "rounds": 12,
+  "parallel": 8,
+  "updates": 60,
+  "budget": 25,
+  "batch": 24,
+  "lr": 0.00035,
+  "weight": 0.5,
+  "seed": 2953
+}

@@ -1,0 +1,3 @@
+# S63 Check native TwoRoom rectangle reachability
+
+Verify the label engine used by S62 without visual networks, using two layout seeds and balanced wall orientations. For each layout use random valid states across the arena and near the wall, uniformly chosen legal actions and remaining horizons. A state certified impossible cannot have an immediate successful successor or a successor inside its smaller outer reachable set. Compare against the folded bound and replay every proposed inner witness in native dynamics. Save environment and source digests, checked counts, witness counts, and cover fallback counts. Fail on any violated invariant or a replayed witness losing the task. CPU only, ten-minute cap.

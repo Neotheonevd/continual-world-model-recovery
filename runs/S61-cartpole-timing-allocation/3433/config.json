@@ -1,0 +1,32 @@
+{
+  "name": "S61-cartpole-timing-allocation",
+  "device": "cpu",
+  "seeds": [
+    3409,
+    3413,
+    3433,
+    3449
+  ],
+  "examples": 1800,
+  "warmup": 700,
+  "updates": 500,
+  "preview": 250,
+  "memory": 256,
+  "trials": 280,
+  "frontier_trials": 128,
+  "weight": 1.0,
+  "margin": 0.6,
+  "tilt": 3.0,
+  "audit_only": false,
+  "rollin_study": false,
+  "allocation_study": true,
+  "seed": 3433,
+  "deadline": 5,
+  "forces": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ]
+}

@@ -56,7 +56,7 @@ def fork_costs(env, states, left, continuation, device):
     return np.stack((~alive, death, first_loss), axis=1).reshape(n, k, 3)
 
 
-def collect(env, rollin, continuation, args, seed):
+def collect(env, rollin, continuation, args, seed, *, full=False):
     proposed = base.cartpole.initial(5400, np.random.default_rng(seed))
     possible = base.bounds(env, proposed, base.HORIZON)[0]
     mixed = (possible.sum(-1) > 1) & (~possible).any(-1)
@@ -94,7 +94,7 @@ def collect(env, rollin, continuation, args, seed):
               "terminal_tie": int(timing_terminal_tie.any(-1).sum()),
               "immediate_tie": int(timing_immediate_tie.any(-1).sum()),
               "death_time_tie": int(timing_death_tie.any(-1).sum()), "mean_oracle_improvement": float(oracle.mean())}
-    order = np.random.default_rng(seed+129).permutation(len(x))[:args.memory]
+    order = np.arange(len(x)) if full else np.random.default_rng(seed+129).permutation(len(x))[:args.memory]
     return (x[order], torch.as_tensor(scores[order], dtype=torch.float32, device=args.device),
             torch.as_tensor(selected[order], device=args.device)), report
 
@@ -144,6 +144,33 @@ def matched_rollin_controls(preview, reference):
     return {"preview":preview,"reference":reference,"mixed":tuple(x[chosen] for x in combined)}
 
 
+@torch.no_grad()
+def allocation_controls(pool,reference,preview,args,seed):
+    obs,costs,selected = pool
+    terminal = costs[:,:,1]
+    timing = costs[:,:,3]
+    initial = selected[:,None]
+    terminal_gain = terminal.gather(1,initial).squeeze(1)-terminal.min(1).values
+    timing_gain = (timing.gather(1,initial)-timing).clamp_min(0)
+    same_outcome = terminal.gather(1,initial)==terminal
+    timing_gain = (timing_gain*same_outcome).max(1).values
+    prior = reference(obs).softmax(-1)
+    discrepancy = F.kl_div(preview(obs).log_softmax(-1),prior,reduction="none").sum(-1)
+    order = torch.as_tensor(np.random.default_rng(seed).permutation(len(obs)),device=obs.device)
+    buffers = {"uniform":order[:args.memory]}
+    for name,score in (("prediction",discrepancy),("terminal",terminal_gain),("timing",timing_gain)):
+        front = order[score[order].argsort(descending=True,stable=True)[:args.memory//2]]
+        buffers[name] = torch.cat((front,order[~torch.isin(order,front)][:args.memory-len(front)]))
+    info = {}
+    methods = [("ft","ft",pool),("uniform_distill","distill",tuple(x[buffers["uniform"]] for x in pool))]
+    for name,ids in buffers.items():
+        values = tuple(x[ids] for x in pool)
+        info[name] = {"contained_timing_gain":int((timing_gain[ids]>0).sum()),
+                      "contained_terminal_gain":int((terminal_gain[ids]>0).sum()),"memory":len(ids)}
+        methods.extend((f"{name}_{objective}",objective,values) for objective in ("terminal_tilt","recovery_time_tilt"))
+    return methods,info
+
+
 def trial(args, seed):
     env = base.cartpole.create(0.)
     try:
@@ -156,7 +183,7 @@ def trial(args, seed):
         base.update(reference, old, args, seed+671, "ft", steps=args.warmup)
         preview = deepcopy(reference)
         base.update(preview, fresh, args, seed+593, "ft", steps=args.preview)
-        on_policy, on_audit = collect(env, preview, preview, args, seed+41141)
+        on_policy, on_audit = collect(env, preview, preview, args, seed+41141, full=args.allocation_study)
         reference_policy, ref_audit = collect(env, reference, preview, args, seed+41141)
         proposals = base.cartpole.initial(11000, np.random.default_rng(seed+201611))
         counts = base.bounds(env, proposals, base.HORIZON)[0].sum(-1)
@@ -165,9 +192,12 @@ def trial(args, seed):
             raise RuntimeError("Insufficient held-out mixed-action starts")
         natural = base.cartpole.initial(args.trials, np.random.default_rng(seed+137701))
         fits = {"frozen": reference, "preview": preview}
+        allocations = {}
         if not args.audit_only:
             controls = ("ft", "distill", *(f"{m}_tilt" for m in SCORES[1:])) if args.tilt else ("ft", *SCORES)
-            if args.rollin_study:
+            if args.allocation_study:
+                methods,allocations = allocation_controls(on_policy,reference,preview,args,seed+7101)
+            elif args.rollin_study:
                 methods = [("ft","ft",on_policy)]
                 for rollin,data in matched_rollin_controls(on_policy,reference_policy).items():
                     methods.extend((f"{rollin}_{m}",m,data) for m in ("distill","terminal_tilt","recovery_time_tilt"))
@@ -180,7 +210,7 @@ def trial(args, seed):
                 fits[name] = actor
         return {"natural": {m: base.evaluate(actor, env, natural, args.device) for m, actor in fits.items()},
                 "frontier": {m: base.evaluate(actor, env, frontier, args.device) for m, actor in fits.items()},
-                "coverage": {"preview": on_audit, "reference": ref_audit}, "integration_error": integration_error}
+                "coverage": {"preview": on_audit, "reference": ref_audit, "allocations":allocations}, "integration_error": integration_error}
     finally:
         env.close()
 
@@ -202,13 +232,16 @@ def main():
     parser.add_argument("--tilt", type=float, default=0.)
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--rollin-study", action="store_true")
+    parser.add_argument("--allocation-study", action="store_true")
     args = parser.parse_args()
     if not 0 < args.preview < args.updates or args.memory<2 or args.memory%2:
         parser.error("Preview must be within the update budget and memory must be positive and even")
     if not math.isfinite(args.tilt) or args.tilt<0:
         parser.error("The distribution tilt must be finite and nonnegative")
-    if args.rollin_study and not args.tilt:
-        parser.error("Matched roll-ins require a positive teacher tilt")
+    if (args.rollin_study or args.allocation_study) and not args.tilt:
+        parser.error("The matched studies require a positive teacher tilt")
+    if args.rollin_study and args.allocation_study:
+        parser.error("Choose one matched study per run")
     torch.set_num_threads(2)
     root = Path("runs")/args.name
     root.mkdir(parents=True, exist_ok=False)
@@ -218,6 +251,8 @@ def main():
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
     plan = "recovery_delay_rollin" if args.rollin_study else ("recovery_delay_distillation" if args.tilt else "cartpole_recovery_delay")
+    if args.allocation_study:
+        plan = "recovery_timing_allocation"
     (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         part = root/str(seed)

@@ -1,0 +1,12 @@
+{
+  "name": "B65-acrobot-v1",
+  "task": "acrobot",
+  "device": "cpu",
+  "seeds": [
+    6011,
+    6029,
+    6037
+  ],
+  "seed": 6029,
+  "benchmark_manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}

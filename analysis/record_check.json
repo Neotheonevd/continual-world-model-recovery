@@ -5,6 +5,21 @@
   "B01-baselines": {
     "ok": 72
   },
+  "B64-pusht-v1": {
+    "ok": 1
+  },
+  "B64-reacher-v1": {
+    "ok": 1
+  },
+  "B64-tworoom-v1": {
+    "ok": 1
+  },
+  "B65-acrobot-v1": {
+    "ok": 3
+  },
+  "B65-cartpole-v1": {
+    "ok": 3
+  },
   "C01-propagation": {
     "ok": 20
   },
@@ -375,6 +390,24 @@
     "ok": 1
   },
   "S59-tworoom-moderate": {
+    "ok": 2
+  },
+  "S60-tworoom-feedback-replay": {
+    "ok": 2
+  },
+  "S61-acrobot-timing-allocation": {
+    "ok": 4
+  },
+  "S61-cartpole-timing-allocation": {
+    "ok": 4
+  },
+  "S62-tworoom-reachability-replay": {
+    "ok": 2
+  },
+  "S63-tworoom-reachability-audit": {
+    "ok": 2
+  },
+  "S64-tworoom-guarded-replay": {
     "ok": 2
   },
   "V00-visual-pilot": {

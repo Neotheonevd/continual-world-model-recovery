@@ -1,0 +1,11 @@
+{
+  "name": "B64-tworoom-v1",
+  "task": "tworoom",
+  "device": "cuda",
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "deadline": 40,
+  "validation_sha256": "e79a0ea6f54028cf7569d39d97b13f933388d0abb8fdcb385e08a209ec9e3c1c",
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}

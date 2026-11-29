@@ -1,0 +1,11 @@
+{
+  "name": "B64-reacher-v1",
+  "task": "reacher",
+  "device": "cuda",
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "deadline": 50,
+  "validation_sha256": "f2f52b84aca4789f7f140a69f565996ee38416e91f7f711b20becebb33748d84",
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}

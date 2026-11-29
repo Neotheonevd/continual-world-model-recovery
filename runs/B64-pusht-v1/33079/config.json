@@ -1,0 +1,11 @@
+{
+  "name": "B64-pusht-v1",
+  "task": "pusht",
+  "device": "cuda",
+  "samples": 160,
+  "rounds": 16,
+  "parallel": 8,
+  "deadline": 50,
+  "validation_sha256": "94cbea3c07bb27862b1038f7affd1c608432472817eae838114744110ae54041",
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}

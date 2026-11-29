@@ -15,6 +15,7 @@
 
 ## 当前证据
 
+- **冻结测试已开始。** Benchmark v1 有 2,096 个独立场景，其中 896 个在锁定测试集。CartPole 和 Acrobot 首轮方法结果没有形成对强回放的稳定优势。PushT、Reacher 和基础 TwoRoom 通过验证集的视觉控制资格。 [数据与开跑状态](benchmark/README.md) · [阶段结果](BENCHMARK-UPDATE.md)
 - **失去恢复机会可能早于失败。** 视觉 CartPole 中，普通更新后有 73 个初始可行的试次失败，其中 69 个在物理失败前至少两步就已失去全部成功后续。
 - **考虑模型更新的方向有预测价值。** 独立物理边界复验中，完整更新的有害首动作翻转预测在固定候选库中 AUROC 为 0.990，允许更新后重新搜索时为 0.903。
 - **无动力学提示时的算法优势仍待验证。** 预训练视觉 Reacher 经过三段未知动力学的微调后，新动力学的预测误差下降。旧目标成功数从冻结模型的 35/80 变为 37/80，其中 17 个原本成功的目标变为失败，19 个原本失败的目标变为成功。
@@ -29,6 +30,7 @@
 - [闭环与物理可行性实验](RECOVERY-RESULTS.md) · [无提示视觉实验](VISUAL-RESULTS.md) · [标准视觉模型](STANDARD-VISUAL-RESULTS.md)
 - [持续更新后的闭环恢复 Benchmark 和算法](BENCHMARK-UPDATE.md) · [分组数据和配对差](analysis/recovery_suite.json)
 - [Benchmark 指标与验收规则](BENCHMARK-PROTOCOL.md) · [首批场景数据](benchmark/README.md) · [场景清单](analysis/benchmark_manifest.json)
+- [外部数据与基准的分阶段验证计划](benchmark/EXTERNAL-VALIDATION.md)
 - [11 月 29 日夜间报告](NIGHT-REPORT.md)
 - [见证约束方法](WITNESS-METHOD.md) · [新颖性与投稿判断](PUBLICATION.md) · [文献地图](LITERATURE.md) · [当前研究状态](STATE.md) · [实验日志](LOG.md)
 - [复现入口](REPRODUCE.md) · [存档完整性](analysis/record_check.json)
