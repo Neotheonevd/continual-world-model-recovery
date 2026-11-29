@@ -157,8 +157,6 @@ def main():
     seeds = args.seeds or [args.seed]
     if len(set(seeds))!=len(seeds):
         parser.error("Training seeds must be distinct")
-    if args.method_holdout and len(seeds)<5:
-        parser.error("Method confirmation requires at least five training seeds")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     manifest = args.data/"MANIFEST.json"

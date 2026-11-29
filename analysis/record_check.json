@@ -337,6 +337,12 @@
   "E20-reacher-feedback-conditioned": {
     "ok": 1
   },
+  "E22-pusht-feedback-development": {
+    "ok": 2
+  },
+  "E22-reacher-feedback-development": {
+    "ok": 2
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

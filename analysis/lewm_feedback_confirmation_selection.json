@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176",
+  "evaluation_entry_sha256": "f8f14321eafc789ebec989f5edf984bf68972a705cc571a3eb9b200032a67f1d",
+  "partition_helper_sha256": "83b1c6bd69ca381764c34b1ddc939af257d7c7b3d2d0338b7736d5f23cec4efd",
+  "plan_sha256": "4cf306bc8789269d59581dbdc20647ee370eda9fa263e45cdd9321fae06f159f",
+  "reference": {
+    "pusht": "slow_er",
+    "reacher": "er"
+  },
+  "method": "adapted_context",
+  "mechanism_partition_rng": 87311,
+  "mechanism_count": 48,
+  "method_count": 80,
+  "seeds": [
+    6113,
+    6121,
+    6133,
+    6143,
+    6151
+  ],
+  "samples": 96,
+  "rounds": 10,
+  "parallel": 16,
+  "match_context_cost": true
+}
