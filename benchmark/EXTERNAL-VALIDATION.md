@@ -22,6 +22,8 @@
 
 ## 当前执行状态
 
+Continual World 第 5 项已开始实跑。作者 CW20 归档基线及 995 条单任务参考曲线已复算。同反馈更新和冻结的权重干预通过短程核验。后续使用 CW10 原顺序、完整训练预算及冻结的配对种子。 [当前证据](../CW-EXTERNAL-RESULTS.md) · [CW10 确认协议](../configs/cw10_external_validation.md)
+
 v1 已冻结并通过文件与原生状态检查。两项离散任务已完成首轮冻结测试，三项视觉任务完成名义验证控制器资格。PushT、Reacher 已在作者入口完成公开 Lance 评测，PushT 另完成原始像素评测。持续更新按旋转、降增益和延迟分组。开发选择未通过预设优势门槛，选中配置仍完成独立作者留出双种子探索与单种子官方 CEM 复验，结果均未达到正式外部确认条件。保留作者留出全部 47 个 PushT 和 42 个 Reacher 目标，以及三类动力学变化的成功见证。后续算法据此改动时采用新划出的场景。CW10 正式成绩待实跑。CW10 每法每种子 1,000 万环境步，CW20 为 2,000 万。正式墙钟预算按实测吞吐估计。 [视觉复现记录](../LEWM-EXTERNAL-RESULTS.md) · [作者留出数据](lewm-author-v1/)
 
 - 视觉复现固定 [LeWorldModel 提交 `8edfeb3`](https://github.com/lucas-maes/le-wm/tree/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac)。独立 Python 3.10 环境按作者要求安装 `stable-worldmodel[train,env]`，导出解析后的 Hydra 配置和依赖版本。确认 `STABLEWM_HOME` 下原生 HDF5 文件及匹配的模型。论文附录中的 TwoRoom 长时限另设复现配置和结果行。 [作者论文附录](https://arxiv.org/html/2603.19312v1)

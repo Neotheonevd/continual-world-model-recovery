@@ -1,0 +1,719 @@
+{
+  "stage": "smoke",
+  "release": "73f63bb4fa0b5d00bda973e20dfb783bfcf1b8aa",
+  "environment": "0875192baaa91c43523708f55866d98eaf3facaf",
+  "seeds": [
+    97
+  ],
+  "framework": "tensorflow-cpu 2.15.1",
+  "paired_intervention_audit": {
+    "initial_sha256": "7b53241f53ddfcaad1e94da8d1a1c71e7e06540eb97020d7e0f6bea94dfb7109",
+    "frozen_sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+    "candidate_final_sha256": "aa678961c06b48b8f85b8be94ad9695649b03494eb05144ce8d845111e50eef6"
+  },
+  "runs": {
+    "CW0-feedback-frozen-s97": {
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "frozen",
+        "gamma": 0.99,
+        "group_id": "cw0",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 2000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 4000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 97,
+        "steps_per_task": 2000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "completion_evidence": "run_complete_marker",
+      "progress_sha256": "fac2ebcebe84f6ca7d5475c1b3a14aeed91de36334f1d0ffca7ed7fc56bb5974",
+      "run_walltime_seconds": 151.4090132713318,
+      "training_steps": 4000,
+      "official_evaluation_steps": 8800,
+      "curve": [
+        {
+          "training_steps": 2000,
+          "active_task": 0,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 77.66035914421082
+        },
+        {
+          "training_steps": 4000,
+          "active_task": 1,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 151.4090132713318
+        }
+      ],
+      "actor_core": [
+        {
+          "event": "start",
+          "task": 0,
+          "trainable": true,
+          "sha256": "7b53241f53ddfcaad1e94da8d1a1c71e7e06540eb97020d7e0f6bea94dfb7109",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 0,
+          "trainable": true,
+          "sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "start",
+          "task": 1,
+          "trainable": false,
+          "sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+          "trainable_parameters": 4112
+        },
+        {
+          "event": "end",
+          "task": 1,
+          "trainable": false,
+          "sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+          "trainable_parameters": 4112
+        }
+      ]
+    },
+    "CW0-feedback-update-s97": {
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "update",
+        "gamma": 0.99,
+        "group_id": "cw0",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 2000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 4000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 97,
+        "steps_per_task": 2000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "completion_evidence": "run_complete_marker",
+      "progress_sha256": "36009be6332c1f0c0fa95b32d9eae3eae81cda57c7ef6a27f4e261ee74224b0d",
+      "run_walltime_seconds": 149.7841603755951,
+      "training_steps": 4000,
+      "official_evaluation_steps": 8800,
+      "curve": [
+        {
+          "training_steps": 2000,
+          "active_task": 0,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 77.18281078338623
+        },
+        {
+          "training_steps": 4000,
+          "active_task": 1,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 149.7841603755951
+        }
+      ],
+      "actor_core": [
+        {
+          "event": "start",
+          "task": 0,
+          "trainable": true,
+          "sha256": "7b53241f53ddfcaad1e94da8d1a1c71e7e06540eb97020d7e0f6bea94dfb7109",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 0,
+          "trainable": true,
+          "sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "start",
+          "task": 1,
+          "trainable": true,
+          "sha256": "c83fd445c1257d173cd1ec02bc22be9e53f7be211874558ec633c83a1d351147",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 1,
+          "trainable": true,
+          "sha256": "aa678961c06b48b8f85b8be94ad9695649b03494eb05144ce8d845111e50eef6",
+          "trainable_parameters": 207120
+        }
+      ]
+    },
+    "CW0-ft-s97": {
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 128,
+        "buffer_type": "fifo",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "gamma": 0.99,
+        "group_id": "cw0",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 2000,
+        "logger_output": [
+          "tsv"
+        ],
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 1000000,
+        "reset_buffer_on_task_change": true,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 97,
+        "steps_per_task": 2000,
+        "target_output_std": 0.089,
+        "task_list": null,
+        "tasks": "CW10",
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "completion_evidence": "all_expected_logged_steps_and_final_model_checkpoints_verified_after_launcher_marker_failure",
+      "progress_sha256": "501f9bf331457b98b9be355bb4b40996e40e04f4bf6f2146e2695baf6aafb964",
+      "run_walltime_seconds": 863.1758048534393,
+      "training_steps": 20000,
+      "official_evaluation_steps": 220000,
+      "curve": [
+        {
+          "training_steps": 2000,
+          "active_task": 0,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 85.92882418632507
+        },
+        {
+          "training_steps": 4000,
+          "active_task": 1,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 174.38647079467773
+        },
+        {
+          "training_steps": 6000,
+          "active_task": 2,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 262.63737392425537
+        },
+        {
+          "training_steps": 8000,
+          "active_task": 3,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 347.1370074748993
+        },
+        {
+          "training_steps": 10000,
+          "active_task": 4,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 434.484041929245
+        },
+        {
+          "training_steps": 12000,
+          "active_task": 5,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 521.2879865169525
+        },
+        {
+          "training_steps": 14000,
+          "active_task": 6,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 606.5070796012878
+        },
+        {
+          "training_steps": 16000,
+          "active_task": 7,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 694.3375105857849
+        },
+        {
+          "training_steps": 18000,
+          "active_task": 8,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 779.4114394187927
+        },
+        {
+          "training_steps": 20000,
+          "active_task": 9,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 863.1758048534393
+        }
+      ]
+    },
+    "CW0-pm-s97": {
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "gamma": 0.99,
+        "group_id": "cw0",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 2000,
+        "logger_output": [
+          "tsv"
+        ],
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 20000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 97,
+        "steps_per_task": 2000,
+        "target_output_std": 0.089,
+        "task_list": null,
+        "tasks": "CW10",
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "completion_evidence": "all_expected_logged_steps_and_final_model_checkpoints_verified_after_launcher_marker_failure",
+      "progress_sha256": "78932ef165cb8848dc98ada111496d36289b7042bf4d9fc9b2b0c6e2d0f27e60",
+      "run_walltime_seconds": 1235.5184798240662,
+      "training_steps": 20000,
+      "official_evaluation_steps": 220000,
+      "curve": [
+        {
+          "training_steps": 2000,
+          "active_task": 0,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 124.72691226005554
+        },
+        {
+          "training_steps": 4000,
+          "active_task": 1,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 249.5601613521576
+        },
+        {
+          "training_steps": 6000,
+          "active_task": 2,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 369.65718030929565
+        },
+        {
+          "training_steps": 8000,
+          "active_task": 3,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 490.8591043949127
+        },
+        {
+          "training_steps": 10000,
+          "active_task": 4,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 614.1587986946106
+        },
+        {
+          "training_steps": 12000,
+          "active_task": 5,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 737.2403154373169
+        },
+        {
+          "training_steps": 14000,
+          "active_task": 6,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 855.5818250179291
+        },
+        {
+          "training_steps": 16000,
+          "active_task": 7,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 983.3838613033295
+        },
+        {
+          "training_steps": 18000,
+          "active_task": 8,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 1109.9791753292084
+        },
+        {
+          "training_steps": 20000,
+          "active_task": 9,
+          "success": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "walltime_s": 1235.5184798240662
+        }
+      ]
+    },
+    "CW0-recall-s97": {
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": true,
+        "alpha": "auto",
+        "batch_size": 128,
+        "behavior_cloning": true,
+        "buffer_type": "fifo",
+        "carried_critic": true,
+        "cl_method": "recall",
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "gamma": 0.99,
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 2000,
+        "logger_output": [
+          "tsv"
+        ],
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "policy_reg_coef": 10.0,
+        "regularize_critic": false,
+        "replay_size": 4000,
+        "reset_buffer_on_task_change": true,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 97,
+        "steps_per_task": 2000,
+        "target_output_std": 0.089,
+        "tasks": "CW0_1",
+        "use_layer_norm": true,
+        "use_multi_layer_head": true,
+        "use_popArt": true,
+        "use_separate_critic": false,
+        "value_reg_coef": 0.0
+      },
+      "completion_evidence": "run_complete_marker",
+      "progress_sha256": "30af1e388ab2db0530b88bf859753816c7f62b82b26e5ae89f7b81b593d36c23",
+      "run_walltime_seconds": 119.18016505241394,
+      "training_steps": 4000,
+      "official_evaluation_steps": 8000,
+      "curve": [
+        {
+          "training_steps": 2000,
+          "active_task": 0,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 50.053805112838745
+        },
+        {
+          "training_steps": 4000,
+          "active_task": 1,
+          "success": [
+            0.0,
+            0.0
+          ],
+          "walltime_s": 119.18016505241394
+        }
+      ]
+    }
+  }
+}

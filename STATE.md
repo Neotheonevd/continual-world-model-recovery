@@ -1,5 +1,7 @@
 # 研究状态
 
+2026-11-29 晚，目标推进 ICML 第 5 项。租用实例的 GPU 由 TensorFlow 实际验证可用。官方 CW20 归档成绩已复算，提取 995 条单任务参考曲线。CW0 双任务同反馈冻结干预已通过权重核验。完整预算 CW10 SAC 微调及 Perfect Memory 首个种子、CW1 同反馈两组与 RECALL 短测已启动。正式分析预先固定种子 0–4。第 5 项当前未验收。 [外部结果和入口](CW-EXTERNAL-RESULTS.md) · [确认与开发规则](configs/cw10_external_validation.md)
+
 2026-11-29，按用户要求达到并核对 ICML 看板 **4/6**。E23 对两项任务各 80 个独立场景完成五种子评测，代码与文件散列及选型时间均通过核对。两任务旧任务均提高，跨任务等权区间 [+17.1, +30.4] 个百分点。两项新任务区间下界均超过预设非劣标准。同反馈冻结对照给出参数更新增量的局限。当前确认批次结束。 [最终证据](LEWM-EXTERNAL-RESULTS.md#e23-五种子独立方法确认) · [方法验收](analysis/lewm_feedback_confirmation_results.json)
 
 2026-11-29，E22 在两任务共同开发种子上通过旧保留与新适应筛选。E23 方法确认冻结。PushT 参考低学习率 ER，Reacher 参考 ER。每任务 80 个独立场景，五个训练种子，预设补足回放的规划预算。选型和冻结记录已在开启确认结果前保存。ICML 看板 3/6。 [确认冻结](analysis/lewm_feedback_confirmation_selection.json)
