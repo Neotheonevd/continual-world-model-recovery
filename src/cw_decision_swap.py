@@ -9,7 +9,7 @@ import tensorflow as tf
 
 from cw_feedback import feedback_wrapper
 from cw_metrics import unique_log
-from cw_witness import load_policy, replay_prefix, rollout
+from cw_witness import FINGERPRINT_SCHEME, load_policy, replay_prefix, rollout
 
 
 def load_critic_pair(run, env, tasks, checkpoint=None):
@@ -140,7 +140,7 @@ def main():
     probe_steps, blocks = (25, 50, 100), (1, 5)
     results, total = [], 0
     try:
-        for scene in seeds:
+        for index, scene in enumerate(seeds, 1):
             noise = generator.standard_normal((horizon, env.action_space.shape[0]), dtype=np.float32)
             repeats = None
             if args.equal_budget_reference:
@@ -151,13 +151,16 @@ def main():
                                horizon, probe_steps, blocks, repeats, diagnostics, critic_pairs)
             results.append(row)
             total += count
+            if index % 32 == 0:
+                print(f"Audited {index}/{len(seeds)} scenarios with {total} environment steps so far.", flush=True)
     finally:
         env.close()
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(dict(reference=old_config, candidate=new_config, task=tasks[0], scenario_seed=args.scenario_seed,
                        horizon=horizon, probe_steps=probe_steps, blocks=blocks, environment_steps=total, results=results,
                        equal_budget_reference=args.equal_budget_reference,
-                       independent_branch_noise=args.independent_branch_noise, critic_baseline=args.critic_baseline),
+                       independent_branch_noise=args.independent_branch_noise, critic_baseline=args.critic_baseline,
+                       fingerprint_scheme=FINGERPRINT_SCHEME),
                   stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(f"Audited {len(results)} scenarios with {total} environment steps.", flush=True)

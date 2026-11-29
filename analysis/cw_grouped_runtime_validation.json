@@ -198,5 +198,99 @@
     "generation": "18000-7c03e32dcc8b4016bbf7069f25c8f8f3",
     "old_size": 1,
     "new_size": 50
+  },
+  "feedback_runtime_6000_to_8000": {
+    "scaled": {
+      "steps": [
+        2000,
+        4000,
+        6000,
+        8000
+      ],
+      "differing_row_keys": [
+        [],
+        [],
+        [],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ]
+      ],
+      "matching_tsv_rows": false,
+      "matching_actor_audit": true,
+      "weights": {
+        "actor": {
+          "variables": 15,
+          "differing": [],
+          "control_sha256": "79c8ac3657aab3387d789cd7783a52d61a36322700c3ad88b586e67428052595"
+        },
+        "critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "5baf532788c8440828313a5100adbdfe9e7a290223089b6e5792105c7c4a6ff3"
+        },
+        "critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "c21c988ee8446c1e9b2774865894963799237536d5f2ed39aa904b30cef01191"
+        },
+        "target_critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "1347c191a37fc747daab2b6c3e56a402e704c62c253d14ceaece32b016ff1af5"
+        },
+        "target_critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "44ba492895b27b9523fa1d04b81ebc3be564e731055b9f00636cfe93bc651f4e"
+        }
+      }
+    },
+    "anchor": {
+      "steps": [
+        2000,
+        4000,
+        6000,
+        8000
+      ],
+      "differing_row_keys": [
+        [],
+        [],
+        [],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ]
+      ],
+      "matching_tsv_rows": false,
+      "matching_actor_audit": true,
+      "weights": {
+        "actor": {
+          "variables": 15,
+          "differing": [],
+          "control_sha256": "b75518294d8a56bf89be5d0967606b78a7929fe061284f38a6032a9f02e9768e"
+        },
+        "critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "a52f57d81b11a055e726d0c2285c1fbbd4e35dee19cd014f1542ec07c6a09a33"
+        },
+        "critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "482b9391fcf6129f591fdcf1921c9774288ff3e5e4012f969c32bcbf0d2dfe99"
+        },
+        "target_critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "d6ca4c5f224f8320987fc39e8e96b442871396ab3caeada71d0274e1e47380ae"
+        },
+        "target_critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "c142ebe2f3c66fbade057429acc7d77a03cc951ef9ff3d1355ca0fdaaeb4ea2c"
+        }
+      }
+    }
   }
 }

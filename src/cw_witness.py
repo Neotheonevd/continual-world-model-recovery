@@ -16,13 +16,26 @@ from cw_metrics import unique_log
 
 
 PHYSICS_FIELDS = ("qpos", "qvel", "act", "ctrl", "mocap_pos", "mocap_quat", "qacc_warmstart")
+FINGERPRINT_SCHEME = "cw_physics_v2"
 
 
 def fingerprint(env, obs):
     sim = env.unwrapped.sim
-    digest = hashlib.sha256(np.ascontiguousarray(obs).tobytes())
+    digest = hashlib.sha256(FINGERPRINT_SCHEME.encode("ascii"))
+
+    def update(value):
+        if value is None:
+            digest.update(b"absent\0")
+            return
+        array = np.ascontiguousarray(value)
+        if array.dtype.hasobject:
+            raise TypeError("A simulator fingerprint field is not numeric")
+        digest.update(f"{array.dtype.str}:{array.shape}\0".encode("ascii"))
+        digest.update(array.tobytes())
+
+    update(obs)
     for field in PHYSICS_FIELDS:
-        digest.update(np.ascontiguousarray(getattr(sim.data, field)).tobytes())
+        update(getattr(sim.data, field))
     return digest.hexdigest()
 
 
@@ -209,7 +222,7 @@ def main():
                   candidates=models, environment_steps=steps, all_branches=args.all_branches,
                   summary={name: summarize(rows, deadlines, takeovers, args.all_branches)
                            for name, rows in records.items()},
-                  trials=records, upstream=Path(os.environ["CW_UPSTREAM"]).name)
+                  trials=records, upstream=Path(os.environ["CW_UPSTREAM"]).name, fingerprint_scheme=FINGERPRINT_SCHEME)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write("\n")

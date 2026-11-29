@@ -10,7 +10,7 @@ import time
 import numpy as np
 
 from cw_feedback import feedback_wrapper
-from cw_witness import PHYSICS_FIELDS, fingerprint, load_policy, replay_prefix, rollout
+from cw_witness import FINGERPRINT_SCHEME, PHYSICS_FIELDS, fingerprint, load_policy, replay_prefix, rollout
 
 
 TASKS = ("hammer-v1", "push-wall-v1")
@@ -137,7 +137,7 @@ def main():
                                                 for key in ("replay", "snapshot")}, scenes=rows)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(dict(source=source, scenario_seed=args.scenario_seed, probe_steps=PROBE_STEPS, branches=args.branches,
-                       results=evaluations), stream, indent=2, allow_nan=False)
+                       results=evaluations, fingerprint_scheme=FINGERPRINT_SCHEME), stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(json.dumps({task: {key: value for key, value in record.items() if key != "scenes"}
                       for task, record in evaluations.items()}, indent=2))

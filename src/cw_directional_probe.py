@@ -9,7 +9,7 @@ import numpy as np
 
 from cw_anchor_data import HORIZON, PERTURBATION, PROBE_STEPS, intervene, run_perturbation
 from cw_feedback import feedback_wrapper
-from cw_witness import load_policy, rollout
+from cw_witness import FINGERPRINT_SCHEME, load_policy, rollout
 
 
 def capped(value):
@@ -47,14 +47,15 @@ def summarize(records):
                 passes_development_gate=bool(supported_scenes >= 32 and accuracy > .55 and confidence[0] > 0))
 
 
-def measure(env, actor, scene, noise, pool, sampler):
-    actions, states, first = rollout(env, actor, scene, noise, HORIZON, PROBE_STEPS)
+def measure(env, actor, scene, noise, pool, sampler, probes, joint_noise=None):
+    actions, states, first = rollout(env, actor, scene, noise, HORIZON, probes)
     record = dict(scene_seed=int(scene), reference_completed_at=first, states=[])
     interactions = HORIZON
     if first is None:
         return record, interactions
     low, high = env.action_space.low, env.action_space.high
-    for step in PROBE_STEPS:
+    draws = noise if joint_noise is None else joint_noise
+    for step in probes:
         if step >= first:
             break
         coordinate = []
@@ -72,7 +73,8 @@ def measure(env, actor, scene, noise, pool, sampler):
                 def shift(command):
                     np.clip(command + offset, low, high, out=command)
 
-                outcomes.append(run_perturbation(env, actor, noise, scene, actions, states, step, shift, 5))
+                outcomes.append(run_perturbation(env, actor, draws, scene, actions, states, step, shift, 5,
+                                                 independent_start=joint_noise is not None))
             score = float(2 * np.dot(gradient, direction))
             joint.append(dict(direction=direction.tolist(), completed_at=outcomes,
                               plus_minus_prediction=0.0 if abs(score) <= 1e-10 else score))
@@ -87,33 +89,46 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, required=True)
+    parser.add_argument("--reference-checkpoint", type=Path)
+    parser.add_argument("--task-list", nargs=2, default=["hammer-v1", "push-wall-v1"])
+    parser.add_argument("--task-index", type=int, default=0, choices=(0, 1))
     parser.add_argument("--scenario-seed", type=int, required=True)
     parser.add_argument("--scenarios", type=int, required=True)
+    parser.add_argument("--probe-steps", type=int, nargs="+", default=PROBE_STEPS)
+    parser.add_argument("--independent-joint-noise", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.scenarios <= 0 or args.out.exists():
-        parser.error("choose a positive scene count and a new output file")
-    tasks = ["hammer-v1", "push-wall-v1"]
-    env = feedback_wrapper(envs.get_single_env(tasks[0], 0, 2), envs.MW_OBS_LEN)
-    actor, _, source = load_policy(args.reference, env, tasks)
+    probes = args.probe_steps
+    if (args.scenarios <= 0 or args.out.exists() or list(probes) != sorted(set(probes))
+            or min(probes) < 1 or max(probes) > HORIZON - 5):
+        parser.error("choose ordered probe steps before the deadline, a positive scene count, and a new output file")
+    tasks, index = args.task_list, args.task_index
+    env = feedback_wrapper(envs.get_single_env(tasks[index], index, 2), envs.MW_OBS_LEN)
+    actor, _, source = load_policy(args.reference, env, tasks, args.reference_checkpoint)
     generator = np.random.default_rng(args.scenario_seed)
     direction_generator = np.random.default_rng(args.scenario_seed + 501)
+    joint_generator = np.random.default_rng(args.scenario_seed + 804)
     seeds = generator.choice(2 ** 31, args.scenarios, replace=False)
     width = env.action_space.shape[0]
     pool = .25 * np.asarray([(1, *signs) for signs in product((-1, 1), repeat=width - 1)], dtype=np.float32)
     results, steps = [], 0
     try:
-        for scene in seeds:
+        for scene_index, scene in enumerate(seeds, 1):
             noise = generator.standard_normal((HORIZON, width), dtype=np.float32)
-            result, interactions = measure(env, actor, scene, noise, pool, direction_generator)
+            joint_noise = (joint_generator.standard_normal(noise.shape, dtype=np.float32)
+                           if args.independent_joint_noise else None)
+            result, interactions = measure(env, actor, scene, noise, pool, direction_generator, probes, joint_noise)
             results.append(result)
             steps += interactions
+            if scene_index % 32 == 0:
+                print(f"Audited {scene_index}/{len(seeds)} scenarios so far.", flush=True)
     finally:
         env.close()
     summary = summarize(results)
     with args.out.open("x", encoding="utf-8") as stream:
-        json.dump(dict(source=source, task=tasks[0], scenario_seed=args.scenario_seed, horizon=HORIZON,
-                       intervention_steps=5, environment_steps=steps, summary=summary, results=results),
+        json.dump(dict(source=source, task=tasks[index], scenario_seed=args.scenario_seed, horizon=HORIZON, probes=probes,
+                       intervention_steps=5, environment_steps=steps, summary=summary, results=results,
+                       independent_joint_noise=args.independent_joint_noise, fingerprint_scheme=FINGERPRINT_SCHEME),
                   stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(json.dumps(summary, indent=2))

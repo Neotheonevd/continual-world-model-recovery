@@ -1,0 +1,34 @@
+{
+  "source": {
+    "run": "CW3-feedback-prefix-s113",
+    "checkpoint": "training-checkpoints/300000-794b4ed6997046a1b0c422892c7bc881/weights",
+    "sha256": "923af5bd76522db88ed4bca5d9bf86c979f2fed38c0216e71695aa16f8f13748",
+    "training_seed": 113,
+    "feedback": true
+  },
+  "source_sha256": "905df36ad799fdcf1e468a85ed2575cee989f83fdf6b7393317e5a31a8245c11",
+  "reconstructed_steps": 7414,
+  "states": 343,
+  "scenes": 87,
+  "time_only": {
+    "vector_rmse": 4.469955420227053,
+    "mean_direction_cosine": 0.5091554921407719,
+    "defined_cosines": 312,
+    "expected_time": 85.55102040816327,
+    "steps_saved_vs_uniform": 2.545918367346939
+  },
+  "state": {
+    "vector_rmse": 3.656035892421404,
+    "mean_direction_cosine": 0.7625132652778219,
+    "defined_cosines": 312,
+    "expected_time": 84.58309037900875,
+    "steps_saved_vs_uniform": 3.5138483965014577
+  },
+  "oracle_steps_saved_vs_uniform": 4.4992711370262395,
+  "steps_saved_vs_time_only": 0.967930029154519,
+  "scene_interval_95": [
+    0.7391304347826086,
+    1.2239597541430804
+  ],
+  "passes_development_gate": true
+}
