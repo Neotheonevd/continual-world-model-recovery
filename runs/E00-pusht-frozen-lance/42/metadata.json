@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "run_lewm_official.py": "26334a7473b37f87ba51bdbf545f1320c75ee8b4286dcde4a218b724a0e06783",
+    "prepare_lewm_official_eval.py": "4a3d6b0e6bf9f61e5937d803339d9ea1f8d70ae3c21e775056ef127cbb75fa75",
+    "eval.py": "6584f009b40550fa0df2f8dee22b9329fbfacdfaf74464aa4fd105f464795245"
+  },
+  "started": "2026-11-29T03:04:04.116722+00:00",
+  "status": "error",
+  "command": [
+    "src/run_lewm_official.py",
+    "--name",
+    "E00-pusht-frozen-lance",
+    "--task",
+    "pusht",
+    "--policy",
+    "frozen",
+    "--upstream",
+    "bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+    "--data",
+    "bench/lewm/official-lance",
+    "--checkpoint",
+    "bench/lewm/pusht/weights.pt"
+  ],
+  "error": "ModuleNotFoundError(\"No module named 'imageio'\")",
+  "ended": "2026-11-29T03:04:07.186388+00:00"
+}

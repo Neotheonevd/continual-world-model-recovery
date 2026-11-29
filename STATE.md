@@ -1,5 +1,7 @@
 # 研究状态
 
+2026-11-29 的三小时视觉研究从上海时间 10:52 开始，计划于约 13:52 收尾。已跑通 LeWorldModel 作者评测入口。公开 Lance 转码的官方 50 个窗口上，冻结 PushT 49/50、Reacher 43/50，随机分别 0/50、5/50。原始公开归档正在准备，以核对源像素与场景一致性。E01 已排入 GPU，按旋转、降增益、延迟依次验证 PushT 和 Reacher，每种两种子。首次结果继续用于开发，视觉锁定测试尚未打开。 [官方基线与视觉结果](LEWM-EXTERNAL-RESULTS.md) · [预先登记的 E01 条件](configs/lewm_visual_conditional_replay.md)
+
 2026-11-29，完成 B66、B67 共 12 个 CPU 配置。冻结验证集显示普通时刻蒸馏很少改变 CartPole 的首选动作，强排序改变更多但降低旧域成绩。组内时刻重加权达到验证分支风险门槛，闭环成功与普通时刻蒸馏相同。此轮未加载测试集。两轮单配置墙钟合计约 131 秒，两任务按组并行运行。后续优先用实际闭环分支查标签何时有用，再将既定更新目标带到视觉控制。AutoDL 已有视觉权重和抽样窗口，官方 HDF5 和原运行环境仍待准备。 [结果](BENCHMARK-UPDATE.md) · [外部计划](benchmark/EXTERNAL-VALIDATION.md)
 
 截至 2026-11-29 上午，已冻结五项任务共 2,096 个独立场景。CartPole 和 Acrobot 在全部冻结测试切分上完成首轮同预算比较，恢复时刻约束未通过方法优势门槛。三个视觉任务完成名义验证控制资格，其中 TwoRoom 水平墙归入预设几何压力组。下一步是视觉上的等预算训练对照、LeWorldModel 作者协议复现，以及独立 Continual World CW10 的环境兼容和吞吐检查。 [阶段结果](BENCHMARK-UPDATE.md) · [外部计划](benchmark/EXTERNAL-VALIDATION.md)

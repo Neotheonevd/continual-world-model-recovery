@@ -90,6 +90,30 @@
   "C15-adaptive-H6": {
     "ok": 12
   },
+  "E00-pusht-frozen-lance": {
+    "error": 1
+  },
+  "E00-pusht-random-lance": {
+    "error": 1
+  },
+  "E00-reacher-frozen-lance": {
+    "error": 1
+  },
+  "E00-reacher-random-lance": {
+    "error": 1
+  },
+  "E00b-pusht-frozen-lance": {
+    "ok": 1
+  },
+  "E00b-pusht-random-lance": {
+    "ok": 1
+  },
+  "E00b-reacher-frozen-lance": {
+    "ok": 1
+  },
+  "E00b-reacher-random-lance": {
+    "ok": 1
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

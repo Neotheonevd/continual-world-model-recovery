@@ -1,0 +1,9 @@
+{
+  "name": "E00-pusht-random-lance",
+  "task": "pusht",
+  "policy": "random",
+  "upstream": "bench/lewm/upstream/le-wm-8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+  "data": "bench/lewm/official-lance",
+  "checkpoint": "bench/lewm/pusht/weights.pt",
+  "video": false
+}

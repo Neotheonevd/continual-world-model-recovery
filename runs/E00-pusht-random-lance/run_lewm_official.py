@@ -1,0 +1,142 @@
+"""Invoke the published LeWorldModel evaluation with provenance and row checks."""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+
+from run import write_json
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream,"sha256").hexdigest()
+
+
+def plain(metrics):
+    return {name:value.tolist() if hasattr(value,"tolist") else value for name,value in metrics.items()}
+
+
+def evaluate(args, capture, config_record):
+    os.environ["STABLEWM_HOME"] = str(args.data.resolve())
+    import hydra
+    from omegaconf import OmegaConf
+    import stable_worldmodel as swm
+    import torch
+
+    torch.set_num_threads(2)
+    script = args.upstream / "eval.py"
+    sys.path.insert(0,str(args.upstream.resolve()))
+    spec = importlib.util.spec_from_file_location("published_lewm_eval",script)
+    published = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(published)
+    inputs = json.loads((args.data / f"{args.task}-inputs.json").read_text())
+    dataset_file = args.data / "datasets" / (inputs["dataset_name"]+".h5")
+    if digest(dataset_file)!=inputs["file_sha256"]:
+        raise ValueError("Prepared inputs do not match their evaluation manifest")
+    required = set(inputs["materialized_pixel_rows"])
+    fit_world = swm.World
+    fit_dataset = published.get_dataset
+
+    def checked_dataset(cfg, dataset_name):
+        dataset = fit_dataset(cfg,dataset_name)
+        get_row = dataset.get_row_data
+        get_slice = dataset._load_slice
+
+        def checked_rows(rows):
+            if any(int(row) not in required for row in np.atleast_1d(rows)):
+                raise ValueError("Official sampler requested an unmaterialized row")
+            return get_row(rows)
+
+        def checked_slice(ep, start, end):
+            offset = int(dataset.offsets[ep])
+            if any(row not in required for row in range(offset+start,offset+end)):
+                raise ValueError("Official evaluator requested an unmaterialized frame")
+            return get_slice(ep,start,end)
+
+        dataset.get_row_data = checked_rows
+        dataset._load_slice = checked_slice
+        return dataset
+
+    class CheckedWorld(fit_world):
+        def evaluate(self, **kwargs):
+            if kwargs["episodes_idx"]!=inputs["selected_episode"] or kwargs["start_steps"]!=inputs["selected_steps"]:
+                raise ValueError("Official sampler did not match recorded scene indices")
+            if not args.video:
+                kwargs["video"] = None
+            measure = time.perf_counter()
+            output = super().evaluate(**kwargs)
+            capture.update(metrics=plain(output), seconds=time.perf_counter()-measure)
+            return output
+
+    swm.World = CheckedWorld
+    published.get_dataset = checked_dataset
+    model = str(args.checkpoint.resolve()) if args.policy=="frozen" else "random"
+    overrides = [f"seed={inputs['seed']}",f"eval.num_eval={inputs['count']}",
+                 f"policy={model}", f"output.filename={args.name}-upstream.txt"]
+    with hydra.initialize_config_dir(config_dir=str((args.upstream/"config/eval").resolve()),version_base=None):
+        cfg = hydra.compose(config_name=args.task,overrides=overrides)
+        cfg.world.max_episode_steps = 2*cfg.eval.eval_budget
+        config_record["upstream_resolved"] = OmegaConf.to_container(cfg,resolve=True)
+        config_record["dataset"] = inputs
+        config_record["dependencies"] = {name:version(name) for name in ("stable-worldmodel","stable-pretraining",
+                                         "hydra-core","torch","numpy","h5py","gymnasium","mujoco","pymunk","dm-control")}
+        config_record["upstream_eval_sha256"] = digest(script)
+        if args.policy=="frozen":
+            config_record["weights_sha256"] = digest(args.checkpoint)
+        if cfg.eval.goal_offset_steps!=inputs["goal_offset"]:
+            raise ValueError("Prepared and official goal offsets differ")
+        published.run.__wrapped__(cfg)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--name",required=True)
+    p.add_argument("--task",choices=("pusht","reacher"),required=True)
+    p.add_argument("--policy",choices=("frozen","random"),required=True)
+    p.add_argument("--upstream",type=Path,required=True)
+    p.add_argument("--data",type=Path,required=True)
+    p.add_argument("--checkpoint",type=Path)
+    p.add_argument("--video",action="store_true")
+    args = p.parse_args()
+    if args.policy=="frozen" and args.checkpoint is None:
+        p.error("A published checkpoint file is required for frozen evaluation")
+    root = PROJECT/"runs"/args.name
+    part = root/"42"
+    part.mkdir(parents=True,exist_ok=False)
+    files = [Path(__file__),PROJECT/"src/prepare_lewm_official_eval.py", args.upstream/"eval.py"]
+    for source in files:
+        (root/source.name).write_bytes(source.read_bytes())
+    (root/"plan.md").write_bytes((PROJECT/"configs/lewm_official_baseline.md").read_bytes())
+    meta = {"sources":{source.name:digest(source) for source in files},
+            "started":datetime.now(timezone.utc).isoformat(),"status":"running","command":sys.argv}
+    config = {key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}
+    capture = {}
+    write_json(part/"metadata.json",meta)
+    write_json(part/"config.json",config)
+    try:
+        evaluate(args,capture,config)
+        write_json(part/"metrics.json",capture)
+        meta["status"] = "ok"
+    except Exception as error:
+        meta.update(status="error",error=repr(error))
+        raise
+    finally:
+        write_json(part/"config.json",config)
+        meta["ended"] = datetime.now(timezone.utc).isoformat()
+        write_json(part/"metadata.json",meta)
+
+
+if __name__ == "__main__":
+    main()
