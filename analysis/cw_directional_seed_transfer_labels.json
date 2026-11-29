@@ -1,0 +1,3257 @@
+{
+  "source": {
+    "run": "CW2-feedback-frozen-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "33e9444a167ef6d19bec4a71c27a695fae15448ae7b1bac847cd8460ea059347",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "scenario_seed": 20261228,
+  "scenarios": 64,
+  "reference_successes": 57,
+  "horizon": 100,
+  "probes": [
+    20,
+    40,
+    60,
+    80
+  ],
+  "deltas": [
+    [
+      0,
+      -0.8
+    ],
+    [
+      0,
+      0.8
+    ],
+    [
+      1,
+      -0.8
+    ],
+    [
+      1,
+      0.8
+    ],
+    [
+      2,
+      -0.8
+    ],
+    [
+      2,
+      0.8
+    ],
+    [
+      3,
+      -0.8
+    ],
+    [
+      3,
+      0.8
+    ]
+  ],
+  "intervention_steps": 5,
+  "criterion": "delay",
+  "environment_steps": {
+    "reference": 6400,
+    "replay": 6840,
+    "intervention": 41946
+  },
+  "candidate_states": 171,
+  "pairs": 26,
+  "scenes_per_matched_arm": [
+    26,
+    25
+  ],
+  "passes_support": true,
+  "pair_indices": [
+    [
+      87,
+      21
+    ],
+    [
+      90,
+      42
+    ],
+    [
+      144,
+      123
+    ],
+    [
+      126,
+      120
+    ],
+    [
+      36,
+      57
+    ],
+    [
+      105,
+      162
+    ],
+    [
+      51,
+      156
+    ],
+    [
+      78,
+      138
+    ],
+    [
+      141,
+      96
+    ],
+    [
+      165,
+      60
+    ],
+    [
+      153,
+      30
+    ],
+    [
+      114,
+      150
+    ],
+    [
+      27,
+      168
+    ],
+    [
+      93,
+      117
+    ],
+    [
+      39,
+      48
+    ],
+    [
+      159,
+      147
+    ],
+    [
+      75,
+      45
+    ],
+    [
+      54,
+      72
+    ],
+    [
+      18,
+      66
+    ],
+    [
+      102,
+      108
+    ],
+    [
+      63,
+      135
+    ],
+    [
+      132,
+      69
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      15,
+      129
+    ],
+    [
+      9,
+      33
+    ],
+    [
+      70,
+      34
+    ]
+  ],
+  "dataset_sha256": "d77adda10cccb3ff8097daafa041ab6419a3378fe8f92cec657c280e477d3705",
+  "trials": [
+    {
+      "scene_seed": 1400235789,
+      "step": 20,
+      "reference_first": 72,
+      "mean_delay": 7.875,
+      "perturbation_success_times": [
+        72,
+        72,
+        null,
+        null,
+        72,
+        75,
+        76,
+        70
+      ],
+      "failures": 2,
+      "state_sha256": "7936f180f0644890da15129a503aa3c789ccc9cf1842392ea1b1537ad0aaf6b4"
+    },
+    {
+      "scene_seed": 1400235789,
+      "step": 40,
+      "reference_first": 72,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        72,
+        73,
+        76,
+        71,
+        72,
+        73,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "5f0c8c14a697c1f77ffa96cc7e7f7a314d927052ef19b3590460dcd941d57b6b"
+    },
+    {
+      "scene_seed": 1400235789,
+      "step": 60,
+      "reference_first": 72,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        72,
+        72,
+        74,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "a4e5e3132f047d7e6d1fc0edc738f2d695eac4964e9da2994b02c777ea866897"
+    },
+    {
+      "scene_seed": 1635454143,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 1.625,
+      "perturbation_success_times": [
+        74,
+        70,
+        72,
+        71,
+        71,
+        77,
+        75,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "8304cbd7ac12d0322cae63304de399666321b293b0b56e78091d1c15fd67d343"
+    },
+    {
+      "scene_seed": 1635454143,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        72,
+        70,
+        74,
+        70,
+        70,
+        72,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "e5f139cc6c4ddc1eddc61778c3200c383bc53ed415520046f47824422e1d3cba"
+    },
+    {
+      "scene_seed": 1635454143,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        71,
+        71,
+        72,
+        70,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "ea62f98bb7cf1f822d9230baeafcb7043dafafb8f26c8d34ef2c661f109a5b16"
+    },
+    {
+      "scene_seed": 970972790,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 3.625,
+      "perturbation_success_times": [
+        72,
+        70,
+        71,
+        70,
+        70,
+        87,
+        87,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "bb6fd92c73828c070d3da0cb3c9759bab1548d7e46767f8deb9bc96035f00819"
+    },
+    {
+      "scene_seed": 970972790,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        75,
+        70,
+        70,
+        72,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "0e59766eb9fdba4e171111126c58553c1fd8458f6d79c43e586eba46ef6a2b13"
+    },
+    {
+      "scene_seed": 970972790,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": -0.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        72,
+        70,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "2a4804893eca19d5d2494c5a649ee3deca5e459ea2c0ade4bf0471ad70721065"
+    },
+    {
+      "scene_seed": 967158972,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 5.125,
+      "perturbation_success_times": [
+        72,
+        71,
+        72,
+        71,
+        70,
+        94,
+        89,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "eafe651e9806522a61e0b60b5e0d469959429a19fcab7290a882697d55406bec"
+    },
+    {
+      "scene_seed": 967158972,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        73,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "67e6bb701e09371cf5f7fa043b0c42cd35750e0355b1f74002d5711109ef652b"
+    },
+    {
+      "scene_seed": 967158972,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": -0.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        72,
+        70,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "590985e5e9ce45e77d330f52da34b61b8fbf44fa67ae008c531704dc91a793e9"
+    },
+    {
+      "scene_seed": 1839781032,
+      "step": 20,
+      "reference_first": 76,
+      "mean_delay": 3.375,
+      "perturbation_success_times": [
+        76,
+        72,
+        80,
+        null,
+        73,
+        74,
+        89,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "94f22f008cac13821c7d1d493380b8e840af6cc94766cdd31735e4e1dd130217"
+    },
+    {
+      "scene_seed": 1839781032,
+      "step": 40,
+      "reference_first": 76,
+      "mean_delay": 1.375,
+      "perturbation_success_times": [
+        75,
+        76,
+        90,
+        72,
+        81,
+        76,
+        73,
+        76
+      ],
+      "failures": 0,
+      "state_sha256": "9b9ff4e9fc1745bb265d5f32ad9f4ac711de64618fdefa8f8467615c58d72e7d"
+    },
+    {
+      "scene_seed": 1839781032,
+      "step": 60,
+      "reference_first": 76,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        76,
+        76,
+        78,
+        75,
+        76,
+        80,
+        76,
+        76
+      ],
+      "failures": 0,
+      "state_sha256": "4a94d78206549ae5543a9a86b278c117f339967d949dac9f7597428b7fca6cbd"
+    },
+    {
+      "scene_seed": 393339562,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 5.125,
+      "perturbation_success_times": [
+        71,
+        71,
+        74,
+        71,
+        71,
+        90,
+        90,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "b981873c1831d1720ffa4f37fc52f437c1fa71bd8baa657dc9ed01d9aebe3a30"
+    },
+    {
+      "scene_seed": 393339562,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        72,
+        71,
+        75,
+        70,
+        70,
+        73,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "8d8c18f6338fe9e3a5a59f86d1c499a524ae643e8792dcfd7b39bac87a1451a8"
+    },
+    {
+      "scene_seed": 393339562,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        71,
+        71,
+        72,
+        70,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "544a7bec4682cdc43f11b1c2525dd368ab7848f4412edfb2858fd0396bfd9164"
+    },
+    {
+      "scene_seed": 2032617726,
+      "step": 20,
+      "reference_first": 68,
+      "mean_delay": 3.625,
+      "perturbation_success_times": [
+        68,
+        67,
+        66,
+        68,
+        68,
+        67,
+        null,
+        68
+      ],
+      "failures": 1,
+      "state_sha256": "f8fa1561c77823a88830e2572b970eec3c2873d9e095484f6fa2dd4c2cbcf79f"
+    },
+    {
+      "scene_seed": 2032617726,
+      "step": 40,
+      "reference_first": 68,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        69,
+        68,
+        72,
+        68,
+        68,
+        69,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "ba7ac8163dd9ef7f93ffaad444910c3da526e88a85e0feb9d135eaa4ad5b6895"
+    },
+    {
+      "scene_seed": 2032617726,
+      "step": 60,
+      "reference_first": 68,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        68,
+        68,
+        69,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "ab8367ccc60a7276fbce0f424c06b1fbbb940055ca0d8b8568d827f6229d11c0"
+    },
+    {
+      "scene_seed": 560850363,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": -0.125,
+      "perturbation_success_times": [
+        70,
+        68,
+        69,
+        69,
+        70,
+        67,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "05a2f50e3b4bc2c6d3481e49e83ce997c8693789a67fbb1b67ccb8d4d028a280"
+    },
+    {
+      "scene_seed": 560850363,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        69,
+        68,
+        73,
+        68,
+        68,
+        70,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "f7b24bed7ebad842ce263aaf5598352495d950d61b2c8bd04c8c9a87f5d8b720"
+    },
+    {
+      "scene_seed": 560850363,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        69,
+        69,
+        70,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "4692d60460b974a12809960b1378283ed6ab250170fdd68d9cddaa2f05179583"
+    },
+    {
+      "scene_seed": 398923894,
+      "step": 20,
+      "reference_first": 66,
+      "mean_delay": 2.875,
+      "perturbation_success_times": [
+        67,
+        67,
+        67,
+        66,
+        67,
+        67,
+        83,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "9c049239a204d27418f9c608d04c49638eb04b6100bb5ab62e77044f5d769560"
+    },
+    {
+      "scene_seed": 398923894,
+      "step": 40,
+      "reference_first": 66,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        67,
+        66,
+        70,
+        66,
+        66,
+        67,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "6179b3dafb82a50bd0cfe5b75f4f565268d6d8b6f206399cb26d9980fbb8ea20"
+    },
+    {
+      "scene_seed": 398923894,
+      "step": 60,
+      "reference_first": 66,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        66,
+        66,
+        67,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "f959e6e804db2718bccd873341d2ebfffda1611bbaa1f5c929f9098cbe748ce2"
+    },
+    {
+      "scene_seed": 775449107,
+      "step": 20,
+      "reference_first": 66,
+      "mean_delay": 5.0,
+      "perturbation_success_times": [
+        67,
+        67,
+        67,
+        66,
+        68,
+        66,
+        null,
+        66
+      ],
+      "failures": 1,
+      "state_sha256": "b6aa283aaa63d3295221e951cd63dd5170b962ba62c69c3a003419039e1cdf0a"
+    },
+    {
+      "scene_seed": 775449107,
+      "step": 40,
+      "reference_first": 66,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        67,
+        66,
+        70,
+        66,
+        66,
+        68,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "347d98acf84ca7ec8f6a335421b11f64866b5da58540efda3649091327adaf7c"
+    },
+    {
+      "scene_seed": 775449107,
+      "step": 60,
+      "reference_first": 66,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        66,
+        66,
+        67,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "97483cd2614caa87de5bd85cf42d0f89c17eea34de05a3ab78888ef9e76ad8b3"
+    },
+    {
+      "scene_seed": 1235735846,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        68,
+        67,
+        67,
+        67,
+        67,
+        67,
+        73,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "9ef872d859c6e109c0ddb38b93a9482298a64b459b3c10db376b49a374c75b67"
+    },
+    {
+      "scene_seed": 1235735846,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        67,
+        67,
+        71,
+        67,
+        67,
+        68,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "2ca50bd388bb186b1503be9bc21947282b3cc827261eafc4bbdb709196c3a745"
+    },
+    {
+      "scene_seed": 1235735846,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "69e7340213dda0cbd8374c10b268421d3ec5981f3d3fb78eb86028fb2f1a609d"
+    },
+    {
+      "scene_seed": 540966135,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 3.0,
+      "perturbation_success_times": [
+        73,
+        70,
+        72,
+        71,
+        71,
+        73,
+        91,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "c3031b809b787c14f3fc92ef6c77c276d6b3d444e17b560f64c94d7cc907211c"
+    },
+    {
+      "scene_seed": 540966135,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        72,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "6a8e47e00da81a2476f0a5717dab91441ea8e9233a87de1123ad3a75102770f2"
+    },
+    {
+      "scene_seed": 540966135,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        71,
+        71,
+        72,
+        71,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "cf3fb8a0db82fcb07016ecc48437aae3acadb900b34802907968e741916dc54f"
+    },
+    {
+      "scene_seed": 1294239549,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 7.0,
+      "perturbation_success_times": [
+        70,
+        72,
+        76,
+        null,
+        71,
+        74,
+        83,
+        69
+      ],
+      "failures": 1,
+      "state_sha256": "f309c16cfa62c5d8c7256c427cd53c69c79477fa4be49b4d712c8990b3b6ee76"
+    },
+    {
+      "scene_seed": 1294239549,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        71,
+        71,
+        74,
+        69,
+        70,
+        72,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "2030aaca2935f5768e47183af94a3cdeeba78c4ad9c70d51518506302a9afe9a"
+    },
+    {
+      "scene_seed": 1294239549,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "ea90d95495c74a87842df928ee2cc53bdca3c853d52795fc19057d9546143e27"
+    },
+    {
+      "scene_seed": 1443127811,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 4.625,
+      "perturbation_success_times": [
+        70,
+        69,
+        69,
+        69,
+        69,
+        80,
+        94,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "fbf51f4cae5dba296cd5544ee8ec49ac81cf30a3f2cc4755c1c6530ad57f9019"
+    },
+    {
+      "scene_seed": 1443127811,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        69,
+        68,
+        73,
+        69,
+        68,
+        70,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "696fae0feac45c91741d7f91de96674dc244c020fe95a7e1b58c07dd63cc173b"
+    },
+    {
+      "scene_seed": 1443127811,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        69,
+        69,
+        70,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "c816a654459fdaa252c77bf172e9515a92a9f6b7ecdd2fe31323939736a513bd"
+    },
+    {
+      "scene_seed": 1844945251,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        71,
+        68,
+        71,
+        68,
+        69,
+        67,
+        70,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "219cd9ae9df27f6e61d4c38548c9093a643fc368e4a86f132516b950e26d4e39"
+    },
+    {
+      "scene_seed": 1844945251,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        69,
+        68,
+        72,
+        68,
+        68,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "86c891188fed6a00c86074e8396ef14b537d981cebf93979019c951d637f0e2d"
+    },
+    {
+      "scene_seed": 1844945251,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        69,
+        69,
+        70,
+        68,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "798fb2cd2e3d4d97db2d81c402dec4df6eef735e3f89d7fa54f0ff492ed21d45"
+    },
+    {
+      "scene_seed": 2037257463,
+      "step": 20,
+      "reference_first": 66,
+      "mean_delay": 1.25,
+      "perturbation_success_times": [
+        69,
+        66,
+        66,
+        67,
+        68,
+        67,
+        69,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "a55333768e2d40769622cb6bb740ab3cb01afc4a34f494d32436388827c2fbdb"
+    },
+    {
+      "scene_seed": 2037257463,
+      "step": 40,
+      "reference_first": 66,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        66,
+        66,
+        70,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "365a3da428ad44b203e1c17cbd04e7647509a93c2cb96a7276587d143a093958"
+    },
+    {
+      "scene_seed": 2037257463,
+      "step": 60,
+      "reference_first": 66,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        66,
+        66,
+        67,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "94ed11b9e7e98e0fff0f603e427214a9a775b40b6095bf64b4c58580ff992234"
+    },
+    {
+      "scene_seed": 48648929,
+      "step": 20,
+      "reference_first": 65,
+      "mean_delay": 1.125,
+      "perturbation_success_times": [
+        66,
+        65,
+        67,
+        65,
+        67,
+        66,
+        68,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "9d034a70fad9f941e80a28fb2f02725327d413cdf8b1bfb7eebfef4bb718d914"
+    },
+    {
+      "scene_seed": 48648929,
+      "step": 40,
+      "reference_first": 65,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        66,
+        65,
+        69,
+        65,
+        65,
+        66,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "d4f4bb0c63a5eafaf352b7317d740e5eaaefcb2253cb6290449cdf7e4e14841d"
+    },
+    {
+      "scene_seed": 48648929,
+      "step": 60,
+      "reference_first": 65,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        65,
+        65,
+        66,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "720d98044909cf1435a898b9d3f638714d102dfe88342cc46e414795acb5da46"
+    },
+    {
+      "scene_seed": 506770928,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 6.375,
+      "perturbation_success_times": [
+        72,
+        69,
+        72,
+        70,
+        70,
+        null,
+        87,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "5b3502a929a36092ba77cf8c93c5e37f3b64bcf8421cf006204f52ff66d4f28d"
+    },
+    {
+      "scene_seed": 506770928,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        70,
+        70,
+        74,
+        69,
+        69,
+        71,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "3d97a30e4b50958b7279bc3d44bcb990d5a35556102898c9f5dc2015eff0a689"
+    },
+    {
+      "scene_seed": 506770928,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        70,
+        70,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "7c58b6331a0d8cdda38ab0891c471c8b080ebccd60bc4bbf933137c26055991e"
+    },
+    {
+      "scene_seed": 262375277,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 4.0,
+      "perturbation_success_times": [
+        68,
+        67,
+        68,
+        67,
+        68,
+        68,
+        95,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "da3a50f02048d6e1e9679d784b3a5a7059b238bff2e04cdd7148a5c3c81741fd"
+    },
+    {
+      "scene_seed": 262375277,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        68,
+        67,
+        71,
+        67,
+        67,
+        68,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "e91e407a441924256773d3897e705aed653cd7d9587b80b3112403a09cc7099f"
+    },
+    {
+      "scene_seed": 262375277,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "cf2c1769e8e8bb5f361f2a6b097fc550c7a81b451d5bf95c0358a9c916ff6453"
+    },
+    {
+      "scene_seed": 836557339,
+      "step": 20,
+      "reference_first": 68,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        67,
+        68,
+        68,
+        69,
+        67,
+        69,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "c028593ac583b56be3ed2852f8d10fac8d226d5ddc630892e2650b1a062d5310"
+    },
+    {
+      "scene_seed": 836557339,
+      "step": 40,
+      "reference_first": 68,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        68,
+        68,
+        72,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "aee86f27852ff84c70ab6c0539650ae03465a1869167a5a54253b8bbaad95a15"
+    },
+    {
+      "scene_seed": 836557339,
+      "step": 60,
+      "reference_first": 68,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        68,
+        68,
+        69,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "5e07676b70ee56c1f47d587c37f2babc84b091c318eb123be81e4c7d836b85a1"
+    },
+    {
+      "scene_seed": 1004995088,
+      "step": 20,
+      "reference_first": 65,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        67,
+        65,
+        66,
+        65,
+        68,
+        64,
+        66,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "4cf794614623c5b33905b219fe59ad78aff7a2269259fc7284ce2931750e3fb7"
+    },
+    {
+      "scene_seed": 1004995088,
+      "step": 40,
+      "reference_first": 65,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        65,
+        65,
+        69,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "b6cab98bed6275531a6ccbf19324673c91332130cfdf3e0dadb37c7bc7959a26"
+    },
+    {
+      "scene_seed": 1004995088,
+      "step": 60,
+      "reference_first": 65,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        65,
+        65,
+        66,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "c20d192f51d1a15b943931647a7bc32e08667d6cfe3f9c7cc49b621aba051528"
+    },
+    {
+      "scene_seed": 927350231,
+      "step": 20,
+      "reference_first": 73,
+      "mean_delay": 10.375,
+      "perturbation_success_times": [
+        70,
+        93,
+        83,
+        null,
+        68,
+        76,
+        98,
+        78
+      ],
+      "failures": 1,
+      "state_sha256": "6b960c82a0fcfb0c898a9f852ac5f5d2d77580114746609f45e7dce1f6b3d297"
+    },
+    {
+      "scene_seed": 927350231,
+      "step": 40,
+      "reference_first": 73,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        73,
+        77,
+        73,
+        72,
+        71,
+        77,
+        72,
+        75
+      ],
+      "failures": 0,
+      "state_sha256": "14d3722e45fe7f9da6d3c38d357b7afaa600814d48ee243d6a141a6a2cb5195b"
+    },
+    {
+      "scene_seed": 927350231,
+      "step": 60,
+      "reference_first": 73,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        73,
+        73,
+        75,
+        72,
+        73,
+        75,
+        73,
+        73
+      ],
+      "failures": 0,
+      "state_sha256": "2a87bee85ba2cf8868b43b555d0212cf286255ab421b0dedcc1d3ca58b98b1dc"
+    },
+    {
+      "scene_seed": 1241361889,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 1.5,
+      "perturbation_success_times": [
+        70,
+        68,
+        69,
+        69,
+        69,
+        68,
+        82,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "e8a12bf69adb49e7a84e3fa65afdb496838769798925f362aae1fa5da889cc41"
+    },
+    {
+      "scene_seed": 1241361889,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        69,
+        68,
+        73,
+        69,
+        68,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "5a1dfe29c6a3583411641cbe857f8145fe22f980c44009ef89f810e7c00c2636"
+    },
+    {
+      "scene_seed": 1241361889,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        69,
+        69,
+        70,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "dba220ec8d390aa6e9dbda7cf33fa5f10b5ab39f97b591ac2bc18d4c86d3ef81"
+    },
+    {
+      "scene_seed": 1314586405,
+      "step": 20,
+      "reference_first": 74,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        70,
+        72,
+        84,
+        70,
+        72,
+        77,
+        82,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "6a90b5bde08cd2f1e647ec5f828210391c41ee2e950e8ea81cbd298d7dba761a"
+    },
+    {
+      "scene_seed": 1314586405,
+      "step": 40,
+      "reference_first": 74,
+      "mean_delay": 6.125,
+      "perturbation_success_times": [
+        76,
+        76,
+        88,
+        73,
+        null,
+        76,
+        72,
+        79
+      ],
+      "failures": 1,
+      "state_sha256": "0c35d247d2140443e4f0ccda5e8081a835e3e40025d841b158a6d095a7f0d1c3"
+    },
+    {
+      "scene_seed": 1314586405,
+      "step": 60,
+      "reference_first": 74,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        74,
+        74,
+        76,
+        74,
+        74,
+        77,
+        74,
+        74
+      ],
+      "failures": 0,
+      "state_sha256": "821d4b0a3c5bb791e62a1a8194a268da2e8b2abad5c8097a50767b1a5e62a8ef"
+    },
+    {
+      "scene_seed": 1556159415,
+      "step": 20,
+      "reference_first": 66,
+      "mean_delay": 1.375,
+      "perturbation_success_times": [
+        66,
+        66,
+        67,
+        65,
+        67,
+        68,
+        74,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "5198024e2757edaf06dab6e9133d20c128157dfccb033013fa07bfb0a76cac6b"
+    },
+    {
+      "scene_seed": 1556159415,
+      "step": 40,
+      "reference_first": 66,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        66,
+        65,
+        69,
+        65,
+        65,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "123626427ba1a9d3326e9b46913e0ef2e5cf2c43a02819fb518da4f1acae76db"
+    },
+    {
+      "scene_seed": 1556159415,
+      "step": 60,
+      "reference_first": 66,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "436611c17587e085a4f031771bb0bf12b19355cb89e47e17d102baaed0a5909b"
+    },
+    {
+      "scene_seed": 541964686,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 4.375,
+      "perturbation_success_times": [
+        72,
+        70,
+        70,
+        69,
+        71,
+        76,
+        90,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "6c0c0f525c773d99709411200ef15491cb7cf65c85a40509af785e87f194934f"
+    },
+    {
+      "scene_seed": 541964686,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        70,
+        69,
+        73,
+        69,
+        69,
+        70,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "20e208b8a89c7093fcd584b05323cf3e9a436b1acab4382c77d0c91bf3321ddd"
+    },
+    {
+      "scene_seed": 541964686,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        69,
+        69,
+        71,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "c014196623f41b79aa3012de35a9b7b2688853b94bc700e0dee6259508dc32f2"
+    },
+    {
+      "scene_seed": 2040110747,
+      "step": 20,
+      "reference_first": 68,
+      "mean_delay": 6.125,
+      "perturbation_success_times": [
+        71,
+        68,
+        97,
+        69,
+        69,
+        67,
+        84,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "c47c9965bca859d8c8f275921ac107ba79db5cb3e21208c2a44e66e019daa955"
+    },
+    {
+      "scene_seed": 2040110747,
+      "step": 40,
+      "reference_first": 68,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        68,
+        68,
+        72,
+        68,
+        68,
+        69,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "ae8752464cd123865e86b90976f4ed631583d745951bf3d450b5d82fa4ef9b44"
+    },
+    {
+      "scene_seed": 2040110747,
+      "step": 60,
+      "reference_first": 68,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        68,
+        68,
+        69,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "252875c8f41b9f66c0f741b142b5bf93a463ab86df50efabf7afeeeb01cf6274"
+    },
+    {
+      "scene_seed": 1097526119,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 3.0,
+      "perturbation_success_times": [
+        69,
+        67,
+        71,
+        68,
+        68,
+        68,
+        82,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "f84aae6a9c1512a4656a77ba2f5956649986a3fa7462aac6922b2a294ab1697a"
+    },
+    {
+      "scene_seed": 1097526119,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        67,
+        67,
+        71,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "09e399dafdd8085543e82435b961a992a8e68dcb3b847f87953710c49f6c2af3"
+    },
+    {
+      "scene_seed": 1097526119,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "90fb19776f3e0aae9b7e3cf9a6661247ad43d510241a4b376778725ba054db87"
+    },
+    {
+      "scene_seed": 1812112000,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 2.75,
+      "perturbation_success_times": [
+        69,
+        69,
+        67,
+        72,
+        70,
+        72,
+        87,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "b14f61e20cc3c55bcc80c291e3ffc7308998af387902f07223a7a5cb98892404"
+    },
+    {
+      "scene_seed": 1812112000,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        69,
+        69,
+        73,
+        68,
+        68,
+        73,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "b8157ed14a863afef2554744687f2a755fe615676a11c6c8a3ebb73145d32ca2"
+    },
+    {
+      "scene_seed": 1812112000,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        69,
+        69,
+        70,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "2ad3eb62323d3cc6bb9b57e5b408c3b9054df6ea5c88bff63a21b50271bb8dd9"
+    },
+    {
+      "scene_seed": 709509283,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 10.625,
+      "perturbation_success_times": [
+        71,
+        71,
+        null,
+        71,
+        72,
+        88,
+        null,
+        70
+      ],
+      "failures": 2,
+      "state_sha256": "b374574b429407d983a5f8eb18002b4dc0a4acc9512b29dab7e11dcb1cad9f02"
+    },
+    {
+      "scene_seed": 709509283,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 1.25,
+      "perturbation_success_times": [
+        72,
+        70,
+        75,
+        70,
+        70,
+        72,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "2e60e3b08178b6d36bc50e5bcb4d8924d9f473f0d1f9f527b60cac54b746914b"
+    },
+    {
+      "scene_seed": 709509283,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        71,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "fa73572a856ea3fded3bd2c196d2a0c7484b788cd8852f1bf101d9b8eaccd4b3"
+    },
+    {
+      "scene_seed": 923093851,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 9.0,
+      "perturbation_success_times": [
+        71,
+        71,
+        null,
+        71,
+        71,
+        91,
+        86,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "30c46e029f346e2e20cd09bdb53b8e344785703565717c94b2d3937dccd03516"
+    },
+    {
+      "scene_seed": 923093851,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        72,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "426d87a3bfb7b5a40d17429c009b2fe74d5adba3a34a28863f73c99ec5a91c82"
+    },
+    {
+      "scene_seed": 923093851,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "82a6d522300500dfec534c96bccdbf95715b115d6d45bf38a18c41d4a3ab0eaf"
+    },
+    {
+      "scene_seed": 1441408469,
+      "step": 20,
+      "reference_first": 66,
+      "mean_delay": 5.0,
+      "perturbation_success_times": [
+        69,
+        66,
+        66,
+        67,
+        68,
+        85,
+        81,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "d6afb21b51e75073d46a85daf22dbea20caba4771e1626014fa64c924c57c0af"
+    },
+    {
+      "scene_seed": 1441408469,
+      "step": 40,
+      "reference_first": 66,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        66,
+        66,
+        70,
+        66,
+        66,
+        67,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "49b8e61d98a9f7f9c75dc6a64cc65fe9a6adb3c6ae84e6c9052feee8f411ecff"
+    },
+    {
+      "scene_seed": 1441408469,
+      "step": 60,
+      "reference_first": 66,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        66,
+        66,
+        67,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "failures": 0,
+      "state_sha256": "f873f6dd35134eb19720aae1e953ce701bf9b659c90bdaf0ce92a36bef186b1a"
+    },
+    {
+      "scene_seed": 2133220270,
+      "step": 20,
+      "reference_first": 65,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        67,
+        65,
+        66,
+        65,
+        67,
+        65,
+        66,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "3ad1072b016fecfeef0c66165c35d09fcc38ce3ebeb744e07116339616e21d0d"
+    },
+    {
+      "scene_seed": 2133220270,
+      "step": 40,
+      "reference_first": 65,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        66,
+        65,
+        69,
+        65,
+        65,
+        66,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "0e321383966501bab3196eef4b8ca4e1f84e8e21455a2402232f9ac7be96c374"
+    },
+    {
+      "scene_seed": 2133220270,
+      "step": 60,
+      "reference_first": 65,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        65,
+        65,
+        66,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "03be1c225f110e9aaba2d939e063f873008403aef7a43868b5e4719c71bf7af5"
+    },
+    {
+      "scene_seed": 1017739219,
+      "step": 20,
+      "reference_first": 65,
+      "mean_delay": 2.75,
+      "perturbation_success_times": [
+        67,
+        64,
+        64,
+        67,
+        67,
+        67,
+        81,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "72d046ef13142c3eaee616a877c17821a589739eaeeff12cf9c8b297fffa7741"
+    },
+    {
+      "scene_seed": 1017739219,
+      "step": 40,
+      "reference_first": 65,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        65,
+        64,
+        68,
+        64,
+        64,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "f324331e6edf051027b5969effe41a2353132ef8b9623d4c77f07c08a5f57278"
+    },
+    {
+      "scene_seed": 1017739219,
+      "step": 60,
+      "reference_first": 65,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "failures": 0,
+      "state_sha256": "89b8d95d85b2555b2decd65fb12c0d26eb4e3116f8805828c1ead8c37df08c07"
+    },
+    {
+      "scene_seed": 2125058193,
+      "step": 20,
+      "reference_first": 72,
+      "mean_delay": 14.75,
+      "perturbation_success_times": [
+        79,
+        null,
+        78,
+        81,
+        95,
+        null,
+        85,
+        74
+      ],
+      "failures": 2,
+      "state_sha256": "d7fd6a791e6af87673f48b98873bfa4e13a88294052d1a1697ea031c4917fe56"
+    },
+    {
+      "scene_seed": 2125058193,
+      "step": 40,
+      "reference_first": 72,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        71,
+        72,
+        74,
+        70,
+        70,
+        79,
+        72,
+        73
+      ],
+      "failures": 0,
+      "state_sha256": "84473a75f2d353cc492a3b5191f9ef965cb22ebf3689547f1fb40156d256fd0d"
+    },
+    {
+      "scene_seed": 2125058193,
+      "step": 60,
+      "reference_first": 72,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        72,
+        72,
+        74,
+        71,
+        72,
+        74,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "bdd02a34dccd8f3c8ffa97abadb9aa655c7aa4c9d70818bbdc1a96976081222d"
+    },
+    {
+      "scene_seed": 1330842194,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 6.875,
+      "perturbation_success_times": [
+        72,
+        69,
+        74,
+        70,
+        70,
+        null,
+        89,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "bc217112809497ddb83be1477998cc751fd2ccb211f7f961cf57e735b2c534dc"
+    },
+    {
+      "scene_seed": 1330842194,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        69,
+        71,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "16a26334f3aaccdae85c48e98f8b59ed5205628c0cf9a259ddee970ca1b9c68b"
+    },
+    {
+      "scene_seed": 1330842194,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "2f4bef4d63d750c8490aebef578d1133ab7aa6b0db183cc059a050c811fb0ca2"
+    },
+    {
+      "scene_seed": 484846091,
+      "step": 20,
+      "reference_first": 79,
+      "mean_delay": -0.375,
+      "perturbation_success_times": [
+        87,
+        72,
+        78,
+        71,
+        71,
+        73,
+        76,
+        null
+      ],
+      "failures": 1,
+      "state_sha256": "cb93b0f610868daf3598f63b2fbc207b347ed347f99ec79aa07cc97df3863971"
+    },
+    {
+      "scene_seed": 484846091,
+      "step": 40,
+      "reference_first": 79,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        80,
+        79,
+        81,
+        79,
+        83,
+        79,
+        79,
+        79
+      ],
+      "failures": 0,
+      "state_sha256": "8010e1bcccf1b3af1c50b94b4f20e91b39bc63f742445fbcc97abf4090dedb0d"
+    },
+    {
+      "scene_seed": 484846091,
+      "step": 60,
+      "reference_first": 79,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        80,
+        79,
+        82,
+        79,
+        79,
+        79,
+        79,
+        79
+      ],
+      "failures": 0,
+      "state_sha256": "d60bc08bfb59dae2b4ca8124c0bc58473c71fc5973d05498ad9c1dfebd9bbb1f"
+    },
+    {
+      "scene_seed": 1612358237,
+      "step": 20,
+      "reference_first": 72,
+      "mean_delay": 4.25,
+      "perturbation_success_times": [
+        75,
+        71,
+        72,
+        71,
+        71,
+        83,
+        96,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "1361a4c19f0f3b63f5e0ddb9fdd7126a346240332ce420aaadfa2e7f949b913e"
+    },
+    {
+      "scene_seed": 1612358237,
+      "step": 40,
+      "reference_first": 72,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        73,
+        72,
+        75,
+        70,
+        71,
+        75,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "012e25535a29bfdfd3cfdb3607f27b7c382b79857283f50a043ceee0f505d409"
+    },
+    {
+      "scene_seed": 1612358237,
+      "step": 60,
+      "reference_first": 72,
+      "mean_delay": -0.125,
+      "perturbation_success_times": [
+        72,
+        71,
+        73,
+        71,
+        72,
+        72,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "f554e8f594045841b732fb777e2eac306b64c20e016d903ba3e2cdab064f718a"
+    },
+    {
+      "scene_seed": 253385617,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 5.125,
+      "perturbation_success_times": [
+        73,
+        70,
+        70,
+        70,
+        71,
+        null,
+        75,
+        71
+      ],
+      "failures": 1,
+      "state_sha256": "23036a687c624fca283c0ba46bf8b3548d85999fc999f76c764f86f7753fa5f3"
+    },
+    {
+      "scene_seed": 253385617,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        70,
+        70,
+        74,
+        69,
+        70,
+        71,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "0e096e5bdb713d35c99897121eeaf0170d0be81c6b56004707ec617c21396412"
+    },
+    {
+      "scene_seed": 253385617,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "eaa31cbd6274b410c3a605e2e6cc2c18a583603fa71e3e8d58e4ecc83f270af5"
+    },
+    {
+      "scene_seed": 2062851072,
+      "step": 20,
+      "reference_first": 64,
+      "mean_delay": 1.125,
+      "perturbation_success_times": [
+        66,
+        64,
+        65,
+        65,
+        67,
+        64,
+        66,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "f8fd3a7e555e1de8e8741662d77e695e8bf79d7d79cf7575f2878a46864b4ead"
+    },
+    {
+      "scene_seed": 2062851072,
+      "step": 40,
+      "reference_first": 64,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        65,
+        64,
+        68,
+        64,
+        64,
+        65,
+        64,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "d3f57b4143ec8ecae2a01749226bbf6ff09c83c8e2c674156bb2168209aeddb0"
+    },
+    {
+      "scene_seed": 2062851072,
+      "step": 60,
+      "reference_first": 64,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        64,
+        64,
+        65,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "cc2eef0c0609b2503453dded51f84d1c8224b14c425006077170ef8a2d447157"
+    },
+    {
+      "scene_seed": 527824820,
+      "step": 20,
+      "reference_first": 68,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        70,
+        67,
+        68,
+        68,
+        69,
+        66,
+        69,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "96639aa5dff5cd473086786b774e8b928f403aaddb1ff77d02d4c53967b52357"
+    },
+    {
+      "scene_seed": 527824820,
+      "step": 40,
+      "reference_first": 68,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        68,
+        67,
+        71,
+        67,
+        67,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "0ba5f863e343f8766cdadd83e1481b75f54c912ac010be33b1bf49ef3977c49e"
+    },
+    {
+      "scene_seed": 527824820,
+      "step": 60,
+      "reference_first": 68,
+      "mean_delay": 0.0,
+      "perturbation_success_times": [
+        68,
+        68,
+        69,
+        67,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "9b7d3f73d56c50bacd46f264764421f7260437a44fee4cb2db8d1cac99812b16"
+    },
+    {
+      "scene_seed": 803351432,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        68,
+        68,
+        71,
+        68,
+        68,
+        68,
+        83,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "ff44db9f9a219af8d1d8a6b881d7cfb184c12620c9ab58610bdfe22c2e08856f"
+    },
+    {
+      "scene_seed": 803351432,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        70,
+        70,
+        74,
+        69,
+        69,
+        72,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "83ed7a8cf7d22835057ac9b86e185f460232c9bb5867a29ae98c5f3578ed3e93"
+    },
+    {
+      "scene_seed": 803351432,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        70,
+        70,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "f8b0da29e6716e5ad52825e916b967ac10a6a382ad4952ff6fe072c13383d5c0"
+    },
+    {
+      "scene_seed": 1478620677,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 7.75,
+      "perturbation_success_times": [
+        73,
+        70,
+        72,
+        70,
+        70,
+        96,
+        null,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "cf77a1b0ec0b754fc1e54fd19e9b31e330acf8053e0e23e0ec6214b8029a3f17"
+    },
+    {
+      "scene_seed": 1478620677,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        71,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "fb92e45d797b5761be38c31f3243c9957898975fd97d7be8b9f47b597175a32f"
+    },
+    {
+      "scene_seed": 1478620677,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "31cff8b4d2e2f38ec2f28b08ec66d2b66c22dd4ff6a1b324c260baa155cdf406"
+    },
+    {
+      "scene_seed": 845349287,
+      "step": 20,
+      "reference_first": 73,
+      "mean_delay": 2.375,
+      "perturbation_success_times": [
+        76,
+        73,
+        76,
+        73,
+        73,
+        83,
+        76,
+        73
+      ],
+      "failures": 0,
+      "state_sha256": "8675b201d8cb4bf9618d9e49416cd6d4804994425cf860734006096ce9771c91"
+    },
+    {
+      "scene_seed": 845349287,
+      "step": 40,
+      "reference_first": 73,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        75,
+        73,
+        77,
+        72,
+        73,
+        74,
+        73,
+        73
+      ],
+      "failures": 0,
+      "state_sha256": "8aa0ec37ef46e1b8efbdb0c83dac2dcf9d58b348f0d00d04cb3ec5e929cbccd2"
+    },
+    {
+      "scene_seed": 845349287,
+      "step": 60,
+      "reference_first": 73,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        73,
+        73,
+        75,
+        73,
+        73,
+        73,
+        73,
+        73
+      ],
+      "failures": 0,
+      "state_sha256": "50d4c35d29bbe30452a3680f99e6f78c5c302213f8ec77cae91d0492f74b7d0a"
+    },
+    {
+      "scene_seed": 1971889436,
+      "step": 20,
+      "reference_first": 71,
+      "mean_delay": 7.875,
+      "perturbation_success_times": [
+        72,
+        71,
+        73,
+        71,
+        71,
+        null,
+        null,
+        71
+      ],
+      "failures": 2,
+      "state_sha256": "c2554b46cf3a3e2bee563449eaa7385a8d4e2ae609429085bc5f43b571638bd9"
+    },
+    {
+      "scene_seed": 1971889436,
+      "step": 40,
+      "reference_first": 71,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        72,
+        71,
+        75,
+        70,
+        70,
+        73,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "b1a0f14a9b1533a47482d600e0225f671dd3b212b8717f970a184454043937fe"
+    },
+    {
+      "scene_seed": 1971889436,
+      "step": 60,
+      "reference_first": 71,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        71,
+        71,
+        73,
+        71,
+        71,
+        71,
+        71,
+        71
+      ],
+      "failures": 0,
+      "state_sha256": "0a0dbc9a69804afc2bd5536447353ae3d8af65093e844e5ce382d532a045abdd"
+    },
+    {
+      "scene_seed": 79167491,
+      "step": 20,
+      "reference_first": 72,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        74,
+        71,
+        73,
+        71,
+        72,
+        71,
+        73,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "e90f858f826618447b6383a6fb8f6d6e6880ffd0411f12135ec91fa2a45c195a"
+    },
+    {
+      "scene_seed": 79167491,
+      "step": 40,
+      "reference_first": 72,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        74,
+        72,
+        76,
+        71,
+        71,
+        74,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "3dccbc44453cae8b5c7e5fe6936e197dbd036e01a9abeb1965bcf42f53ad25a7"
+    },
+    {
+      "scene_seed": 79167491,
+      "step": 60,
+      "reference_first": 72,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        72,
+        72,
+        74,
+        71,
+        72,
+        72,
+        72,
+        72
+      ],
+      "failures": 0,
+      "state_sha256": "dc0f185d01908fc125440320716ada68c900b10436dbaff431f680799c4cd167"
+    },
+    {
+      "scene_seed": 1899563286,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        73,
+        70,
+        72,
+        70,
+        70,
+        69,
+        72,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "5b4f558885a240fda654455cfe4ccde5c21b7e2c774de8f9124a4fd367103165"
+    },
+    {
+      "scene_seed": 1899563286,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 1.0,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        72,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "e7f322b08ee26ef2262158581a093a0929bc5a33f9a1265bb2c3fe0c8a22e034"
+    },
+    {
+      "scene_seed": 1899563286,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "4f5d549748d4e620d9b7362d53b8f40da38d20c2bcace183de480717cdd4151c"
+    },
+    {
+      "scene_seed": 246642484,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 5.75,
+      "perturbation_success_times": [
+        66,
+        67,
+        65,
+        66,
+        68,
+        null,
+        82,
+        67
+      ],
+      "failures": 1,
+      "state_sha256": "98395c3b8db93599502705be63f11e9a01edd9e8d287dc17808858daa17004d7"
+    },
+    {
+      "scene_seed": 246642484,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        67,
+        67,
+        71,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "a9d763347ffcbbef6d6b6cbcc65cb6efb1b937f405e6479d4b1f5a453494ef33"
+    },
+    {
+      "scene_seed": 246642484,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "d4b5fef840f4f0d66687cdf632f75543d37ab5593eb3a8f1dd0664879f596840"
+    },
+    {
+      "scene_seed": 1981968484,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 8.375,
+      "perturbation_success_times": [
+        71,
+        70,
+        null,
+        70,
+        70,
+        89,
+        86,
+        70
+      ],
+      "failures": 1,
+      "state_sha256": "7a78466f6b14831f9899e995173d133472b5bd3e11f05c44dd3aa0a872b45900"
+    },
+    {
+      "scene_seed": 1981968484,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        70,
+        69,
+        74,
+        69,
+        69,
+        71,
+        70,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "222d8186a28cfe949eb048f09d339dfef7fa8110d7c16a7bd456e1cc12c14e46"
+    },
+    {
+      "scene_seed": 1981968484,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": -0.25,
+      "perturbation_success_times": [
+        70,
+        69,
+        71,
+        69,
+        69,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "9ffb0bd0973a73bf3106bc24a45e182c195d051b43a264d2b6a2c737ebd8b98b"
+    },
+    {
+      "scene_seed": 52049171,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 1.125,
+      "perturbation_success_times": [
+        72,
+        69,
+        71,
+        70,
+        70,
+        75,
+        72,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "d833d66966ceb67842ce3f6622e151c38e6f9c3b423fdd850318107357eae9ac"
+    },
+    {
+      "scene_seed": 52049171,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        69,
+        71,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "6a97256f970f5ffef3f0d5040cb88d3dfd239710c6d3b28edc487e1407012f36"
+    },
+    {
+      "scene_seed": 52049171,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "37d57bfb1bff8da63853f37701e4cb5800ec96df565b6e2f31e8521416d9fb57"
+    },
+    {
+      "scene_seed": 1228262872,
+      "step": 20,
+      "reference_first": 69,
+      "mean_delay": 1.0,
+      "perturbation_success_times": [
+        72,
+        69,
+        71,
+        69,
+        70,
+        69,
+        71,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "8632ca191569213f8656bb5b640f9db1d2044c96b743f08ed08e8724e21e0d6a"
+    },
+    {
+      "scene_seed": 1228262872,
+      "step": 40,
+      "reference_first": 69,
+      "mean_delay": 0.875,
+      "perturbation_success_times": [
+        70,
+        69,
+        73,
+        69,
+        69,
+        70,
+        70,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "ace9750b17337ec685c3ff7560f58c0a1558d1022b76d05039e1c0684fb8fac6"
+    },
+    {
+      "scene_seed": 1228262872,
+      "step": 60,
+      "reference_first": 69,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        70,
+        69,
+        71,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "failures": 0,
+      "state_sha256": "11508473e52e13fca13378869e096d4bf76b2f5abc71fde8c8eac58a5159b9e6"
+    },
+    {
+      "scene_seed": 740293657,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 5.625,
+      "perturbation_success_times": [
+        72,
+        70,
+        71,
+        70,
+        71,
+        90,
+        91,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "bc9966913b056f967e477d2928314445b21455f58d11a51020c537c1cd2e0d55"
+    },
+    {
+      "scene_seed": 740293657,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 1.125,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        70,
+        70,
+        73,
+        71,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "b915230b10c65483d834ecad01679dbf1c138b355c18061c3a37ac703ae44a18"
+    },
+    {
+      "scene_seed": 740293657,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "78206c20d17da6c4dc053662b16cf457298537cdb2307598ed4383c4c36fc33b"
+    },
+    {
+      "scene_seed": 823536005,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        69,
+        67,
+        67,
+        67,
+        68,
+        66,
+        71,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "a997b2f02f7fa7207c0fe272604f030251723380896426bb87fafea06644113f"
+    },
+    {
+      "scene_seed": 823536005,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        67,
+        67,
+        71,
+        67,
+        67,
+        68,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "543e93a2e9e71319bc9e024d4b83d3a5cb4f04598e5e244b05ee26d8ee340fdf"
+    },
+    {
+      "scene_seed": 823536005,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "0fd8c85848c0f462cf594842c87d52b55ff7e4ee44176c2808a461e5c60ffe52"
+    },
+    {
+      "scene_seed": 484020004,
+      "step": 20,
+      "reference_first": 68,
+      "mean_delay": 4.375,
+      "perturbation_success_times": [
+        68,
+        71,
+        67,
+        67,
+        70,
+        88,
+        81,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "cc1ffa7d63b106a86c6d48b7c94e917f2ff186aa6f095aa1d9fbcd1966d136ab"
+    },
+    {
+      "scene_seed": 484020004,
+      "step": 40,
+      "reference_first": 68,
+      "mean_delay": 1.25,
+      "perturbation_success_times": [
+        69,
+        68,
+        72,
+        68,
+        68,
+        72,
+        69,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "016ba1c1361e132e97ff9c27008990a4eceaeec65d3d48981b4858eacb02ceb2"
+    },
+    {
+      "scene_seed": 484020004,
+      "step": 60,
+      "reference_first": 68,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        68,
+        68,
+        70,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "failures": 0,
+      "state_sha256": "1e0a4b1f851313292fae6bb8945f8bf93597e9caa56ed867e01c6fa21f6b96e8"
+    },
+    {
+      "scene_seed": 440241834,
+      "step": 20,
+      "reference_first": 67,
+      "mean_delay": 0.375,
+      "perturbation_success_times": [
+        69,
+        66,
+        67,
+        68,
+        68,
+        66,
+        68,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "96ba0f7042122fce1b6ed43bf67afff934363c9c21aa051a8c2869da7ce77b9b"
+    },
+    {
+      "scene_seed": 440241834,
+      "step": 40,
+      "reference_first": 67,
+      "mean_delay": 0.5,
+      "perturbation_success_times": [
+        67,
+        67,
+        71,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "2867daddd4aa5eea902910ccde11d3250ecb4d9c54e8f1b41c912d4c163afa97"
+    },
+    {
+      "scene_seed": 440241834,
+      "step": 60,
+      "reference_first": 67,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "failures": 0,
+      "state_sha256": "5093c4c903a1c1a70182b96cbb7c6fe3b8d84d66faad5feead782968756ba442"
+    },
+    {
+      "scene_seed": 1581140419,
+      "step": 20,
+      "reference_first": 70,
+      "mean_delay": 5.75,
+      "perturbation_success_times": [
+        74,
+        71,
+        71,
+        70,
+        72,
+        82,
+        96,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "876126955373705f8f393ac79d6fed016ddf1bc04b23520767b620ced70721fc"
+    },
+    {
+      "scene_seed": 1581140419,
+      "step": 40,
+      "reference_first": 70,
+      "mean_delay": 0.625,
+      "perturbation_success_times": [
+        71,
+        70,
+        74,
+        69,
+        69,
+        72,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "53047cda88274a863b4d5a3282b7b44327d443ecda726efd1d02cee7ce3e22fd"
+    },
+    {
+      "scene_seed": 1581140419,
+      "step": 60,
+      "reference_first": 70,
+      "mean_delay": 0.25,
+      "perturbation_success_times": [
+        70,
+        70,
+        72,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "failures": 0,
+      "state_sha256": "55f93cb2ba02f268a87f90079b1f8bdb82dbb00e9593ffb4e0e3ac15145171e1"
+    },
+    {
+      "scene_seed": 2143509391,
+      "step": 20,
+      "reference_first": 64,
+      "mean_delay": 1.0,
+      "perturbation_success_times": [
+        65,
+        64,
+        66,
+        64,
+        66,
+        65,
+        66,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "c1ebfb40c246459097afc53993b2756398093915179a0650f28eec788332048d"
+    },
+    {
+      "scene_seed": 2143509391,
+      "step": 40,
+      "reference_first": 64,
+      "mean_delay": 0.75,
+      "perturbation_success_times": [
+        65,
+        64,
+        68,
+        64,
+        64,
+        65,
+        64,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "702e09df022b88aa9e9d7c22f6b846c5343f7137f5a7b733f9c908a729c3264e"
+    },
+    {
+      "scene_seed": 2143509391,
+      "step": 60,
+      "reference_first": 64,
+      "mean_delay": 0.125,
+      "perturbation_success_times": [
+        64,
+        64,
+        65,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "failures": 0,
+      "state_sha256": "78eee76d0a99056bdde9d3d464084b977529a81c5488fed3d212dcbe04bd13f0"
+    }
+  ],
+  "fingerprint_scheme": "cw_physics_v2",
+  "snapshot": true,
+  "avoided_prefix_steps": 54720
+}

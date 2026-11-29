@@ -27,3 +27,14 @@ def protection_loss(mu, log_std, old_log_std, direction, old_action, projected_v
     log_ratio = old_log_std - log_std
     variance_cost = tf.reduce_mean(0.5 * tf.math.expm1(2 * log_ratio) - log_ratio)
     return mean_cost + variance_cost
+
+
+def bounded_correction(displacement, risk_gradient, maximum_fraction=0.25):
+    """Return the closest risk-neutral correction allowed by the step budget."""
+    dot = tf.add_n([tf.reduce_sum(delta * risk) for delta, risk in zip(displacement, risk_gradient)])
+    risk_norm = tf.linalg.global_norm(risk_gradient)
+    budget = maximum_fraction * tf.linalg.global_norm(displacement)
+    neutralize = tf.math.divide_no_nan(tf.nn.relu(dot), tf.square(risk_norm))
+    limit = tf.math.divide_no_nan(budget, risk_norm)
+    coefficient = tf.minimum(neutralize, limit)
+    return tuple(coefficient * gradient for gradient in risk_gradient)

@@ -65,6 +65,7 @@ def main():
     parser.add_argument("--core-step-scale", type=float, default=1.0)
     parser.add_argument("--anchor-mode", choices=ANCHOR_MODES)
     parser.add_argument("--anchor-data", type=Path)
+    parser.add_argument("--anchor-step-projection", action="store_true")
     experiment, remaining = parser.parse_known_args()
     if not 0 < experiment.core_step_scale <= 1:
         parser.error("the core step scale must be in (0, 1]")
@@ -72,6 +73,8 @@ def main():
         parser.error("the core step scale is only used in the update arm")
     if bool(experiment.anchor_mode) != bool(experiment.anchor_data):
         parser.error("anchor mode and data must be specified together")
+    if experiment.anchor_step_projection and experiment.anchor_mode not in DIRECTIONAL_MODES:
+        parser.error("step projection requires a directional anchor arm")
     if experiment.anchor_mode and (experiment.feedback_arm != "update" or experiment.core_step_scale != 1):
         parser.error("the anchor experiment uses the ordinary feedback update optimizer")
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
@@ -105,7 +108,7 @@ def main():
             tf.constant(array[:, arm_index]) for array in (observations, means, log_stds)
         )
         if uses_direction:
-            from cw_directional_update import action_moments, action_quadrature, protection_loss
+            from cw_directional_update import action_moments, action_quadrature, bounded_correction, protection_loss
 
             if (directions.shape != means.shape or directions.dtype != np.float32
                     or not np.allclose(np.linalg.norm(directions, axis=-1), 1, atol=1e-5)):
@@ -119,13 +122,21 @@ def main():
         def get_learn_on_batch(self, current_task_idx):
             self.core_step_scale = experiment.core_step_scale if current_task_idx > 0 else 1.0
             self.anchor_active = experiment.anchor_mode is not None and current_task_idx == 1
+            if self.anchor_active and experiment.anchor_step_projection:
+                return self.projected_learner(current_task_idx)
             return super().get_learn_on_batch(current_task_idx)
 
         def get_gradients(self, seq_idx, obs, next_obs, actions, rewards, done):
             gradients, metrics = super().get_gradients(seq_idx, obs, next_obs, actions, rewards, done)
             if not self.anchor_active:
                 return gradients, metrics
+            regularizer, penalty = self.anchor_gradients()
+            actor_gradients, critic_gradients, alpha_gradient = gradients
+            metrics["reg_loss"] = metrics["reg_loss"] + penalty
+            return ([update + anchor for update, anchor in zip(actor_gradients, regularizer)],
+                    critic_gradients, alpha_gradient), metrics
 
+        def anchor_gradients(self):
             # The actor step counter is durable, so anchor choices reproduce on resume.
             draw_seed = tf.stack([tf.constant(39113, tf.int32), tf.cast(self.actor.noise_draws, tf.int32)])
             indices = tf.random.stateless_uniform((32,), draw_seed, maxval=replay_size, dtype=tf.int32,
@@ -149,11 +160,32 @@ def main():
                         tf.exp(2 * (old_log_std - log_std)) + tf.square((old_mu - mu) * tf.exp(-log_std)) - 1
                     )
                     penalty = anchor_weight * tf.reduce_mean(kl)
-            actor_gradients, critic_gradients, alpha_gradient = gradients
-            regularizer = tape.gradient(penalty, trainable)
-            metrics["reg_loss"] = metrics["reg_loss"] + penalty
-            return ([update + anchor for update, anchor in zip(actor_gradients, regularizer)],
-                    critic_gradients, alpha_gradient), metrics
+            return tape.gradient(penalty, trainable), penalty
+
+        def projected_learner(self, current_task_idx):
+            @tf.function(jit_compile=mode == "xla")
+            def learn(seq_idx, batch, episodic_batch=None):
+                gradients, metrics = super(FeedbackSAC, self).get_gradients(seq_idx, **batch)
+                risk_gradient, penalty = self.anchor_gradients()
+                gradients = self.adjust_gradients(*gradients, current_task_idx=current_task_idx, metrics=metrics,
+                                                  episodic_batch=episodic_batch)
+                if self.clipnorm is not None:
+                    actor_gradients, critic_gradients, alpha_gradient = gradients
+                    gradients = (tf.clip_by_global_norm(actor_gradients, self.clipnorm)[0],
+                                 tf.clip_by_global_norm(critic_gradients, self.clipnorm)[0],
+                                 tf.clip_by_norm(alpha_gradient, self.clipnorm))
+                variables = self.actor.trainable_variables
+                before = [tf.identity(variable) for variable in variables]
+                with tf.control_dependencies([*before, *risk_gradient]):
+                    super(FeedbackSAC, self).apply_update(*gradients)
+                displacement = [variable - original for variable, original in zip(variables, before)]
+                correction = bounded_correction(displacement, risk_gradient)
+                for variable, delta in zip(variables, correction):
+                    variable.assign_sub(delta)
+                metrics["reg_loss"] = metrics["reg_loss"] + penalty
+                return metrics
+
+            return learn
 
         def apply_update(self, actor_gradients, critic_gradients, alpha_gradient):
             if self.core_step_scale == 1.0:
@@ -226,6 +258,8 @@ def main():
         config["core_step_scale"] = experiment.core_step_scale
     if experiment.anchor_mode:
         config.update(anchor_mode=experiment.anchor_mode, anchor_sha256=anchor_hash, anchor_weight=anchor_weight)
+    if experiment.anchor_step_projection:
+        config["anchor_step_projection"] = True
     logger = build_logger(
         run_cl.EpochLogger,
         outputs,

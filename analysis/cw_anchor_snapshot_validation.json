@@ -1,0 +1,16 @@
+{
+  "full_replay_steps": 271142,
+  "snapshot_steps": 135142,
+  "avoided_steps": 136000,
+  "avoided_fraction": 0.5015821967824977,
+  "pairs": 56,
+  "label_states": 343,
+  "fingerprint_scheme": "cw_physics_v2",
+  "matching_trials_and_numeric_anchors": true,
+  "anchor_checkpoint_sha256": "923af5bd76522db88ed4bca5d9bf86c979f2fed38c0216e71695aa16f8f13748",
+  "source_label_sha256": [
+    "905df36ad799fdcf1e468a85ed2575cee989f83fdf6b7393317e5a31a8245c11",
+    "5e79eec47186d246cf1705e9cab26fb06963ea1a9814678bf9b6239715484b60"
+  ],
+  "anchor_data_sha256": "ae4fc95a6b365107df76ee4e98c751aff029110cb9de8f9244d92387f29b3af5"
+}

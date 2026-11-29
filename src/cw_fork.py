@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 
-def fork(source, child, scale, freeze, anchor_mode, anchor_data):
+def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_projection=False):
     with source.joinpath("run.lock").open("rb") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if child.exists():
@@ -41,6 +41,8 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data):
                     or actor_source["checkpoint"] != f"training-checkpoints/{generation}/weights"):
                 raise ValueError("Anchor data must pass the support gate and come from this exact checkpoint")
             change = dict(anchor_mode=anchor_mode, anchor_sha256=digest, anchor_weight=0.5)
+        if anchor_step_projection:
+            change["anchor_step_projection"] = True
         config.update(change)
         with tempfile.TemporaryDirectory(prefix=".cw-fork-", dir=child.parent) as directory:
             staged = Path(directory) / child.name
@@ -64,6 +66,7 @@ def main():
     mode.add_argument("--freeze-core", action="store_true")
     mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled"))
     parser.add_argument("--anchor-data", type=Path)
+    parser.add_argument("--anchor-step-projection", action="store_true")
     args = parser.parse_args()
     for name in (args.source_run, args.child_run):
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
@@ -72,11 +75,13 @@ def main():
         parser.error("the forked scale must be in (0, 1]")
     if bool(args.anchor_mode) != bool(args.anchor_data):
         parser.error("anchor mode and data must be specified together")
+    if args.anchor_step_projection and args.anchor_mode not in ("directional", "direction-shuffled"):
+        parser.error("step projection requires a directional anchor arm")
     child = Path("runs") / args.child_run
     if child.exists():
         parser.error("the child run already exists")
     print(json.dumps(fork(Path("runs") / args.source_run, child, args.core_step_scale, args.freeze_core,
-                          args.anchor_mode, args.anchor_data), indent=2))
+                          args.anchor_mode, args.anchor_data, args.anchor_step_projection), indent=2))
 
 
 if __name__ == "__main__":
