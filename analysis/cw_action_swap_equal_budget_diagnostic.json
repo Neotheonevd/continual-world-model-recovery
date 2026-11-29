@@ -1,0 +1,196 @@
+{
+  "results": {
+    "100": {
+      "summary": {
+        "25": {
+          "states": 192,
+          "blocks": {
+            "1": {
+              "early": 61,
+              "late": 41,
+              "ref_only": 11,
+              "update_only": 14,
+              "delta": -127
+            },
+            "5": {
+              "early": 49,
+              "late": 76,
+              "ref_only": 16,
+              "update_only": 10,
+              "delta": 363
+            }
+          }
+        },
+        "50": {
+          "states": 192,
+          "blocks": {
+            "1": {
+              "early": 14,
+              "late": 12,
+              "ref_only": 4,
+              "update_only": 0,
+              "delta": 45
+            },
+            "5": {
+              "early": 29,
+              "late": 35,
+              "ref_only": 7,
+              "update_only": 1,
+              "delta": 94
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "decisions": 384,
+        "scenes": 192,
+        "failures": 176
+      },
+      "held_out_prediction": {
+        "baseline": {
+          "auc": 0.8774038461538463,
+          "brier": 0.13829417656374796
+        },
+        "with_interventions": {
+          "auc": 0.8893138111888113,
+          "brier": 0.12986730340920086
+        },
+        "with_repeated_reference": {
+          "auc": 0.873361013986014,
+          "brier": 0.14073017827636003
+        }
+      },
+      "paired_scene_intervals_fixed_predictions": {
+        "baseline": {
+          "auc_gain": [
+            -0.004050341231500709,
+            0.0299123156694665
+          ],
+          "brier_reduction": [
+            -0.0016252376769481586,
+            0.01886777094340063
+          ],
+          "replicates": 2000
+        },
+        "with_repeated_reference": {
+          "auc_gain": [
+            0.0009849752285429894,
+            0.03267097478789526
+          ],
+          "brier_reduction": [
+            0.0014649324811097132,
+            0.020690705160782974
+          ],
+          "replicates": 2000
+        }
+      }
+    },
+    "200": {
+      "summary": {
+        "25": {
+          "states": 192,
+          "blocks": {
+            "1": {
+              "early": 67,
+              "late": 44,
+              "ref_only": 0,
+              "update_only": 1,
+              "delta": -154
+            },
+            "5": {
+              "early": 57,
+              "late": 81,
+              "ref_only": 0,
+              "update_only": 1,
+              "delta": 357
+            }
+          }
+        },
+        "50": {
+          "states": 192,
+          "blocks": {
+            "1": {
+              "early": 53,
+              "late": 47,
+              "ref_only": 1,
+              "update_only": 2,
+              "delta": -276
+            },
+            "5": {
+              "early": 65,
+              "late": 79,
+              "ref_only": 1,
+              "update_only": 1,
+              "delta": 156
+            }
+          }
+        },
+        "100": {
+          "states": 88,
+          "blocks": {
+            "1": {
+              "early": 26,
+              "late": 17,
+              "ref_only": 5,
+              "update_only": 7,
+              "delta": -175
+            },
+            "5": {
+              "early": 35,
+              "late": 28,
+              "ref_only": 3,
+              "update_only": 9,
+              "delta": -224
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "decisions": 472,
+        "scenes": 192,
+        "failures": 69
+      },
+      "held_out_prediction": {
+        "baseline": {
+          "auc": 0.7481569389002769,
+          "brier": 0.11286870315436984
+        },
+        "with_interventions": {
+          "auc": 0.7911317294206495,
+          "brier": 0.11152166924888059
+        },
+        "with_repeated_reference": {
+          "auc": 0.7598806056029058,
+          "brier": 0.10899698552145795
+        }
+      },
+      "paired_scene_intervals_fixed_predictions": {
+        "baseline": {
+          "auc_gain": [
+            0.006904436532767436,
+            0.08305323521612311
+          ],
+          "brier_reduction": [
+            -0.006080655373775871,
+            0.008701276299013322
+          ],
+          "replicates": 2000
+        },
+        "with_repeated_reference": {
+          "auc_gain": [
+            -0.007662898618725417,
+            0.07713058926113114
+          ],
+          "brier_reduction": [
+            -0.010188546939632982,
+            0.004730052649613825
+          ],
+          "replicates": 2000
+        }
+      }
+    }
+  },
+  "raw_sha256": "848c186c595c328448f728f80047a6778441f378e60d0315426bee43fcd663d8",
+  "scenario_seed": 20261212,
+  "task": "hammer-v1"
+}

@@ -62,7 +62,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--core-step-scale", type=float)
     mode.add_argument("--freeze-core", action="store_true")
-    mode.add_argument("--anchor-mode", choices=("sensitive", "matched"))
+    mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled"))
     parser.add_argument("--anchor-data", type=Path)
     args = parser.parse_args()
     for name in (args.source_run, args.child_run):

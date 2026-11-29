@@ -10,12 +10,12 @@ import time
 import numpy as np
 
 from cw_feedback import feedback_wrapper
-from cw_witness import fingerprint, load_policy, replay_prefix, rollout
+from cw_witness import PHYSICS_FIELDS, fingerprint, load_policy, replay_prefix, rollout
 
 
 TASKS = ("hammer-v1", "push-wall-v1")
 PROBE_STEPS = (25, 50, 100)
-SIM_INPUTS = ("ctrl", "qacc_warmstart", "qfrc_applied", "xfrc_applied", "userdata")
+SIM_INPUTS = (*PHYSICS_FIELDS, "qfrc_applied", "xfrc_applied", "userdata")
 
 
 @dataclass
@@ -50,7 +50,9 @@ class Snapshot:
         for name, value in self.physics_inputs.items():
             np.copyto(getattr(base.data, name), value)
         base.set_env_state(self.joint_and_mocap)
-        np.copyto(base.data.qacc_warmstart, self.physics_inputs["qacc_warmstart"])
+        # The forward call may normalize quaternion inputs and change the solver's warm start.
+        for name, value in self.physics_inputs.items():
+            np.copyto(getattr(base.data, name), value)
         base.curr_path_length = self.path_length
         base.pickCompleted = self.picked
         env.env.env._elapsed_steps = self.elapsed
@@ -70,7 +72,7 @@ def suffix(env, act, obs, noise, step):
     return trace
 
 
-def compare(env, act, scene, generator, horizon):
+def compare(env, act, scene, generator, horizon, branches):
     noise = generator.standard_normal((horizon, env.action_space.shape[0]), dtype=np.float32)
     actions, states, _ = rollout(env, act, scene, noise, horizon, PROBE_STEPS)
     disagreements, steps_saved = [], 0
@@ -81,7 +83,7 @@ def compare(env, act, scene, generator, horizon):
         point = Snapshot.capture(env, obs)
         capture_time = time.perf_counter() - started
         timings["snapshot"] += capture_time
-        for branch in range(2):
+        for branch in range(branches):
             draws = generator.standard_normal(noise.shape, dtype=np.float32)
             previous_successes = len(env.env.successes)
             started = time.perf_counter()
@@ -111,11 +113,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--scenarios", type=int, default=16)
+    parser.add_argument("--branches", type=int, default=2)
     parser.add_argument("--scenario-seed", type=int, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.scenarios <= 0 or args.out.exists():
-        parser.error("choose a positive scene count and a new output file")
+    if min(args.scenarios, args.branches) <= 0 or args.out.exists():
+        parser.error("choose positive scene and branch counts and a new output file")
     generator = np.random.default_rng(args.scenario_seed)
     evaluations = {}
     for index, task in enumerate(TASKS):
@@ -123,16 +126,17 @@ def main():
         actor, _, source = load_policy(args.run, env, list(TASKS))
         scene_seeds = generator.choice(2 ** 31, args.scenarios, replace=False)
         try:
-            rows = [compare(env, actor, scene, generator, envs.META_WORLD_TIME_HORIZON) for scene in scene_seeds]
+            rows = [compare(env, actor, scene, generator, envs.META_WORLD_TIME_HORIZON, args.branches)
+                    for scene in scene_seeds]
         finally:
             env.close()
-        evaluations[task] = dict(trajectory_pairs=len(rows) * len(PROBE_STEPS) * 2,
+        evaluations[task] = dict(trajectory_pairs=len(rows) * len(PROBE_STEPS) * args.branches,
                                  mismatches=sum(len(row["mismatches"]) for row in rows),
                                  saved_prefix_steps=sum(row["saved_prefix_steps"] for row in rows),
                                  timed_seconds={key: sum(row["seconds"][key] for row in rows)
                                                 for key in ("replay", "snapshot")}, scenes=rows)
     with args.out.open("x", encoding="utf-8") as stream:
-        json.dump(dict(source=source, scenario_seed=args.scenario_seed, probe_steps=PROBE_STEPS,
+        json.dump(dict(source=source, scenario_seed=args.scenario_seed, probe_steps=PROBE_STEPS, branches=args.branches,
                        results=evaluations), stream, indent=2, allow_nan=False)
         stream.write("\n")
     print(json.dumps({task: {key: value for key, value in record.items() if key != "scenes"}

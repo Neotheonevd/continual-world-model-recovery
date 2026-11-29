@@ -1,0 +1,327 @@
+{
+  "source": {
+    "run": "CW2-feedback-update-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "41cbb65f350e1c21fda102f2177653b90de565360e2bd7e9819cd751ed07a791",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "scenario_seed": 20261218,
+  "probe_steps": [
+    25,
+    50,
+    100
+  ],
+  "results": {
+    "hammer-v1": {
+      "trajectory_pairs": 96,
+      "mismatches": 0,
+      "saved_prefix_steps": 2800,
+      "timed_seconds": {
+        "replay": 59.359980288892984,
+        "snapshot": 59.93705317378044
+      },
+      "scenes": [
+        {
+          "scene_seed": 586352765,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.382221220061183,
+            "snapshot": 2.327451191842556
+          }
+        },
+        {
+          "scene_seed": 1768669711,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.301614308729768,
+            "snapshot": 2.1990045346319675
+          }
+        },
+        {
+          "scene_seed": 1957327541,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.454457951709628,
+            "snapshot": 2.312542473897338
+          }
+        },
+        {
+          "scene_seed": 1021531148,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.970436530187726,
+            "snapshot": 2.8052501436322927
+          }
+        },
+        {
+          "scene_seed": 411315349,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.82531070522964,
+            "snapshot": 4.915707608684897
+          }
+        },
+        {
+          "scene_seed": 512439773,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.615386236459017,
+            "snapshot": 4.972714819014072
+          }
+        },
+        {
+          "scene_seed": 1594567613,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.950915003195405,
+            "snapshot": 5.1986716222018
+          }
+        },
+        {
+          "scene_seed": 1036949304,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.45389243029058,
+            "snapshot": 4.578538106754422
+          }
+        },
+        {
+          "scene_seed": 208869345,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.496573161333799,
+            "snapshot": 4.757790321484208
+          }
+        },
+        {
+          "scene_seed": 1732072714,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.331303430721164,
+            "snapshot": 4.269040215760469
+          }
+        },
+        {
+          "scene_seed": 1848887349,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.419481310993433,
+            "snapshot": 3.7247812747955322
+          }
+        },
+        {
+          "scene_seed": 413960385,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.962550636380911,
+            "snapshot": 4.302358182147145
+          }
+        },
+        {
+          "scene_seed": 681514723,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.792049678042531,
+            "snapshot": 3.2852675653994083
+          }
+        },
+        {
+          "scene_seed": 472055602,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.4909126069396734,
+            "snapshot": 3.3946923837065697
+          }
+        },
+        {
+          "scene_seed": 1373758732,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.6562529671937227,
+            "snapshot": 3.4076946303248405
+          }
+        },
+        {
+          "scene_seed": 451830308,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.2566221114248037,
+            "snapshot": 3.485548099502921
+          }
+        }
+      ]
+    },
+    "push-wall-v1": {
+      "trajectory_pairs": 96,
+      "mismatches": 0,
+      "saved_prefix_steps": 2800,
+      "timed_seconds": {
+        "replay": 59.70583092421293,
+        "snapshot": 60.9624297209084
+      },
+      "scenes": [
+        {
+          "scene_seed": 208261771,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.5442642495036125,
+            "snapshot": 3.7261070404201746
+          }
+        },
+        {
+          "scene_seed": 903365293,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.12666030973196,
+            "snapshot": 3.9791576601564884
+          }
+        },
+        {
+          "scene_seed": 1430776172,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.211365632712841,
+            "snapshot": 4.062056450173259
+          }
+        },
+        {
+          "scene_seed": 1011542826,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.931009678170085,
+            "snapshot": 3.9326935447752476
+          }
+        },
+        {
+          "scene_seed": 148547133,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.722444785758853,
+            "snapshot": 4.0705667324364185
+          }
+        },
+        {
+          "scene_seed": 2068743959,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.7660641614347696,
+            "snapshot": 3.5772311612963676
+          }
+        },
+        {
+          "scene_seed": 1364310095,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.9119210112839937,
+            "snapshot": 3.9567788168787956
+          }
+        },
+        {
+          "scene_seed": 284460492,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.870359605178237,
+            "snapshot": 3.791681967675686
+          }
+        },
+        {
+          "scene_seed": 876376145,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.5378039702773094,
+            "snapshot": 3.7573059052228928
+          }
+        },
+        {
+          "scene_seed": 1246516639,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.736488802358508,
+            "snapshot": 3.778019515797496
+          }
+        },
+        {
+          "scene_seed": 996659520,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.58859290368855,
+            "snapshot": 3.6425968781113625
+          }
+        },
+        {
+          "scene_seed": 401278841,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.321468176320195,
+            "snapshot": 3.4350073970854282
+          }
+        },
+        {
+          "scene_seed": 998625629,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.5207318384200335,
+            "snapshot": 3.9147418420761824
+          }
+        },
+        {
+          "scene_seed": 2060631222,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.272007431834936,
+            "snapshot": 3.2099044416099787
+          }
+        },
+        {
+          "scene_seed": 472538683,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.0920377764850855,
+            "snapshot": 4.067549899220467
+          }
+        },
+        {
+          "scene_seed": 2043146454,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.5526105910539627,
+            "snapshot": 4.061030467972159
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "source": {
+    "run": "CW2-feedback-update-s107",
+    "checkpoint": "checkpoints/actor",
+    "sha256": "41cbb65f350e1c21fda102f2177653b90de565360e2bd7e9819cd751ed07a791",
+    "training_seed": 107,
+    "feedback": true
+  },
+  "scenario_seed": 20261218,
+  "probe_steps": [
+    25,
+    50,
+    100
+  ],
+  "results": {
+    "hammer-v1": {
+      "trajectory_pairs": 96,
+      "mismatches": 22,
+      "saved_prefix_steps": 2800,
+      "timed_seconds": {
+        "replay": 43.54918651282787,
+        "snapshot": 41.427968515083194
+      },
+      "scenes": [
+        {
+          "scene_seed": 586352765,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.278847698122263,
+            "snapshot": 4.630328698083758
+          }
+        },
+        {
+          "scene_seed": 1768669711,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.0674836821854115,
+            "snapshot": 3.718413410708308
+          }
+        },
+        {
+          "scene_seed": 1957327541,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.539573349058628,
+            "snapshot": 2.3121775798499584
+          }
+        },
+        {
+          "scene_seed": 1021531148,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.6659098733216524,
+            "snapshot": 2.54647914506495
+          }
+        },
+        {
+          "scene_seed": 411315349,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.2470899745821953,
+            "snapshot": 2.2390765082091093
+          }
+        },
+        {
+          "scene_seed": 512439773,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.5026054698973894,
+            "snapshot": 2.4092890694737434
+          }
+        },
+        {
+          "scene_seed": 1594567613,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.603802179917693,
+            "snapshot": 2.477916019037366
+          }
+        },
+        {
+          "scene_seed": 1036949304,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.368772115558386,
+            "snapshot": 2.1473188772797585
+          }
+        },
+        {
+          "scene_seed": 208869345,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.5623155180364847,
+            "snapshot": 2.3940919134765863
+          }
+        },
+        {
+          "scene_seed": 1732072714,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.4467709325253963,
+            "snapshot": 2.163739776238799
+          }
+        },
+        {
+          "scene_seed": 1848887349,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3995489086955786,
+            "snapshot": 2.1381732914596796
+          }
+        },
+        {
+          "scene_seed": 413960385,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.2760801278054714,
+            "snapshot": 2.154504008591175
+          }
+        },
+        {
+          "scene_seed": 681514723,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.467583790421486,
+            "snapshot": 2.5688899774104357
+          }
+        },
+        {
+          "scene_seed": 472055602,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.5226571410894394,
+            "snapshot": 3.1530636604875326
+          }
+        },
+        {
+          "scene_seed": 1373758732,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3837168887257576,
+            "snapshot": 2.2154407296329737
+          }
+        },
+        {
+          "scene_seed": 451830308,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.2164288628846407,
+            "snapshot": 2.1590658500790596
+          }
+        }
+      ]
+    },
+    "push-wall-v1": {
+      "trajectory_pairs": 96,
+      "mismatches": 32,
+      "saved_prefix_steps": 2800,
+      "timed_seconds": {
+        "replay": 40.07615535706282,
+        "snapshot": 37.91847334615886
+      },
+      "scenes": [
+        {
+          "scene_seed": 208261771,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.2059759609401226,
+            "snapshot": 2.19770922139287
+          }
+        },
+        {
+          "scene_seed": 903365293,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.1300144009292126,
+            "snapshot": 2.038980670273304
+          }
+        },
+        {
+          "scene_seed": 1430776172,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 3.0912726409733295,
+            "snapshot": 3.093681113794446
+          }
+        },
+        {
+          "scene_seed": 1011542826,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.1641232818365097,
+            "snapshot": 2.001776948571205
+          }
+        },
+        {
+          "scene_seed": 148547133,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.8987186923623085,
+            "snapshot": 3.0445172302424908
+          }
+        },
+        {
+          "scene_seed": 2068743959,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.2622496653348207,
+            "snapshot": 2.0561296083033085
+          }
+        },
+        {
+          "scene_seed": 1364310095,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.270491160452366,
+            "snapshot": 2.190678348764777
+          }
+        },
+        {
+          "scene_seed": 284460492,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 100,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 100,
+              "time": 101,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.273898331448436,
+            "snapshot": 2.1170811969786882
+          }
+        },
+        {
+          "scene_seed": 876376145,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 26,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.291723597794771,
+            "snapshot": 2.1392938792705536
+          }
+        },
+        {
+          "scene_seed": 1246516639,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.324618998914957,
+            "snapshot": 2.107624527066946
+          }
+        },
+        {
+          "scene_seed": 996659520,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 25,
+              "time": 25,
+              "field": "snapshot_fingerprint"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3070866968482733,
+            "snapshot": 2.1545345280319452
+          }
+        },
+        {
+          "scene_seed": 401278841,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.227311611175537,
+            "snapshot": 2.1728883404284716
+          }
+        },
+        {
+          "scene_seed": 998625629,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3375849090516567,
+            "snapshot": 2.1112467255443335
+          }
+        },
+        {
+          "scene_seed": 2060631222,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3208810929208994,
+            "snapshot": 2.1082619950175285
+          }
+        },
+        {
+          "scene_seed": 472538683,
+          "mismatches": [
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 0,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 50,
+              "field": "snapshot_fingerprint"
+            },
+            {
+              "branch": 1,
+              "prefix": 50,
+              "time": 51,
+              "field": "physical_and_observation"
+            }
+          ],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 4.667779516428709,
+            "snapshot": 4.152167089283466
+          }
+        },
+        {
+          "scene_seed": 2043146454,
+          "mismatches": [],
+          "saved_prefix_steps": 175,
+          "seconds": {
+            "replay": 2.3024247996509075,
+            "snapshot": 2.2319019231945276
+          }
+        }
+      ]
+    }
+  }
+}

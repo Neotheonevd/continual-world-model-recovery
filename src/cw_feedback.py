@@ -13,6 +13,10 @@ import numpy as np
 import tensorflow as tf
 
 
+ANCHOR_MODES = ("sensitive", "matched", "directional", "direction-shuffled")
+DIRECTIONAL_MODES = ("directional", "direction-shuffled")
+
+
 def feedback_wrapper(gym_env, observation_width, feedback_enabled=True):
     """Keep official state and task ID, inserting only past-action feedback."""
 
@@ -59,7 +63,7 @@ def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--feedback-arm", choices=("update", "frozen", "zero"), required=True)
     parser.add_argument("--core-step-scale", type=float, default=1.0)
-    parser.add_argument("--anchor-mode", choices=("sensitive", "matched"))
+    parser.add_argument("--anchor-mode", choices=ANCHOR_MODES)
     parser.add_argument("--anchor-data", type=Path)
     experiment, remaining = parser.parse_known_args()
     if not 0 < experiment.core_step_scale <= 1:
@@ -82,11 +86,13 @@ def main():
     tf.keras.optimizers.Adam = tf.keras.optimizers.legacy.Adam
     anchor_hash = None
     anchor_weight = 0.5
+    uses_direction = experiment.anchor_mode in DIRECTIONAL_MODES
     if experiment.anchor_mode:
         archive = experiment.anchor_data.read_bytes()
         anchor_hash = hashlib.sha256(archive).hexdigest()
         with np.load(io.BytesIO(archive), allow_pickle=False) as data:
             observations, means, log_stds = (data[name] for name in ("observations", "means", "log_stds"))
+            directions = data["directions"] if uses_direction else None
         replay_size = len(observations)
         expected_width = envs.MW_OBS_LEN + envs.MW_ACT_LEN + 3 + 2
         if (replay_size < 24 or observations.shape != (replay_size, 2, expected_width)
@@ -94,10 +100,20 @@ def main():
                 or any(array.dtype != np.float32 or not np.isfinite(array).all()
                        for array in (observations, means, log_stds))):
             parser.error("invalid paired old-policy anchor data")
-        arm_index = ("sensitive", "matched").index(experiment.anchor_mode)
+        arm_index = int(experiment.anchor_mode == "matched")
         anchor_obs, anchor_mu, anchor_log_std = (
             tf.constant(array[:, arm_index]) for array in (observations, means, log_stds)
         )
+        if uses_direction:
+            from cw_directional_update import action_moments, action_quadrature, protection_loss
+
+            if (directions.shape != means.shape or directions.dtype != np.float32
+                    or not np.allclose(np.linalg.norm(directions, axis=-1), 1, atol=1e-5)):
+                parser.error("expected a unit action direction for each paired anchor")
+            quadrature = action_quadrature()
+            anchor_direction = tf.constant(directions[:, DIRECTIONAL_MODES.index(experiment.anchor_mode)])
+            anchor_action, variance = action_moments(anchor_mu, anchor_log_std, quadrature)
+            anchor_variance = tf.maximum(tf.reduce_sum(tf.square(anchor_direction) * variance, axis=-1), 1e-4)
 
     class FeedbackSAC(SAC):
         def get_learn_on_batch(self, current_task_idx):
@@ -122,11 +138,17 @@ def main():
                 mu = models._choose_head(self.actor.head_mu(features), states, self.actor.num_heads)
                 log_std = models._choose_head(self.actor.head_log_std(features), states, self.actor.num_heads)
                 log_std = tf.clip_by_value(log_std, models.LOG_STD_MIN, models.LOG_STD_MAX)
-                # Tanh and action scaling are shared bijections of the two Gaussian policies.
-                kl = log_std - old_log_std + 0.5 * (
-                    tf.exp(2 * (old_log_std - log_std)) + tf.square((old_mu - mu) * tf.exp(-log_std)) - 1
-                )
-                penalty = anchor_weight * tf.reduce_mean(kl)
+                if uses_direction:
+                    direction, old_action, variance = (tf.gather(data, indices) for data in
+                                                       (anchor_direction, anchor_action, anchor_variance))
+                    penalty = anchor_weight * protection_loss(mu, log_std, old_log_std, direction,
+                                                              old_action, variance, quadrature)
+                else:
+                    # Tanh and action scaling preserve the KL of the Gaussian policies.
+                    kl = log_std - old_log_std + 0.5 * (
+                        tf.exp(2 * (old_log_std - log_std)) + tf.square((old_mu - mu) * tf.exp(-log_std)) - 1
+                    )
+                    penalty = anchor_weight * tf.reduce_mean(kl)
             actor_gradients, critic_gradients, alpha_gradient = gradients
             regularizer = tape.gradient(penalty, trainable)
             metrics["reg_loss"] = metrics["reg_loss"] + penalty
