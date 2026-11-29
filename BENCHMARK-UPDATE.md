@@ -126,3 +126,11 @@ B65 使用完整锁定测试切分跑了每任务三种子。以下是最长截�
 - S64 用新数据校准损失约束保护额外更新。两种子上预测损失受控，但闭环旧域／新域为 12／12，MIR 18／19，分母各 32。预测误差护栏不足以保证新域闭环维持。 [S64](runs/S64-tworoom-guarded-replay)
 
 外部验证先复现 LeWorldModel 作者的原任务协议，再测原协议上的持续更新，最终用独立 Continual World 测 Actor。 [执行顺序和门槛](benchmark/EXTERNAL-VALIDATION.md)
+
+## 冻结验证集上的决策诊断
+
+B66 让冻结旧策略和已经微调的预览策略分别走访验证起点，再从相同状态枚举每个首动作。以旧策略走访的状态为例，CartPole 有 386/2,936 个决策点的两个候选终局相同、恢复时刻不同。时刻蒸馏相对匹配的终局蒸馏只改变 6 个首选动作。Acrobot 同口径有 244/1,384 个可区分点，改变了 30 个动作。分母包含三训练种子的重复走访，不是独立场景数。
+
+同一缓冲、优化器和预算下，更强的时刻排序与终局排序在 CartPole 上有 424 次首选动作差异，保留旧任务的成功反而从 211/384 降至 189/384。Acrobot 的旧任务成功从 213/384 升至 227/384，新任务从 199/384 到 198/384，但旧成功仍低于时刻蒸馏的 238/384。排序损失未达到跨任务门槛。这轮使用既有训练与验证数据，测试集没有加载。 [CartPole](runs/B66-cartpole-decision-audit) · [Acrobot](runs/B66-acrobot-decision-audit) · [事前计划](configs/benchmark_v1_decision_audit.md)
+
+B67 固定终局教师给成功、失败两组的总概率，只在失败候选内部按关闭时刻重新分配概率。对每批教师标签数值核对质量守恒。相对终局蒸馏，两任务均过开发门槛，旧策略与预览策略走访时，平均分支风险分别在 CartPole 的两个种子、Acrobot 的三个种子中降低。再看完整闭环，最长时限下 CartPole 旧／新成功 186／223，Acrobot 238／197，分母各 384，均与普通时刻蒸馏相同。终局蒸馏分别为 186／224、233／197。此次改动让概率控制更明确，闭环结果没有体现独立的算法增益。B66 与 B67 保持同一验证集和训练种子。 [CartPole](runs/B67-cartpole-conditional-timing) · [Acrobot](runs/B67-acrobot-conditional-timing) · [事前计划](configs/benchmark_v1_conditional_timing.md)

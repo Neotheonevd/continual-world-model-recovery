@@ -165,6 +165,34 @@ def simulate(task,env,actor,starts,original_witness,deadline,device):
             "feasible_after_probe":feasible.astype(int).tolist()}
 
 
+@torch.no_grad()
+def decision_audit(pool,fits,tilt):
+    obs,costs,_ = pool
+    terminal,timing = costs[:,:,1],costs[:,:,3]
+    same_terminal = terminal[:,:,None]==terminal[:,None,:]
+    separated = (same_terminal & (timing[:,:,None]!=timing[:,None,:])).any(dim=(1,2))
+    prior = fits["frozen"](obs)
+    target_end = (prior-tilt*terminal).argmax(-1)
+    target_time = (prior-tilt*timing).argmax(-1)
+    result = {"fork_states":len(obs),"same_terminal_timing_separation":int(separated.sum()),
+              "tilted_teacher_action_changes":int((target_end!=target_time).sum()),"matched":{}}
+    pairs = [("tilt","timing_terminal_tilt","timing_recovery_time_tilt"),
+             ("margin","timing_terminal_margin","timing_recovery_time_margin")]
+    if "timing_conditional_recovery_tilt" in fits:
+        pairs.append(("conditional","timing_terminal_tilt","timing_conditional_recovery_tilt"))
+    for name,end,time in pairs:
+        a,b = (fits[key](obs).argmax(-1)[:,None] for key in (end,time))
+        delta = timing.gather(1,b).squeeze(1)-timing.gather(1,a).squeeze(1)
+        end_delta = terminal.gather(1,b).squeeze(1)-terminal.gather(1,a).squeeze(1)
+        result["matched"][name] = {"action_changes":int((a!=b).sum()),
+                                   "changes_on_timing_separation":int(((a!=b).squeeze(1)&separated).sum()),
+                                   "same_terminal_later_closure":int(((end_delta==0)&(delta<0)).sum()),
+                                   "same_terminal_earlier_closure":int(((end_delta==0)&(delta>0)).sum()),
+                                   "terminal_improved":int((end_delta<0).sum()),
+                                   "terminal_worsened":int((end_delta>0).sum()),"mean_risk_delta":float(delta.mean())}
+    return result
+
+
 def run_trial(task,args,seed,sets):
     horizons,variants = state_settings(task)
     old = state_plant(task,variants["nominal"])
@@ -185,20 +213,27 @@ def run_trial(task,args,seed,sets):
             F.cross_entropy(teacher(a[0][ii]),a[1][ii]).backward()
             optimizer.step()
         preview = deepcopy(teacher)
-        original = argparse.Namespace(device=args.device,updates=500,preview=250,weight=1.,tilt=3.,memory=256)
+        original = argparse.Namespace(device=args.device,updates=500,preview=250,weight=1.,tilt=3.,memory=256,
+                                      margin=.35)
         repair(preview,b,(a[0],),teacher,original,seed+1709,"ft")
         rollin = preview if task=="cartpole" else teacher
         pool = archive(task,old,initial,horizons,rollin,preview,args.device)
         if len(pool[0])<original.memory:
             raise RuntimeError("Frozen training split has insufficient unique replay decisions")
         experiments,evidence = allocation_controls(pool,teacher,preview,original,seed+4167)
+        if args.decision_audit:
+            timing_memory = next(mem for tag,_,mem in experiments if tag=="timing_terminal_tilt")
+            experiments.extend((f"timing_{method}_margin",method,timing_memory)
+                               for method in ("terminal","recovery_time"))
+            if args.conditional_timing:
+                experiments.append(("timing_conditional_recovery_tilt","conditional_recovery_tilt",timing_memory))
         fits = {"frozen":teacher,"preview":preview}
         for tag,method,replay in experiments:
             model = deepcopy(preview)
             repair(model,b,replay,teacher,original,seed+131,method)
             fits[tag] = model
         results = {}
-        for role in ("validation","test"):
+        for role in ("validation",) if args.decision_audit else ("validation","test"):
             data = sets[role]
             results[role] = {}
             for j,(name,settings) in enumerate(variants.items()):
@@ -211,7 +246,13 @@ def run_trial(task,args,seed,sets):
                             m:simulate(task,env,p,data["start"],exists,deadline,args.device) for m,p in fits.items()}
                 finally:
                     env.close()
-        return {"adapted_profile":last,"data_forks":len(pool[0]),"allocations":evidence,"data":results}
+        result = {"adapted_profile":last,"data_forks":len(pool[0]),"allocations":evidence,"data":results}
+        if args.decision_audit:
+            val_starts = sets["validation"]["start"]
+            result["decision_audit"] = {tag:decision_audit(archive(task,old,val_starts,horizons,actor,preview,args.device),
+                                                          fits,original.tilt)
+                                        for tag,actor in (("frozen_rollin",teacher),("preview_rollin",preview))}
+        return result
     finally:
         old.close()
         new.close()
@@ -223,13 +264,19 @@ def main():
     p.add_argument("--task",choices=("cartpole","acrobot"),required=True)
     p.add_argument("--data",type=Path,default=Path("bench/v1"))
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu")
+    p.add_argument("--decision-audit",action="store_true",help="Fit matched margins and score only frozen validation")
+    p.add_argument("--conditional-timing",action="store_true",help="Add outcome-mass-preserving timing supervision")
     p.add_argument("--seeds",nargs="+",type=int,default=(6011,6029,6037))
     args = p.parse_args()
+    if args.conditional_timing and not args.decision_audit:
+        p.error("Conditional timing is currently a validation-only decision audit")
     torch.set_num_threads(2)
     manifest = (args.data/"MANIFEST.json").read_bytes()
     record = json.loads(manifest)["tasks"][args.task]
     sets = {}
     for role,entry in record["splits"].items():
+        if args.decision_audit and role=="test":
+            continue
         path = args.data/entry["file"]
         if hashlib.sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
             raise RuntimeError(f"Frozen split checksum mismatch {role}")
@@ -243,7 +290,12 @@ def main():
         raw = Path(__file__).with_name(name).read_bytes()
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
-    (root/"plan.md").write_bytes(Path("configs/benchmark_v1_exact_baselines.md").read_bytes())
+    plan = "benchmark_v1_exact_baselines"
+    if args.conditional_timing:
+        plan = "benchmark_v1_conditional_timing"
+    elif args.decision_audit:
+        plan = "benchmark_v1_decision_audit"
+    (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     for seed in args.seeds:
         part = root/str(seed)
         part.mkdir()
@@ -258,7 +310,8 @@ def main():
             write_json(part/"metrics.json",{**result,"seconds":time.perf_counter()-start})
             meta["status"] = "ok"
             h = str(max(record["deadlines"]))
-            print(args.task,seed,{s:{m:sum(x["success"]) for m,x in result["data"]["test"][s][h].items()}
+            role = "validation" if args.decision_audit else "test"
+            print(args.task,seed,{s:{m:sum(x["success"]) for m,x in result["data"][role][s][h].items()}
                                   for s in ("nominal",result["adapted_profile"])},flush=True)
         except Exception as error:
             meta.update(status="error",error=repr(error))

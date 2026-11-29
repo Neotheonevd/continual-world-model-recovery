@@ -110,7 +110,19 @@ def repair(actor, fresh, mem, reference, args, seed, method):
         if method == "distill" or method.endswith("_tilt"):
             with torch.no_grad():
                 teacher = reference(mem[0][sample])
-                if method.endswith("_tilt"):
+                if method == "conditional_recovery_tilt":
+                    costs = mem[1][sample]
+                    failure = costs[:,:,1].bool()
+                    terminal_logits = teacher-args.tilt*failure
+                    has_failures = failure.any(1,keepdim=True)
+                    failed_logits = terminal_logits.masked_fill(has_failures & ~failure,-torch.inf)
+                    time_logits = failed_logits-args.tilt*costs[:,:,3]
+                    scale = failed_logits.logsumexp(1,keepdim=True)-time_logits.logsumexp(1,keepdim=True)
+                    teacher = torch.where(failure,time_logits+scale,terminal_logits)
+                    expected = (terminal_logits.softmax(-1)*failure).sum(1)
+                    actual = (teacher.softmax(-1)*failure).sum(1)
+                    torch.testing.assert_close(actual,expected,rtol=1e-5,atol=1e-6)
+                elif method.endswith("_tilt"):
                     objective = method.removesuffix("_tilt")
                     costs = mem[1][sample, :, SCORES.index(objective)-1]
                     teacher = teacher - args.tilt*(costs-costs.min(-1,keepdim=True).values)

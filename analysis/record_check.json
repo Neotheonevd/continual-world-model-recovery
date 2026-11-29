@@ -20,6 +20,18 @@
   "B65-cartpole-v1": {
     "ok": 3
   },
+  "B66-acrobot-decision-audit": {
+    "ok": 3
+  },
+  "B66-cartpole-decision-audit": {
+    "ok": 3
+  },
+  "B67-acrobot-conditional-timing": {
+    "ok": 3
+  },
+  "B67-cartpole-conditional-timing": {
+    "ok": 3
+  },
   "C01-propagation": {
     "ok": 20
   },

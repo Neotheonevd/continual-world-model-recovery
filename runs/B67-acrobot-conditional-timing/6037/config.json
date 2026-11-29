@@ -1,0 +1,14 @@
+{
+  "name": "B67-acrobot-conditional-timing",
+  "task": "acrobot",
+  "device": "cpu",
+  "decision_audit": true,
+  "conditional_timing": true,
+  "seeds": [
+    6011,
+    6029,
+    6037
+  ],
+  "seed": 6037,
+  "benchmark_manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}
