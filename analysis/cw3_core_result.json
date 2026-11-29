@@ -1,0 +1,1045 @@
+{
+  "tasks": [
+    "hammer-v1",
+    "push-wall-v1"
+  ],
+  "seed": 113,
+  "switch": 300000,
+  "cadence": 20000,
+  "reference": "feedback-update",
+  "arms": {
+    "feedback-update": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.73,
+      "old_success": 0.5,
+      "new_auc": 0.6133333333333333,
+      "final_per_task": [
+        0.5,
+        0.96
+      ],
+      "auc_per_task": [
+        0.43333333333333335,
+        0.6133333333333333
+      ],
+      "forgetting": 0.22000000000000003,
+      "forgetting_per_task": [
+        0.44000000000000006,
+        0.0
+      ],
+      "walltime_s": 12468.885266780853,
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "update",
+        "gamma": 0.99,
+        "group_id": "cw3",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 113,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "progress_sha256": "1d3124534ee768c2ecb26cb0c2c586c9f46d3560a9ca9a9597077ffde1feebdf",
+      "old_before_switch": 0.9400000000000001,
+      "old_after_switch_mean": 0.6799999999999999,
+      "new_last_five": 0.96,
+      "post_switch_wall_s": 7948.2797639369965,
+      "learning_curve": [
+        [
+          20000,
+          0.0,
+          0.0
+        ],
+        [
+          40000,
+          0.0,
+          0.0
+        ],
+        [
+          60000,
+          0.0,
+          0.0
+        ],
+        [
+          80000,
+          0.0,
+          0.0
+        ],
+        [
+          100000,
+          0.0,
+          0.0
+        ],
+        [
+          120000,
+          0.0,
+          0.0
+        ],
+        [
+          140000,
+          0.0,
+          0.0
+        ],
+        [
+          160000,
+          0.1,
+          0.0
+        ],
+        [
+          180000,
+          1.0,
+          0.0
+        ],
+        [
+          200000,
+          0.7,
+          0.0
+        ],
+        [
+          220000,
+          0.9,
+          0.0
+        ],
+        [
+          240000,
+          1.0,
+          0.0
+        ],
+        [
+          260000,
+          0.9,
+          0.0
+        ],
+        [
+          280000,
+          1.0,
+          0.0
+        ],
+        [
+          300000,
+          0.9,
+          0.0
+        ],
+        [
+          320000,
+          0.9,
+          0.0
+        ],
+        [
+          340000,
+          0.6,
+          0.0
+        ],
+        [
+          360000,
+          1.0,
+          0.1
+        ],
+        [
+          380000,
+          0.9,
+          0.6
+        ],
+        [
+          400000,
+          0.4,
+          0.7
+        ],
+        [
+          420000,
+          0.8,
+          0.4
+        ],
+        [
+          440000,
+          0.7,
+          0.1
+        ],
+        [
+          460000,
+          0.8,
+          0.7
+        ],
+        [
+          480000,
+          0.9,
+          1.0
+        ],
+        [
+          500000,
+          0.7,
+          0.8
+        ],
+        [
+          520000,
+          0.0,
+          1.0
+        ],
+        [
+          540000,
+          0.7,
+          1.0
+        ],
+        [
+          560000,
+          0.0,
+          0.8
+        ],
+        [
+          580000,
+          0.9,
+          1.0
+        ],
+        [
+          600000,
+          0.9,
+          1.0
+        ]
+      ],
+      "actor_core": [
+        {
+          "event": "start",
+          "task": 0,
+          "trainable": true,
+          "sha256": "d6cd149fa480697d33ead3f50aee2e0e342f30670dee7be61d82b3f7673229bd",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 0,
+          "trainable": true,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "start",
+          "task": 1,
+          "trainable": true,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 1,
+          "trainable": true,
+          "sha256": "852d4a1033d593fe97cb508a76b65c34c57a08d7672545513f06107596895c27",
+          "trainable_parameters": 207120
+        }
+      ],
+      "fork": {
+        "source": "CW3-feedback-prefix-s113",
+        "source_generation": "300000-794b4ed6997046a1b0c422892c7bc881",
+        "shared_steps": 300000,
+        "actor_core_sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b"
+      }
+    },
+    "feedback-scaled": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.84,
+      "old_success": 0.82,
+      "new_auc": 0.5666666666666667,
+      "final_per_task": [
+        0.82,
+        0.86
+      ],
+      "auc_per_task": [
+        0.43333333333333335,
+        0.5666666666666667
+      ],
+      "forgetting": 0.06000000000000005,
+      "forgetting_per_task": [
+        0.1200000000000001,
+        0.0
+      ],
+      "walltime_s": 14825.040493488312,
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "core_step_scale": 0.35,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "update",
+        "gamma": 0.99,
+        "group_id": "cw3",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 113,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "progress_sha256": "ec421bec5f163cf689a079b21b776fac7e71db1c8d20edf90d5f5aaf24128f09",
+      "old_before_switch": 0.9400000000000001,
+      "old_after_switch_mean": 0.7733333333333333,
+      "new_last_five": 0.86,
+      "post_switch_wall_s": 10304.434990644455,
+      "learning_curve": [
+        [
+          20000,
+          0.0,
+          0.0
+        ],
+        [
+          40000,
+          0.0,
+          0.0
+        ],
+        [
+          60000,
+          0.0,
+          0.0
+        ],
+        [
+          80000,
+          0.0,
+          0.0
+        ],
+        [
+          100000,
+          0.0,
+          0.0
+        ],
+        [
+          120000,
+          0.0,
+          0.0
+        ],
+        [
+          140000,
+          0.0,
+          0.0
+        ],
+        [
+          160000,
+          0.1,
+          0.0
+        ],
+        [
+          180000,
+          1.0,
+          0.0
+        ],
+        [
+          200000,
+          0.7,
+          0.0
+        ],
+        [
+          220000,
+          0.9,
+          0.0
+        ],
+        [
+          240000,
+          1.0,
+          0.0
+        ],
+        [
+          260000,
+          0.9,
+          0.0
+        ],
+        [
+          280000,
+          1.0,
+          0.0
+        ],
+        [
+          300000,
+          0.9,
+          0.0
+        ],
+        [
+          320000,
+          0.9,
+          0.0
+        ],
+        [
+          340000,
+          0.6,
+          0.0
+        ],
+        [
+          360000,
+          0.9,
+          0.0
+        ],
+        [
+          380000,
+          0.8,
+          0.0
+        ],
+        [
+          400000,
+          0.5,
+          0.3
+        ],
+        [
+          420000,
+          0.9,
+          0.5
+        ],
+        [
+          440000,
+          0.6,
+          0.9
+        ],
+        [
+          460000,
+          0.7,
+          0.8
+        ],
+        [
+          480000,
+          0.9,
+          0.7
+        ],
+        [
+          500000,
+          0.7,
+          1.0
+        ],
+        [
+          520000,
+          1.0,
+          0.7
+        ],
+        [
+          540000,
+          0.8,
+          0.9
+        ],
+        [
+          560000,
+          0.8,
+          0.9
+        ],
+        [
+          580000,
+          0.8,
+          0.9
+        ],
+        [
+          600000,
+          0.7,
+          0.9
+        ]
+      ],
+      "actor_core": [
+        {
+          "event": "start",
+          "task": 0,
+          "trainable": true,
+          "sha256": "d6cd149fa480697d33ead3f50aee2e0e342f30670dee7be61d82b3f7673229bd",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 0,
+          "trainable": true,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "start",
+          "task": 1,
+          "trainable": true,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 1,
+          "trainable": true,
+          "sha256": "9f5770e4f05bc112c443b3b17438692df9ec26c0d90fb37e41bacc7d7f543c91",
+          "trainable_parameters": 207120
+        }
+      ],
+      "fork": {
+        "source": "CW3-feedback-prefix-s113",
+        "source_generation": "300000-794b4ed6997046a1b0c422892c7bc881",
+        "shared_steps": 300000,
+        "actor_core_sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+        "core_step_scale": 0.35
+      }
+    },
+    "feedback-frozen": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.7000000000000001,
+      "old_success": 0.9800000000000001,
+      "new_auc": 0.35333333333333333,
+      "final_per_task": [
+        0.9800000000000001,
+        0.42000000000000004
+      ],
+      "auc_per_task": [
+        0.43333333333333335,
+        0.35333333333333333
+      ],
+      "forgetting": -0.020000000000000018,
+      "forgetting_per_task": [
+        -0.040000000000000036,
+        0.0
+      ],
+      "walltime_s": 12078.653552532196,
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "frozen",
+        "gamma": 0.99,
+        "group_id": "cw3",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 113,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "progress_sha256": "5cb8c1edc5f248f77ada830733caeb9e699e44e6abb98ffec8aa3d3ac36ec83f",
+      "old_before_switch": 0.9400000000000001,
+      "old_after_switch_mean": 0.98,
+      "new_last_five": 0.42000000000000004,
+      "post_switch_wall_s": 7558.048049688339,
+      "learning_curve": [
+        [
+          20000,
+          0.0,
+          0.0
+        ],
+        [
+          40000,
+          0.0,
+          0.0
+        ],
+        [
+          60000,
+          0.0,
+          0.0
+        ],
+        [
+          80000,
+          0.0,
+          0.0
+        ],
+        [
+          100000,
+          0.0,
+          0.0
+        ],
+        [
+          120000,
+          0.0,
+          0.0
+        ],
+        [
+          140000,
+          0.0,
+          0.0
+        ],
+        [
+          160000,
+          0.1,
+          0.0
+        ],
+        [
+          180000,
+          1.0,
+          0.0
+        ],
+        [
+          200000,
+          0.7,
+          0.0
+        ],
+        [
+          220000,
+          0.9,
+          0.0
+        ],
+        [
+          240000,
+          1.0,
+          0.0
+        ],
+        [
+          260000,
+          0.9,
+          0.0
+        ],
+        [
+          280000,
+          1.0,
+          0.0
+        ],
+        [
+          300000,
+          0.9,
+          0.0
+        ],
+        [
+          320000,
+          0.9,
+          0.0
+        ],
+        [
+          340000,
+          1.0,
+          0.0
+        ],
+        [
+          360000,
+          0.9,
+          0.1
+        ],
+        [
+          380000,
+          1.0,
+          0.5
+        ],
+        [
+          400000,
+          1.0,
+          0.2
+        ],
+        [
+          420000,
+          1.0,
+          0.2
+        ],
+        [
+          440000,
+          1.0,
+          0.4
+        ],
+        [
+          460000,
+          1.0,
+          0.6
+        ],
+        [
+          480000,
+          1.0,
+          0.6
+        ],
+        [
+          500000,
+          1.0,
+          0.6
+        ],
+        [
+          520000,
+          1.0,
+          0.3
+        ],
+        [
+          540000,
+          1.0,
+          0.5
+        ],
+        [
+          560000,
+          0.9,
+          0.6
+        ],
+        [
+          580000,
+          1.0,
+          0.3
+        ],
+        [
+          600000,
+          1.0,
+          0.4
+        ]
+      ],
+      "actor_core": [
+        {
+          "event": "start",
+          "task": 0,
+          "trainable": true,
+          "sha256": "d6cd149fa480697d33ead3f50aee2e0e342f30670dee7be61d82b3f7673229bd",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "end",
+          "task": 0,
+          "trainable": true,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 207120
+        },
+        {
+          "event": "start",
+          "task": 1,
+          "trainable": false,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 4112
+        },
+        {
+          "event": "end",
+          "task": 1,
+          "trainable": false,
+          "sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+          "trainable_parameters": 4112
+        }
+      ],
+      "fork": {
+        "source": "CW3-feedback-prefix-s113",
+        "source_generation": "300000-794b4ed6997046a1b0c422892c7bc881",
+        "shared_steps": 300000,
+        "actor_core_sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+        "feedback_arm": "frozen"
+      }
+    },
+    "perfect-memory": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.48,
+      "old_success": 0.96,
+      "new_auc": 0.0,
+      "final_per_task": [
+        0.96,
+        0.0
+      ],
+      "auc_per_task": [
+        0.74,
+        0.0
+      ],
+      "forgetting": 0.010000000000000064,
+      "forgetting_per_task": [
+        0.02000000000000013,
+        0.0
+      ],
+      "walltime_s": 15072.793304681778,
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "gamma": 0.99,
+        "group_id": "cw3",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "logger_output": [
+          "tsv"
+        ],
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 113,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "progress_sha256": "866271f6a140a29ed7706a5379fcceaf26d44cc2fc13f7c5e17a634b40269246",
+      "old_before_switch": 0.9800000000000001,
+      "old_after_switch_mean": 0.9,
+      "new_last_five": 0.0,
+      "post_switch_wall_s": 9427.929102182388,
+      "learning_curve": [
+        [
+          20000,
+          0.0,
+          0.0
+        ],
+        [
+          40000,
+          0.0,
+          0.0
+        ],
+        [
+          60000,
+          0.0,
+          0.0
+        ],
+        [
+          80000,
+          0.9,
+          0.0
+        ],
+        [
+          100000,
+          0.7,
+          0.0
+        ],
+        [
+          120000,
+          1.0,
+          0.0
+        ],
+        [
+          140000,
+          0.7,
+          0.0
+        ],
+        [
+          160000,
+          1.0,
+          0.0
+        ],
+        [
+          180000,
+          0.9,
+          0.0
+        ],
+        [
+          200000,
+          1.0,
+          0.0
+        ],
+        [
+          220000,
+          1.0,
+          0.0
+        ],
+        [
+          240000,
+          1.0,
+          0.0
+        ],
+        [
+          260000,
+          1.0,
+          0.0
+        ],
+        [
+          280000,
+          0.9,
+          0.0
+        ],
+        [
+          300000,
+          1.0,
+          0.0
+        ],
+        [
+          320000,
+          0.8,
+          0.0
+        ],
+        [
+          340000,
+          1.0,
+          0.0
+        ],
+        [
+          360000,
+          1.0,
+          0.0
+        ],
+        [
+          380000,
+          1.0,
+          0.0
+        ],
+        [
+          400000,
+          0.7,
+          0.0
+        ],
+        [
+          420000,
+          0.8,
+          0.0
+        ],
+        [
+          440000,
+          0.7,
+          0.0
+        ],
+        [
+          460000,
+          0.9,
+          0.0
+        ],
+        [
+          480000,
+          0.9,
+          0.0
+        ],
+        [
+          500000,
+          0.9,
+          0.0
+        ],
+        [
+          520000,
+          1.0,
+          0.0
+        ],
+        [
+          540000,
+          1.0,
+          0.0
+        ],
+        [
+          560000,
+          0.8,
+          0.0
+        ],
+        [
+          580000,
+          1.0,
+          0.0
+        ],
+        [
+          600000,
+          1.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "differences": {
+    "feedback-scaled": {
+      "old_success": 0.31999999999999995,
+      "new_auc": -0.046666666666666634,
+      "new_last_five": -0.09999999999999998,
+      "old_after_switch_mean": 0.09333333333333338
+    },
+    "feedback-frozen": {
+      "old_success": 0.4800000000000001,
+      "new_auc": -0.25999999999999995,
+      "new_last_five": -0.5399999999999999,
+      "old_after_switch_mean": 0.30000000000000004
+    },
+    "perfect-memory": {
+      "old_success": 0.45999999999999996,
+      "new_auc": -0.6133333333333333,
+      "new_last_five": -0.96,
+      "old_after_switch_mean": 0.22000000000000008
+    }
+  }
+}
