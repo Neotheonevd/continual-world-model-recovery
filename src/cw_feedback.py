@@ -13,8 +13,9 @@ import numpy as np
 import tensorflow as tf
 
 
-ANCHOR_MODES = ("sensitive", "matched", "directional", "direction-shuffled")
-DIRECTIONAL_MODES = ("directional", "direction-shuffled")
+CURVATURE_MODES = ("quadratic", "quadratic-shuffled")
+DIRECTIONAL_MODES = ("directional", "direction-shuffled", *CURVATURE_MODES)
+ANCHOR_MODES = ("sensitive", "matched", *DIRECTIONAL_MODES)
 
 
 def feedback_wrapper(gym_env, observation_width, feedback_enabled=True):
@@ -75,6 +76,9 @@ def main():
         parser.error("anchor mode and data must be specified together")
     if experiment.anchor_step_projection and experiment.anchor_mode is None:
         parser.error("step projection requires an anchor arm")
+    uses_curvature = experiment.anchor_mode in CURVATURE_MODES
+    if uses_curvature and not experiment.anchor_step_projection:
+        parser.error("quadratic anchors require the comparable step projection")
     if experiment.anchor_mode and (experiment.feedback_arm != "update" or experiment.core_step_scale != 1):
         parser.error("the anchor experiment uses the ordinary feedback update optimizer")
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
@@ -98,6 +102,7 @@ def main():
         with np.load(io.BytesIO(archive), allow_pickle=False) as data:
             observations, means, log_stds = (data[name] for name in ("observations", "means", "log_stds"))
             directions = data["directions"] if uses_direction else None
+            curvature = data["curvature"] if uses_curvature else None
         replay_size = len(observations)
         expected_width = envs.MW_OBS_LEN + envs.MW_ACT_LEN + 3 + 2
         if (replay_size < 24 or observations.shape != (replay_size, 2, expected_width)
@@ -116,9 +121,14 @@ def main():
                     or not np.allclose(np.linalg.norm(directions, axis=-1), 1, atol=1e-5)):
                 parser.error("expected a unit action direction for each paired anchor")
             quadrature = action_quadrature()
-            anchor_direction = tf.constant(directions[:, DIRECTIONAL_MODES.index(experiment.anchor_mode)])
+            anchor_direction = tf.constant(directions[:, int(experiment.anchor_mode == "direction-shuffled")])
             anchor_action, variance = action_moments(anchor_mu, anchor_log_std, quadrature)
             anchor_variance = tf.maximum(tf.reduce_sum(tf.square(anchor_direction) * variance, axis=-1), 1e-4)
+            if uses_curvature:
+                if curvature.shape != means.shape or curvature.dtype != np.float32 or not np.isfinite(curvature).all():
+                    parser.error("expected an audited diagonal curvature for each anchor")
+                anchor_curvature = tf.constant(curvature[:, CURVATURE_MODES.index(experiment.anchor_mode)])
+                anchor_action_variance = variance
 
     class FeedbackSAC(SAC):
         def get_learn_on_batch(self, current_task_idx):
@@ -154,8 +164,12 @@ def main():
                 if uses_direction:
                     direction, old_action, variance = (tf.gather(data, indices) for data in
                                                        (anchor_direction, anchor_action, anchor_variance))
+                    second_order = ()
+                    if uses_curvature:
+                        second_order = tuple(tf.gather(data, indices)
+                                             for data in (anchor_curvature, anchor_action_variance))
                     penalty = anchor_weight * protection_loss(mu, log_std, old_log_std, direction,
-                                                              old_action, variance, quadrature)
+                                                              old_action, variance, quadrature, *second_order)
                 else:
                     # Tanh and action scaling preserve the KL of the Gaussian policies.
                     kl = log_std - old_log_std + 0.5 * (

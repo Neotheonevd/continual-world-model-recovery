@@ -44,15 +44,17 @@ def main():
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--updated", type=Path, required=True)
+    parser.add_argument("--scenario-seed", type=int, default=SEED)
+    parser.add_argument("--scenarios", type=int, default=96)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.out.exists():
-        parser.error("choose an unused output path")
+    if args.out.exists() or args.scenarios < 1:
+        parser.error("choose an unused output path and positive scenario count")
     env = feedback_wrapper(envs.get_single_env(TASKS[0], 0, len(TASKS)), envs.MW_OBS_LEN)
     old, old_moments, old_source = load_policy(args.reference, env, TASKS, args.checkpoint)
     new, new_moments, new_source = load_policy(args.updated, env, TASKS)
-    rng = np.random.default_rng(SEED)
-    scenes = rng.choice(2**31, 96, replace=False)
+    rng = np.random.default_rng(args.scenario_seed)
+    scenes = rng.choice(2**31, args.scenarios, replace=False)
     records, used_steps = [], 0
     shape = (HORIZON, env.action_space.shape[0])
     try:
@@ -88,7 +90,8 @@ def main():
                 print(f"Audited {index}/{len(scenes)} scenes with {used_steps} simulator steps.", flush=True)
     finally:
         env.close()
-    result = dict(reference=old_source, updated=new_source, scenario_seed=SEED, task=TASKS[0], scenes=scenes.tolist(),
+    result = dict(reference=old_source, updated=new_source, scenario_seed=args.scenario_seed,
+                  task=TASKS[0], scenes=scenes.tolist(),
                   horizon=HORIZON, block=BLOCK, probes=PROBE_STEPS, coordinate_offset=PERTURBATION,
                   environment_steps=used_steps, fingerprint_scheme=FINGERPRINT_SCHEME, records=records)
     with args.out.open("x", encoding="utf-8") as stream:

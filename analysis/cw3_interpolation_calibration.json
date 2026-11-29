@@ -1,0 +1,2205 @@
+{
+  "initial_checkpoint": {
+    "source": "CW3-feedback-prefix-s113",
+    "source_generation": "300000-794b4ed6997046a1b0c422892c7bc881",
+    "actor_core_sha256": "b56954ff571ab936246f9e39f5c413d145b2860a64dfe4c27109e6ab938cd64b",
+    "shared_steps": 300000
+  },
+  "models": {
+    "hammer-v1": {
+      "frozen": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "8a449b86c5107a129d4e7f0cf0f0d313c9c97ba65c092e699764911ac8f3f2a4",
+        "training_seed": 113,
+        "feedback": true
+      },
+      "mix25": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "ca49c8340d6dcec987186d438aba038f2206671cf3b35cc58ae1914e274e04e5",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.25
+      },
+      "mix50": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "c335f08f16522260e09c9e8246125e17afddad58b997cea838dcd810beb35062",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.5
+      },
+      "mix75": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "3419cad76224a591d17f9ea05519b91cfe9308510cff44ecd589c979011f62a2",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.75
+      },
+      "update": {
+        "run": "CW3-feedback-update-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "e5ae02c8c8a33acf5b7fbe4a6b1add6fa10874bc3128c26f285ee6f7e7cc8d6a",
+        "training_seed": 113,
+        "feedback": true
+      },
+      "reference": {
+        "run": "CW3-feedback-prefix-s113",
+        "checkpoint": "training-checkpoints/300000-794b4ed6997046a1b0c422892c7bc881/weights",
+        "sha256": "923af5bd76522db88ed4bca5d9bf86c979f2fed38c0216e71695aa16f8f13748",
+        "training_seed": 113,
+        "feedback": true
+      }
+    },
+    "push-wall-v1": {
+      "frozen": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "8a449b86c5107a129d4e7f0cf0f0d313c9c97ba65c092e699764911ac8f3f2a4",
+        "training_seed": 113,
+        "feedback": true
+      },
+      "mix25": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "ca49c8340d6dcec987186d438aba038f2206671cf3b35cc58ae1914e274e04e5",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.25
+      },
+      "mix50": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "c335f08f16522260e09c9e8246125e17afddad58b997cea838dcd810beb35062",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.5
+      },
+      "mix75": {
+        "run": "CW3-feedback-frozen-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "3419cad76224a591d17f9ea05519b91cfe9308510cff44ecd589c979011f62a2",
+        "training_seed": 113,
+        "feedback": true,
+        "interpolated_with": "CW3-feedback-update-s113",
+        "interpolation_fraction": 0.75
+      },
+      "update": {
+        "run": "CW3-feedback-update-s113",
+        "checkpoint": "checkpoints/actor",
+        "sha256": "e5ae02c8c8a33acf5b7fbe4a6b1add6fa10874bc3128c26f285ee6f7e7cc8d6a",
+        "training_seed": 113,
+        "feedback": true
+      }
+    }
+  },
+  "seed": 20261257,
+  "horizon": 200,
+  "takeover": 50,
+  "scores": {
+    "frozen": {
+      "alpha": 0.0,
+      "new": 41,
+      "terminal": 127,
+      "takeover": 126
+    },
+    "mix25": {
+      "alpha": 0.25,
+      "new": 16,
+      "terminal": 122,
+      "takeover": 121
+    },
+    "mix50": {
+      "alpha": 0.5,
+      "new": 23,
+      "terminal": 109,
+      "takeover": 110
+    },
+    "mix75": {
+      "alpha": 0.75,
+      "new": 60,
+      "terminal": 103,
+      "takeover": 104
+    },
+    "update": {
+      "alpha": 1.0,
+      "new": 63,
+      "terminal": 102,
+      "takeover": 101
+    }
+  },
+  "selected": {
+    "terminal": "mix75",
+    "takeover": "mix75"
+  },
+  "results": {
+    "hammer-v1": {
+      "episodes": [
+        {
+          "scene_seed": 178686329,
+          "reset_sha256": "3cc4485072d66d8ecf1f721978fddc627977b595adfada797aab532618821ad0",
+          "first_success": {
+            "frozen": 95,
+            "mix25": 105,
+            "mix50": null,
+            "mix75": 96,
+            "update": 116,
+            "frozen/replicate": 189,
+            "frozen/takeover": 116,
+            "mix25/replicate": 94,
+            "mix25/takeover": 93,
+            "mix50/replicate": 120,
+            "mix50/takeover": 95,
+            "mix75/replicate": 92,
+            "mix75/takeover": 90,
+            "update/replicate": 90,
+            "update/takeover": 88
+          }
+        },
+        {
+          "scene_seed": 2025257457,
+          "reset_sha256": "374913535f3939b1f66712f8478ffdf338a4f3851ed771bfef323d27c5ff98a8",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 90,
+            "mix50": 95,
+            "mix75": 92,
+            "update": 97,
+            "frozen/replicate": 88,
+            "frozen/takeover": 88,
+            "mix25/replicate": 96,
+            "mix25/takeover": 93,
+            "mix50/replicate": 108,
+            "mix50/takeover": 141,
+            "mix75/replicate": 93,
+            "mix75/takeover": 88,
+            "update/replicate": 164,
+            "update/takeover": 86
+          }
+        },
+        {
+          "scene_seed": 304064220,
+          "reset_sha256": "50173f680238840b0981bc58e24bee0861032e4a45b05c044989c860ff8a91ef",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 87,
+            "mix50": 89,
+            "mix75": 149,
+            "update": 83,
+            "frozen/replicate": 139,
+            "frozen/takeover": 135,
+            "mix25/replicate": 90,
+            "mix25/takeover": 88,
+            "mix50/replicate": null,
+            "mix50/takeover": null,
+            "mix75/replicate": null,
+            "mix75/takeover": null,
+            "update/replicate": 161,
+            "update/takeover": 151
+          }
+        },
+        {
+          "scene_seed": 1647102178,
+          "reset_sha256": "9d2f61bfb917900d11b96751bc1b1b613e839b3adc4249c46cb075ea721b7fd8",
+          "first_success": {
+            "frozen": 87,
+            "mix25": null,
+            "mix50": 179,
+            "mix75": 174,
+            "update": 104,
+            "frozen/replicate": 86,
+            "frozen/takeover": 86,
+            "mix25/replicate": 88,
+            "mix25/takeover": 86,
+            "mix50/replicate": 90,
+            "mix50/takeover": 86,
+            "mix75/replicate": 90,
+            "mix75/takeover": 87,
+            "update/replicate": 113,
+            "update/takeover": 92
+          }
+        },
+        {
+          "scene_seed": 1165298362,
+          "reset_sha256": "b4def9460fc397362e2d2371a73123fcf90e1c2d17454b93b524fbe48fe319e6",
+          "first_success": {
+            "frozen": 93,
+            "mix25": 92,
+            "mix50": 97,
+            "mix75": 90,
+            "update": 88,
+            "frozen/replicate": 93,
+            "frozen/takeover": 93,
+            "mix25/replicate": 93,
+            "mix25/takeover": 91,
+            "mix50/replicate": null,
+            "mix50/takeover": 98,
+            "mix75/replicate": 93,
+            "mix75/takeover": 89,
+            "update/replicate": 103,
+            "update/takeover": 88
+          }
+        },
+        {
+          "scene_seed": 1856163061,
+          "reset_sha256": "b31d2cbeddfb171c29dd95f7b6b0a6d6a01c8ef69c6422074a37a6dedcbdae83",
+          "first_success": {
+            "frozen": 89,
+            "mix25": 92,
+            "mix50": 87,
+            "mix75": null,
+            "update": 148,
+            "frozen/replicate": 85,
+            "frozen/takeover": 86,
+            "mix25/replicate": 85,
+            "mix25/takeover": 84,
+            "mix50/replicate": 89,
+            "mix50/takeover": 87,
+            "mix75/replicate": 164,
+            "mix75/takeover": null,
+            "update/replicate": 168,
+            "update/takeover": 196
+          }
+        },
+        {
+          "scene_seed": 85147193,
+          "reset_sha256": "20a020ce19da3a21b5eb134e666f4d2b58fe3c82b8bd6bd4fa084661cbdfb4fc",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 89,
+            "mix50": 95,
+            "mix75": 84,
+            "update": 190,
+            "frozen/replicate": 86,
+            "frozen/takeover": 87,
+            "mix25/replicate": 102,
+            "mix25/takeover": 96,
+            "mix50/replicate": null,
+            "mix50/takeover": null,
+            "mix75/replicate": 153,
+            "mix75/takeover": 192,
+            "update/replicate": null,
+            "update/takeover": 144
+          }
+        },
+        {
+          "scene_seed": 242940896,
+          "reset_sha256": "20fc8d89f4e8b6a30e6f6bf99f85ae2ea9276f9f17f77fd6a3427b4bd88d47e7",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 92,
+            "mix50": 90,
+            "mix75": 88,
+            "update": 105,
+            "frozen/replicate": 91,
+            "frozen/takeover": 91,
+            "mix25/replicate": 89,
+            "mix25/takeover": 88,
+            "mix50/replicate": 87,
+            "mix50/takeover": 85,
+            "mix75/replicate": 86,
+            "mix75/takeover": 85,
+            "update/replicate": 88,
+            "update/takeover": 88
+          }
+        },
+        {
+          "scene_seed": 1097991983,
+          "reset_sha256": "d044183ec48b1f9723933909ffee6766ddfc8b166d1ee8b18a5ca4c7ca9a082b",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 91,
+            "mix50": 109,
+            "mix75": null,
+            "update": 188,
+            "frozen/replicate": 88,
+            "frozen/takeover": 90,
+            "mix25/replicate": 91,
+            "mix25/takeover": 90,
+            "mix50/replicate": 98,
+            "mix50/takeover": 94,
+            "mix75/replicate": 97,
+            "mix75/takeover": 93,
+            "update/replicate": null,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1201097914,
+          "reset_sha256": "c4ec37ca7c132fa186af4592e65395918b3fcdce2adc146a536c412bfd2e553e",
+          "first_success": {
+            "frozen": 93,
+            "mix25": 96,
+            "mix50": null,
+            "mix75": 100,
+            "update": 113,
+            "frozen/replicate": 95,
+            "frozen/takeover": 95,
+            "mix25/replicate": 100,
+            "mix25/takeover": 97,
+            "mix50/replicate": null,
+            "mix50/takeover": 154,
+            "mix75/replicate": 97,
+            "mix75/takeover": 95,
+            "update/replicate": 99,
+            "update/takeover": 97
+          }
+        },
+        {
+          "scene_seed": 1054421901,
+          "reset_sha256": "dab1193d6cdee5f47cf86197aa641a32040728334ab4e80ecc55d0f5f4b38f01",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 90,
+            "mix50": 88,
+            "mix75": 88,
+            "update": 94,
+            "frozen/replicate": 90,
+            "frozen/takeover": 90,
+            "mix25/replicate": 89,
+            "mix25/takeover": 88,
+            "mix50/replicate": 87,
+            "mix50/takeover": 86,
+            "mix75/replicate": 88,
+            "mix75/takeover": 86,
+            "update/replicate": 86,
+            "update/takeover": 86
+          }
+        },
+        {
+          "scene_seed": 621114901,
+          "reset_sha256": "0b6f88400107383a392c63f0ef4ad7cf80b81a59c5ae407eb2133da498f7d723",
+          "first_success": {
+            "frozen": 94,
+            "mix25": 113,
+            "mix50": 95,
+            "mix75": 91,
+            "update": 109,
+            "frozen/replicate": 92,
+            "frozen/takeover": 93,
+            "mix25/replicate": 92,
+            "mix25/takeover": 91,
+            "mix50/replicate": 195,
+            "mix50/takeover": 98,
+            "mix75/replicate": 93,
+            "mix75/takeover": 91,
+            "update/replicate": 112,
+            "update/takeover": 107
+          }
+        },
+        {
+          "scene_seed": 2055243742,
+          "reset_sha256": "257fbe9c8e9cd7a3e70a445d1f8b788f988da6373d7572cbb6ee58c4d8ec3b09",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 86,
+            "mix50": 91,
+            "mix75": 89,
+            "update": 92,
+            "frozen/replicate": 159,
+            "frozen/takeover": null,
+            "mix25/replicate": null,
+            "mix25/takeover": 100,
+            "mix50/replicate": 100,
+            "mix50/takeover": null,
+            "mix75/replicate": 164,
+            "mix75/takeover": 92,
+            "update/replicate": 160,
+            "update/takeover": 147
+          }
+        },
+        {
+          "scene_seed": 1337733324,
+          "reset_sha256": "fa506f9a6f8ce0aac1f828175be222296cc48c6ee14790151e36655dfc3f6ec3",
+          "first_success": {
+            "frozen": 93,
+            "mix25": 93,
+            "mix50": 96,
+            "mix75": 92,
+            "update": 94,
+            "frozen/replicate": 93,
+            "frozen/takeover": 94,
+            "mix25/replicate": 94,
+            "mix25/takeover": 92,
+            "mix50/replicate": 95,
+            "mix50/takeover": 92,
+            "mix75/replicate": 98,
+            "mix75/takeover": 95,
+            "update/replicate": 117,
+            "update/takeover": 108
+          }
+        },
+        {
+          "scene_seed": 400894199,
+          "reset_sha256": "adfae63fa7fec5c86aac7a3e041a1f6c67291a75266b3ef7c52bd985c87a97ae",
+          "first_success": {
+            "frozen": 88,
+            "mix25": null,
+            "mix50": null,
+            "mix75": null,
+            "update": null,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 165,
+            "mix25/takeover": null,
+            "mix50/replicate": null,
+            "mix50/takeover": 146,
+            "mix75/replicate": null,
+            "mix75/takeover": 189,
+            "update/replicate": null,
+            "update/takeover": 133
+          }
+        },
+        {
+          "scene_seed": 1914215386,
+          "reset_sha256": "6f0f5ba79b329be51b0426bdc8c1aad89a8b72e330684c66c8715046ba5c80c4",
+          "first_success": {
+            "frozen": 91,
+            "mix25": 94,
+            "mix50": 107,
+            "mix75": 89,
+            "update": 94,
+            "frozen/replicate": 90,
+            "frozen/takeover": 90,
+            "mix25/replicate": 90,
+            "mix25/takeover": 88,
+            "mix50/replicate": 89,
+            "mix50/takeover": 87,
+            "mix75/replicate": 85,
+            "mix75/takeover": 84,
+            "update/replicate": 108,
+            "update/takeover": 88
+          }
+        },
+        {
+          "scene_seed": 1238878307,
+          "reset_sha256": "286c247643830ddf8c51b10306a115f68c5d84fdec54db029815cafe5111f9fc",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 89,
+            "mix50": 97,
+            "mix75": 168,
+            "update": null,
+            "frozen/replicate": 84,
+            "frozen/takeover": 85,
+            "mix25/replicate": 88,
+            "mix25/takeover": 88,
+            "mix50/replicate": 98,
+            "mix50/takeover": null,
+            "mix75/replicate": 190,
+            "mix75/takeover": null,
+            "update/replicate": null,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 684657225,
+          "reset_sha256": "e77ec6db4996c7544c793bd5f679a15d95de67357c76379b3e49f5da19bba98f",
+          "first_success": {
+            "frozen": 83,
+            "mix25": 88,
+            "mix50": 100,
+            "mix75": null,
+            "update": null,
+            "frozen/replicate": 86,
+            "frozen/takeover": 87,
+            "mix25/replicate": 87,
+            "mix25/takeover": 86,
+            "mix50/replicate": 94,
+            "mix50/takeover": 92,
+            "mix75/replicate": 91,
+            "mix75/takeover": 88,
+            "update/replicate": 88,
+            "update/takeover": 85
+          }
+        },
+        {
+          "scene_seed": 1507401153,
+          "reset_sha256": "c3322b777acc68e46c70765f027bc93c600aee6fd984b1e73ce462669495c81b",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 181,
+            "mix50": null,
+            "mix75": null,
+            "update": 101,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 89,
+            "mix25/takeover": 88,
+            "mix50/replicate": 94,
+            "mix50/takeover": 91,
+            "mix75/replicate": 88,
+            "mix75/takeover": 85,
+            "update/replicate": 102,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 773134352,
+          "reset_sha256": "df3376d2566cf8d9fa81df850248eb2be334a0b1af2e4f0448b7e09037040161",
+          "first_success": {
+            "frozen": 94,
+            "mix25": 95,
+            "mix50": 90,
+            "mix75": 109,
+            "update": null,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 90,
+            "mix25/takeover": 91,
+            "mix50/replicate": 93,
+            "mix50/takeover": 91,
+            "mix75/replicate": 91,
+            "mix75/takeover": 87,
+            "update/replicate": 102,
+            "update/takeover": 102
+          }
+        },
+        {
+          "scene_seed": 944979175,
+          "reset_sha256": "cb0de407ec5f3eab335773622a82c277e97e99ba20b1e52c058322f3b7f3fcd5",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 88,
+            "mix50": 106,
+            "mix75": null,
+            "update": 192,
+            "frozen/replicate": 86,
+            "frozen/takeover": 87,
+            "mix25/replicate": 90,
+            "mix25/takeover": 90,
+            "mix50/replicate": 102,
+            "mix50/takeover": 110,
+            "mix75/replicate": 100,
+            "mix75/takeover": 100,
+            "update/replicate": 108,
+            "update/takeover": 108
+          }
+        },
+        {
+          "scene_seed": 2103440251,
+          "reset_sha256": "4573e75df104e93e7743a8a82d65c1c5a9c0e3272da2e5d003607c8b5f9efbf6",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 87,
+            "mix50": 98,
+            "mix75": 90,
+            "update": 99,
+            "frozen/replicate": 86,
+            "frozen/takeover": 86,
+            "mix25/replicate": 88,
+            "mix25/takeover": 87,
+            "mix50/replicate": 96,
+            "mix50/takeover": 94,
+            "mix75/replicate": 94,
+            "mix75/takeover": 92,
+            "update/replicate": 182,
+            "update/takeover": 91
+          }
+        },
+        {
+          "scene_seed": 873609759,
+          "reset_sha256": "955ad7c3803df9b979de9df3ace9a0e8763be267e13499a8566eaef9a95f30d0",
+          "first_success": {
+            "frozen": 91,
+            "mix25": 90,
+            "mix50": 89,
+            "mix75": 88,
+            "update": 110,
+            "frozen/replicate": 91,
+            "frozen/takeover": 92,
+            "mix25/replicate": 91,
+            "mix25/takeover": 90,
+            "mix50/replicate": 89,
+            "mix50/takeover": 87,
+            "mix75/replicate": 91,
+            "mix75/takeover": 89,
+            "update/replicate": 105,
+            "update/takeover": 104
+          }
+        },
+        {
+          "scene_seed": 212935978,
+          "reset_sha256": "135fc4cae693343745e8bc89d044f5eab888c8a34462c1b056f99c155071f4bc",
+          "first_success": {
+            "frozen": 89,
+            "mix25": 93,
+            "mix50": 102,
+            "mix75": 91,
+            "update": 103,
+            "frozen/replicate": 89,
+            "frozen/takeover": 89,
+            "mix25/replicate": 88,
+            "mix25/takeover": 88,
+            "mix50/replicate": 89,
+            "mix50/takeover": 86,
+            "mix75/replicate": 88,
+            "mix75/takeover": 86,
+            "update/replicate": 181,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1170856413,
+          "reset_sha256": "91a47e4783ee3b2a052529abe2ecd168e3d8014ac210469f9814d9cd3dd25425",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 89,
+            "mix50": null,
+            "mix75": 86,
+            "update": null,
+            "frozen/replicate": 88,
+            "frozen/takeover": 90,
+            "mix25/replicate": 93,
+            "mix25/takeover": 91,
+            "mix50/replicate": 94,
+            "mix50/takeover": 93,
+            "mix75/replicate": 84,
+            "mix75/takeover": 82,
+            "update/replicate": null,
+            "update/takeover": 148
+          }
+        },
+        {
+          "scene_seed": 473358856,
+          "reset_sha256": "60569fe070ed403dd6fab3f5d90a9c6af0c6e556a550782c0ee1f0a8d7f8936e",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 92,
+            "mix50": 90,
+            "mix75": 87,
+            "update": 86,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 91,
+            "mix25/takeover": 90,
+            "mix50/replicate": 90,
+            "mix50/takeover": 87,
+            "mix75/replicate": 117,
+            "mix75/takeover": 86,
+            "update/replicate": null,
+            "update/takeover": 87
+          }
+        },
+        {
+          "scene_seed": 1499725392,
+          "reset_sha256": "bd03d37f854fe975530c1b4c138d474e99f06060f5e24f57a6a175f67ebfbfde",
+          "first_success": {
+            "frozen": 89,
+            "mix25": 88,
+            "mix50": 88,
+            "mix75": 85,
+            "update": 147,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 87,
+            "mix25/takeover": 86,
+            "mix50/replicate": 95,
+            "mix50/takeover": 93,
+            "mix75/replicate": null,
+            "mix75/takeover": 139,
+            "update/replicate": null,
+            "update/takeover": 150
+          }
+        },
+        {
+          "scene_seed": 879747476,
+          "reset_sha256": "283db62ecdfa81e8dca0cddcd77b28916f17ab9b03c4e094dae144799c0423d4",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 91,
+            "mix50": 98,
+            "mix75": 93,
+            "update": 100,
+            "frozen/replicate": 89,
+            "frozen/takeover": 90,
+            "mix25/replicate": 93,
+            "mix25/takeover": 92,
+            "mix50/replicate": 98,
+            "mix50/takeover": 94,
+            "mix75/replicate": 92,
+            "mix75/takeover": 90,
+            "update/replicate": 163,
+            "update/takeover": 157
+          }
+        },
+        {
+          "scene_seed": 145569081,
+          "reset_sha256": "735999f9d2a9e9f6cf9cec648f83850c2b933d085da295167e3c534aa64bc00c",
+          "first_success": {
+            "frozen": 88,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 161,
+            "update": 173,
+            "frozen/replicate": 87,
+            "frozen/takeover": 88,
+            "mix25/replicate": 87,
+            "mix25/takeover": 85,
+            "mix50/replicate": 87,
+            "mix50/takeover": 83,
+            "mix75/replicate": null,
+            "mix75/takeover": null,
+            "update/replicate": 170,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1537920441,
+          "reset_sha256": "5807a0023fa1090c669ee1cbb3eb9d1b1161b0983fbbafc3cd2822ff9bfc0870",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 89,
+            "mix50": 93,
+            "mix75": 167,
+            "update": 181,
+            "frozen/replicate": 85,
+            "frozen/takeover": 85,
+            "mix25/replicate": 88,
+            "mix25/takeover": 87,
+            "mix50/replicate": 114,
+            "mix50/takeover": 113,
+            "mix75/replicate": 154,
+            "mix75/takeover": 123,
+            "update/replicate": 171,
+            "update/takeover": 153
+          }
+        },
+        {
+          "scene_seed": 810698980,
+          "reset_sha256": "283d057482b9f3122ed9986180855ed44dde672ffb903bf4e858a2dbb2490651",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 87,
+            "mix50": 88,
+            "mix75": 90,
+            "update": 175,
+            "frozen/replicate": 86,
+            "frozen/takeover": 86,
+            "mix25/replicate": 86,
+            "mix25/takeover": 85,
+            "mix50/replicate": 90,
+            "mix50/takeover": 88,
+            "mix75/replicate": 89,
+            "mix75/takeover": 87,
+            "update/replicate": 103,
+            "update/takeover": 87
+          }
+        },
+        {
+          "scene_seed": 3693833,
+          "reset_sha256": "b282075e7044b9268929d666326132b4e17c87b476c20aecf56f5f880137c4b9",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 89,
+            "mix50": 95,
+            "mix75": 95,
+            "update": 95,
+            "frozen/replicate": 84,
+            "frozen/takeover": 86,
+            "mix25/replicate": 88,
+            "mix25/takeover": 88,
+            "mix50/replicate": 91,
+            "mix50/takeover": 89,
+            "mix75/replicate": 101,
+            "mix75/takeover": 100,
+            "update/replicate": null,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 796909599,
+          "reset_sha256": "368ea62b9cf82c8d7564058d5ac7a7ec1068de358e8f4a47ac1e4cc37563c68d",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 90,
+            "mix50": null,
+            "mix75": 91,
+            "update": 194,
+            "frozen/replicate": 90,
+            "frozen/takeover": 90,
+            "mix25/replicate": 91,
+            "mix25/takeover": 90,
+            "mix50/replicate": 90,
+            "mix50/takeover": 87,
+            "mix75/replicate": 87,
+            "mix75/takeover": 85,
+            "update/replicate": 105,
+            "update/takeover": 86
+          }
+        },
+        {
+          "scene_seed": 317983309,
+          "reset_sha256": "299ddc2ae735d1aa7c106e1a361d9cf47951a15bc4dab1c77e0edaa6ac162dfd",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 186,
+            "mix50": null,
+            "mix75": 94,
+            "update": 172,
+            "frozen/replicate": 85,
+            "frozen/takeover": 86,
+            "mix25/replicate": 93,
+            "mix25/takeover": 95,
+            "mix50/replicate": null,
+            "mix50/takeover": null,
+            "mix75/replicate": 93,
+            "mix75/takeover": 93,
+            "update/replicate": 182,
+            "update/takeover": 164
+          }
+        },
+        {
+          "scene_seed": 961715756,
+          "reset_sha256": "29afe08666a67241bbf8aaa6ae97679a425b3a5f1ff2f22334a7dda843293725",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 88,
+            "mix50": 93,
+            "mix75": 92,
+            "update": 150,
+            "frozen/replicate": 87,
+            "frozen/takeover": 87,
+            "mix25/replicate": 88,
+            "mix25/takeover": 86,
+            "mix50/replicate": 93,
+            "mix50/takeover": 89,
+            "mix75/replicate": 84,
+            "mix75/takeover": 83,
+            "update/replicate": 163,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1134756804,
+          "reset_sha256": "4cb62b0dfe868f6a33619746b92216df5b6e9276971c0fe80c396db76fd82483",
+          "first_success": {
+            "frozen": 136,
+            "mix25": 122,
+            "mix50": 181,
+            "mix75": 156,
+            "update": 80,
+            "frozen/replicate": 93,
+            "frozen/takeover": 94,
+            "mix25/replicate": 93,
+            "mix25/takeover": 93,
+            "mix50/replicate": 88,
+            "mix50/takeover": 86,
+            "mix75/replicate": 88,
+            "mix75/takeover": 86,
+            "update/replicate": 180,
+            "update/takeover": 144
+          }
+        },
+        {
+          "scene_seed": 1532136120,
+          "reset_sha256": "9b55e2e5aa55a94287503e500625cbb81ceb9774c5499779b8644cd392111fc8",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 91,
+            "mix50": null,
+            "mix75": null,
+            "update": 99,
+            "frozen/replicate": 91,
+            "frozen/takeover": 91,
+            "mix25/replicate": 98,
+            "mix25/takeover": 95,
+            "mix50/replicate": 97,
+            "mix50/takeover": 94,
+            "mix75/replicate": 94,
+            "mix75/takeover": 89,
+            "update/replicate": 172,
+            "update/takeover": 197
+          }
+        },
+        {
+          "scene_seed": 1598144409,
+          "reset_sha256": "cd83c9d1a3df65028ba4b870453c126073743dd71ff1ef0179a2618e7f59ad0a",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 91,
+            "mix50": 101,
+            "mix75": 91,
+            "update": null,
+            "frozen/replicate": 89,
+            "frozen/takeover": 91,
+            "mix25/replicate": 94,
+            "mix25/takeover": 92,
+            "mix50/replicate": 105,
+            "mix50/takeover": 109,
+            "mix75/replicate": 90,
+            "mix75/takeover": 88,
+            "update/replicate": 192,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 137927509,
+          "reset_sha256": "134d1070b8061a4ce7ecee27c7ed8d48da10ceef420e2fa87cb38ea4caca8e30",
+          "first_success": {
+            "frozen": 92,
+            "mix25": 89,
+            "mix50": 97,
+            "mix75": 90,
+            "update": 101,
+            "frozen/replicate": 92,
+            "frozen/takeover": 92,
+            "mix25/replicate": 93,
+            "mix25/takeover": 91,
+            "mix50/replicate": 90,
+            "mix50/takeover": 88,
+            "mix75/replicate": 92,
+            "mix75/takeover": 90,
+            "update/replicate": 105,
+            "update/takeover": 93
+          }
+        },
+        {
+          "scene_seed": 438692217,
+          "reset_sha256": "0a5218cbf662b1b3daeba8b3c8aa9557bf38fb1f2bbb3e7a0a7c39c66b02a8a2",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 91,
+            "mix50": 94,
+            "mix75": null,
+            "update": null,
+            "frozen/replicate": 85,
+            "frozen/takeover": 86,
+            "mix25/replicate": 93,
+            "mix25/takeover": 91,
+            "mix50/replicate": 100,
+            "mix50/takeover": 163,
+            "mix75/replicate": 195,
+            "mix75/takeover": null,
+            "update/replicate": 107,
+            "update/takeover": 107
+          }
+        },
+        {
+          "scene_seed": 192856344,
+          "reset_sha256": "bcf928fe67bbac652c55cd073313465781272cc376bb2d0f30eeb15ab1f37cbf",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 91,
+            "mix50": 94,
+            "mix75": 89,
+            "update": 104,
+            "frozen/replicate": 88,
+            "frozen/takeover": 89,
+            "mix25/replicate": 90,
+            "mix25/takeover": 90,
+            "mix50/replicate": 98,
+            "mix50/takeover": 94,
+            "mix75/replicate": 95,
+            "mix75/takeover": 91,
+            "update/replicate": 103,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 566879103,
+          "reset_sha256": "d61a0fed7d2e11e5fde311ab3187283acced692316d0db322775002640d14509",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 89,
+            "mix50": 91,
+            "mix75": 94,
+            "update": 94,
+            "frozen/replicate": 87,
+            "frozen/takeover": 87,
+            "mix25/replicate": 90,
+            "mix25/takeover": 89,
+            "mix50/replicate": 97,
+            "mix50/takeover": 92,
+            "mix75/replicate": null,
+            "mix75/takeover": 153,
+            "update/replicate": 100,
+            "update/takeover": 91
+          }
+        },
+        {
+          "scene_seed": 298506936,
+          "reset_sha256": "a169bf40d3829e5e51bba7a791fc0ed3407e19fd746b298911d32ed510c5a84c",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 107,
+            "mix50": 95,
+            "mix75": 88,
+            "update": 104,
+            "frozen/replicate": 89,
+            "frozen/takeover": 90,
+            "mix25/replicate": 89,
+            "mix25/takeover": 87,
+            "mix50/replicate": 89,
+            "mix50/takeover": 87,
+            "mix75/replicate": 93,
+            "mix75/takeover": 90,
+            "update/replicate": 86,
+            "update/takeover": 84
+          }
+        },
+        {
+          "scene_seed": 430095970,
+          "reset_sha256": "5a19aaa023e4b2589f05826e281347482611eac0149133d9a1c53c1d044cd583",
+          "first_success": {
+            "frozen": 89,
+            "mix25": 107,
+            "mix50": 103,
+            "mix75": null,
+            "update": 104,
+            "frozen/replicate": 152,
+            "frozen/takeover": 98,
+            "mix25/replicate": 90,
+            "mix25/takeover": 89,
+            "mix50/replicate": 110,
+            "mix50/takeover": 134,
+            "mix75/replicate": null,
+            "mix75/takeover": 168,
+            "update/replicate": 168,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 838159852,
+          "reset_sha256": "45e51df093724357dd0ef591a47633a4f8bed0030d5a9340fa7f9385af1bde2e",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 93,
+            "mix50": 92,
+            "mix75": 152,
+            "update": null,
+            "frozen/replicate": 126,
+            "frozen/takeover": 194,
+            "mix25/replicate": 85,
+            "mix25/takeover": 84,
+            "mix50/replicate": 85,
+            "mix50/takeover": 82,
+            "mix75/replicate": null,
+            "mix75/takeover": null,
+            "update/replicate": null,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1099203241,
+          "reset_sha256": "15ac30b9b44e459ac95aa41adde747c6d0b8183d35eb4de38d20603e3654dc26",
+          "first_success": {
+            "frozen": 88,
+            "mix25": 92,
+            "mix50": 98,
+            "mix75": null,
+            "update": 104,
+            "frozen/replicate": 88,
+            "frozen/takeover": 89,
+            "mix25/replicate": 88,
+            "mix25/takeover": 86,
+            "mix50/replicate": 93,
+            "mix50/takeover": 89,
+            "mix75/replicate": 90,
+            "mix75/takeover": 86,
+            "update/replicate": 146,
+            "update/takeover": 139
+          }
+        },
+        {
+          "scene_seed": 1157660104,
+          "reset_sha256": "55ddfdca2bd1c3aeb2572ed7a4a91b36cb59ee81bfc822697cd0df51d86e43bc",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 87,
+            "mix50": 96,
+            "mix75": 96,
+            "update": 112,
+            "frozen/replicate": 85,
+            "frozen/takeover": 86,
+            "mix25/replicate": 108,
+            "mix25/takeover": 109,
+            "mix50/replicate": 98,
+            "mix50/takeover": 150,
+            "mix75/replicate": null,
+            "mix75/takeover": null,
+            "update/replicate": 186,
+            "update/takeover": 156
+          }
+        },
+        {
+          "scene_seed": 640853036,
+          "reset_sha256": "7800a438e6df16434d5cb6fcfb7ae49b39f4c702abbc9454caa3a130fc77e1e7",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 85,
+            "mix50": 87,
+            "mix75": 87,
+            "update": 84,
+            "frozen/replicate": 85,
+            "frozen/takeover": 87,
+            "mix25/replicate": 87,
+            "mix25/takeover": 85,
+            "mix50/replicate": 90,
+            "mix50/takeover": 87,
+            "mix75/replicate": 86,
+            "mix75/takeover": 84,
+            "update/replicate": 164,
+            "update/takeover": 150
+          }
+        },
+        {
+          "scene_seed": 699930859,
+          "reset_sha256": "337ca24989ab4ce277c9a0b587a1597276b15e2a78d14a87125c61cc49109a61",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 87,
+            "mix50": 96,
+            "mix75": null,
+            "update": 157,
+            "frozen/replicate": 88,
+            "frozen/takeover": 88,
+            "mix25/replicate": 89,
+            "mix25/takeover": 87,
+            "mix50/replicate": 187,
+            "mix50/takeover": 132,
+            "mix75/replicate": 188,
+            "mix75/takeover": 137,
+            "update/replicate": 153,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1427154346,
+          "reset_sha256": "41abeb0f16869a83a1a638ae129f7e7afeae214199d00d225ebf656858d4d6c2",
+          "first_success": {
+            "frozen": 92,
+            "mix25": 94,
+            "mix50": 98,
+            "mix75": 89,
+            "update": 93,
+            "frozen/replicate": 83,
+            "frozen/takeover": 84,
+            "mix25/replicate": 84,
+            "mix25/takeover": 84,
+            "mix50/replicate": 86,
+            "mix50/takeover": 85,
+            "mix75/replicate": 87,
+            "mix75/takeover": 85,
+            "update/replicate": 181,
+            "update/takeover": 105
+          }
+        },
+        {
+          "scene_seed": 1911443002,
+          "reset_sha256": "df9885a7d9cd40f05ae0df11111366500b3e4231de092115d38305fe15e4055b",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 95,
+            "mix50": 104,
+            "mix75": null,
+            "update": 99,
+            "frozen/replicate": 89,
+            "frozen/takeover": 89,
+            "mix25/replicate": 145,
+            "mix25/takeover": null,
+            "mix50/replicate": 94,
+            "mix50/takeover": 90,
+            "mix75/replicate": 90,
+            "mix75/takeover": 87,
+            "update/replicate": 102,
+            "update/takeover": 87
+          }
+        },
+        {
+          "scene_seed": 1046492519,
+          "reset_sha256": "1317daf51cdf819968b4eadbf11b36146154393f2d63a52f264ee99fccf8c0e1",
+          "first_success": {
+            "frozen": 93,
+            "mix25": null,
+            "mix50": 106,
+            "mix75": 94,
+            "update": 97,
+            "frozen/replicate": 91,
+            "frozen/takeover": 91,
+            "mix25/replicate": 92,
+            "mix25/takeover": 90,
+            "mix50/replicate": 92,
+            "mix50/takeover": 90,
+            "mix75/replicate": 90,
+            "mix75/takeover": 89,
+            "update/replicate": 107,
+            "update/takeover": 105
+          }
+        },
+        {
+          "scene_seed": 682752676,
+          "reset_sha256": "b5fd90f986540593e6c17e28e38e5f60aef1ed598dbe300c4b4c88a8d52c53fd",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 90,
+            "mix50": null,
+            "mix75": 91,
+            "update": 173,
+            "frozen/replicate": 90,
+            "frozen/takeover": 91,
+            "mix25/replicate": 90,
+            "mix25/takeover": 89,
+            "mix50/replicate": 96,
+            "mix50/takeover": 93,
+            "mix75/replicate": 189,
+            "mix75/takeover": null,
+            "update/replicate": 139,
+            "update/takeover": 122
+          }
+        },
+        {
+          "scene_seed": 2145739220,
+          "reset_sha256": "4a31e1140ca75531b1dc1ac10488bad8af0d2ee4798477c1ced217461ece7420",
+          "first_success": {
+            "frozen": 137,
+            "mix25": 129,
+            "mix50": null,
+            "mix75": null,
+            "update": null,
+            "frozen/replicate": 112,
+            "frozen/takeover": 110,
+            "mix25/replicate": 117,
+            "mix25/takeover": 114,
+            "mix50/replicate": 112,
+            "mix50/takeover": 111,
+            "mix75/replicate": null,
+            "mix75/takeover": null,
+            "update/replicate": null,
+            "update/takeover": 137
+          }
+        },
+        {
+          "scene_seed": 1056222776,
+          "reset_sha256": "3a50246a791d5f36edcef313687387f478a8e1b4a5d6c202461cb24001e7a88d",
+          "first_success": {
+            "frozen": 84,
+            "mix25": 85,
+            "mix50": 91,
+            "mix75": 91,
+            "update": null,
+            "frozen/replicate": 89,
+            "frozen/takeover": 89,
+            "mix25/replicate": 87,
+            "mix25/takeover": 86,
+            "mix50/replicate": 100,
+            "mix50/takeover": 116,
+            "mix75/replicate": 91,
+            "mix75/takeover": 89,
+            "update/replicate": 94,
+            "update/takeover": 89
+          }
+        },
+        {
+          "scene_seed": 604729610,
+          "reset_sha256": "136a2f33455eef8368bb53214c237d8a0f8d79c83c3f60d0ef2fb35c8fbdbc7d",
+          "first_success": {
+            "frozen": 87,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 169,
+            "update": 164,
+            "frozen/replicate": 90,
+            "frozen/takeover": 91,
+            "mix25/replicate": 95,
+            "mix25/takeover": 93,
+            "mix50/replicate": 93,
+            "mix50/takeover": 89,
+            "mix75/replicate": 95,
+            "mix75/takeover": 90,
+            "update/replicate": null,
+            "update/takeover": 86
+          }
+        },
+        {
+          "scene_seed": 628597231,
+          "reset_sha256": "9154555bfb8b4fdaffa6fe9bbcefbb2143ad9de533d02fca81eed0e7106fccd7",
+          "first_success": {
+            "frozen": 85,
+            "mix25": 88,
+            "mix50": 105,
+            "mix75": 92,
+            "update": 100,
+            "frozen/replicate": 98,
+            "frozen/takeover": 93,
+            "mix25/replicate": 91,
+            "mix25/takeover": 90,
+            "mix50/replicate": 96,
+            "mix50/takeover": 92,
+            "mix75/replicate": 91,
+            "mix75/takeover": 87,
+            "update/replicate": 181,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 353006154,
+          "reset_sha256": "e65f1adcf6d98adaef15e1a0c8679a8eeb493697d9a389f9c15949b0d40c1c0c",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 90,
+            "mix50": 95,
+            "mix75": 184,
+            "update": null,
+            "frozen/replicate": 90,
+            "frozen/takeover": 92,
+            "mix25/replicate": 93,
+            "mix25/takeover": 92,
+            "mix50/replicate": 108,
+            "mix50/takeover": 105,
+            "mix75/replicate": 200,
+            "mix75/takeover": null,
+            "update/replicate": 91,
+            "update/takeover": 85
+          }
+        },
+        {
+          "scene_seed": 667507719,
+          "reset_sha256": "c990f51e95d4417685bcde676e8ab5818152eafe62d30477a5250b0cb17db4aa",
+          "first_success": {
+            "frozen": 92,
+            "mix25": 91,
+            "mix50": 91,
+            "mix75": 95,
+            "update": null,
+            "frozen/replicate": 92,
+            "frozen/takeover": 92,
+            "mix25/replicate": 93,
+            "mix25/takeover": 92,
+            "mix50/replicate": 91,
+            "mix50/takeover": 89,
+            "mix75/replicate": 92,
+            "mix75/takeover": 89,
+            "update/replicate": 110,
+            "update/takeover": 107
+          }
+        },
+        {
+          "scene_seed": 1948490805,
+          "reset_sha256": "e62001e60def762e92485e89a740d29a7d294a2906385fda16745433181cab1b",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 90,
+            "mix50": 89,
+            "mix75": null,
+            "update": 93,
+            "frozen/replicate": 86,
+            "frozen/takeover": 88,
+            "mix25/replicate": 88,
+            "mix25/takeover": 87,
+            "mix50/replicate": 88,
+            "mix50/takeover": 86,
+            "mix75/replicate": 86,
+            "mix75/takeover": 84,
+            "update/replicate": 92,
+            "update/takeover": 90
+          }
+        },
+        {
+          "scene_seed": 2042324519,
+          "reset_sha256": "0b9772680f43d48a5fd4afbd5e4e414ca6d24d504259c733a1d5465fb0a9317a",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 87,
+            "mix50": 94,
+            "mix75": 92,
+            "update": 111,
+            "frozen/replicate": 88,
+            "frozen/takeover": 88,
+            "mix25/replicate": 171,
+            "mix25/takeover": 116,
+            "mix50/replicate": 105,
+            "mix50/takeover": null,
+            "mix75/replicate": null,
+            "mix75/takeover": 163,
+            "update/replicate": 106,
+            "update/takeover": 105
+          }
+        },
+        {
+          "scene_seed": 485078908,
+          "reset_sha256": "ac6b90cedc844874251840149903a2ed1e3b45b0288e4898553eafc214e643f8",
+          "first_success": {
+            "frozen": 86,
+            "mix25": 85,
+            "mix50": 92,
+            "mix75": 91,
+            "update": null,
+            "frozen/replicate": null,
+            "frozen/takeover": null,
+            "mix25/replicate": 97,
+            "mix25/takeover": 98,
+            "mix50/replicate": null,
+            "mix50/takeover": 186,
+            "mix75/replicate": null,
+            "mix75/takeover": 168,
+            "update/replicate": null,
+            "update/takeover": null
+          }
+        },
+        {
+          "scene_seed": 1134664548,
+          "reset_sha256": "652bd35cb285458cbb4cdc1c81fa3040616d2c9b543f67a7732a1fdf1fdf8302",
+          "first_success": {
+            "frozen": 90,
+            "mix25": 91,
+            "mix50": 89,
+            "mix75": 89,
+            "update": 90,
+            "frozen/replicate": 92,
+            "frozen/takeover": 92,
+            "mix25/replicate": 92,
+            "mix25/takeover": 90,
+            "mix50/replicate": 90,
+            "mix50/takeover": 88,
+            "mix75/replicate": 88,
+            "mix75/takeover": 86,
+            "update/replicate": 101,
+            "update/takeover": 101
+          }
+        },
+        {
+          "scene_seed": 801047064,
+          "reset_sha256": "4ef10bf441f599e7e9e76ba3201158bb3dbde706e67a801ec6b2847787908f9a",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 91,
+            "mix50": 94,
+            "mix75": 97,
+            "update": 169,
+            "frozen/replicate": 85,
+            "frozen/takeover": 86,
+            "mix25/replicate": 85,
+            "mix25/takeover": 84,
+            "mix50/replicate": 98,
+            "mix50/takeover": 97,
+            "mix75/replicate": 90,
+            "mix75/takeover": 88,
+            "update/replicate": null,
+            "update/takeover": 165
+          }
+        }
+      ],
+      "environment_steps": 192000,
+      "reset_protocol": "seeded_upstream_reset"
+    },
+    "push-wall-v1": {
+      "episodes": [
+        {
+          "scene_seed": 1075858219,
+          "reset_sha256": "1de8dc6ed19b7f1d6812d3d60cf23401c08f982ac199868b2ec1a531b6030143",
+          "first_success": {
+            "frozen": 94,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 50,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 1623528061,
+          "reset_sha256": "81a895064d9698acf07c7a8692bcf644adcac85ffbf740103df0a7b3a687a076",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 55,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 255812340,
+          "reset_sha256": "3bfdf89a6aedaf0d8ff99e01510620ad37a322da892f9a18a33e8f921c5750f2",
+          "first_success": {
+            "frozen": 78,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 65,
+            "update": 51
+          }
+        },
+        {
+          "scene_seed": 985714207,
+          "reset_sha256": "41b9d2abcc32a2df86cc44f5d7b2bc4be4381bcb7b85dbd4f1cf9c8ab231543a",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 73,
+            "update": null
+          }
+        },
+        {
+          "scene_seed": 270241356,
+          "reset_sha256": "085aa8a163e8caf273fd8cb0044cbcf7ed5ce46e49eb537e126585a0687b9bc6",
+          "first_success": {
+            "frozen": 71,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 140,
+            "update": 51
+          }
+        },
+        {
+          "scene_seed": 1082109023,
+          "reset_sha256": "4c055bfb3dd34fa5ca91ed7c9f617088e26ad0366ceeb730e23f6fbca1fbb124",
+          "first_success": {
+            "frozen": 64,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 71,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 1580225090,
+          "reset_sha256": "58998089b68c09826ad075982d8f01237b4cd3b575c50b0b98aa778a0672ad77",
+          "first_success": {
+            "frozen": 87,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 62,
+            "update": 43
+          }
+        },
+        {
+          "scene_seed": 824018292,
+          "reset_sha256": "06422375c90b85fa7d010e68f1a7972920572ac0017273d63165e37e953a772a",
+          "first_success": {
+            "frozen": 57,
+            "mix25": 154,
+            "mix50": 99,
+            "mix75": 51,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 821133479,
+          "reset_sha256": "bfba0322526be80bba69a3a32bfda1380fdd355d8049ced59596e92aac242870",
+          "first_success": {
+            "frozen": 52,
+            "mix25": 174,
+            "mix50": 128,
+            "mix75": 50,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 1091143558,
+          "reset_sha256": "f1f0d5066eccaff8fd5b71bd1872d31433493f93715526fc430ce732996c5b8d",
+          "first_success": {
+            "frozen": 97,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 97,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 218654759,
+          "reset_sha256": "bd66b2b7f1e98d3c3c6218bb9055ea8d53815d13193b82a151bccbdd987ca713",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": null,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 205533883,
+          "reset_sha256": "e92aec9e3661ea03096b38136206200dbda1145a20513038c90e6a90b4b41355",
+          "first_success": {
+            "frozen": 56,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 73,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 1195881951,
+          "reset_sha256": "6ea1bc49fad12850204bdb88774b9e015e38a4eaee7e3b41c792eeca75070fc5",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 66,
+            "update": 43
+          }
+        },
+        {
+          "scene_seed": 1324743586,
+          "reset_sha256": "cf9a4da29f1adc6cef046fe5c5d86a67163e1cc5299263589e98efdf300fb781",
+          "first_success": {
+            "frozen": 87,
+            "mix25": 184,
+            "mix50": 126,
+            "mix75": 67,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 712493134,
+          "reset_sha256": "b18e5e1e20ecf9409e1816be766073fc24627b48a5e0b7db59b1dadae20e72d0",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": 195,
+            "mix75": 54,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 1881095477,
+          "reset_sha256": "279911616b7ae86ea754c42ac5eecbd471cab529400cb5174a8cd05ab361b370",
+          "first_success": {
+            "frozen": 53,
+            "mix25": 139,
+            "mix50": 97,
+            "mix75": 43,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 162824848,
+          "reset_sha256": "3865f2420289216225da604ef36b282959a483f23cb64b775ec69952b6e2a774",
+          "first_success": {
+            "frozen": 86,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 64,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 67016127,
+          "reset_sha256": "9b31092ed8484a143dde9c2e827c1aa760fbd2ec51a73793a63028a302784a04",
+          "first_success": {
+            "frozen": 61,
+            "mix25": 167,
+            "mix50": null,
+            "mix75": 53,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 1501540313,
+          "reset_sha256": "711ad794f60bbe4d41f2ca73b89a97f1acb8a4306f9cbd56e35bd2f3950c138f",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": 118,
+            "mix75": 60,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 581761271,
+          "reset_sha256": "588152b6c97450f9c6a358c1b2a1643c2816065bb3077616bb01ec8cb2f4701b",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 70,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 2071813576,
+          "reset_sha256": "bfff7e862745ac7dc4472cf606fc6fe56d89a4d8e19807cac4d0530bf6d8d4cb",
+          "first_success": {
+            "frozen": 81,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 52,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 1755624891,
+          "reset_sha256": "db854e5f3432ad063160702f3080c209e3516755bc750ca78b9fad02392c7f8d",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 89,
+            "update": 63
+          }
+        },
+        {
+          "scene_seed": 1945386549,
+          "reset_sha256": "dff46aa41651417555de62da16b3619deb5aa3ff9a019cddf9dd79b5ed45e64a",
+          "first_success": {
+            "frozen": null,
+            "mix25": 150,
+            "mix50": 107,
+            "mix75": 47,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 680329007,
+          "reset_sha256": "18c8089d3f0b1b7bb19a43f224ed580a40389db55c27bc41db9bc8bc6713f3b2",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 75,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 969285446,
+          "reset_sha256": "aa627d1cc3594cdc79341452805b0719124532287aa56e7eebad292811328629",
+          "first_success": {
+            "frozen": 62,
+            "mix25": 184,
+            "mix50": 184,
+            "mix75": 76,
+            "update": 39
+          }
+        },
+        {
+          "scene_seed": 881101463,
+          "reset_sha256": "193681faf3fce130280c7fb8088d3f230c3934cef3c438baad7e175ea683d6d9",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": 194,
+            "mix75": 80,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 1130594193,
+          "reset_sha256": "6d72be0963432d25a6d6751ef1e3ba28f07de7e8f52a47a7dd565cf7738ec051",
+          "first_success": {
+            "frozen": 90,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 63,
+            "update": 51
+          }
+        },
+        {
+          "scene_seed": 406684409,
+          "reset_sha256": "ef3177f46d00e3403a611536dd803b055c9d747ba30d1952dfa6bbab8860c1c0",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 64,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 1568969756,
+          "reset_sha256": "fc1036ea286763d5789841ecc38ea3a0763cbcad0c73f9496a8ccb8e7320040c",
+          "first_success": {
+            "frozen": 124,
+            "mix25": null,
+            "mix50": 139,
+            "mix75": 49,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 1881540597,
+          "reset_sha256": "c971f8db80b76fe8a320e080f5f79c9415a01b5401be47c164e8219c1d73d540",
+          "first_success": {
+            "frozen": 68,
+            "mix25": null,
+            "mix50": 117,
+            "mix75": 78,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 1835579930,
+          "reset_sha256": "0ae1e674fce6ab34f6b53f219320285167a965ee17b6b258ea22b52b0450e1df",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": 113,
+            "mix75": null,
+            "update": 53
+          }
+        },
+        {
+          "scene_seed": 140811944,
+          "reset_sha256": "43ea421468e9b0e381fe5a91c0d7ef71eff21860f204502c390e1e2f8a1d4c4f",
+          "first_success": {
+            "frozen": 60,
+            "mix25": 143,
+            "mix50": 100,
+            "mix75": 51,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 1604014691,
+          "reset_sha256": "49f1a9f9e5f9f8a8c7f2c60372163dd09f2c00dcec5191611663fd80443a9354",
+          "first_success": {
+            "frozen": 80,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 62,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 1451256087,
+          "reset_sha256": "5fd9ec62344ede0fa5cd25c90c3114d07e58b8b43b0bde44274de4e867a4d445",
+          "first_success": {
+            "frozen": 96,
+            "mix25": null,
+            "mix50": null,
+            "mix75": null,
+            "update": 63
+          }
+        },
+        {
+          "scene_seed": 2091354245,
+          "reset_sha256": "a5eb34acc01b4af6f0a4639ab13e4da7eeb54c2bfbc7834c02d5812fc2c807ce",
+          "first_success": {
+            "frozen": null,
+            "mix25": 137,
+            "mix50": 101,
+            "mix75": 44,
+            "update": 39
+          }
+        },
+        {
+          "scene_seed": 354733187,
+          "reset_sha256": "157f3237a216780616087e72ac687a24f32e4fbeb4fe9137b33e48ae795e2e05",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 53,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 1650518742,
+          "reset_sha256": "6fe38bf4de174e9a96c4cfa160d86795278b3b2dcd9cf1cf927fba9721c4960f",
+          "first_success": {
+            "frozen": 118,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 69,
+            "update": 50
+          }
+        },
+        {
+          "scene_seed": 281976591,
+          "reset_sha256": "77b80548dc9b3dea23c73bdfafe450e589c3af937abdae9a70e503dd31631b94",
+          "first_success": {
+            "frozen": 86,
+            "mix25": null,
+            "mix50": 180,
+            "mix75": 70,
+            "update": 47
+          }
+        },
+        {
+          "scene_seed": 263461522,
+          "reset_sha256": "9dca4bafeba35ae4dafaea967959c564c7e6d93224df298222284eddf17aa162",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 74,
+            "update": 49
+          }
+        },
+        {
+          "scene_seed": 1897200357,
+          "reset_sha256": "749a3fb19810d29a20561cbce73ee8bc0d42bf44df4a5414ec4a56e800d4b89e",
+          "first_success": {
+            "frozen": 51,
+            "mix25": 137,
+            "mix50": null,
+            "mix75": 46,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 991145340,
+          "reset_sha256": "c44d732a1ae4bf803eabdc3e9212a0f15402cf5de2a14cecdc1161c74ed48bf7",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 52,
+            "update": 43
+          }
+        },
+        {
+          "scene_seed": 2060837605,
+          "reset_sha256": "db63fd0977bba501a15763eb680e7d3befe319bd674c9bb2e01fdb520060a824",
+          "first_success": {
+            "frozen": 59,
+            "mix25": 178,
+            "mix50": 154,
+            "mix75": 48,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 1672891675,
+          "reset_sha256": "26ca58d2f3924d56cea918a201e16568e1fe36ef368532ff8497171f7002e7b0",
+          "first_success": {
+            "frozen": 59,
+            "mix25": 81,
+            "mix50": 76,
+            "mix75": 43,
+            "update": 38
+          }
+        },
+        {
+          "scene_seed": 938120501,
+          "reset_sha256": "27828bc2ee164e17149c8c6306478050d28355f76494d8ec3141c59acabe14d6",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 63,
+            "update": 40
+          }
+        },
+        {
+          "scene_seed": 1003209247,
+          "reset_sha256": "a428b7212b64fae72c6a7838838d2f14bf0bd38d99ce7b0cc6bc17521f3e5b3d",
+          "first_success": {
+            "frozen": 97,
+            "mix25": null,
+            "mix50": 148,
+            "mix75": null,
+            "update": 62
+          }
+        },
+        {
+          "scene_seed": 590645222,
+          "reset_sha256": "e12af029949b6caf1a70fee9830cf40fb09f25eb0ee2b5aa64377ecba42c750d",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 70,
+            "update": 47
+          }
+        },
+        {
+          "scene_seed": 567411445,
+          "reset_sha256": "b32a6b8afbe18e455d94a88eaf88aecefbaca674e89496f76762a620f6627b91",
+          "first_success": {
+            "frozen": 53,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 53,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 127936647,
+          "reset_sha256": "3f39d0eacafd741fc1909c608073be6a617a65460b6a3cf3871161eec9ab0aca",
+          "first_success": {
+            "frozen": 153,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 57,
+            "update": 43
+          }
+        },
+        {
+          "scene_seed": 102117864,
+          "reset_sha256": "9108ada0fc5dafbdd6e965a1cf3487ed8561699d34f9f70cd3b2f29ae0c6103e",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 64,
+            "update": 100
+          }
+        },
+        {
+          "scene_seed": 1409019457,
+          "reset_sha256": "75146b229882463db57c44c5dd60e92c58e3e6a8ea8aa4ce592268b78f10f772",
+          "first_success": {
+            "frozen": 64,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 55,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 1761460032,
+          "reset_sha256": "8acd194cc5e2d4877e4abdf88d8a1a11c7c37cb84d234fee7c04e5e97e7fc2c8",
+          "first_success": {
+            "frozen": 76,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 59,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 1181399163,
+          "reset_sha256": "f48c7632eaca430308e22d7edcfc55ab21652a64daef31d0baddcb12dd84daa3",
+          "first_success": {
+            "frozen": 58,
+            "mix25": 167,
+            "mix50": 130,
+            "mix75": 50,
+            "update": 42
+          }
+        },
+        {
+          "scene_seed": 1221349681,
+          "reset_sha256": "28196ceaf70a8e42a2b0816206f170a6f76f0def1c5b48d62217f6cf96cd5f95",
+          "first_success": {
+            "frozen": null,
+            "mix25": 177,
+            "mix50": null,
+            "mix75": 50,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 1197023024,
+          "reset_sha256": "ba079cde6bb7262ae77c29cfeab9464555987d4c58b4b70d170220fb2f029e77",
+          "first_success": {
+            "frozen": 58,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 68,
+            "update": 43
+          }
+        },
+        {
+          "scene_seed": 925936382,
+          "reset_sha256": "6201681da0a4cfa30df0c884390a17002ebf6d9a211187e9c4f6d39f49325053",
+          "first_success": {
+            "frozen": 56,
+            "mix25": 123,
+            "mix50": 82,
+            "mix75": 42,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 1853187498,
+          "reset_sha256": "f0c97def37c0c180be1d5d177fd8e0c578a7301cbc714c86a3f2337f2ede45dc",
+          "first_success": {
+            "frozen": 57,
+            "mix25": null,
+            "mix50": 89,
+            "mix75": 44,
+            "update": 39
+          }
+        },
+        {
+          "scene_seed": 1064783874,
+          "reset_sha256": "723ea2e7ea221e37958ba1623ca80af50884360bcfb2a4ceb7f51ba3325e55c7",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": 195,
+            "mix75": 54,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 58558551,
+          "reset_sha256": "b5ba57bb1cbff942cffb691071362fe790ef9db485075c70a026d96528017802",
+          "first_success": {
+            "frozen": null,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 71,
+            "update": 47
+          }
+        },
+        {
+          "scene_seed": 1146225914,
+          "reset_sha256": "e0377980fe0b01a0606075406954e4e3cc56c38cffa6d5fa8ebb5d9f773cf45f",
+          "first_success": {
+            "frozen": 89,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 61,
+            "update": 45
+          }
+        },
+        {
+          "scene_seed": 373494208,
+          "reset_sha256": "62e772c79c54cdb678c4176f82f55cd66ebca33ba6e446b8716a6f7fee1e8611",
+          "first_success": {
+            "frozen": 58,
+            "mix25": 107,
+            "mix50": 83,
+            "mix75": 47,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 507285642,
+          "reset_sha256": "bdb3e3dd14b85b9329090ad556b9e8a0f8fcc9791025ec07dcb8192304afe1eb",
+          "first_success": {
+            "frozen": 59,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 52,
+            "update": 41
+          }
+        },
+        {
+          "scene_seed": 1201579091,
+          "reset_sha256": "a033433bb79ccfd6eb2fe0491e844627749700cccd8ffcf516a1e4e15f1cf2e6",
+          "first_success": {
+            "frozen": 87,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 70,
+            "update": 44
+          }
+        },
+        {
+          "scene_seed": 1081042917,
+          "reset_sha256": "7df53460040186a043cb707f91628f23dd169dac6a41b6d1f583e725ae4c8d5e",
+          "first_success": {
+            "frozen": 69,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 55,
+            "update": 46
+          }
+        },
+        {
+          "scene_seed": 681876112,
+          "reset_sha256": "379d99ca4941c2370b9e26e2700c45504561f389f425c1a1e17030c501c3cfe5",
+          "first_success": {
+            "frozen": 81,
+            "mix25": null,
+            "mix50": null,
+            "mix75": 59,
+            "update": 43
+          }
+        }
+      ],
+      "environment_steps": 64000,
+      "reset_protocol": "seeded_upstream_reset"
+    }
+  },
+  "fingerprint_scheme": "cw_physics_v2"
+}

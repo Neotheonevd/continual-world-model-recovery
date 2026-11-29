@@ -19,9 +19,14 @@ def action_moments(mu, log_std, quadrature):
     return mean, variance
 
 
-def protection_loss(mu, log_std, old_log_std, direction, old_action, projected_variance, quadrature):
-    action, _ = action_moments(mu, log_std, quadrature)
-    harmful = tf.nn.relu(tf.reduce_sum(direction * (action - old_action), axis=-1))
+def protection_loss(mu, log_std, old_log_std, direction, old_action, projected_variance, quadrature,
+                    curvature=None, old_variance=None):
+    action, variance = action_moments(mu, log_std, quadrature)
+    shift = action - old_action
+    risk = direction * shift
+    if curvature is not None:
+        risk += 0.5 * curvature * (tf.square(shift) + variance - old_variance)
+    harmful = tf.nn.relu(tf.reduce_sum(risk, axis=-1))
     dimension = tf.cast(tf.shape(mu)[-1], mu.dtype)
     mean_cost = tf.reduce_mean(0.5 * tf.square(harmful) / projected_variance) / dimension
     log_ratio = old_log_std - log_std
