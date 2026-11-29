@@ -109,6 +109,8 @@ CW-A7 把 CW-A6 的两个回归模型直接用于另一训练种子的 57 个新
 
 在 CW3 原更新 460,000 步的检查点，从真实回放抽样 16 批，对着相同的旧锚点测共享 Actor 参数梯度。完整 KL 的梯度范数比 SAC 的中位数为 2.35%，物理方向项为 0.38%，方向打乱为 1.04%。9 批的主梯度单独走一步会增加物理方向代理风险。这是 Adam 前的局部量。CW-A9 保留原 Adam 并对其实际提出的位移施加 25% 范数上限的投影，比较真实和乱序标签。 [实际梯度审计](analysis/cw_gradient_audit_first.json) · [投影推导](RECOVERY-TIMING.md#直接控制-adam-的实际参数位移)
 
+520,000 步用相同审计，三个比例分别为 12.07%、5.03% 和 2.86%，16 批中有 3 批的主梯度会增加物理方向代理损失。固定权重的相对影响和冲突频率随训练进度变化。 [第二次梯度审计](analysis/cw_gradient_audit_late.json)
+
 ## 复现入口
 
 把固定代码、MuJoCo 2.0 和作者免费运行密钥放入 `bench/continual-world/upstream/`，解包目录名沿用官方归档。依赖装入独立 Python 3.10 环境。Linux 使用 OSMesa 编译 `mujoco-py`。先安装 NumPy、Cython、构建工具和其运行依赖，再加载 `src/cw_runtime.sh` 并以 `--no-build-isolation` 安装 `mujoco-py==2.0.2.13`。以 `CW_ENV` 指向目标环境。GPU 运行需要 TensorFlow 2.15.1 对应的 CUDA 动态库和 cuDNN 8，可通过 `CW_CUDA_SITE_PACKAGES` 加载已有 CUDA 库目录。 [作者安装说明](https://github.com/awarelab/continual_world#installation) · [MuJoCo 免费许可证](https://www.roboti.us/license.html)

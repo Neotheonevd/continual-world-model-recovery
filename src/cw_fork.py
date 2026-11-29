@@ -75,8 +75,8 @@ def main():
         parser.error("the forked scale must be in (0, 1]")
     if bool(args.anchor_mode) != bool(args.anchor_data):
         parser.error("anchor mode and data must be specified together")
-    if args.anchor_step_projection and args.anchor_mode not in ("directional", "direction-shuffled"):
-        parser.error("step projection requires a directional anchor arm")
+    if args.anchor_step_projection and args.anchor_mode is None:
+        parser.error("step projection requires an anchor arm")
     child = Path("runs") / args.child_run
     if child.exists():
         parser.error("the child run already exists")

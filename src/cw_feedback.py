@@ -73,8 +73,8 @@ def main():
         parser.error("the core step scale is only used in the update arm")
     if bool(experiment.anchor_mode) != bool(experiment.anchor_data):
         parser.error("anchor mode and data must be specified together")
-    if experiment.anchor_step_projection and experiment.anchor_mode not in DIRECTIONAL_MODES:
-        parser.error("step projection requires a directional anchor arm")
+    if experiment.anchor_step_projection and experiment.anchor_mode is None:
+        parser.error("step projection requires an anchor arm")
     if experiment.anchor_mode and (experiment.feedback_arm != "update" or experiment.core_step_scale != 1):
         parser.error("the anchor experiment uses the ordinary feedback update optimizer")
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
@@ -90,6 +90,8 @@ def main():
     anchor_hash = None
     anchor_weight = 0.5
     uses_direction = experiment.anchor_mode in DIRECTIONAL_MODES
+    if experiment.anchor_step_projection:
+        from cw_directional_update import bounded_correction
     if experiment.anchor_mode:
         archive = experiment.anchor_data.read_bytes()
         anchor_hash = hashlib.sha256(archive).hexdigest()
@@ -108,7 +110,7 @@ def main():
             tf.constant(array[:, arm_index]) for array in (observations, means, log_stds)
         )
         if uses_direction:
-            from cw_directional_update import action_moments, action_quadrature, bounded_correction, protection_loss
+            from cw_directional_update import action_moments, action_quadrature, protection_loss
 
             if (directions.shape != means.shape or directions.dtype != np.float32
                     or not np.allclose(np.linalg.norm(directions, axis=-1), 1, atol=1e-5)):
