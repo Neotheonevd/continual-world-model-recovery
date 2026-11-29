@@ -13,7 +13,7 @@ import numpy as np
 import tensorflow as tf
 
 
-ANCHOR_MODES = ("sensitive", "matched", "directional", "direction-shuffled")
+ANCHOR_MODES = ("sensitive", "matched", "directional", "direction-shuffled", "mean-only")
 DIRECTIONAL_MODES = ("directional", "direction-shuffled")
 
 
@@ -75,6 +75,8 @@ def main():
         parser.error("anchor mode and data must be specified together")
     if experiment.anchor_step_projection and experiment.anchor_mode is None:
         parser.error("step projection requires an anchor arm")
+    if experiment.anchor_mode == "mean-only" and not experiment.anchor_step_projection:
+        parser.error("the mean-only experiment uses the same step projection")
     if experiment.anchor_mode and (experiment.feedback_arm != "update" or experiment.core_step_scale != 1):
         parser.error("the anchor experiment uses the ordinary feedback update optimizer")
     upstream = Path(os.environ["CW_UPSTREAM"]).resolve(strict=True)
@@ -156,13 +158,16 @@ def main():
                                                        (anchor_direction, anchor_action, anchor_variance))
                     penalty = anchor_weight * protection_loss(mu, log_std, old_log_std, direction,
                                                               old_action, variance, quadrature)
+                elif experiment.anchor_mode == "mean-only":
+                    shift = (mu - old_mu) * tf.exp(-old_log_std)
+                    penalty = 0.5 * anchor_weight * tf.reduce_mean(tf.square(shift))
                 else:
                     # Tanh and action scaling preserve the KL of the Gaussian policies.
                     kl = log_std - old_log_std + 0.5 * (
                         tf.exp(2 * (old_log_std - log_std)) + tf.square((old_mu - mu) * tf.exp(-log_std)) - 1
                     )
                     penalty = anchor_weight * tf.reduce_mean(kl)
-            return tape.gradient(penalty, trainable), penalty
+            return tape.gradient(penalty, trainable, unconnected_gradients=tf.UnconnectedGradients.ZERO), penalty
 
         def projected_learner(self, current_task_idx):
             @tf.function(jit_compile=mode == "xla")

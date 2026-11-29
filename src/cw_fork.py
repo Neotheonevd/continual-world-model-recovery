@@ -95,7 +95,8 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--core-step-scale", type=float)
     mode.add_argument("--freeze-core", action="store_true")
-    mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled"))
+    mode.add_argument("--anchor-mode", choices=("sensitive", "matched", "directional", "direction-shuffled",
+                                                "mean-only"))
     parser.add_argument("--anchor-data", type=Path)
     parser.add_argument("--anchor-step-projection", action="store_true")
     parser.add_argument("--from-checkpoint", type=Path, help="saved second-task generation of the source run")
