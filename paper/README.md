@@ -1,6 +1,6 @@
-# ICML 2027 双语工作稿
+# 双语研究初稿
 
-两版共享参考文献、模板和图表数据。中文版使用 XeLaTeX、CTeX 和 Fandol 字体。
+两版共享参考文献、模板和图表数据。当前采用 ICML 工作版式，投稿会议待定。中文版使用 XeLaTeX、CTeX 和 Fandol 字体。
 
 正文从同一个推块例子说明研究问题，完整定义、推导与复现细节放在附录。改写时参考了 CCFA-Skills 对主线、段落和读者路径的检查。会议格式以 ICML 官方模板与当年作者指南为准。 [CCFA-Skills 写作主线](https://github.com/mikubaka88/CCFA-Skills/blob/main/ccf-paper-writer/references/storyline-blueprint.md)
 

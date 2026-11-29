@@ -15,7 +15,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A robot can learn to control a changed motor and then struggle when its original motor returns. We ask when an update to its predictive model makes it take an action that leaves too little room to recover. In an image-based pushing task, fine-tuning raises success under new motor dynamics from 36\% to 55\%, while success under the original dynamics falls from 75\% to 16\%. Swapping the updated and original models partway through the same task locates most of the loss in the first half. In visual CartPole, where we can enumerate every remaining action sequence, 69 of 73 initially solvable trials that fail after the update have already lost their last successful continuation at least two steps before the pole crosses the failure limit. We use this distinction to design a repair based on previously successful actions and show where it helps and where ordinary replay remains stronger.
+A robot can learn to control a changed motor and then struggle when its original motor returns. We ask which decision after learning first leaves the robot without a way to finish by the deadline. We use matched controller takeovers to locate where failure becomes hard to reverse, and exhaustive search to verify physical infeasibility when possible. In visual CartPole, 69 of 73 initially feasible trials that fail after an update lose their last successful continuation at least two steps before the pole crosses the failure limit. The benefit of correcting early varies across tasks and dynamics. In PushT and Reacher, we use observed motion to infer how commands are executed before replanning. On held-out scenes with five training seeds per task, the feedback-conditioned update improves old-dynamics success over compute-matched replay by 23.6 percentage points on average and improves success under actuator rotation in both tasks. The matched frozen-model comparison leaves the independent benefit of updating the model uncertain.
 \end{abstract}
 
 \section{The Problem in One Example}
@@ -33,9 +33,13 @@ Now update the model using experience with a different motor response. When the 
 
 Figure~\ref{fig:story} shows what this looks like in an actual test. We use LeWorldModel, a predictor trained on images and actions \citep{maes26lewm}. The motor change is invisible in the camera frame and is kept out of the model input. We save the model before learning, then compare the original and updated copies using the same planner, random draws, and deadlines. In the figure they differ only in who controls the first half.
 
+We make three comparisons. First, we locate the decisions after which an old controller can no longer finish. Second, we test whether the deadline makes recovery physically impossible and measure what happens when the same corrective information is used earlier or later. Third, we use action feedback to distinguish motor responses and compare learning with a frozen model that receives the same feedback.
+
 \section{How to Tell What Was Lost}
 
 We run the two models on the same episode and ask three questions. Each uses the same goal and time budget.
+
+Let $\K_h$ contain the physical states from which some admissible action sequence can reach the goal within $h$ remaining steps. A state is recoverable after action $a$ if its successor $f(s,a)$ belongs to $\K_{h-1}$. Once a trajectory leaves the remaining-time set $\K_{T-t}$, it cannot enter it later. Any successful continuation from a later state would also make the earlier state recoverable by prefixing the intervening actions. This argument assumes the physical state and the same deadline. Appendix~\ref{sec:definition} gives the exact test and bounds for cases we cannot enumerate.
 
 \paragraph{Would the planned moves have worked?} We run the original sequence as it was proposed, without another planning call. If the sequence succeeds, its first move had a successful continuation. If the sequence fails, another continuation might still work.
 
@@ -91,6 +95,8 @@ In a 4-seed Reacher trial, a pretrained model learns several new joint responses
 
 The planner itself also matters. With the weights frozen and an independent set of PushT goals, replanning every 25 steps completes 69 of 96. Replanning every five steps instead completes 24. Both conditions start with the same first plan, which completes 48 goals if executed as proposed. Higher-frequency planning loses 33 of those and rescues nine different goals. This experiment changes the warm start and total compute along with the replanning rate. It explains why the updating comparisons above fix the planner.
 
+\paragraph{Does the timing of a correction matter?} We give the early and late branches the same evidence about the motor response and the same planning budget. The early branch uses the evidence at once. The late branch waits another 15 actions. On independent PushT scenes with rotated actuation, early correction improves success by 15.6 points, with a paired 95\% interval of $[6.6,25.3]$. On nominal Reacher scenes, it reduces success by 13.5 points, with an interval of $[-24.1,-3.5]$. The measured benefit depends on the task and dynamics. A failed finite-budget search only tests the continuations it considered.
+
 \section{Can We Keep a Successful Option?}
 
 The preceding results suggest a different target for old experience. If we have seen a real sequence finish a task, training should pay particular attention when a future update improves the score of an alternative that loses that option.
@@ -101,33 +107,55 @@ In one CartPole experiment, fine-tuning changes 42 viable first moves into nonvi
 
 We also add this correction to interference replay in PushT. Across four new training runs, ordinary interference replay solves 40 of 80 old goals and 43 of 80 new goals. Selecting the most threatened stored situations for a correction produces 34 old and 36 new successes. A correction using randomly selected situations produces 39 old and 40 new successes. Protecting the scores of stored plans did not improve either aggregate outcome in this trial.
 
-\subsection{Use the First Few Steps to Identify the Motor Response}
+\subsection{Use Real Motion to Interpret Commands}
 
-The same picture can require different control when the motors respond differently. We test a second approach for this case. The model keeps a small map for each learned motor response. The map changes how the two commands enter the predictor, while the image encoder and predictor stay frozen. The four maps together add 64 bytes of parameters. We fit them from images and sent commands. At test time all controllers take the same first five steps. The controller then compares the observed change in the picture with each map's prediction and chooses the map it will use for the remaining control.
+The same picture and command can lead to different motion under different motor responses. If the predictor uses the issued command as its action input, both responses are fitted as though they were the same physical action. We use the recent response to infer a map from issued commands to executed action coordinates. A common predictor can then learn from old and new trajectories in the same coordinates.
+
+During training, we use the calibrations of the collected trajectories to transform their action inputs. We update the action encoder and prediction projection with old and new replay, keeping the image encoder fixed. At deployment, the true calibration is withheld. All controllers share the first five actions. After observing the response, we test 21 rotation-and-gain maps with the frozen predictor. For a candidate map $M$, the evidence comes from the squared error between the observed next latent state and the frozen prediction with commands mapped by $M$. We accumulate the evidence over successive action blocks and use the best-supported map in the next planning call. Appendix~\ref{sec:action-coordinates} gives the update rule and the measured computation.
 
 \begin{table}[t]
 \centering
-\caption{Using the first five steps to choose a motor response. Entries are old and new successes, each out of 80 goals. All conditions take the same initial steps. Only the last row is told which response is in use.}
+\caption{Held-out visual control. Each cell gives old/new successes out of 400 trials per domain. Replay has at least the extra planning budget used by the response estimator.}
 \label{tab:context}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Which response to use & PushT & Reacher \\
+Method & PushT & Reacher \\
 \midrule
-Always use the original & 65 / 34 & 68 / 5 \\
-Always use the latest & 20 / 63 & 10 / 67 \\
-Infer from the picture change & 61 / 49 & 64 / 46 \\
-Tell the controller the response & 65 / 63 & 68 / 67 \\
+Replay & 291 / 234 & 164 / 206 \\
+Feedback with frozen model & 359 / 318 & 273 / 276 \\
+Feedback-conditioned update & 345 / 307 & 299 / 278 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:context} shows that choosing from observed motion keeps most of the original skill and learns substantially more of the changed one than always using the original response. Knowing the response would help more. This comparison uses motor changes that the small maps can express. It separates the value of keeping a useful old response from the difficulty of recognizing when to use it. It also raises a question for the first five steps themselves. Can they reveal the motor response while leaving a good way to finish the task?
+We evaluate 80 disjoint held-out scenes per task with five training seeds. The old condition uses nominal dynamics and the new condition rotates actuation by $35^\circ$. The replay reference is chosen on development data for each task. The average old-task improvement over replay is 23.6 points, with a paired 95\% interval of $[17.1,30.4]$. New-task gains are 18.25 points on PushT and 18.0 on Reacher. All four paired intervals for the difference between updated and frozen models under the same feedback include zero. Table~\ref{tab:context} establishes the benefit of the full feedback-conditioned system over replay in these two tasks. It leaves the contribution of additional model learning uncertain.
+
+\subsection{Does Updating Help on a Different Task Sequence?}
+
+Continual World \citep{wolczyk21cw} changes the task instead of rotating an actuator. We train its SAC agent on Hammer and then on Push Wall for 300,000 environment steps each. Two arms receive identical inputs, including the previous command and observed gripper displacement. Both train new task heads and critics. Only one continues to train the shared actor after the switch. The shared actor is identical at the switch by a weight hash check. We also run the official Perfect Memory replay baseline with the same interaction and evaluation budget.
+
+\begin{table}[t]
+\centering\small
+\caption{Continual World two-task pilot at one training seed. Success percentages aggregate the last five checkpoints, or all 15 after the switch for new-task AUC. Each checkpoint evaluates ten stochastic episodes per task.}
+\label{tab:cw-pilot}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Agent & Hammer & Push Wall AUC & Push Wall \\
+\midrule
+Feedback, update & 88.0 & 40.7 & 78.0 \\
+Feedback, freeze & 100.0 & 0.7 & 0.0 \\
+Perfect Memory & 94.0 & 40.0 & 72.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this run, updating the shared actor raises new-task AUC by 40.0 points over the same-feedback frozen arm and lowers old-task success by 12.0 points (Table~\ref{tab:cw-pilot}). Its new-task AUC is close to Perfect Memory, which retains more old-task success at the end. Before the switch, the three arms averaged 100\%, 100\%, and 90\% Hammer success over their last five evaluations. This pilot measures success and adaptation. It has no action-level feasibility labels and cannot establish whether either learner closes recovery windows more often.
 
 \section{What Is New and What Remains Open}
 
 Continual reinforcement learning with world models already measures old-task forgetting and tests replay \citep{kessler23continual,liu25online,alyahya26arrow}. Paired update and hold runs can measure the total effect of training \citep{li26utility}. Recent work also checks what a visual planner searches and what its score prefers \citep{jia26diagnosing,zhang26select}. Reachability is a standard tool in control \citep{mitchell05reachability}. We put these together around one specific question: after learning changes the executed action, when do all ways to complete the original task disappear? To answer, we separate full task failure, takeover failure and the physical loss of recovery. The last of these has exact timing in the discrete task and partial evidence in continuous control.
 
-Work on dynamical criticality motivated following a perturbation through multiple predictions \citep{wang26criticality}. Here the perturbation is a proposed learning step and we follow it to the comparison between two control choices. The experiments validate that comparison under known action labels and reveal its limits as search changes. A stronger methods claim would require reducing real failures over interference replay across independent visual tasks while maintaining comparable learning on the new dynamics and reporting the extra compute and simulator feedback. The present evidence supports the diagnosis and identifies which decisions to protect.
+Work on dynamical criticality motivated following a perturbation through multiple predictions \citep{wang26criticality}. Here the perturbation is a proposed learning step and we follow it to the comparison between two control choices. The strongest physical claim is confined to cases with enumeration or a valid bound. The strongest method result covers nominal and rotated actuation in two visual tasks. Testing generalization to longer task sequences requires independent seeds and comparisons with stronger continual learning baselines.
 
 \section*{Impact Statement}
 The study examines simulated control. Identifying earlier loss of recovery can help diagnose learned controllers. Deployment would require validated physical bounds and evaluation in the intended system.

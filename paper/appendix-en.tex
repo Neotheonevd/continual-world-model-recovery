@@ -76,6 +76,17 @@ The first bracket uses the same actions and measures linearization error. The se
 \subsection{Repairing an Update Using Verified Continuations}
 An archive can store a query with one action witnessed to succeed and another ruled out by a necessary physical condition. At the proposed endpoint $\theta'=\theta+\delta$, we select the best predicted candidate in each action class and differentiate their margin $m_i$. Let $b_i$ be a fraction of the previously positive gap. We project a local correction $\eta$ to satisfy $m_i(\theta')+\nabla m_i(\theta')^\top\eta\ge b_i$ at the most threatened queries. An additional affine constraint limits the rise in calibration error on the new dynamics. We cap the correction norm and test actual margins and calibration loss before accepting a correction. The correction uses a finite archive. Unknown feasibility remains a label of its own, and we test a proxy variant that treats failure to find a witness as a negative example.
 
+\section{Inferring Executed Action Coordinates}
+\label{sec:action-coordinates}
+
+Let $z_t$ denote the visual context and $a_{t:t+4}$ the block of five issued commands. For each candidate response $M_k$, transform and clip every command before the model's action normalization. With the frozen predictor, compute the mean squared latent error $e_{k,t}$ between its forecast and the next visual observation. Let $e_{*,t}=\min_j e_{j,t}$. We update the evidence for candidate $k$ by
+\begin{equation}
+q_{k,t+5}=0.9q_{k,t}-2\frac{e_{k,t}-e_{*,t}}{\max(e_{*,t},10^{-7})}.
+\end{equation}
+Each scene starts at $q=0$. The selected candidate maximizes $q_k$ plus a prior score of $0$ for the identity map and $-0.7$ for the others. The bank combines seven rotation angles $0^\circ,\pm15^\circ,\pm35^\circ,\pm55^\circ$ with gains $0.75$, $1$, and $1.25$. Training uses the known calibrations of the collected trajectories. Deployment uses only visual feedback and the issued commands. The same estimator conditions both the updated and frozen models in the matched comparison.
+
+For each visual task and domain in the confirmation study, the feedback-conditioned system spends 15,360,000 latent transitions on planning and 75,600 on response estimation. The replay reference spends 15,516,000 transitions on planning. These are measured counts under the common execution budget.
+
 \section{Reporting and Reproduction}
 
 \paragraph{Physical labels and evaluation populations.} The audit stores the old and updated actions at the same physical start, the remaining budget, which continuation supplied a witness, and the planner seed for each decision. The exact tests use 12 remaining steps at the first action or the remaining prefix of the deadline in the exit-time study. A successful learned reference can tighten a lower bound. A reference failure leaves the label unresolved until a necessary test rules the action out. In the boundary study, eligibility requires exactly one viable sign, representation of both classes in the initial proposal bank, and an initially viable winner. We analyze natural control rollouts separately and include all initial states in the reported trial count.

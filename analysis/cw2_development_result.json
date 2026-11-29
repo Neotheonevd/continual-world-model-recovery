@@ -1,0 +1,793 @@
+{
+  "experiment": "CW2",
+  "status": "complete_development",
+  "seed": 107,
+  "tasks_per_arm": 2,
+  "train_steps_per_task": 300000,
+  "stochastic_episodes_per_task_per_checkpoint": 10,
+  "arms": {
+    "feedback-update": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.8300000000000001,
+      "old_success": 0.8800000000000001,
+      "new_auc": 0.4066666666666667,
+      "final_per_task": [
+        0.8800000000000001,
+        0.78
+      ],
+      "auc_per_task": [
+        0.74,
+        0.4066666666666667
+      ],
+      "forgetting": 0.05999999999999994,
+      "forgetting_per_task": [
+        0.11999999999999988,
+        0.0
+      ],
+      "walltime_s": 8551.405909538269,
+      "old_before_switch": 1.0,
+      "old_after_switch_mean": 0.9333333333333333,
+      "new_final": 0.78,
+      "log_sha256": "b004d6787235b3ba7accbc71a1561a00b9753eb016f63b7c8476990757f138fa",
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "update",
+        "gamma": 0.99,
+        "group_id": "cw2",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 107,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "learning_curve": [
+        {
+          "env_steps": 20000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 197.63019847869873
+        },
+        {
+          "env_steps": 40000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 430.5664794445038
+        },
+        {
+          "env_steps": 60000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 705.3979260921478
+        },
+        {
+          "env_steps": 80000,
+          "hammer": 0.7,
+          "push_wall": 0.0,
+          "wall_s": 1039.0817606449127
+        },
+        {
+          "env_steps": 100000,
+          "hammer": 0.4,
+          "push_wall": 0.0,
+          "wall_s": 1383.9426310062408
+        },
+        {
+          "env_steps": 120000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 1738.1418344974518
+        },
+        {
+          "env_steps": 140000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2109.233936071396
+        },
+        {
+          "env_steps": 160000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2491.7476766109467
+        },
+        {
+          "env_steps": 180000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2932.2781462669373
+        },
+        {
+          "env_steps": 200000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3308.593326330185
+        },
+        {
+          "env_steps": 220000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3627.1334302425385
+        },
+        {
+          "env_steps": 240000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3917.87975525856
+        },
+        {
+          "env_steps": 260000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4179.56742143631
+        },
+        {
+          "env_steps": 280000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4452.608558893204
+        },
+        {
+          "env_steps": 300000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4737.478392124176
+        },
+        {
+          "env_steps": 320000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4956.860760688782
+        },
+        {
+          "env_steps": 340000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5259.772594690323
+        },
+        {
+          "env_steps": 360000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5501.751372337341
+        },
+        {
+          "env_steps": 380000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5793.41831946373
+        },
+        {
+          "env_steps": 400000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6061.0465695858
+        },
+        {
+          "env_steps": 420000,
+          "hammer": 1.0,
+          "push_wall": 0.1,
+          "wall_s": 6305.929859638214
+        },
+        {
+          "env_steps": 440000,
+          "hammer": 1.0,
+          "push_wall": 0.1,
+          "wall_s": 6612.371175527573
+        },
+        {
+          "env_steps": 460000,
+          "hammer": 1.0,
+          "push_wall": 0.3,
+          "wall_s": 6879.430031776428
+        },
+        {
+          "env_steps": 480000,
+          "hammer": 0.9,
+          "push_wall": 0.9,
+          "wall_s": 7140.77898979187
+        },
+        {
+          "env_steps": 500000,
+          "hammer": 0.7,
+          "push_wall": 0.8,
+          "wall_s": 7353.111334562302
+        },
+        {
+          "env_steps": 520000,
+          "hammer": 1.0,
+          "push_wall": 0.8,
+          "wall_s": 7576.398227930069
+        },
+        {
+          "env_steps": 540000,
+          "hammer": 0.6,
+          "push_wall": 0.8,
+          "wall_s": 7865.754255533218
+        },
+        {
+          "env_steps": 560000,
+          "hammer": 0.8,
+          "push_wall": 0.7,
+          "wall_s": 8145.35253572464
+        },
+        {
+          "env_steps": 580000,
+          "hammer": 1.0,
+          "push_wall": 0.8,
+          "wall_s": 8370.438535451889
+        },
+        {
+          "env_steps": 600000,
+          "hammer": 1.0,
+          "push_wall": 0.8,
+          "wall_s": 8551.405909538269
+        }
+      ]
+    },
+    "feedback-frozen": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.5,
+      "old_success": 1.0,
+      "new_auc": 0.006666666666666667,
+      "final_per_task": [
+        1.0,
+        0.0
+      ],
+      "auc_per_task": [
+        0.74,
+        0.006666666666666667
+      ],
+      "forgetting": 0.0,
+      "forgetting_per_task": [
+        0.0,
+        0.0
+      ],
+      "walltime_s": 7306.305030584335,
+      "old_before_switch": 1.0,
+      "old_after_switch_mean": 0.9933333333333334,
+      "new_final": 0.0,
+      "log_sha256": "a7932cb925432e06a7c06210d415adb3575ac9896690a60ec888775c34015100",
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "feedback_arm": "frozen",
+        "gamma": 0.99,
+        "group_id": "cw2",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 107,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "learning_curve": [
+        {
+          "env_steps": 20000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 281.79770064353943
+        },
+        {
+          "env_steps": 40000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 604.4040641784668
+        },
+        {
+          "env_steps": 60000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 935.7731976509094
+        },
+        {
+          "env_steps": 80000,
+          "hammer": 0.7,
+          "push_wall": 0.0,
+          "wall_s": 1201.9981405735016
+        },
+        {
+          "env_steps": 100000,
+          "hammer": 0.4,
+          "push_wall": 0.0,
+          "wall_s": 1454.4350156784058
+        },
+        {
+          "env_steps": 120000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 1726.024606704712
+        },
+        {
+          "env_steps": 140000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 1988.938860654831
+        },
+        {
+          "env_steps": 160000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2245.751752138138
+        },
+        {
+          "env_steps": 180000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2523.7566821575165
+        },
+        {
+          "env_steps": 200000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2800.644518136978
+        },
+        {
+          "env_steps": 220000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3090.581251144409
+        },
+        {
+          "env_steps": 240000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3352.4024147987366
+        },
+        {
+          "env_steps": 260000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3605.2151296138763
+        },
+        {
+          "env_steps": 280000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3852.7508161067963
+        },
+        {
+          "env_steps": 300000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4101.928417444229
+        },
+        {
+          "env_steps": 320000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 4274.569754362106
+        },
+        {
+          "env_steps": 340000,
+          "hammer": 1.0,
+          "push_wall": 0.1,
+          "wall_s": 4493.268623590469
+        },
+        {
+          "env_steps": 360000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4708.340516805649
+        },
+        {
+          "env_steps": 380000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4925.072691679001
+        },
+        {
+          "env_steps": 400000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5139.263638019562
+        },
+        {
+          "env_steps": 420000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5364.398046970367
+        },
+        {
+          "env_steps": 440000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5585.5743753910065
+        },
+        {
+          "env_steps": 460000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 5803.972337245941
+        },
+        {
+          "env_steps": 480000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6020.115838050842
+        },
+        {
+          "env_steps": 500000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6232.625906467438
+        },
+        {
+          "env_steps": 520000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6449.661864280701
+        },
+        {
+          "env_steps": 540000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6665.217600822449
+        },
+        {
+          "env_steps": 560000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 6883.753374576569
+        },
+        {
+          "env_steps": 580000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 7102.193979024887
+        },
+        {
+          "env_steps": 600000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 7306.305030584335
+        }
+      ]
+    },
+    "perfect-memory": {
+      "task_names": [
+        "hammer-v1",
+        "push-wall-v1"
+      ],
+      "env_steps": 600000,
+      "evaluation_steps": 132000,
+      "transfer_probe_steps": 0,
+      "evaluations": 30,
+      "final_success": 0.8300000000000001,
+      "old_success": 0.9400000000000001,
+      "new_auc": 0.4,
+      "final_per_task": [
+        0.9400000000000001,
+        0.72
+      ],
+      "auc_per_task": [
+        0.6799999999999999,
+        0.4
+      ],
+      "forgetting": -0.020000000000000018,
+      "forgetting_per_task": [
+        -0.040000000000000036,
+        0.0
+      ],
+      "walltime_s": 7166.296714305878,
+      "old_before_switch": 0.9,
+      "old_after_switch_mean": 0.9333333333333333,
+      "new_final": 0.72,
+      "log_sha256": "0a2c9e2092a6ae5cb3df6373705f09860a07fb5d5defb636b44043d274d0755c",
+      "config": {
+        "activation": "lrelu",
+        "agent_policy_exploration": false,
+        "alpha": "auto",
+        "batch_size": 512,
+        "buffer_type": "reservoir",
+        "cl_method": null,
+        "cl_reg_coef": 0.0,
+        "clipnorm": null,
+        "episodic_batch_size": 0,
+        "episodic_mem_per_task": 0,
+        "gamma": 0.99,
+        "group_id": "cw2",
+        "hidden_sizes": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "hide_task_id": true,
+        "log_every": 20000,
+        "logger_output": [
+          "tsv"
+        ],
+        "lr": 0.001,
+        "multihead_archs": true,
+        "packnet_retrain_steps": 0,
+        "regularize_critic": false,
+        "replay_size": 600000,
+        "reset_buffer_on_task_change": false,
+        "reset_critic_on_task_change": false,
+        "reset_optimizer_on_task_change": true,
+        "seed": 107,
+        "steps_per_task": 300000,
+        "target_output_std": 0.089,
+        "task_list": [
+          "hammer-v1",
+          "push-wall-v1"
+        ],
+        "tasks": null,
+        "use_layer_norm": true,
+        "vcl_first_task_kl": false
+      },
+      "learning_curve": [
+        {
+          "env_steps": 20000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 281.98388862609863
+        },
+        {
+          "env_steps": 40000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 602.0998916625977
+        },
+        {
+          "env_steps": 60000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 922.4201579093933
+        },
+        {
+          "env_steps": 80000,
+          "hammer": 0.0,
+          "push_wall": 0.0,
+          "wall_s": 1170.1040215492249
+        },
+        {
+          "env_steps": 100000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 1416.4710676670074
+        },
+        {
+          "env_steps": 120000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 1675.902245759964
+        },
+        {
+          "env_steps": 140000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 1928.3020401000977
+        },
+        {
+          "env_steps": 160000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2186.066849708557
+        },
+        {
+          "env_steps": 180000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 2448.662705898285
+        },
+        {
+          "env_steps": 200000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 2717.8972692489624
+        },
+        {
+          "env_steps": 220000,
+          "hammer": 0.8,
+          "push_wall": 0.0,
+          "wall_s": 2992.109091758728
+        },
+        {
+          "env_steps": 240000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 3254.586590051651
+        },
+        {
+          "env_steps": 260000,
+          "hammer": 0.8,
+          "push_wall": 0.0,
+          "wall_s": 3490.539622068405
+        },
+        {
+          "env_steps": 280000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3722.4504976272583
+        },
+        {
+          "env_steps": 300000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 3951.7020847797394
+        },
+        {
+          "env_steps": 320000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4130.632920742035
+        },
+        {
+          "env_steps": 340000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4349.576103448868
+        },
+        {
+          "env_steps": 360000,
+          "hammer": 0.9,
+          "push_wall": 0.0,
+          "wall_s": 4568.613827943802
+        },
+        {
+          "env_steps": 380000,
+          "hammer": 0.6,
+          "push_wall": 0.3,
+          "wall_s": 4781.496347665787
+        },
+        {
+          "env_steps": 400000,
+          "hammer": 1.0,
+          "push_wall": 0.0,
+          "wall_s": 4990.94988822937
+        },
+        {
+          "env_steps": 420000,
+          "hammer": 1.0,
+          "push_wall": 0.2,
+          "wall_s": 5204.618411779404
+        },
+        {
+          "env_steps": 440000,
+          "hammer": 1.0,
+          "push_wall": 0.6,
+          "wall_s": 5423.514595270157
+        },
+        {
+          "env_steps": 460000,
+          "hammer": 0.9,
+          "push_wall": 0.2,
+          "wall_s": 5645.238363265991
+        },
+        {
+          "env_steps": 480000,
+          "hammer": 1.0,
+          "push_wall": 0.6,
+          "wall_s": 5860.242070436478
+        },
+        {
+          "env_steps": 500000,
+          "hammer": 0.9,
+          "push_wall": 0.5,
+          "wall_s": 6077.244096279144
+        },
+        {
+          "env_steps": 520000,
+          "hammer": 0.8,
+          "push_wall": 0.5,
+          "wall_s": 6294.847852230072
+        },
+        {
+          "env_steps": 540000,
+          "hammer": 1.0,
+          "push_wall": 0.7,
+          "wall_s": 6510.604268074036
+        },
+        {
+          "env_steps": 560000,
+          "hammer": 1.0,
+          "push_wall": 0.9,
+          "wall_s": 6724.322583913803
+        },
+        {
+          "env_steps": 580000,
+          "hammer": 1.0,
+          "push_wall": 0.7,
+          "wall_s": 6943.34623169899
+        },
+        {
+          "env_steps": 600000,
+          "hammer": 0.9,
+          "push_wall": 0.8,
+          "wall_s": 7166.296714305878
+        }
+      ]
+    }
+  },
+  "matched_actor_core": {
+    "initial_sha256": "04c9a50e7dd18f93206a7d3c09225bb8332c5db1d3fcfb0e54672b72c2ba3118",
+    "frozen_sha256": "6f81d1fc8a16ee742031a4407371f2c7cd4f983888f4b9e5a3ef6d3bb4a6bcf4",
+    "candidate_final_sha256": "99fa711a0cc74ed85c5d58bde9475f78f2470955d59505d1cabd0828f48b4914"
+  },
+  "update_difference": {
+    "feedback-frozen": {
+      "old_success": -0.11999999999999988,
+      "old_after_switch_mean": -0.06000000000000005,
+      "new_auc": 0.4,
+      "new_final": 0.78
+    },
+    "perfect-memory": {
+      "old_success": -0.05999999999999994,
+      "old_after_switch_mean": 0.0,
+      "new_auc": 0.006666666666666654,
+      "new_final": 0.06000000000000005
+    }
+  }
+}
