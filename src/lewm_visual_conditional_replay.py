@@ -98,7 +98,7 @@ def evaluate(base,model,data,args,profile,stats,seed):
     return hits
 
 
-def branch_bank(base,train,args,stats,seed):
+def branch_bank(base,train,args,stats,seed,commit_blocks=1,challenger=None):
     rng = np.random.default_rng(seed+30477)
     case = sorted(rng.choice(len(train["episode"]),args.anchors,replace=False))
     goal = batch_encode(base,[train["frames"][i] for i in case],args.device)
@@ -108,17 +108,27 @@ def branch_bank(base,train,args,stats,seed):
         plants = [Plant(args.task,train,index,"nominal") for _ in range(args.candidates)]
         try:
             start = batch_encode(base,[sv.shown_frame(plants[0].env)],args.device)
-            generator = torch.Generator(device=args.device).manual_seed(seed*7975+j*37)
+            generator_seed = seed*7975+j*37
+            generator = torch.Generator(device=args.device).manual_seed(generator_seed)
             plans = bridge.cem(base,start,goal[j:j+1],args.samples,args.rounds,generator,return_elites=True)[0]
             demo = torch.as_tensor(train["commands"][index],device=args.device,dtype=start.dtype)
             demo = ((demo-stats[0])/stats[1]).reshape(1,5,sv.BLOCK,2)
             # Span the elite bank while retaining the author action continuation.
-            elite_spacing = torch.linspace(0,len(plans)-1,args.candidates-1,device=args.device).round().long()
-            candidates = torch.cat((plans[elite_spacing],demo))
+            if challenger is None:
+                elite_spacing = torch.linspace(0,len(plans)-1,args.candidates-1,device=args.device).round().long()
+                candidates = torch.cat((plans[elite_spacing],demo))
+            else:
+                generator.manual_seed(generator_seed)
+                other = bridge.cem(challenger,start,goal[j:j+1],args.samples,args.rounds,generator,return_elites=True)[0]
+                count = args.candidates-3
+                selection = torch.linspace(1,len(plans)-1,(count+1)//2,device=args.device).round().long()
+                alternate = torch.stack((plans[selection],other[selection]),dim=1).flatten(0,1)[:count]
+                candidates = torch.cat((plans[:1],other[:1],alternate,demo))
             issued = sv.decode_actions(candidates,*stats).flatten(1,2).cpu().numpy()
+            stride = commit_blocks*sv.BLOCK
             for p,command in zip(plants,issued,strict=True):
-                p.execute(command[:sv.BLOCK])
-            for t in range(sv.BLOCK,50,sv.BLOCK):
+                p.execute(command[:stride])
+            for t in range(stride,50,stride):
                 live = [p for p in plants if not p.hit]
                 if not live:
                     break
@@ -126,7 +136,7 @@ def branch_bank(base,train,args,stats,seed):
                 targets = goal[j:j+1].expand(len(live),-1)
                 paths = planner(base,observations,targets,args,seed*20711+j*101+t,stats,min(5,(50-t)//sv.BLOCK))
                 for p,path in zip(live,paths,strict=True):
-                    p.execute(path[:sv.BLOCK])
+                    p.execute(path[:stride])
             bank.append(candidates.flatten(-2))
             states.append(start[0])
             times.append([p.hit for p in plants])
@@ -170,24 +180,62 @@ class WitnessDistillation:
         return self.args.weight*nn.functional.kl_div(logits.log_softmax(-1),self.target[ids],reduction="batchmean")
 
 
+@torch.no_grad()
+def affected_branches(base,preview,bank,use_planner_means=False):
+    outcomes = bank[3]
+    if use_planner_means:
+        old,new = outcomes[:,0],outcomes[:,1]
+    else:
+        original = scores(base,*bank[:3]).argmax(-1,keepdim=True)
+        updated = scores(preview,*bank[:3]).argmax(-1,keepdim=True)
+        old = outcomes.gather(1,original).squeeze(1)
+        new = outcomes.gather(1,updated).squeeze(1)
+    return (old>0) & ((new==0)|((new-old)>=5))
+
+
 def run_trial(base,train,validation,args,seed):
     stats = tuple(torch.as_tensor(train[k],device=args.device,dtype=torch.float32) for k in ("norm_mean","norm_std"))
     old = collect(base,train,args,"nominal",stats)
     fresh = collect(base,train,args,args.profile,stats)
     new_validation = collect(base,validation,args,args.profile,stats)
+    decisions = {}
+    outcomes = {}
+    methods = ("frozen","ft","er","mir","terminal","conditional")
+    warmup_seconds = 0.
+    teacher_start = base
+    update_args = args
+    if args.late_correction:
+        methods = ("frozen","mir","terminal","conditional")
+        teacher_start = deepcopy(base)
+        warm = argparse.Namespace(**{**vars(args),"updates":args.warmup})
+        update_args = argparse.Namespace(**{**vars(args),"updates":args.updates-args.warmup})
+        start = time.perf_counter()
+        replay.train(teacher_start,fresh,old,"mir",warm,seed+37492)
+        warmup_seconds = time.perf_counter()-start
+        old_validation = collect(base,validation,args,"nominal",stats)
     started = time.perf_counter()
-    bank = branch_bank(base,train,args,stats,seed)
+    challenger = teacher_start if args.paired_proposals else None
+    bank = branch_bank(base,train,args,stats,seed,commit_blocks=args.execute_blocks if args.late_correction else 1,
+                       challenger=challenger)
     labeling_seconds = time.perf_counter()-started
     times = bank[3].cpu().numpy()
     different_time = [len(set(row[row>0]))>1 for row in times]
-    decisions = {}
-    outcomes = {}
-    for method in ("frozen","ft","er","mir","terminal","conditional"):
-        model = base if method=="frozen" else deepcopy(base)
-        correction = WitnessDistillation(base,bank,args,seed,method=="conditional") if method in ("terminal","conditional") else None
+    active = torch.ones(len(times),dtype=torch.bool,device=args.device)
+    if args.late_correction:
+        active = affected_branches(base,teacher_start,bank,use_planner_means=args.paired_proposals)
+        if args.paired_proposals:
+            update_args.weight = args.weight*float(active.float().mean())
+        with torch.no_grad():
+            decisions["warmup"] = scores(teacher_start,*bank[:3]).argmax(-1).cpu().tolist()
+    selected_bank = (*[values[active] for values in bank[:4]],bank[4][active.cpu().numpy()],bank[5])
+    for method in methods:
+        model = base if method=="frozen" else deepcopy(teacher_start)
+        correction = (WitnessDistillation(base,selected_bank,update_args,seed,method=="conditional")
+                      if method in ("terminal","conditional") and bool(active.any()) else None)
         started = time.perf_counter()
         if method!="frozen":
-            replay.train(model,fresh,old,"mir" if correction else method,args,seed+1253,additional_loss=correction)
+            baseline = "mir" if method in ("terminal","conditional") else method
+            replay.train(model,fresh,old,baseline,update_args,seed+1253,additional_loss=correction)
         training_seconds = time.perf_counter()-started
         with torch.no_grad():
             decisions[method] = scores(model,*bank[:3]).argmax(-1).cpu().tolist()
@@ -195,10 +243,14 @@ def run_trial(base,train,validation,args,seed):
         new_hit = evaluate(base,model,validation,args,args.profile,stats,seed)
         outcomes[method] = {"old_hit":old_hit,"new_hit":new_hit,"training_seconds":training_seconds,
                             "new_mse":replay.loss_on(model,new_validation)}
+        if args.late_correction:
+            outcomes[method]["old_mse"] = replay.loss_on(model,old_validation)
     return {"methods":outcomes,"episodes":validation["episode"].tolist(),"stratum":validation["stratum"].tolist(),
             "recorded_witness_steps":validation["witness_steps"].tolist(),"profiles":validation["profiles"].tolist(),
             "branches":{"training_rows":bank[4].tolist(),"hit":times.tolist(),"multiple_witness_times":sum(different_time),
-                        "env_steps":bank[5],"labeling_seconds":labeling_seconds,"selected_candidate":decisions}}
+                        "env_steps":bank[5],"labeling_seconds":labeling_seconds,"selected_candidate":decisions,
+                        "correction_rows":active.cpu().tolist(),"effective_weight":update_args.weight},
+            "shared_warmup_seconds":warmup_seconds}
 
 
 def main():
@@ -208,6 +260,7 @@ def main():
     p.add_argument("--profile",choices=tuple(k for k in PROFILES if k!="nominal"),required=True)
     p.add_argument("--data",type=Path,default=Path("bench/v1"))
     p.add_argument("--bundle",type=Path,default=Path("bench/lewm"))
+    p.add_argument("--external-cases",type=Path,help="Evaluate on the frozen author-sampled holdout")
     p.add_argument("--device",default="cuda",choices=("cpu","cuda"))
     p.add_argument("--seeds",nargs="+",type=int,default=(4201,4211))
     p.add_argument("--samples",type=int,default=160)
@@ -221,18 +274,36 @@ def main():
     p.add_argument("--branch-batch",type=int,default=5)
     p.add_argument("--lr",type=float,default=.0003)
     p.add_argument("--weight",type=float,default=.2)
+    p.add_argument("--late-correction",action="store_true",help="Match the deployed commitment and correct regressions after a shared MIR warm-up")
+    p.add_argument("--paired-proposals",action="store_true",help="Include mean plans from both frozen and adapted planners")
+    p.add_argument("--warmup",type=int,default=48)
     args = p.parse_args()
+    if args.late_correction and not 0<args.warmup<args.updates:
+        p.error("The warm-up must leave some late correction updates")
+    if args.paired_proposals and (not args.late_correction or args.candidates<3):
+        p.error("Paired proposals require late correction and at least three candidates")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     manifest = (args.data/"MANIFEST.json").read_bytes()
     spec = json.loads(manifest)["tasks"][args.task]
     splits = {}
-    for role in ("train","validation"):
+    roles = ("train",) if args.external_cases is not None else ("train","validation")
+    for role in roles:
         entry = spec["splits"][role]
         path = args.data/entry["file"]
         if hashlib.sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
             raise ValueError(f"Frozen {role} data hash mismatch")
         splits[role] = bridge.load_windows(path)
+    external = None
+    if args.external_cases is not None:
+        path = args.external_cases/f"{args.task}.npz"
+        external = json.loads((args.external_cases/f"{args.task}.json").read_bytes())
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=external["dataset_sha256"]:
+            raise ValueError("Frozen author holdout hash mismatch")
+        splits["validation"] = bridge.load_windows(path)
+        overlap = np.intersect1d(splits["train"]["episode"],splits["validation"]["episode"])
+        if len(overlap) or "witness_steps" not in splits["validation"]:
+            raise ValueError("Holdout comprises overlapping or not qualified authors' episodes")
     root = Path("runs")/args.name
     root.mkdir(parents=True,exist_ok=False)
     sources = {}
@@ -240,13 +311,21 @@ def main():
         raw = Path(__file__).with_name(name).read_bytes()
         (root/name).write_bytes(raw)
         sources[name] = hashlib.sha256(raw).hexdigest()
-    (root/"plan.md").write_bytes(Path("configs/lewm_visual_conditional_replay.md").read_bytes())
+    plan = "lewm_visual_late_correction" if args.late_correction else "lewm_visual_conditional_replay"
+    if args.paired_proposals:
+        plan = "lewm_visual_paired_proposals"
+    if external is None:
+        (root/"plan.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
+    else:
+        (root/"plan.md").write_bytes(Path("configs/lewm_author_holdout.md").read_bytes())
+        (root/"method.md").write_bytes(Path(f"configs/{plan}.md").read_bytes())
     base = sv.load_model(args.bundle,args.task,args.device)
     for seed in args.seeds:
         output = root/str(seed)
         output.mkdir()
         config = {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}
-        write_json(output/"config.json",{**config,"seed":seed,"manifest_sha256":hashlib.sha256(manifest).hexdigest()})
+        write_json(output/"config.json",{**config,"seed":seed,"manifest_sha256":hashlib.sha256(manifest).hexdigest(),
+                                         "author_holdout":external})
         meta = {"sources":sources,"started":datetime.now(timezone.utc).isoformat(),"status":"running","command":sys.argv}
         write_json(output/"metadata.json",meta)
         start = time.perf_counter()

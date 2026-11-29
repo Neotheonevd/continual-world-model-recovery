@@ -18,6 +18,49 @@ def interval(delta, eligible, rng):
     return np.quantile(values[valid]/count[valid],[.025,.975]).tolist() if valid.any() else []
 
 
+def branch_choices(observed):
+    out = []
+    for row in observed:
+        branches = row["branches"]
+        times = np.asarray(branches["hit"])
+        indices = np.arange(len(times))
+        chosen = {method:times[indices,choices] for method,choices in branches["selected_candidate"].items()}
+        a,b = chosen["conditional"],chosen["terminal"]
+        both = (a>0)&(b>0)
+        out.append({"anchors":len(times),"with_witness":int((times>0).any(-1).sum()),
+                    "different_witness_times":branches["multiple_witness_times"],
+                    "labeling_seconds":branches["labeling_seconds"],"env_steps":branches["env_steps"],
+                    "active_correction_rows":sum(branches.get("correction_rows",[True]*len(times))),
+                    "selected_witnesses":{name:int((value>0).sum()) for name,value in chosen.items()},
+                    "conditional_earlier_than_terminal":int((both&(a<b)).sum()),
+                    "conditional_later_than_terminal":int((both&(a>b)).sum()),
+                    "common_witness":int(both.sum())})
+    return out
+
+
+def summarize_history(observed, config):
+    result = {"task":config["task"],"profile":config["profile"],"seeds":len(observed),
+              "scenes":len(observed[0]["episodes"]),"seconds":[row["seconds"] for row in observed],
+              "methods":{},"history_vs_single":{},"feedback_conditional_vs_mir":{}}
+    rng = np.random.default_rng(69021)
+    for method in observed[0]["methods"]["single"]:
+        masks = {mode:{name:np.asarray([row["methods"][mode][method][f"{name}_hit"] for row in observed])>0
+                       for name in ("old","new")} for mode in ("single","feedback")}
+        result["methods"][method] = {mode:{name:int(hit.sum()) for name,hit in domains.items()}
+                                     for mode,domains in masks.items()}
+        deltas = {domain:masks["feedback"][domain].astype(int)-masks["single"][domain] for domain in ("old","new")}
+        result["history_vs_single"][method] = {domain:{"estimate":float(d.mean()),
+                                                       "bootstrap95":interval(d,np.ones_like(d,dtype=bool),rng)}
+                                                for domain,d in deltas.items()}
+    for domain in ("old","new"):
+        hits = {m:np.asarray([r["methods"]["feedback"][m][f"{domain}_hit"] for r in observed])>0
+                for m in ("mir","conditional")}
+        delta = hits["conditional"].astype(int)-hits["mir"]
+        result["feedback_conditional_vs_mir"][domain] = {"estimate":float(delta.mean()),
+                                                   "bootstrap95":interval(delta,np.ones_like(delta,dtype=bool),rng)}
+    return result
+
+
 def summarize(folder):
     observed = []
     for log in sorted(folder.glob("*/metadata.json")):
@@ -30,6 +73,8 @@ def summarize(folder):
     if any(row["episodes"]!=example["episodes"] for row in observed):
         raise ValueError("Scene order changes between paired runs")
     config=json.loads(next(folder.glob("*/config.json")).read_bytes())
+    if "feedback" in example["methods"]:
+        return summarize_history(observed,config)
     masks = {method:{domain:np.asarray([row["methods"][method][f"{domain}_hit"] for row in observed])
                      for domain in ("old","new")} for method in example["methods"]}
     domain_profile = {"old":"nominal", "new":config["profile"]}
@@ -41,7 +86,7 @@ def summarize(folder):
         for label in np.unique(strata):
             group_masks[domain][f"stratum_{label}"]=strata==label
     result = {"task":config["task"],"profile":config["profile"],"scenes":len(example["episodes"]),
-              "seeds":len(observed),"branches":[row["branches"]["multiple_witness_times"] for row in observed],
+              "seeds":len(observed),"branches":branch_choices(observed),
               "seconds":[row["seconds"] for row in observed],"methods":{},"paired":{}}
     for method,outcomes in masks.items():
         by_domain={}

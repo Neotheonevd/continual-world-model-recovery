@@ -114,6 +114,12 @@
   "E00b-reacher-random-lance": {
     "ok": 1
   },
+  "E01-pusht-rotation_35": {
+    "ok": 2
+  },
+  "E03-pusht-rotation_35": {
+    "ok": 2
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

@@ -9,6 +9,8 @@
 
 [数据字段与资格](SPEC.md) · [分阶段外部验证](EXTERNAL-VALIDATION.md) · [首次冻结方法结果](../BENCHMARK-UPDATE.md)
 
+独立外部比较另有 47 个作者 PushT 采样场景和 42 个 Reacher 场景，已排除与 v1 和历史训练或评测的 episode 重叠。 [作者评测留出集](lewm-author-v1/)
+
 ### 一条用什么步骤制成
 
 1. **定起点和目标。** CartPole、Acrobot 在各自原生模拟器里抽取状态，覆盖动作还很多的普通位置和可行选择较少的边界位置。TwoRoom 生成两侧房间的起点、目标和门型。PushT、Reacher 从作者的公开轨迹按 episode 取样，每条 episode 取一个窗口，把第 25 步的状态和画面设为目标。先在原模拟器复放筛选，确保名义动力学下有一条已知成功后续。
