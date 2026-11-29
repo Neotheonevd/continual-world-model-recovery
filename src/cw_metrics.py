@@ -153,11 +153,17 @@ def main():
             cadence = int(cadence_path.read_text()) if cadence_path.is_file() else 0
             compiler_path = directory / "compiler_flags.json"
             compiler = json.loads(compiler_path.read_text()) if compiler_path.is_file() else {}
+            block_path = directory / "update_block_size.txt"
+            block_size = int(block_path.read_text()) if block_path.is_file() else 1
+            migration = directory / "migration.json"
             result["learner_mode"] = learner
             result["checkpoint_cadence"] = cadence
             result["compiler_flags"] = compiler
+            result["update_block_size"] = block_size
+            if migration.is_file():
+                result["compiler_migration"] = json.loads(migration.read_text(encoding="utf-8"))
             if arm in ("perfect-memory", "feedback-update", "feedback-frozen"):
-                runtime = (learner, cadence, tuple(sorted(compiler.items())))
+                runtime = (learner, cadence, block_size, tuple(sorted(compiler.items())))
                 matched_runtime_modes.add(runtime)
                 runtime_modes_across_seeds.add(runtime)
             reference_auc = [float(single_task_auc[task]) for task in result["task_names"]]

@@ -8,10 +8,14 @@ from pathlib import Path
 import tensorflow as tf
 
 from cw_checkpoint import COMPILER_ENV, initialize_variables, restore, resume_path, save
+from cw_grouped_updates import compile_group, train_group
 
 
 def enable(base):
+    block_size = int(os.environ.get("CW_UPDATE_BLOCK_SIZE", 1))
     if not os.environ.get("CW_CHECKPOINT_EVERY") and os.environ.get("CW_RESUME") != "1":
+        if block_size != 1:
+            raise ValueError("Grouped learning requires the checkpointed SAC runner")
         return base
     if os.environ.get("CW_LEARNER") not in ("xla", "seeded-graph"):
         raise ValueError("Resuming needs an explicitly seeded actor")
@@ -22,6 +26,10 @@ def enable(base):
             # episode reset happens after evaluation on both run and resume.
             interval = int(os.environ["CW_CHECKPOINT_EVERY"])
             stop_after = int(os.environ.get("CW_STOP_AFTER", 0))
+            if block_size <= 0 or self.update_every % block_size:
+                raise ValueError("The update block size must divide the official update period")
+            if block_size > 1 and os.environ.get("CW_LEARNER") != "xla":
+                raise ValueError("Grouped learning requires the XLA SAC runner")
             if interval <= 0 or interval % self.log_every:
                 raise ValueError("Checkpoint cadence must be a multiple of the evaluation cadence")
             if stop_after and (stop_after % interval or stop_after >= self.steps):
@@ -31,6 +39,7 @@ def enable(base):
             initialize_variables(self)
             completed, elapsed = restore(self, location) if location else (0, 0.0)
             Path("checkpoint_cadence.txt").write_text(f"{interval}\n", encoding="ascii")
+            Path("update_block_size.txt").write_text(f"{block_size}\n", encoding="ascii")
             flags = {key: os.environ.get(key, "") for key in COMPILER_ENV}
             Path("compiler_flags.json").write_text(json.dumps(flags) + "\n", encoding="utf-8")
             self.start_time = time.time() - elapsed
@@ -46,6 +55,7 @@ def enable(base):
             current_task_timestep = completed % task_steps
             current_task_idx = (completed - 1) // task_steps
             self.learn_on_batch = self.get_learn_on_batch(current_task_idx)
+            grouped_update = compile_group(self) if block_size > 1 else None
             obs, episode_return, episode_len = self.env.reset(), 0, 0
 
             for global_timestep in range(completed, self.steps):
@@ -53,6 +63,8 @@ def enable(base):
                     current_task_timestep = 0
                     current_task_idx = self.env.cur_seq_idx
                     self._handle_task_change(current_task_idx)
+                    if block_size > 1:
+                        grouped_update = compile_group(self)
 
                 if current_task_timestep > self.start_steps or (
                     self.agent_policy_exploration and current_task_idx > 0
@@ -81,10 +93,14 @@ def enable(base):
 
                 if current_task_timestep >= self.update_after and current_task_timestep % self.update_every == 0:
                     seq_tensor = tf.convert_to_tensor(current_task_idx)
-                    for _ in range(self.update_every):
-                        batch = self.replay_buffer.sample_batch(self.batch_size)
-                        metrics = self.learn_on_batch(seq_tensor, batch, self.get_episodic_batch(current_task_idx))
-                        self._log_after_update(metrics)
+                    if grouped_update is None:
+                        for _ in range(self.update_every):
+                            batch = self.replay_buffer.sample_batch(self.batch_size)
+                            metrics = self.learn_on_batch(seq_tensor, batch, self.get_episodic_batch(current_task_idx))
+                            self._log_after_update(metrics)
+                    else:
+                        for _ in range(self.update_every // block_size):
+                            train_group(self, grouped_update, seq_tensor, block_size)
 
                 if current_task_timestep + 1 == task_steps:
                     self.on_task_end(current_task_idx)
@@ -105,6 +121,8 @@ def enable(base):
                         raise SystemExit(75)
                     if step % task_steps:
                         self.learn_on_batch = self.get_learn_on_batch(current_task_idx)
+                        if block_size > 1:
+                            grouped_update = compile_group(self)
                     obs = self.env.reset()
                 current_task_timestep += 1
 

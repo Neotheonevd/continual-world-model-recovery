@@ -88,6 +88,7 @@ def save(agent, step, elapsed):
                  numpy_state=[numpy_state[0], numpy_state[1].tolist(), *numpy_state[2:]],
                  python_state=random.getstate(), action_space_state=agent.env.action_space.np_random.bit_generator.state,
                  cadence=int(os.environ["CW_CHECKPOINT_EVERY"]), learner=os.environ["CW_LEARNER"],
+                 update_block=int(os.environ.get("CW_UPDATE_BLOCK_SIZE", 1)),
                  compiler={key: os.environ.get(key, "") for key in COMPILER_ENV},
                  actor_core_trainable=agent.actor.core.trainable)
     source = Path(agent.logger.output_dir)
@@ -127,6 +128,8 @@ def restore(agent, location):
         raise ValueError("Checkpoint cadence and learner mode must match")
     if state["compiler"] != {key: os.environ.get(key, "") for key in COMPILER_ENV}:
         raise ValueError("Checkpoint compiler configuration must match")
+    if state.get("update_block", 1) != int(os.environ.get("CW_UPDATE_BLOCK_SIZE", 1)):
+        raise ValueError("Checkpoint update block size must match")
     track(agent).read(str(location / "weights")).assert_consumed()
     agent.actor.core.trainable = state["actor_core_trainable"]
     replay = agent.replay_buffer

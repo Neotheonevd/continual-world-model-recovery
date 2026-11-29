@@ -53,10 +53,10 @@ def batch_encode(base, frames, device):
     return torch.cat([sv.encode(base,frames[i:i+16],device) for i in range(0,len(frames),16)])
 
 
-def collect(base,data,args,profile,stats):
+def collect(base,data,args,profile,stats,*,make_plant=Plant):
     frames = []
     for i,path in enumerate(data["commands"]):
-        plant = Plant(args.task,data,i,profile,training=True)
+        plant = make_plant(args.task,data,i,profile,training=True)
         try:
             frames.append(sv.shown_frame(plant.env))
             for offset in range(0,20,sv.BLOCK):

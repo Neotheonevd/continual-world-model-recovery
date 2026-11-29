@@ -1,0 +1,202 @@
+{
+  "runs": {
+    "control": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "wall_s": [
+        82.74251365661621,
+        204.04341864585876,
+        268.25453186035156,
+        349.63395071029663
+      ],
+      "sha256": "8d2d48044d9d5c8f23bd75d0e32a610fa4c94490eec2fe418a0a5147279636ea"
+    },
+    "group": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "wall_s": [
+        38.691370725631714,
+        106.87180137634277,
+        155.90857338905334,
+        221.57293581962585
+      ],
+      "sha256": "1c0673678a38bd2015b8039a0d531b7f943bc7b912ef1eb2e1effefb14b33a84"
+    },
+    "group-resumed": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "wall_s": [
+        38.691370725631714,
+        106.87180137634277,
+        155.90857338905334,
+        219.6595757007599
+      ],
+      "sha256": "34ac762507683dafc736522bc2966e7a4514c2801cabe77909fd4aa395d021a4"
+    }
+  },
+  "audits": {
+    "resume-audit": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "differing_row_keys": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "matching_tsv_rows": true,
+      "matching_actor_audit": null,
+      "weights": {
+        "actor": {
+          "variables": 15,
+          "differing": [],
+          "control_sha256": "70bde27d8e44e591e2fa2a8ca2aa6f81ecddf368446ac694675f26dc3f0bef75"
+        },
+        "critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "d37b1d31ec96fc4cf6ab8714742489e60185c25dc00611b5a2f9642cf0dc3fe6"
+        },
+        "critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "72b30219e3c93cfa199b4f2f9d668ac66295e0b46bf6b111d0e920cee4b75411"
+        },
+        "target_critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "0d626523d0d53d4c3d2b1070b2cc03ac599bfd86a94a12fe0b3cc1338ba14c29"
+        },
+        "target_critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "62ad336db564b7db07b0a0756c03c5d1fcec18e24fa966cd4021bc190a1d6a74"
+        }
+      }
+    },
+    "group-vs-control": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "differing_row_keys": [
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ]
+      ],
+      "matching_tsv_rows": false,
+      "matching_actor_audit": null,
+      "weights": {
+        "actor": {
+          "variables": 15,
+          "differing": [],
+          "control_sha256": "70bde27d8e44e591e2fa2a8ca2aa6f81ecddf368446ac694675f26dc3f0bef75"
+        },
+        "critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "d37b1d31ec96fc4cf6ab8714742489e60185c25dc00611b5a2f9642cf0dc3fe6"
+        },
+        "critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "72b30219e3c93cfa199b4f2f9d668ac66295e0b46bf6b111d0e920cee4b75411"
+        },
+        "target_critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "0d626523d0d53d4c3d2b1070b2cc03ac599bfd86a94a12fe0b3cc1338ba14c29"
+        },
+        "target_critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "62ad336db564b7db07b0a0756c03c5d1fcec18e24fa966cd4021bc190a1d6a74"
+        }
+      }
+    },
+    "switch-audit": {
+      "steps": [
+        6000,
+        12000,
+        18000,
+        24000
+      ],
+      "differing_row_keys": [
+        [],
+        [],
+        [],
+        [
+          "train/alpha/0",
+          "train/alpha/1"
+        ]
+      ],
+      "matching_tsv_rows": false,
+      "matching_actor_audit": null,
+      "weights": {
+        "actor": {
+          "variables": 15,
+          "differing": [],
+          "control_sha256": "70bde27d8e44e591e2fa2a8ca2aa6f81ecddf368446ac694675f26dc3f0bef75"
+        },
+        "critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "d37b1d31ec96fc4cf6ab8714742489e60185c25dc00611b5a2f9642cf0dc3fe6"
+        },
+        "critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "72b30219e3c93cfa199b4f2f9d668ac66295e0b46bf6b111d0e920cee4b75411"
+        },
+        "target_critic1": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "0d626523d0d53d4c3d2b1070b2cc03ac599bfd86a94a12fe0b3cc1338ba14c29"
+        },
+        "target_critic2": {
+          "variables": 12,
+          "differing": [],
+          "control_sha256": "62ad336db564b7db07b0a0756c03c5d1fcec18e24fa966cd4021bc190a1d6a74"
+        }
+      }
+    }
+  },
+  "grouped_speedup": 1.5779632535758807,
+  "migration": {
+    "source": "runs/CWB2-control-s119",
+    "generation": "18000-7c03e32dcc8b4016bbf7069f25c8f8f3",
+    "old_size": 1,
+    "new_size": 50
+  }
+}
