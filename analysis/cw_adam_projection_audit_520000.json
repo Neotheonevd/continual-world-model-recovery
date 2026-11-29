@@ -1,0 +1,671 @@
+{
+  "checkpoint": "520000-0ab6ed42b93b4ca5a9ac4398ec48f14b",
+  "anchor_sha256": "746dfb77727d80b2c1194609de818b2cbe58dbcfeddc03bcd75a7d65818aad35",
+  "replay_size": 520000,
+  "anchor_size": 56,
+  "batch_size": 512,
+  "records": [
+    {
+      "sgd_baseline_risk_slope": -182028.61094584534,
+      "gradients": {
+        "sac": {
+          "loss": -95823.828125,
+          "norm": 3201.172578002819,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 182028.61094584534
+        },
+        "same_state_kl": {
+          "loss": 6.931639194488525,
+          "norm": 537.6760384194093,
+          "ratio": 0.16796221550631307,
+          "cosine_sac": 0.23532020990117233,
+          "reduction_in_sgd_risk_slope": 129695.50916203244
+        },
+        "directional": {
+          "loss": 3.484027862548828,
+          "norm": 258.36646852093725,
+          "ratio": 0.08070994681646611,
+          "cosine_sac": 0.22008701385715387,
+          "reduction_in_sgd_risk_slope": 66753.23205598045
+        },
+        "shuffled": {
+          "loss": 2.7692792415618896,
+          "norm": 201.57593966711144,
+          "ratio": 0.0629694072266709,
+          "cosine_sac": 0.187426236407526,
+          "reduction_in_sgd_risk_slope": 51262.35061719751
+        }
+      },
+      "adam_step": {
+        "before": 3.484027862548828,
+        "unprotected": 3.1161515712738037,
+        "projected": 3.1161515712738037,
+        "slope_unprotected": -0.3640434145927429,
+        "slope_projected": -0.3640434145927429,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": 206612.4035044308,
+      "gradients": {
+        "sac": {
+          "loss": -92831.34375,
+          "norm": 3693.9645024388396,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": -206612.4035044308
+        },
+        "same_state_kl": {
+          "loss": 6.915188312530518,
+          "norm": 438.1016071794942,
+          "ratio": 0.11859930080276881,
+          "cosine_sac": -0.287266951898889,
+          "reduction_in_sgd_risk_slope": 114966.39783382422
+        },
+        "directional": {
+          "loss": 3.2357096672058105,
+          "norm": 286.48595954349963,
+          "ratio": 0.0775551468765753,
+          "cosine_sac": -0.19523619262922567,
+          "reduction_in_sgd_risk_slope": 82074.20501555971
+        },
+        "shuffled": {
+          "loss": 2.056596040725708,
+          "norm": 159.34804825315175,
+          "ratio": 0.04313740647695627,
+          "cosine_sac": -0.18775633726270993,
+          "reduction_in_sgd_risk_slope": 44881.29092066089
+        }
+      },
+      "adam_step": {
+        "before": 3.2357096672058105,
+        "unprotected": 3.0373387336730957,
+        "projected": 3.0373387336730957,
+        "slope_unprotected": -0.17702506482601166,
+        "slope_projected": -0.17702506482601166,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -195426.29393015368,
+      "gradients": {
+        "sac": {
+          "loss": -92657.421875,
+          "norm": 4160.209997231012,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999998,
+          "reduction_in_sgd_risk_slope": 195426.29393015368
+        },
+        "same_state_kl": {
+          "loss": 4.952935695648193,
+          "norm": 486.7387582653577,
+          "ratio": 0.11699860309679691,
+          "cosine_sac": 0.29876997699059615,
+          "reduction_in_sgd_risk_slope": 125397.5603844338
+        },
+        "directional": {
+          "loss": 2.6224818229675293,
+          "norm": 270.2116791354066,
+          "ratio": 0.06495145180537916,
+          "cosine_sac": 0.17384556931317793,
+          "reduction_in_sgd_risk_slope": 73014.35154117594
+        },
+        "shuffled": {
+          "loss": 1.0141706466674805,
+          "norm": 127.45630552896809,
+          "ratio": 0.030636988424575094,
+          "cosine_sac": 0.21166307594013026,
+          "reduction_in_sgd_risk_slope": 33759.9520007562
+        }
+      },
+      "adam_step": {
+        "before": 2.6224818229675293,
+        "unprotected": 2.2502281665802,
+        "projected": 2.2502281665802,
+        "slope_unprotected": -0.3801098167896271,
+        "slope_projected": -0.3801098167896271,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -107560.4819252586,
+      "gradients": {
+        "sac": {
+          "loss": -92811.078125,
+          "norm": 3261.7081587630946,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 107560.4819252586
+        },
+        "same_state_kl": {
+          "loss": 4.550334930419922,
+          "norm": 339.95957445652897,
+          "ratio": 0.10422746545952427,
+          "cosine_sac": 0.17894774441460723,
+          "reduction_in_sgd_risk_slope": 63180.948972332924
+        },
+        "directional": {
+          "loss": 2.562735080718994,
+          "norm": 195.7414725778191,
+          "ratio": 0.06001195172901312,
+          "cosine_sac": 0.16847085821634294,
+          "reduction_in_sgd_risk_slope": 38314.72408693311
+        },
+        "shuffled": {
+          "loss": 2.2301199436187744,
+          "norm": 81.68089763901109,
+          "ratio": 0.02504236849626244,
+          "cosine_sac": 0.1126497412550137,
+          "reduction_in_sgd_risk_slope": 14386.363167604004
+        }
+      },
+      "adam_step": {
+        "before": 2.562735080718994,
+        "unprotected": 2.296992540359497,
+        "projected": 2.296992540359497,
+        "slope_unprotected": -0.2677353620529175,
+        "slope_projected": -0.2677353620529175,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -1109679.1579059814,
+      "gradients": {
+        "sac": {
+          "loss": -98822.625,
+          "norm": 4825.464915868133,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999999,
+          "reduction_in_sgd_risk_slope": 1109679.1579059814
+        },
+        "same_state_kl": {
+          "loss": 7.011466979980469,
+          "norm": 702.233772470963,
+          "ratio": 0.14552665592111688,
+          "cosine_sac": 0.5828833416140566,
+          "reduction_in_sgd_risk_slope": 277961.9641389069
+        },
+        "directional": {
+          "loss": 4.281826496124268,
+          "norm": 410.7951521268007,
+          "ratio": 0.08513068881216722,
+          "cosine_sac": 0.5598000810556156,
+          "reduction_in_sgd_risk_slope": 168752.65701088135
+        },
+        "shuffled": {
+          "loss": 3.9794387817382812,
+          "norm": 314.8368549065997,
+          "ratio": 0.0652448749282759,
+          "cosine_sac": 0.5447489956717099,
+          "reduction_in_sgd_risk_slope": 128000.3399952224
+        }
+      },
+      "adam_step": {
+        "before": 4.281826496124268,
+        "unprotected": 3.491692066192627,
+        "projected": 3.491692066192627,
+        "slope_unprotected": -0.8029090166091919,
+        "slope_projected": -0.8029090166091919,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -501563.685047928,
+      "gradients": {
+        "sac": {
+          "loss": -93528.984375,
+          "norm": 4795.1784381628395,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999999,
+          "reduction_in_sgd_risk_slope": 501563.685047928
+        },
+        "same_state_kl": {
+          "loss": 8.7236909866333,
+          "norm": 509.0637624444679,
+          "ratio": 0.10616158898134848,
+          "cosine_sac": 0.35323797426036996,
+          "reduction_in_sgd_risk_slope": 120549.03467126338
+        },
+        "directional": {
+          "loss": 3.3243277072906494,
+          "norm": 259.04547890407423,
+          "ratio": 0.054022072847683525,
+          "cosine_sac": 0.4037804565684301,
+          "reduction_in_sgd_risk_slope": 67104.56014064116
+        },
+        "shuffled": {
+          "loss": 2.78025221824646,
+          "norm": 137.67655054572825,
+          "ratio": 0.02871145512542716,
+          "cosine_sac": 0.3165847844050986,
+          "reduction_in_sgd_risk_slope": 33540.53862180235
+        }
+      },
+      "adam_step": {
+        "before": 3.3243277072906494,
+        "unprotected": 2.845736503601074,
+        "projected": 2.845736503601074,
+        "slope_unprotected": -0.4850316047668457,
+        "slope_projected": -0.4850316047668457,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -515998.52213584504,
+      "gradients": {
+        "sac": {
+          "loss": -90947.46875,
+          "norm": 5007.7435693487105,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 515998.52213584504
+        },
+        "same_state_kl": {
+          "loss": 8.902002334594727,
+          "norm": 666.0330898331379,
+          "ratio": 0.13300063803382003,
+          "cosine_sac": 0.4580656552929192,
+          "reduction_in_sgd_risk_slope": 183747.5864865737
+        },
+        "directional": {
+          "loss": 3.8761494159698486,
+          "norm": 296.1453834186311,
+          "ratio": 0.05913748963330939,
+          "cosine_sac": 0.34793763646539994,
+          "reduction_in_sgd_risk_slope": 87702.08812016805
+        },
+        "shuffled": {
+          "loss": 4.104458332061768,
+          "norm": 207.02700812410268,
+          "ratio": 0.04134137566293713,
+          "cosine_sac": 0.2991109925480503,
+          "reduction_in_sgd_risk_slope": 56337.72479236227
+        }
+      },
+      "adam_step": {
+        "before": 3.8761494159698486,
+        "unprotected": 3.3298213481903076,
+        "projected": 3.3298213481903076,
+        "slope_unprotected": -0.5607141256332397,
+        "slope_projected": -0.5607141256332397,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -79867.33993938647,
+      "gradients": {
+        "sac": {
+          "loss": -95607.953125,
+          "norm": 4159.653235463035,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999998,
+          "reduction_in_sgd_risk_slope": 79867.33993938647
+        },
+        "same_state_kl": {
+          "loss": 8.63240909576416,
+          "norm": 442.7519556201253,
+          "ratio": 0.10643963103593657,
+          "cosine_sac": 0.2256950004687662,
+          "reduction_in_sgd_risk_slope": 54317.39949571872
+        },
+        "directional": {
+          "loss": 2.5413012504577637,
+          "norm": 137.93027423387045,
+          "ratio": 0.03315907995838423,
+          "cosine_sac": 0.13920424933187686,
+          "reduction_in_sgd_risk_slope": 19024.76055023071
+        },
+        "shuffled": {
+          "loss": 2.2582802772521973,
+          "norm": 72.78195738002638,
+          "ratio": 0.017497121336828115,
+          "cosine_sac": -0.017631763205520984,
+          "reduction_in_sgd_risk_slope": 3806.250866909596
+        }
+      },
+      "adam_step": {
+        "before": 2.5413012504577637,
+        "unprotected": 2.3256239891052246,
+        "projected": 2.3256239891052246,
+        "slope_unprotected": -0.21556153893470764,
+        "slope_projected": -0.21556153893470764,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -59465.193259819214,
+      "gradients": {
+        "sac": {
+          "loss": -91952.6875,
+          "norm": 2535.1083446855087,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999999,
+          "reduction_in_sgd_risk_slope": 59465.193259819214
+        },
+        "same_state_kl": {
+          "loss": 5.145748615264893,
+          "norm": 286.1191565012034,
+          "ratio": 0.11286269366002097,
+          "cosine_sac": 0.10328764469439383,
+          "reduction_in_sgd_risk_slope": 22874.951237822184
+        },
+        "directional": {
+          "loss": 1.3314464092254639,
+          "norm": 93.77942829975903,
+          "ratio": 0.036992276285293356,
+          "cosine_sac": 0.2501259372500515,
+          "reduction_in_sgd_risk_slope": 8794.581172229646
+        },
+        "shuffled": {
+          "loss": 1.9174498319625854,
+          "norm": 59.77882514950413,
+          "ratio": 0.023580382777257575,
+          "cosine_sac": 0.1021365160281613,
+          "reduction_in_sgd_risk_slope": 4753.113621184292
+        }
+      },
+      "adam_step": {
+        "before": 1.3314464092254639,
+        "unprotected": 1.1928147077560425,
+        "projected": 1.1928147077560425,
+        "slope_unprotected": -0.14262224733829498,
+        "slope_projected": -0.14262224733829498,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -851599.9750146231,
+      "gradients": {
+        "sac": {
+          "loss": -98374.9375,
+          "norm": 5334.465573580072,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 851599.9750146231
+        },
+        "same_state_kl": {
+          "loss": 13.176734924316406,
+          "norm": 871.1293620751748,
+          "ratio": 0.16330208716494568,
+          "cosine_sac": 0.4667586922591471,
+          "reduction_in_sgd_risk_slope": 241904.21690934626
+        },
+        "directional": {
+          "loss": 4.277334690093994,
+          "norm": 301.66388364101323,
+          "ratio": 0.05654997290357622,
+          "cosine_sac": 0.5292019129793989,
+          "reduction_in_sgd_risk_slope": 91001.09869337878
+        },
+        "shuffled": {
+          "loss": 4.765703201293945,
+          "norm": 166.9109027434157,
+          "ratio": 0.03128915173247585,
+          "cosine_sac": 0.2817029597038983,
+          "reduction_in_sgd_risk_slope": 39199.53414655698
+        }
+      },
+      "adam_step": {
+        "before": 4.277334690093994,
+        "unprotected": 3.610593318939209,
+        "projected": 3.610593318939209,
+        "slope_unprotected": -0.6602461338043213,
+        "slope_projected": -0.6602461338043213,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -267557.0709569954,
+      "gradients": {
+        "sac": {
+          "loss": -94883.515625,
+          "norm": 4420.522190018117,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 267557.0709569954
+        },
+        "same_state_kl": {
+          "loss": 6.382503032684326,
+          "norm": 353.1941109788896,
+          "ratio": 0.0798987304659231,
+          "cosine_sac": 0.39887462548733965,
+          "reduction_in_sgd_risk_slope": 46494.21418514782
+        },
+        "directional": {
+          "loss": 2.332420587539673,
+          "norm": 143.00027139233674,
+          "ratio": 0.03234918076313303,
+          "cosine_sac": 0.42325879995214327,
+          "reduction_in_sgd_risk_slope": 20449.07761828196
+        },
+        "shuffled": {
+          "loss": 2.530057430267334,
+          "norm": 99.45053600754879,
+          "ratio": 0.022497463361255337,
+          "cosine_sac": 0.37172037056085466,
+          "reduction_in_sgd_risk_slope": 12032.569690393524
+        }
+      },
+      "adam_step": {
+        "before": 2.332420587539673,
+        "unprotected": 2.063234567642212,
+        "projected": 2.063234567642212,
+        "slope_unprotected": -0.2731068432331085,
+        "slope_projected": -0.2731068432331085,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -336057.80225346563,
+      "gradients": {
+        "sac": {
+          "loss": -89732.8515625,
+          "norm": 2717.781137012563,
+          "ratio": 1.0,
+          "cosine_sac": 1.0000000000000002,
+          "reduction_in_sgd_risk_slope": 336057.80225346563
+        },
+        "same_state_kl": {
+          "loss": 5.736883163452148,
+          "norm": 404.3851754889117,
+          "ratio": 0.14879239905735003,
+          "cosine_sac": 0.44257302998799863,
+          "reduction_in_sgd_risk_slope": 79667.45100943036
+        },
+        "directional": {
+          "loss": 1.9409555196762085,
+          "norm": 217.6722671572098,
+          "ratio": 0.08009190445573529,
+          "cosine_sac": 0.5680628680475316,
+          "reduction_in_sgd_risk_slope": 47381.215889359715
+        },
+        "shuffled": {
+          "loss": 1.6443594694137573,
+          "norm": 81.67078620794713,
+          "ratio": 0.03005053832175803,
+          "cosine_sac": 0.5041075286184452,
+          "reduction_in_sgd_risk_slope": 16624.068931334794
+        }
+      },
+      "adam_step": {
+        "before": 1.9409555196762085,
+        "unprotected": 1.5427026748657227,
+        "projected": 1.5427026748657227,
+        "slope_unprotected": -0.43252575397491455,
+        "slope_projected": -0.43252575397491455,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -89540.1966947745,
+      "gradients": {
+        "sac": {
+          "loss": -92788.703125,
+          "norm": 2933.373246743265,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 89540.1966947745
+        },
+        "same_state_kl": {
+          "loss": 4.186800956726074,
+          "norm": 217.8766031430022,
+          "ratio": 0.07427510405806576,
+          "cosine_sac": 0.17818409330656404,
+          "reduction_in_sgd_risk_slope": 21162.507498938932
+        },
+        "directional": {
+          "loss": 1.1240999698638916,
+          "norm": 115.53248978097336,
+          "ratio": 0.03938554014878319,
+          "cosine_sac": 0.2642083778227445,
+          "reduction_in_sgd_risk_slope": 13347.756194990716
+        },
+        "shuffled": {
+          "loss": 1.476707100868225,
+          "norm": 100.2193123701913,
+          "ratio": 0.0341652097909662,
+          "cosine_sac": 0.24802549595671244,
+          "reduction_in_sgd_risk_slope": 11403.748753142003
+        }
+      },
+      "adam_step": {
+        "before": 1.1240999698638916,
+        "unprotected": 1.0069630146026611,
+        "projected": 1.0069630146026611,
+        "slope_unprotected": -0.12870781123638153,
+        "slope_projected": -0.12870781123638153,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -75009.7283051942,
+      "gradients": {
+        "sac": {
+          "loss": -94979.0078125,
+          "norm": 4376.089678379522,
+          "ratio": 1.0,
+          "cosine_sac": 0.9999999999999998,
+          "reduction_in_sgd_risk_slope": 75009.7283051942
+        },
+        "same_state_kl": {
+          "loss": 5.152293682098389,
+          "norm": 428.4587989683865,
+          "ratio": 0.0979090536204564,
+          "cosine_sac": 0.19066312423671428,
+          "reduction_in_sgd_risk_slope": 60903.92057453695
+        },
+        "directional": {
+          "loss": 2.048917770385742,
+          "norm": 149.20340271923513,
+          "ratio": 0.03409514285239364,
+          "cosine_sac": 0.11488217555636171,
+          "reduction_in_sgd_risk_slope": 22261.65538299826
+        },
+        "shuffled": {
+          "loss": 1.8266891241073608,
+          "norm": 79.69810597265196,
+          "ratio": 0.018212173842416406,
+          "cosine_sac": 0.08156616300270686,
+          "reduction_in_sgd_risk_slope": 11555.657454817727
+        }
+      },
+      "adam_step": {
+        "before": 2.048917770385742,
+        "unprotected": 1.8484917879104614,
+        "projected": 1.8484917879104614,
+        "slope_unprotected": -0.19647395610809326,
+        "slope_projected": -0.19647395610809326,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -122428.10809721616,
+      "gradients": {
+        "sac": {
+          "loss": -91663.953125,
+          "norm": 3955.048192265189,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 122428.10809721616
+        },
+        "same_state_kl": {
+          "loss": 4.561023712158203,
+          "norm": 248.70046659573612,
+          "ratio": 0.06288177905951052,
+          "cosine_sac": 0.3722013352642263,
+          "reduction_in_sgd_risk_slope": 19813.05591971919
+        },
+        "directional": {
+          "loss": 1.1231659650802612,
+          "norm": 90.25985868190541,
+          "ratio": 0.022821430813011297,
+          "cosine_sac": 0.3429530814382408,
+          "reduction_in_sgd_risk_slope": 8146.842089277536
+        },
+        "shuffled": {
+          "loss": 2.298370599746704,
+          "norm": 125.21432084073007,
+          "ratio": 0.031659366650856315,
+          "cosine_sac": 0.3119247482421491,
+          "reduction_in_sgd_risk_slope": 10520.893504411079
+        }
+      },
+      "adam_step": {
+        "before": 1.1231659650802612,
+        "unprotected": 0.9769920706748962,
+        "projected": 0.9769920706748962,
+        "slope_unprotected": -0.1422048658132553,
+        "slope_projected": -0.1422048658132553,
+        "fraction": 0.0
+      }
+    },
+    {
+      "sgd_baseline_risk_slope": -164717.06647125454,
+      "gradients": {
+        "sac": {
+          "loss": -91469.5234375,
+          "norm": 2929.7237663509645,
+          "ratio": 1.0,
+          "cosine_sac": 1.0,
+          "reduction_in_sgd_risk_slope": 164717.06647125454
+        },
+        "same_state_kl": {
+          "loss": 6.664198875427246,
+          "norm": 359.7469521728805,
+          "ratio": 0.12279210630869589,
+          "cosine_sac": 0.016811596482900745,
+          "reduction_in_sgd_risk_slope": 57002.63049241652
+        },
+        "directional": {
+          "loss": 1.8512530326843262,
+          "norm": 212.44207763516906,
+          "ratio": 0.07251266487139514,
+          "cosine_sac": 0.2646496871289129,
+          "reduction_in_sgd_risk_slope": 45131.6363499472
+        },
+        "shuffled": {
+          "loss": 0.8937036991119385,
+          "norm": 44.0770149803859,
+          "ratio": 0.015044768208739621,
+          "cosine_sac": -0.2780505455553508,
+          "reduction_in_sgd_risk_slope": 1787.1934156501154
+        }
+      },
+      "adam_step": {
+        "before": 1.8512530326843262,
+        "unprotected": 1.5078247785568237,
+        "projected": 1.5078247785568237,
+        "slope_unprotected": -0.35197925567626953,
+        "slope_projected": -0.35197925567626953,
+        "fraction": 0.0
+      }
+    }
+  ],
+  "median_norm_ratio": {
+    "same_state_kl": 0.11493064837840894,
+    "directional": 0.057843731268442805,
+    "shuffled": 0.030343763373166563
+  },
+  "harmful_base_batches": 1
+}
