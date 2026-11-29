@@ -496,5 +496,69 @@
       }
     },
     "forced_interruption_at_environment_steps": 6000
+  },
+  "resume_cwr5_policy_controls_training": {
+    "steps": [
+      2000,
+      4000,
+      6000,
+      8000,
+      10000,
+      12000,
+      14000,
+      16000,
+      18000,
+      20000,
+      22000,
+      24000,
+      26000,
+      28000
+    ],
+    "differing_row_keys": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matching_tsv_rows": true,
+    "matching_actor_audit": true,
+    "weights": {
+      "actor": {
+        "variables": 15,
+        "differing": [],
+        "control_sha256": "8f17c8415c9745553e12c6e811e45997e17c753a36f2928e15c5faeeebcb466c"
+      },
+      "critic1": {
+        "variables": 12,
+        "differing": [],
+        "control_sha256": "00ac7d59291526e53009672856f77473aadc2fe53135f29c999ccaf403099c29"
+      },
+      "critic2": {
+        "variables": 12,
+        "differing": [],
+        "control_sha256": "915ebda124ade3860609c0b893f556f386321c93b4d84582191a63bd6e8a4897"
+      },
+      "target_critic1": {
+        "variables": 12,
+        "differing": [],
+        "control_sha256": "056fa45b969580d3831ed8d2bd383bdffc3ca3eda52dece60fee8fcc32a9e453"
+      },
+      "target_critic2": {
+        "variables": 12,
+        "differing": [],
+        "control_sha256": "782f4b7dfd036f022bdc42a1dd359b3cc79c727cc1763da39ea388b2a969d56e"
+      }
+    },
+    "forced_interruption_at_environment_steps": 26000
   }
 }

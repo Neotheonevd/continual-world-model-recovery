@@ -107,3 +107,12 @@
 
 - Nagabandi 等使用近期经验快速适应模型，并在模拟和实机上验证动力学变化下的控制。E02 把真实历史作为有针对性的对照，与其适应动机相关。本文检验恢复监督在同样能看见反馈时是否有增量。 [原文](https://arxiv.org/abs/1803.11347)
 - Lee 等用最近历史推断动力学上下文以提升泛化。E02 复用 LeWorldModel 原有预测器的历史窗口。闭环上下文属于已知路线。 [CaDM 原文](https://arxiv.org/abs/2005.06800)
+
+## CW10 外部检验的近邻与比较范围
+
+2026-11-29 核对作者资料。CW10 外部实验有两层问题。第一层是反馈能否帮助跨任务学习。第二层是给定相同反馈后，允许共享参数更新能否继续提高旧任务保留和新任务适应。两层需要不同的对照。
+
+- 3RL 已把循环历史与经验回放结合，在 Meta-World 持续任务中研究前向迁移。作者提供任务不显式标注的 Meta-World v2 CW10 配置。我们的 CW10 保留官方 v1 协议和任务头，短动作反馈是较小的干预。CW10 中加入历史的效果本身已有直接先例。 [论文](https://openreview.net/pdf?id=osvYzEsa9L) · [作者代码](https://github.com/amazon-science/replay-based-recurrent-rl)
+- ClonEx-SAC 已在 Continual World 系统分离 Actor、Critic、探索和旧数据的作用，用旧策略行为克隆与基于旧策略的探索改善迁移。外部主表应把新任务学习曲线和旧任务保留同时报出，并保留适配目标尺度与旧策略蒸馏的 RECALL 对照。 [ClonEx-SAC](https://papers.nips.cc/paper/2022/hash/2938ad0434a6506b125d8adaff084a4a-Abstract-Conference.html) · [RECALL](https://arxiv.org/abs/2311.11557)
+- WAVE 在 Meta-World v1 通过语义任务描述分配子网络，并调整历史冻结参数在推理中的影响。它是共享参数冻结的相邻先例。协议比较需记录任务描述这一额外输入。 [作者论文](https://doi.org/10.1016/j.knosys.2026.117000) · [作者代码](https://github.com/ggtz/WAVE)
+- HERD 已将加快适应和保留旧能力同时作为持续世界模型的目标，并在 Continual World、Continual Bench 和 DM Control 评测。作者摘要列出环境变化后的奖励不确定性、滚动预测误差和按轨迹质量回放这三个干预点。我们的区别要由配对闭环接管证明，包括在相同辨识证据下推迟纠正何时失去成功后续，以及参数更新在同反馈冻结对照上的独立增量。已核对会议摘要，等协议比较还需核对论文细节和发布实现。 [NeurIPS 官方摘要](https://neurips.cc/virtual/2026/poster/150468)
