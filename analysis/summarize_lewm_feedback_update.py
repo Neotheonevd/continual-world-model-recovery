@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 
@@ -95,14 +96,53 @@ def select_replay(results):
     return selected
 
 
+def audit_prespecified(folders, frozen):
+    completed = defaultdict(list)
+    for folder in folders:
+        for record in sorted(folder.glob("*/config.json")):
+            spec = json.loads(record.read_bytes())
+            if not spec.get("method_holdout"):
+                continue
+            task,seed = spec["task"],spec["seed"]
+            if task not in frozen["reference"] or seed not in frozen["seeds"]:
+                raise ValueError(f"Unregistered task or seed in {record}")
+            reference = frozen["reference"][task]
+            if spec["arms"]!=[reference,"frozen_context",frozen["method"]]:
+                raise ValueError(f"Different prespecified model comparison in {record}")
+            for key in ("manifest_sha256","samples","rounds","parallel","match_context_cost"):
+                if spec[key]!=frozen[key]:
+                    raise ValueError(f"Changed {key} in {record}")
+            if hashlib.sha256((folder/"plan.md").read_bytes()).hexdigest()!=frozen["plan_sha256"]:
+                raise ValueError(f"Changed confirmation plan in {folder}")
+            meta = json.loads((record.parent/"metadata.json").read_bytes())
+            for code,name in (("lewm_feedback_conditioned_update.py","evaluation_entry_sha256"),
+                              ("lewm_visited_timing.py","partition_helper_sha256")):
+                if meta["sources"][code]!=frozen[name]:
+                    raise ValueError(f"Different frozen source in {record}")
+            if meta["status"]=="ok":
+                completed[task].append(seed)
+    if any(len(x)!=len(set(x)) for x in completed.values()):
+        raise ValueError("A formal seed was counted twice")
+    return {task:sorted(completed[task]) for task in frozen["reference"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folders",nargs="+",type=Path)
     parser.add_argument("--reference",action="append",default=[])
     parser.add_argument("--select-replay",action="store_true")
+    parser.add_argument("--prespecification",type=Path)
     args = parser.parse_args()
     reference = dict(item.split("=",1) for item in args.reference)
+    frozen = json.loads(args.prespecification.read_bytes()) if args.prespecification else None
+    if frozen is not None and reference:
+        parser.error("Use the prespecified references or --reference, not both")
+    if frozen is not None:
+        reference = frozen["reference"]
+        verified = audit_prespecified(args.folders,frozen)
     result = summarize(args.folders,reference)
+    if frozen is not None:
+        result["prespecified_seed_audit"] = verified
     if args.select_replay:
         result["development_selection"] = select_replay(result)
     print(json.dumps(result,indent=2,allow_nan=False))

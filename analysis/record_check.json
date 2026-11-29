@@ -343,6 +343,12 @@
   "E22-reacher-feedback-development": {
     "ok": 2
   },
+  "E23-pusht-feedback-confirmation": {
+    "ok": 5
+  },
+  "E23-reacher-feedback-confirmation": {
+    "ok": 5
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

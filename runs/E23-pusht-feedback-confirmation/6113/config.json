@@ -1,0 +1,31 @@
+{
+  "name": "E23-pusht-feedback-confirmation",
+  "task": "pusht",
+  "seed": 6113,
+  "seeds": [
+    6113,
+    6121,
+    6133,
+    6143,
+    6151
+  ],
+  "data": "bench/v1",
+  "bundle": "bench/lewm",
+  "published_action_stats": "bench/lewm/calibrated-update/pusht-stats.npz",
+  "device": "cuda",
+  "parallel": 16,
+  "samples": 96,
+  "rounds": 10,
+  "updates": 96,
+  "batch": 16,
+  "lr": 0.0003,
+  "arms": [
+    "slow_er",
+    "frozen_context",
+    "adapted_context"
+  ],
+  "method_holdout": true,
+  "match_context_cost": true,
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176",
+  "action_scaler_sha256": "e308c607371ebef7f27540d38bd1f17efa20e530353ca643e3475295ceabc138"
+}

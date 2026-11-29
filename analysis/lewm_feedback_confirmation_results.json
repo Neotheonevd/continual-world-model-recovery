@@ -1,0 +1,291 @@
+{
+  "pusht_holdout": {
+    "scenes": 80,
+    "seeds": [
+      6113,
+      6121,
+      6133,
+      6143,
+      6151
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 345,
+          "new": 307
+        },
+        "evidence_transitions": {
+          "old": 75600,
+          "new": 75600
+        },
+        "search_transitions": {
+          "old": 15360000,
+          "new": 15360000
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 359,
+          "new": 318
+        },
+        "evidence_transitions": {
+          "old": 75600,
+          "new": 75600
+        },
+        "search_transitions": {
+          "old": 15360000,
+          "new": 15360000
+        }
+      },
+      "slow_er": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 291,
+          "new": 234
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 15516000,
+          "new": 15516000
+        }
+      }
+    },
+    "paired": {
+      "frozen_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "old": {
+          "estimate": -0.035,
+          "interval95": [
+            -0.095,
+            0.0225
+          ],
+          "paired_wins": 17,
+          "paired_losses": 31
+        },
+        "new": {
+          "estimate": -0.0275,
+          "interval95": [
+            -0.09,
+            0.035
+          ],
+          "paired_wins": 26,
+          "paired_losses": 37
+        }
+      },
+      "slow_er": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "old": {
+          "estimate": 0.135,
+          "interval95": [
+            0.07,
+            0.21
+          ],
+          "paired_wins": 64,
+          "paired_losses": 10
+        },
+        "new": {
+          "estimate": 0.1825,
+          "interval95": [
+            0.095,
+            0.2725624999999991
+          ],
+          "paired_wins": 96,
+          "paired_losses": 23
+        }
+      }
+    }
+  },
+  "reacher_holdout": {
+    "scenes": 80,
+    "seeds": [
+      6113,
+      6121,
+      6133,
+      6143,
+      6151
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 299,
+          "new": 278
+        },
+        "evidence_transitions": {
+          "old": 75600,
+          "new": 75600
+        },
+        "search_transitions": {
+          "old": 15360000,
+          "new": 15360000
+        }
+      },
+      "er": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 164,
+          "new": 206
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 15516000,
+          "new": 15516000
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "success": {
+          "old": 273,
+          "new": 276
+        },
+        "evidence_transitions": {
+          "old": 75600,
+          "new": 75600
+        },
+        "search_transitions": {
+          "old": 15360000,
+          "new": 15360000
+        }
+      }
+    },
+    "paired": {
+      "er": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "old": {
+          "estimate": 0.3375,
+          "interval95": [
+            0.2275,
+            0.4525
+          ],
+          "paired_wins": 172,
+          "paired_losses": 37
+        },
+        "new": {
+          "estimate": 0.18,
+          "interval95": [
+            0.0725,
+            0.2775
+          ],
+          "paired_wins": 123,
+          "paired_losses": 51
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          6113,
+          6121,
+          6133,
+          6143,
+          6151
+        ],
+        "old": {
+          "estimate": 0.065,
+          "interval95": [
+            -0.02,
+            0.1525
+          ],
+          "paired_wins": 83,
+          "paired_losses": 57
+        },
+        "new": {
+          "estimate": 0.005,
+          "interval95": [
+            -0.0875,
+            0.1025
+          ],
+          "paired_wins": 79,
+          "paired_losses": 77
+        }
+      }
+    }
+  },
+  "method_gate": {
+    "reference": {
+      "pusht": "slow_er",
+      "reacher": "er"
+    },
+    "equal_task_old_95": [
+      0.17125,
+      0.30374999999999996
+    ],
+    "passed": true
+  },
+  "prespecified_seed_audit": {
+    "pusht": [
+      6113,
+      6121,
+      6133,
+      6143,
+      6151
+    ],
+    "reacher": [
+      6113,
+      6121,
+      6133,
+      6143,
+      6151
+    ]
+  }
+}

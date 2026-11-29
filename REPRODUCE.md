@@ -153,3 +153,14 @@ python src/benchmark_v1_witness_budget.py --name R13-witness-budget --data bench
 ```
 
 E13 可在本机 CPU 运行，实测使用 Windows、Python 3.12.10、Gymnasium 1.1.1、MuJoCo 3.3.7、NumPy 2.5.3 与 PyTorch 2.14.0 CPU。它只加载 v1 验证集。 [本机记录](runs/E13-local-witness-budget)
+
+## 独立机制与方法确认
+
+机制复验使用冻结测试集按固定随机数抽出的 48 个场景。共享动力学方法使用互斥的 80 个场景。各任务的回放对照由共同开发种子选定。确认前记录代码、数据、配置及评测预算的指纹。切换任务时同时替换动作统计文件与回放对照。复现需沿用相同作者权重与上一节的环境变量。 [分区与资源冻结](analysis/lewm_feedback_confirmation_selection.json)
+
+```bash
+python src/lewm_visited_timing.py --name R18-pusht --task pusht --data benchmark/v1 --published-action-stats pusht-stats.npz --mechanism-holdout --paired-repeats 6 --seeds 5101 --wait-blocks 3
+python src/lewm_feedback_conditioned_update.py --name R23-pusht --task pusht --data benchmark/v1 --published-action-stats pusht-stats.npz --method-holdout --match-context-cost --parallel 16 --seeds 6113 6121 6133 6143 6151 --arms slow_er frozen_context adapted_context
+python src/lewm_feedback_conditioned_update.py --name R23-reacher --task reacher --data benchmark/v1 --published-action-stats reacher-stats.npz --method-holdout --match-context-cost --parallel 16 --seeds 6113 6121 6133 6143 6151 --arms er frozen_context adapted_context
+python analysis/summarize_lewm_feedback_update.py runs/R23-pusht runs/R23-reacher --prespecification analysis/lewm_feedback_confirmation_selection.json
+```
