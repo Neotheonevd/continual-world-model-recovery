@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "benchmark_v1_pair_variance.py": "919eac7dd7645726bce88ec83e692d8a2ff8e30c756de7c15bbc5f897ceb24a3",
+    "benchmark_v1_witness_budget.py": "12ab326ebfb500a422717a0996711bc5dd68ca03163d5f649106c2326b4a4b06",
+    "build_benchmark_v1.py": "f80781cde5ef0711da9c89d21a9f9431eff3a7c175d134eb854d43c2adde63ac",
+    "benchmark_v1_exact_baselines.py": "50bcd95faf5222211f71df2160c630220e78c77b7217f9592cbade671b153842",
+    "acrobot_recovery.py": "a6a0342bdfb115d0c04df79b317526f2c06d6f3bf8ce0932b95cff80784508f1",
+    "cartpole_set_distillation.py": "ae196a8715ec8910dd0abf83fc619c9086a5709cdf1eb700a164d0156b1293a5",
+    "audit_reachability.py": "c04fadbee38c721893f2b2ff21734e78ccce80e92ba1962aa64bc9109b017dfd",
+    "visual_data.py": "52b856e5ddd4fa8a3a21e8fae2dd53bfee1d56c151a6b879e98c65eed5abf2f1",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "started": "2026-11-29T09:03:19.294686+00:00",
+  "status": "ok",
+  "command": [
+    "src/benchmark_v1_pair_variance.py",
+    "--name",
+    "E19-local-pair-variance"
+  ],
+  "ended": "2026-11-29T09:03:20.152436+00:00"
+}

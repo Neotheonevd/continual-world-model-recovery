@@ -304,6 +304,24 @@
   "E15-reacher-visited-delay": {
     "ok": 1
   },
+  "E16-pusht-repeat-forks": {
+    "ok": 1
+  },
+  "E16-reacher-repeat-forks": {
+    "ok": 1
+  },
+  "E16s-pusht-repeat-forks": {
+    "ok": 1
+  },
+  "E16s-reacher-repeat-forks": {
+    "ok": 1
+  },
+  "E17-pusht-fixed-candidate-ranking": {
+    "ok": 1
+  },
+  "E19-local-pair-variance": {
+    "ok": 1
+  },
   "Q00-closed-loop-recovery": {
     "ok": 8
   },

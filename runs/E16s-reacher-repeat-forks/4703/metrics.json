@@ -1,0 +1,267 @@
+{
+  "profiles": {
+    "nominal": {
+      "rows": [
+        {
+          "episode": 462,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 22,
+          "prior_error": 0.04833787679672241,
+          "old_margin": -0.6274727582931519,
+          "goal_distance": 1.0156161785125732,
+          "early_hit": 0,
+          "late_hit": 0,
+          "target_hit": 16,
+          "early_repeat_hits": [
+            0,
+            0
+          ],
+          "late_repeat_hits": [
+            0,
+            40
+          ]
+        },
+        {
+          "episode": 3023,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 25,
+          "prior_error": 0.009409710764884949,
+          "old_margin": -0.05475208908319473,
+          "goal_distance": 0.3878485858440399,
+          "early_hit": 20,
+          "late_hit": 17,
+          "target_hit": 0,
+          "early_repeat_hits": [
+            20,
+            25
+          ],
+          "late_repeat_hits": [
+            17,
+            14
+          ]
+        },
+        {
+          "episode": 4182,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.01739918440580368,
+          "old_margin": 0.21697047352790833,
+          "goal_distance": 1.1556823253631592,
+          "early_hit": 41,
+          "late_hit": 22,
+          "target_hit": 50,
+          "early_repeat_hits": [
+            41,
+            49
+          ],
+          "late_repeat_hits": [
+            22,
+            0
+          ]
+        },
+        {
+          "episode": 1550,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.026410717517137527,
+          "old_margin": 0.5392104983329773,
+          "goal_distance": 1.3751790523529053,
+          "early_hit": 38,
+          "late_hit": 0,
+          "target_hit": 41,
+          "early_repeat_hits": [
+            38,
+            44
+          ],
+          "late_repeat_hits": [
+            0,
+            49
+          ]
+        },
+        {
+          "episode": 9419,
+          "tick": 15,
+          "prefix_hit": 14,
+          "terminal_hit": 14,
+          "prior_error": 0.0852864608168602,
+          "old_margin": 0.7312977313995361,
+          "goal_distance": 0.04800255596637726,
+          "early_hit": 14,
+          "late_hit": 14,
+          "target_hit": 14,
+          "early_repeat_hits": [
+            14,
+            14
+          ],
+          "late_repeat_hits": [
+            14,
+            14
+          ]
+        },
+        {
+          "episode": 8917,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.11722548305988312,
+          "old_margin": -0.17203277349472046,
+          "goal_distance": 0.7800002098083496,
+          "early_hit": 0,
+          "late_hit": 0,
+          "target_hit": 0,
+          "early_repeat_hits": [
+            0,
+            48
+          ],
+          "late_repeat_hits": [
+            0,
+            44
+          ]
+        }
+      ],
+      "costs": {
+        "early_rollout_steps": 179200,
+        "late_rollout_steps": 179200,
+        "target_rollout_steps": 89600,
+        "rollin_rollout_steps": 94720,
+        "physical_steps": 1303
+      }
+    },
+    "rotation_35": {
+      "rows": [
+        {
+          "episode": 462,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.15776996314525604,
+          "old_margin": -0.39149466156959534,
+          "goal_distance": 1.0916565656661987,
+          "early_hit": 48,
+          "late_hit": 50,
+          "target_hit": 45,
+          "early_repeat_hits": [
+            48,
+            29
+          ],
+          "late_repeat_hits": [
+            50,
+            29
+          ]
+        },
+        {
+          "episode": 3023,
+          "tick": 5,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.03706987202167511,
+          "old_margin": -0.3682508170604706,
+          "goal_distance": 0.44203585386276245,
+          "early_hit": 49,
+          "late_hit": 0,
+          "target_hit": 0,
+          "early_repeat_hits": [
+            49,
+            0
+          ],
+          "late_repeat_hits": [
+            0,
+            22
+          ]
+        },
+        {
+          "episode": 4182,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.07463730871677399,
+          "old_margin": -0.050177112221717834,
+          "goal_distance": 1.0239896774291992,
+          "early_hit": 0,
+          "late_hit": 0,
+          "target_hit": 43,
+          "early_repeat_hits": [
+            0,
+            49
+          ],
+          "late_repeat_hits": [
+            0,
+            42
+          ]
+        },
+        {
+          "episode": 1550,
+          "tick": 10,
+          "prefix_hit": 0,
+          "terminal_hit": 26,
+          "prior_error": 0.05475236102938652,
+          "old_margin": 0.3109086751937866,
+          "goal_distance": 0.5329270362854004,
+          "early_hit": 21,
+          "late_hit": 0,
+          "target_hit": 37,
+          "early_repeat_hits": [
+            21,
+            47
+          ],
+          "late_repeat_hits": [
+            0,
+            32
+          ]
+        },
+        {
+          "episode": 9419,
+          "tick": 15,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.10701164603233337,
+          "old_margin": 0.5929784774780273,
+          "goal_distance": 1.7635574340820312,
+          "early_hit": 49,
+          "late_hit": 0,
+          "target_hit": 0,
+          "early_repeat_hits": [
+            49,
+            0
+          ],
+          "late_repeat_hits": [
+            0,
+            0
+          ]
+        },
+        {
+          "episode": 8917,
+          "tick": 20,
+          "prefix_hit": 0,
+          "terminal_hit": 0,
+          "prior_error": 0.4253741204738617,
+          "old_margin": 0.10876059532165527,
+          "goal_distance": 1.4893090724945068,
+          "early_hit": 0,
+          "late_hit": 50,
+          "target_hit": 0,
+          "early_repeat_hits": [
+            0,
+            48
+          ],
+          "late_repeat_hits": [
+            50,
+            0
+          ]
+        }
+      ],
+      "costs": {
+        "early_rollout_steps": 179200,
+        "late_rollout_steps": 179200,
+        "target_rollout_steps": 89600,
+        "rollin_rollout_steps": 94720,
+        "physical_steps": 1586
+      }
+    }
+  },
+  "seconds": 68.1118251606822
+}

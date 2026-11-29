@@ -18,7 +18,7 @@ from run import write_json
 BUDGETS = (4, 16, 64)
 
 
-def counts(task, env, states, deadline, actions):
+def success_paths(task, env, states, deadline, actions):
     q = states[:,None]
     terminated = np.zeros(q.shape[:-1],dtype=bool)
     for _ in range(deadline):
@@ -26,7 +26,11 @@ def counts(task, env, states, deadline, actions):
         q, done = stepping(task,env,np.repeat(q,actions,axis=1),commands)
         terminated = np.repeat(terminated,actions,axis=1)|done
     success = ~terminated if task=="cartpole" else terminated
-    return success.reshape(len(states),actions,-1).sum(-1)
+    return success.reshape(len(states),actions,-1)
+
+
+def counts(task, env, states, deadline, actions):
+    return success_paths(task,env,states,deadline,actions).sum(-1)
 
 
 def rates(probabilities):

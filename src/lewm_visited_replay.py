@@ -11,6 +11,7 @@ import time
 
 import numpy as np
 import torch
+from torch.nn.functional import softplus
 
 import lewm_visited_timing as timing
 import lewm_visual_conditional_replay as visual
@@ -45,11 +46,58 @@ class ReplayTransitionLoss:
         return self.weight*(prediction-target).square().mean()
 
 
+class ContinuationPreference:
+    def __init__(self, bank, repeats, args, seed):
+        states, goals, plans, immediate, waiting = zip(*bank,strict=True)
+        self.inputs = tuple(torch.stack(items) for items in (states,goals,plans))
+        self.effects = torch.as_tensor(np.stack(immediate).astype(float)-np.stack(waiting),
+                                       dtype=self.inputs[0].dtype,device=args.device)[:,:repeats].mean(-1)
+        self.batch = args.batch
+        self.weight = args.weight
+        self.generator = torch.Generator(device=args.device).manual_seed(seed)
+
+    def __call__(self, model):
+        ids = torch.randint(len(self.effects),(self.batch,),device=self.effects.device,generator=self.generator)
+        state,goal,controls = (x[ids] for x in self.inputs)
+        forecast = sv.rollout(model,state,controls)[:,:,-1]
+        log_cost = (forecast-goal[:,None]).square().mean(-1).clamp_min(1e-8).log()
+        margin = log_cost[:,1]-log_cost[:,0]
+        gain = self.effects[ids]
+        return self.weight*(gain.abs()*softplus(-gain.sign()*margin)).mean()
+
+
+def ranked_trial(base, preview, old, new, train, validation, args, stats, seed):
+    bank = []
+    label_args = argparse.Namespace(**{**vars(args),"samples":64,"rounds":8,"limit":None,
+                                       "wait_blocks":1,"paired_repeats":4})
+    start = time.perf_counter()
+    labels = timing.collect(base,preview,train,label_args,"nominal",stats,seed,rank_bank=bank)
+    elapsed = time.perf_counter()-start
+    if not bank:
+        raise RuntimeError("No eligible old states for ranking")
+    effects = np.stack([r[3].astype(float)-r[4] for r in bank]).mean(-1)
+    support = {"eligible_pairs":len(bank),"positive":int((effects>0).sum()),"negative":int((effects<0).sum())}
+    continued = argparse.Namespace(**{**vars(args),"updates":32})
+    evaluation = argparse.Namespace(**{**vars(args),"samples":96,"rounds":10,"execute_blocks":1})
+    outcomes = {}
+    for scheme,repeats in (("mir",0),("single_pair",1),("repeated_pair",4)):
+        model = deepcopy(preview)
+        loss = ContinuationPreference(bank,repeats,args,seed+621) if repeats else None
+        replay.train(model,new,old,"mir",continued,seed+2831,additional_loss=loss)
+        outcomes[scheme] = {d:visual.evaluate(base,model,validation,evaluation,p,stats,seed)
+                            for d,p in (("old","nominal"),("new","rotation_35"))}
+        print(args.task,seed,scheme,[np.count_nonzero(outcomes[scheme][d]) for d in ("old","new")],flush=True)
+    return {"methods":outcomes,"support":support,"labels":labels,"label_seconds":elapsed,
+            "episodes":validation["episode"].tolist()}
+
+
 def trial(base, train, validation, args, stats, seed):
     old = visual.collect(base,train,args,"nominal",stats)
     new = visual.collect(base,train,args,"rotation_35",stats)
     preview = deepcopy(base)
     replay.train(preview,new,old,"mir",args,seed+1253)
+    if args.rank_pairs:
+        return ranked_trial(base,preview,old,new,train,validation,args,stats,seed)
     bank = []
     start = time.perf_counter()
     label_args = argparse.Namespace(**{**vars(args),"samples":64,"rounds":8,"limit":None,"wait_blocks":1})
@@ -92,6 +140,7 @@ def main():
     parser.add_argument("--updates",type=int,default=64)
     parser.add_argument("--batch",type=int,default=16)
     parser.add_argument("--weight",type=float,default=.1)
+    parser.add_argument("--rank-pairs",action="store_true")
     parser.add_argument("--lr",type=float,default=.0003)
     args = parser.parse_args()
     torch.set_num_threads(2)
@@ -115,7 +164,8 @@ def main():
         source = Path(__file__).with_name(name)
         (root/name).write_bytes(source.read_bytes())
         sources[name] = digest(source)
-    (root/"plan.md").write_bytes(Path("configs/lewm_visited_replay.md").read_bytes())
+    plan = "lewm_fixed_candidate_preference.md" if args.rank_pairs else "lewm_visited_replay.md"
+    (root/"plan.md").write_bytes((Path("configs")/plan).read_bytes())
     base = sv.load_model(args.bundle,args.task,args.device)
     for seed in args.seeds:
         output = root/str(seed)

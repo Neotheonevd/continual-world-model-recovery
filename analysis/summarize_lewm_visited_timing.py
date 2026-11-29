@@ -35,22 +35,13 @@ def grouped_interval(effect, groups, rng):
     return np.percentile(totals[draw].sum(-1)/sizes[draw].sum(-1),[2.5,97.5]).tolist()
 
 
-def predict(rows):
+def forecast(base, ends, times, target, grouped, blocks):
     rng = np.random.default_rng(69112)
-    grouped = np.array([r["episode"] for r in rows])
-    blocks = np.array([f'{r["seed"]}_{r["tick"]}' for r in rows])
-    target = np.array([r["target_hit"]==0 for r in rows],dtype=int)
     if len(set(grouped))<5 or len(set(target))<2:
         return None
-    base = np.array([[r["prior_error"],r["old_margin"],r["goal_distance"],r["terminal_hit"]>0,r["tick"]]
-                     for r in rows])
-    hits = np.array([[r[f"{arm}_hit"] for arm in ("early","late")] for r in rows])
-    tick = base[:,-1:]
-    times = np.where(hits>0,(hits-tick)/(50-tick),0)
-    ends = (hits>0).astype(float)
     augmented = np.column_stack((ends,times))
     labels = ("baseline","paired_endpoints","paired_timing")
-    losses = {name:np.empty(len(rows)) for name in (*labels,"shuffled_timing")}
+    losses = {name:np.empty(len(target)) for name in (*labels,"shuffled_timing")}
     for train,test in GroupKFold(n_splits=5).split(base,target,grouped):
         if len(set(target[train]))<2:
             return None
@@ -72,6 +63,24 @@ def predict(rows):
         comparisons[name] = {"lower_log_loss_by":float(improvement.mean()),
                              "episode_bootstrap95":grouped_interval(improvement,grouped,rng)}
     return {"mean_log_loss":{k:float(v.mean()) for k,v in losses.items()},"timing_improvement":comparisons}
+
+
+def covariates(rows):
+    groups = np.array([r["episode"] for r in rows])
+    blocks = np.array([f'{r["seed"]}_{r["tick"]}' for r in rows])
+    target = np.array([r["target_hit"]==0 for r in rows],dtype=int)
+    base = np.array([[r["prior_error"],r["old_margin"],r["goal_distance"],r["terminal_hit"]>0,r["tick"]]
+                     for r in rows]).reshape(-1,5)
+    return base,target,groups,blocks
+
+
+def predict(rows):
+    base,target,grouped,blocks = covariates(rows)
+    hits = np.array([[r[f"{arm}_hit"] for arm in ("early","late")] for r in rows]).reshape(-1,2)
+    tick = base[:,-1:]
+    times = np.where(hits>0,(hits-tick)/(50-tick),0)
+    ends = (hits>0).astype(float)
+    return forecast(base,ends,times,target,grouped,blocks)
 
 
 def paired(rows):

@@ -44,7 +44,7 @@ def reconstruct(args, validation, indices, profile, history, reference):
 
 
 def simulate(base, model, validation, indices, profile, history, reference, observed,
-             goal, pending, args, stats, seed, tick, wait, keep_transition=False):
+             goal, pending, args, stats, seed, tick, wait, keep_transition=False, fixed_first=None):
     plants = reconstruct(args, validation, indices, profile, history, reference)
     first_plan = None
     first_target = None
@@ -61,6 +61,8 @@ def simulate(base, model, validation, indices, profile, history, reference, obse
                 first_plan = proposed
             delay = step-tick
             commands = pending[:,delay:delay+sv.BLOCK] if wait and delay<args.wait_blocks*sv.BLOCK else proposed[:,:sv.BLOCK]
+            if step==tick and fixed_first is not None:
+                commands = fixed_first
             apply(plants, commands)
         return np.array([p.hit for p in plants]), first_plan, rollout_steps, sum(p.elapsed for p in plants), first_target
     finally:
@@ -79,7 +81,9 @@ def score(base, observed, goal, commands, stats):
 
 
 @torch.no_grad()
-def collect(base, model, validation, args, profile, stats, seed, replay_bank=None):
+def collect(base, model, validation, args, profile, stats, seed, replay_bank=None, rank_bank=None):
+    repeats = getattr(args,"paired_repeats",1)
+    for_training = replay_bank is not None or rank_bank is not None
     goal_embeddings = visual.batch_encode(base, validation["frames"], args.device)
     count = min(len(goal_embeddings), args.limit) if args.limit is not None else len(goal_embeddings)
     first_options = argparse.Namespace(**{**vars(args), "samples":160, "rounds":16})
@@ -115,29 +119,45 @@ def collect(base, model, validation, args, profile, stats, seed, replay_bank=Non
             pending = plan[:,sv.BLOCK:]
             branch_hits = {}
             branches = [("early",stream+900,False),("late",stream+900,True)]
-            if replay_bank is None:
+            for repeat in range(1,repeats):
+                repeated_stream = stream+900+repeat*1000003
+                branches.extend(((f"early_{repeat}",repeated_stream,False),(f"late_{repeat}",repeated_stream,True)))
+            if not for_training:
                 branches.append(("target",stream+500009,True))
             for arm,branch_seed,wait in branches:
                 keep_transition = replay_bank is not None and arm=="early"
+                fixed_first = fresh[:,:sv.BLOCK] if rank_bank is not None and arm.startswith("early_") else None
                 hits, proposed, steps, physical, target = simulate(base,model,validation,indices,profile,history,
-                    reference,observed,goal,pending,args,stats,branch_seed,tick,wait,keep_transition)
+                    reference,observed,goal,pending,args,stats,branch_seed,tick,wait,keep_transition,fixed_first)
                 if arm=="early":
                     fresh = proposed[:,:pending.shape[1]]
                     early_target = target
                 branch_hits[arm] = hits
-                costs[f"{arm}_rollout_steps"] += steps
+                costs[f"{arm.split('_')[0]}_rollout_steps"] += steps
                 costs["physical_steps"] += physical
-            if replay_bank is not None:
+            early_hits = np.column_stack([branch_hits["early"],*[branch_hits[f"early_{k}"] for k in range(1,repeats)]])
+            late_hits = np.column_stack([branch_hits["late"],*[branch_hits[f"late_{k}"] for k in range(1,repeats)]])
+            if for_training:
                 # Skip incomplete transitions stopped by earlier physical success.
                 early = branch_hits["early"]
                 keep = (np.asarray(initial_hits)==0)&((early==0)|(early>=tick+sv.BLOCK))
                 controls = normalized(fresh[:,:sv.BLOCK],stats)[:,0]
-                for i in np.flatnonzero(keep):
-                    replay_bank.append((observed[i],controls[i],early_target[i],early[i]>0,branch_hits["late"][i]==0))
+                if replay_bank is not None:
+                    for i in np.flatnonzero(keep):
+                        transition = (observed[i],controls[i],early_target[i],early[i]>0,branch_hits["late"][i]==0)
+                        if repeats>1:
+                            transition += (early_hits[i]>0,late_hits[i]>0)
+                        replay_bank.append(transition)
+                if rank_bank is not None:
+                    choices = torch.stack((normalized(fresh,stats),normalized(pending,stats)),dim=1)
+                    for i in np.flatnonzero(np.asarray(initial_hits)==0):
+                        rank_bank.append((observed[i],goal[i],choices[i],early_hits[i]>0,late_hits[i]>0))
                 for i,index in enumerate(indices):
                     rows.append({"episode":int(validation["episode"][index]),"tick":tick,
                                  "prefix_hit":initial_hits[i],"transition_saved":bool(keep[i]),
-                                 **{f"{arm}_hit":int(values[i]) for arm,values in branch_hits.items()}})
+                                 "early_hit":int(early_hits[i,0]),"late_hit":int(late_hits[i,0])})
+                    if repeats>1:
+                        rows[-1].update(early_repeat_hits=early_hits[i].tolist(),late_repeat_hits=late_hits[i].tolist())
                 continue
             witness = reconstruct(args,validation,indices,profile,history,reference)
             try:
@@ -156,17 +176,30 @@ def collect(base, model, validation, args, profile, stats, seed, replay_bank=Non
                              "prefix_hit":initial_hits[i],"terminal_hit":terminal[i],
                              "prior_error":float(prior_error[i]),"old_margin":float(old_margin[i]),
                              "goal_distance":float(goal_distance[i]),
-                             **{f"{arm}_hit":int(values[i]) for arm,values in branch_hits.items()}})
+                             **{f"{arm}_hit":int(branch_hits[arm][i]) for arm in ("early","late","target")}})
+                if repeats>1:
+                    rows[-1].update(early_repeat_hits=early_hits[i].tolist(),late_repeat_hits=late_hits[i].tolist())
     if len(rows)!=count or len({r["episode"] for r in rows})!=count:
         raise ValueError("Decision sampling must produce exactly one row per source episode")
-    compared = ("early","late","target") if replay_bank is None else ("early","late")
-    if len({costs[f"{arm}_rollout_steps"] for arm in compared})!=1:
+    paired_budget = costs["early_rollout_steps"]==costs["late_rollout_steps"]
+    target_budget = for_training or costs["target_rollout_steps"]*repeats==costs["early_rollout_steps"]
+    if not paired_budget or not target_budget:
         raise ValueError("Paired branches must use identical realized search budgets")
     return {"rows":rows,"costs":costs}
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_subset(data, mechanism):
+    count = len(data["episode"])
+    if count!=128:
+        raise ValueError("Expected the 128 frozen v1 visual test episodes")
+    permutation = np.random.default_rng(87311).permutation(count)
+    indices = np.sort(permutation[:48] if mechanism else permutation[48:])
+    return {k:[v[i] for i in indices] if k=="frames" else v[indices]
+            if isinstance(v,np.ndarray) and v.ndim and len(v)==count else v for k,v in data.items()}
 
 
 def main():
@@ -179,6 +212,8 @@ def main():
     parser.add_argument("--published-action-stats",type=Path,required=True)
     parser.add_argument("--device",choices=("cpu","cuda"),default="cuda")
     parser.add_argument("--limit",type=int)
+    parser.add_argument("--mechanism-holdout",action="store_true")
+    parser.add_argument("--paired-repeats",type=int,choices=(1,2,4,6),default=1)
     parser.add_argument("--samples",type=int,default=64)
     parser.add_argument("--rounds",type=int,default=8)
     parser.add_argument("--parallel",type=int,default=6)
@@ -192,11 +227,14 @@ def main():
     manifest = args.data/"MANIFEST.json"
     definitions = json.loads(manifest.read_bytes())["tasks"][args.task]["splits"]
     sets = {}
-    for role in ("train","validation"):
-        path = args.data/definitions[role]["file"]
-        if digest(path)!=definitions[role]["sha256"]:
+    scored_split = "test" if args.mechanism_holdout else "validation"
+    for role,subset in (("train","train"),("validation",scored_split)):
+        path = args.data/definitions[subset]["file"]
+        if digest(path)!=definitions[subset]["sha256"]:
             raise ValueError(f"Frozen {role} hash mismatch")
         sets[role] = bridge.load_windows(path)
+    if args.mechanism_holdout:
+        sets["validation"] = test_subset(sets["validation"],mechanism=True)
     with np.load(args.published_action_stats,allow_pickle=False) as calibration:
         stats = tuple(torch.as_tensor(calibration[k],device=args.device,dtype=torch.float32)
                       for k in ("norm_mean","norm_std"))
@@ -208,6 +246,10 @@ def main():
         (root/name).write_bytes(source.read_bytes())
         sources[name] = digest(source)
     plan = "lewm_visited_timing.md" if args.wait_blocks==1 else "lewm_visited_delay_length.md"
+    if args.paired_repeats>1:
+        plan = "lewm_repeated_forks.md"
+    if args.mechanism_holdout:
+        plan = "lewm_independent_forks.md"
     (root/"plan.md").write_bytes((Path("configs")/plan).read_bytes())
     base = sv.load_model(args.bundle,args.task,args.device)
     old = visual.collect(base,sets["train"],args,"nominal",stats)
