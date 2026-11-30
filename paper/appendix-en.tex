@@ -1,6 +1,13 @@
 \section{A Decision-Level Target}
 \label{sec:definition}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{visual_method_paper.pdf}
+\caption{Adapter-based visual calibration and replanning. Candidate forecasts use the same five-action probe. In the recorded Reacher example, the selected adapter reaches the target at step 28, while the nominal adapter times out at step 50. Robot poses are rendered from recorded simulator states. The physical PushT inset is a LeWAM B601 dataset frame used as task context under Apache 2.0.}
+\label{fig:adapter-method}
+\end{figure*}
+
 Let $s_t$ be a physical state in a deterministic old task, $a_t$ an admissible action, and $s_{t+1}=f(s_t,a_t)$. The deployed controller acts from observation history. Physical feasibility uses the underlying state as an audit label. We encode early failure as an absorbing state and early success as an absorbing goal. Let $\K_0=G$ be the terminal successful set, and let
 \begin{equation}
 \K_h=\{s:\exists a\in\A(s),\ f(s,a)\in\K_{h-1}\}.
@@ -86,6 +93,16 @@ q_{k,t+5}=0.9q_{k,t}-2\frac{e_{k,t}-e_{*,t}}{\max(e_{*,t},10^{-7})}.
 Each scene starts at $q=0$. The selected candidate maximizes $q_k$ plus a prior score of $0$ for the identity map and $-0.7$ for the others. The bank combines seven rotation angles $0^\circ,\pm15^\circ,\pm35^\circ,\pm55^\circ$ with gains $0.75$, $1$, and $1.25$. Training uses the known calibrations of the collected trajectories. Deployment uses only visual feedback and the issued commands. The same estimator conditions both the updated and frozen models in the matched comparison.
 
 For each visual task and domain in the confirmation study, the feedback-conditioned system spends 15,360,000 latent transitions on planning and 75,600 on response estimation. The replay reference spends 15,516,000 transitions on planning. These are measured counts under the common execution budget.
+
+\section{Actor Projection and Evaluation}
+
+The actor experiment archives 56 prior-task observations from the task-switch policy. At each observation, signed coordinate perturbations of five-action segments are scored by the time to first success under a fixed reference continuation, truncated at the diagnostic deadline. Central differences define a unit direction $d$ pointing toward increased time. The mean term of the risk is proportional to $[d^\top(\bar a_\theta-\bar a_0)]_+^2$, divided by the reference's projected action variance. We retain a diagonal Gaussian variance-divergence term. The action moments are computed under the squashed actor distribution. The shuffled control permutes $d$ over the same archived states.
+
+The projection in Eq.~\eqref{eq:projection-main} is capped at 25\% of the original parameter displacement, with the Adam moments updated as usual. By Cauchy--Schwarz, canceling a positive first-order increase $g^\top\Delta$ requires a correction of norm at least $(g^\top\Delta)/\|g\|$. Moving along $-g$ attains this bound. If the required norm exceeds the budget, moving along $-g$ by the full budget gives the largest first-order decrease among admissible corrections. We compare applying the rule at the task switch and after 460,000 interactions. The delayed arms share the checkpoint, including optimizer and replay state. Terminal scene intervals quantify variation across paired scenes for one training seed.
+
+\section{Exploratory Adapter-Based Calibration}
+
+A separate visual experiment uses a bank of learned action adapters as response candidates, shown in Fig.~\ref{fig:adapter-method}. These transformations are fitted from trajectories. The rotation-and-gain candidates in Appendix~\ref{sec:action-coordinates} are specified by a parameter grid. Both studies use a frozen predictor and the observed response to select the candidate for the next planning call.
 
 \section{Reporting and Reproduction}
 

@@ -1,6 +1,6 @@
-# 持续学习后，控制器何时失去补救机会？
+# 持续控制中的闭环恢复损失
 
-机器人学会控制换过的电机，再装回原电机时，却可能连原来会推的积木也推不好。我们想找到让机器人失去补救机会的那一步，看看能否在下次训练时保住它。论文从这个推块例子讲起，完整推导放在附录。
+本项目研究持续学习更新如何改变闭环控制中的恢复机会。通过配对接管定位更新后失败的阶段，并在具备物理证书或可穷举的任务中识别首次不可恢复的时点。
 
 ## ICML 2027 投稿进度
 
@@ -8,18 +8,16 @@
 
 研究问题、首版评测、机制与理论、通用方法四项已验收。方法在两项视觉任务、每项 80 个独立场景及五个种子上通过强回放对照。两任务等权的旧任务成功率提高 23.6 个百分点，95% 区间为 +17.1 至 +30.4。两项新任务成功率均提高约 18 个百分点。 [六项验收标准](PUBLICATION.md#投稿进度与验收标准) · [方法确认结果](LEWM-EXTERNAL-RESULTS.md#e23-五种子独立方法确认)
 
-第 5 项正在 Continual World 外部基准实跑。Hammer → Push Wall 的两个训练种子均出现新任务学习加快和旧任务保留下降。第二种子的方向保护在独立终局保留了更多旧任务，同时有新任务代价。Faucet Close 的独立物理分支也支持方向标签。Faucet Close → Push Back 的四组短预算已完成，新任务各组几乎全零。延长预算的训练与 CW10 的首个全预算回放种子继续运行。 [外部检验进度](CW-EXTERNAL-RESULTS.md) · [投稿倒排计划](PUBLICATION.md#倒排计划)
+第 5 项已完成两个 Continual World 官方任务对的开发比较。正式 CW10 外部验证完成 0/5 个配对种子。首个 Perfect Memory 种子的最后可核实记录为第一任务 96 万步，整条序列预算为 1,000 万步。延后保护在独立终局提高 Hammer 保留率，同时降低 Push Wall 的终局成功率。研究任务目前暂停。 [外部检验进度](CW-EXTERNAL-RESULTS.md) · [验收标准](PUBLICATION.md#投稿进度与验收标准)
 
 ## 最新论文
 
 - [打开中文论文 PDF](paper/paper-zh.pdf) · [LaTeX 源码](paper/paper-zh.tex)
 - [打开英文论文 PDF](paper/paper-en.pdf) · [LaTeX 源码](paper/paper-en.tex)
 
-两版采用 ICML 2027 官方 LaTeX 模板，按相同结构报告理论、实验和局限。完整的阶段推导见[研究问题与理论](CLOSED-LOOP-QUESTION.md)，早期研究分支和文字存档见[研究手稿](DRAFT.md)。[编译方法](paper/README.md) · [ICML 2027 作者指南](https://icml.cc/Conferences/2027/AuthorInstructions)
+两版采用 ICML 2027 匿名双栏样式。正文按引言、相关工作、恢复度量、干预方法、实验和讨论组织。图 1 将原始 PushT 配对回放与独立 Hammer 接管曲线并列，附录保留适配器标定实验的算法图。 [编译方法](paper/README.md) · [ICML 2027 格式示例](https://media.icml.cc/Conferences/ICML2027/styles/example_paper.pdf)
 
-第一次读可以先看摘要和图 1。图 1 用真实重放画面演示同一个目标，只替换前 25 步使用的模型，后半段的原控制器就可能再也补不回来。
-
-[打开英文方法流程图 PDF](analysis/visual_method_paper.pdf) · [图注](analysis/method_replay/CAPTION.md) · [图像来源](analysis/method_replay/PROVENANCE.md)
+[图 1 动机图](paper/figures/motivation.pdf) · [适配器标定图](analysis/visual_method_paper.pdf) · [图像来源](analysis/method_replay/PROVENANCE.md)
 
 ## 当前证据
 
