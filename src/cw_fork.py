@@ -9,7 +9,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from cw_metrics import CW10_TASKS, unique_log
+from cw_metrics import CW10_TASKS, FORMAL_FORK_FILES, file_sha256, unique_log
 
 
 def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_projection=False, checkpoint_location=None):
@@ -59,6 +59,10 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_pro
             raise ValueError("The source must stop at the end of its first task")
         if [(row["task"], row["event"]) for row in audit] != expected_audit:
             raise ValueError("The Actor audit does not match the checkpoint's training phase")
+        if config.get("tasks") == "CW10":
+            extra_provenance["checkpoint_sha256"] = {
+                name: file_sha256(checkpoint / name) for name in FORMAL_FORK_FILES
+            }
 
         if freeze:
             change = dict(feedback_arm="frozen")
@@ -80,6 +84,11 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_pro
             staged = Path(directory) / child.name
             dest = staged / "training-checkpoints" / generation
             shutil.copytree(checkpoint, dest)
+            if "checkpoint_sha256" in extra_provenance and any(
+                file_sha256(dest / name) != digest
+                for name, digest in extra_provenance["checkpoint_sha256"].items()
+            ):
+                raise ValueError("The copied CW10 checkpoint differs from its source")
             dest.joinpath("config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
             dest.parent.joinpath("latest").write_text(generation + "\n", encoding="ascii")
             provenance = dict(source=source.name, source_generation=generation, shared_steps=state["step"],

@@ -15,6 +15,16 @@ CW10_TASKS = (
     "hammer-v1", "push-wall-v1", "faucet-close-v1", "push-back-v1", "stick-pull-v1",
     "handle-press-side-v1", "push-v1", "shelf-place-v1", "window-close-v1", "peg-unplug-side-v1",
 )
+FORMAL_FORK_FILES = ("weights.index", "weights.data-00000-of-00001", "replay.npz",
+                     "state.json", "progress.tsv", "actor_core.jsonl")
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def unique_log(run, filename):
@@ -125,6 +135,28 @@ def audit_formal_config(config, arm, seed):
         raise ValueError(f"Perfect Memory seed {seed} received feedback inputs")
 
 
+def audit_formal_fork(update, frozen, prefix, seed, core):
+    paired = [json.loads((arm / "fork.json").read_bytes()) for arm in (update, frozen)]
+    source = f"{prefix}-feedback-prefix-s{seed}"
+    if paired[1] != {**paired[0], "feedback_arm": "frozen"} or paired[0].get("feedback_arm") is not None:
+        raise ValueError(f"Unexpected interventions at the feedback fork for seed {seed}")
+    proof = paired[0]
+    generation = proof["source_generation"]
+    if (proof["source"] != source or proof["shared_steps"] != 1_000_000
+            or re.fullmatch(r"1000000-[0-9a-f]{32}", generation) is None
+            or proof["actor_core_sha256"] != core["frozen_sha256"]):
+        raise ValueError(f"Feedback arms did not branch from the registered first task for seed {seed}")
+    checkpoint = update.parent / source / "training-checkpoints" / generation
+    expected = {name: file_sha256(checkpoint / name) for name in FORMAL_FORK_FILES}
+    if proof.get("checkpoint_sha256") != expected:
+        raise ValueError(f"Shared checkpoint verification failed for seed {seed}")
+    first_task = (checkpoint / "progress.tsv").read_bytes().splitlines()
+    for arm in (update, frozen):
+        if unique_log(arm, "progress.tsv").read_bytes().splitlines()[:51] != first_task or len(first_task) != 51:
+            raise ValueError(f"First-task evaluations differ from the shared checkpoint for {arm}")
+    return proof
+
+
 def paired_interval(differences):
     """Enumerate the paired, five-seed, percentile-bootstrap distribution."""
     if len(differences) != 5:
@@ -154,6 +186,7 @@ def main():
     arms = (args.reference, "feedback-update", "feedback-frozen")
     results = {arm: {} for arm in arms}
     core_audit = {}
+    fork_audit = {}
     runtime_modes_across_seeds = set()
     single_task_auc = json.loads(args.official_single_task_auc.read_text(encoding="utf-8"))["single_task_auc"]
     for seed in range(5):
@@ -203,7 +236,9 @@ def main():
             raise ValueError(f"SAC comparisons use unmatched learner modes for seed {seed}")
         if feedback_configs[0] != feedback_configs[1]:
             raise ValueError(f"Feedback comparisons differ beyond freezing for seed {seed}")
-        core_audit[seed] = audit_core(directories["feedback-update"], directories["feedback-frozen"], 10)
+        update, frozen = directories["feedback-update"], directories["feedback-frozen"]
+        core_audit[seed] = audit_core(update, frozen, 10)
+        fork_audit[seed] = audit_formal_fork(update, frozen, args.prefix, seed, core_audit[seed])
     if len(runtime_modes_across_seeds) != 1:
         raise ValueError("SAC comparisons use unmatched learner modes across seeds")
     comparisons = {
@@ -218,7 +253,7 @@ def main():
     }
     reference = comparisons[args.reference]
     output = dict(
-        results=results, comparisons=comparisons, core_audit=core_audit,
+        results=results, comparisons=comparisons, core_audit=core_audit, fork_audit=fork_audit,
         old_gain_gate=reference["old_success"]["ci95"][0] > 0,
         new_noninferiority_gate=reference["new_auc"]["ci95"][0] > -0.05,
     )
