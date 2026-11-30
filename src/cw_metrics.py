@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from datetime import datetime
 import hashlib
 from itertools import product
 import json
@@ -113,8 +114,66 @@ def audit_core(update, frozen, task_count):
         raise ValueError("The frozen actor shared weights changed")
     if any(not record["trainable"] for record in adapting):
         raise ValueError("The candidate actor shared weights were frozen")
-    return dict(initial_sha256=fixed[0]["sha256"], frozen_sha256=expected_hash,
-                candidate_final_sha256=adapting[-1]["sha256"])
+    return dict(
+        initial_sha256=fixed[0]["sha256"], frozen_sha256=expected_hash,
+        candidate_final_sha256=adapting[-1]["sha256"],
+        trainable_actor_parameters_per_task={
+            arm: [row["trainable_parameters"] for row in rows if row["event"] == "start"]
+            for arm, rows in (("feedback-update", adapting), ("feedback-frozen", fixed))
+        },
+    )
+
+
+def read_gpu_samples(paths):
+    by_run = {}
+    for path in paths:
+        with path.open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            if reader.fieldnames != ["utc", "run", "pid", "gpu_memory_mib"]:
+                raise ValueError(f"Unexpected GPU sampling format: {path}")
+            for row in reader:
+                instant = datetime.fromisoformat(row["utc"].replace("Z", "+00:00"))
+                pid, memory = int(row["pid"]), int(row["gpu_memory_mib"])
+                if instant.utcoffset() is None or pid <= 0 or memory < 0:
+                    raise ValueError(f"Invalid GPU observation: {path}")
+                observations = by_run.setdefault(row["run"], {})
+                if observations.setdefault((instant, pid), memory) != memory:
+                    raise ValueError(f"Conflicting GPU observations for {row['run']}")
+    return by_run
+
+
+def summarize_resources(run, gpu):
+    segments, incomplete = [], []
+    for path in sorted(run.glob("*resources*.txt")):
+        fields = path.read_text(encoding="utf-8").splitlines()
+        elapsed = next((line.rsplit("):", 1)[-1] for line in fields
+                        if "Elapsed (wall clock) time (" in line), None)
+        rss = next((line.rsplit(":", 1)[-1] for line in fields
+                    if "Maximum resident set size (kbytes):" in line), None)
+        status = next((line.rsplit(":", 1)[-1] for line in fields if "Exit status:" in line), None)
+        if elapsed is not None:
+            duration = sum(float(v) * 60**index for index, v in enumerate(reversed(elapsed.split(":"))))
+        else:
+            shell_time = next((match for line in fields
+                               if (match := re.fullmatch(r"real\s+(\d+)m([\d.]+)s", line))), None)
+            duration = (60 * int(shell_time[1]) + float(shell_time[2])) if shell_time else None
+        if duration is None:
+            incomplete.append(path.name)
+            continue
+        segments.append(dict(file=path.name, elapsed_s=duration, max_rss_kib=int(rss) if rss is not None else None,
+                             exit_status=int(status) if status is not None else None))
+    report = dict(process_segments=segments, incomplete_process_logs=incomplete,
+                  logged_process_wall_s=sum(s["elapsed_s"] for s in segments) if segments else None,
+                  max_logged_rss_kib=max((s["max_rss_kib"] for s in segments if s["max_rss_kib"] is not None),
+                                         default=None))
+    observations = gpu.get(run.name, {})
+    times = sorted({instant for instant, _ in observations})
+    report["gpu_samples"] = dict(
+        count=len(observations), sampled_peak_mib=max(observations.values(), default=None),
+        first=times[0].isoformat() if times else None, last=times[-1].isoformat() if times else None,
+        largest_gap_s=max(((b - a).total_seconds() for a, b in zip(times, times[1:])), default=None),
+    )
+    return report
 
 
 def audit_formal_config(config, arm, seed):
@@ -181,12 +240,16 @@ def main():
     parser.add_argument("--reference", choices=("perfect-memory", "recall", "packnet", "ewc"),
                         default="perfect-memory")
     parser.add_argument("--official-single-task-auc", type=Path, required=True)
+    parser.add_argument("--gpu-samples", type=Path, action="append", default=[],
+                        help="Raw cw_sample_gpu CSV, repeat for multiple leases")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     arms = (args.reference, "feedback-update", "feedback-frozen")
     results = {arm: {} for arm in arms}
     core_audit = {}
     fork_audit = {}
+    resources = {}
+    gpu = read_gpu_samples(args.gpu_samples)
     runtime_modes_across_seeds = set()
     single_task_auc = json.loads(args.official_single_task_auc.read_text(encoding="utf-8"))["single_task_auc"]
     for seed in range(5):
@@ -202,6 +265,7 @@ def main():
             result = summarize(directory)
             result["config_sha256"] = hashlib.sha256(config_bytes).hexdigest()
             result["progress_sha256"] = hashlib.sha256(unique_log(directory, "progress.tsv").read_bytes()).hexdigest()
+            resources[directory.name] = summarize_resources(directory, gpu)
             if tuple(result["task_names"]) != CW10_TASKS:
                 raise ValueError(f"Unexpected task order: {directory}")
             learner_path = directory / "learner_mode.txt"
@@ -239,6 +303,8 @@ def main():
         update, frozen = directories["feedback-update"], directories["feedback-frozen"]
         core_audit[seed] = audit_core(update, frozen, 10)
         fork_audit[seed] = audit_formal_fork(update, frozen, args.prefix, seed, core_audit[seed])
+        shared = args.runs / fork_audit[seed]["source"]
+        resources[shared.name] = summarize_resources(shared, gpu)
     if len(runtime_modes_across_seeds) != 1:
         raise ValueError("SAC comparisons use unmatched learner modes across seeds")
     comparisons = {
@@ -254,6 +320,8 @@ def main():
     reference = comparisons[args.reference]
     output = dict(
         results=results, comparisons=comparisons, core_audit=core_audit, fork_audit=fork_audit,
+        resources=resources,
+        gpu_sample_sources=[dict(file=path.name, sha256=file_sha256(path)) for path in args.gpu_samples],
         old_gain_gate=reference["old_success"]["ci95"][0] > 0,
         new_noninferiority_gate=reference["new_auc"]["ci95"][0] > -0.05,
     )

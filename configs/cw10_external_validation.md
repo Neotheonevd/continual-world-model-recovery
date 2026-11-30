@@ -36,10 +36,11 @@ bash src/cw_formal_seed.sh 0 feedback
 "$CW_ENV/bin/python" src/cw_sample_gpu.py spool/CW10-formal-gpu.csv
 "$CW_ENV/bin/python" src/cw_metrics.py runs --prefix CW10r-grouped \
   --official-single-task-auc analysis/cw_official_archive_reference.json \
+  --gpu-samples spool/CW10-formal-gpu.csv \
   --out analysis/cw10_formal_results.json
 ```
 
-显存采样与训练并行执行。报告采样峰值、采样覆盖时段、训练与实际评测环境步数。首次部署采样前的历史段记录已保存的资源数据及缺口。
+显存采样与训练并行执行。多次租期的原始采样可重复传入 `--gpu-samples`。验收输出逐进程报告采样峰值、覆盖起止时刻、最长采样缺口、已记录的墙钟及最大主存，同时报告训练与评测环境步数和每任务可训练的 Actor 参数数。共享前缀单列一次。缺少日志或采样的历史段保留缺失标记。
 
 ## 开发运行
 
