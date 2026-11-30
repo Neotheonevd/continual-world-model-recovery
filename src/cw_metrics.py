@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 from itertools import product
 import json
 import math
@@ -106,6 +107,24 @@ def audit_core(update, frozen, task_count):
                 candidate_final_sha256=adapting[-1]["sha256"])
 
 
+def audit_formal_config(config, arm, seed):
+    expected = dict(seed=seed, tasks="CW10", steps_per_task=1_000_000, log_every=20_000,
+                    multihead_archs=True, hide_task_id=True)
+    if arm in ("perfect-memory", "feedback-update", "feedback-frozen"):
+        expected.update(batch_size=512, buffer_type="reservoir", replay_size=10_000_000,
+                        reset_buffer_on_task_change=False, cl_method=None)
+        if arm.startswith("feedback-"):
+            expected["feedback_arm"] = arm.removeprefix("feedback-")
+    else:
+        expected["cl_method"] = arm
+    mismatches = {key: (config.get(key), value) for key, value in expected.items()
+                  if key not in config or config[key] != value}
+    if mismatches or config.get("task_list"):
+        raise ValueError(f"Unexpected formal configuration for {arm} seed {seed}: {mismatches}")
+    if arm == "perfect-memory" and config.get("feedback_arm") is not None:
+        raise ValueError(f"Perfect Memory seed {seed} received feedback inputs")
+
+
 def paired_interval(differences):
     """Enumerate the paired, five-seed, percentile-bootstrap distribution."""
     if len(differences) != 5:
@@ -140,11 +159,16 @@ def main():
     for seed in range(5):
         directories = {arm: args.runs / f"{args.prefix}-{arm}-s{seed}" for arm in arms}
         matched_runtime_modes = set()
+        feedback_configs = []
         for arm, directory in directories.items():
-            config = json.loads(unique_log(directory, "config.json").read_text(encoding="utf-8"))
-            if config.get("seed") != seed or config.get("tasks") != "CW10":
-                raise ValueError(f"Unexpected seed or sequence: {directory}")
+            config_bytes = unique_log(directory, "config.json").read_bytes()
+            config = json.loads(config_bytes)
+            audit_formal_config(config, arm, seed)
+            if arm.startswith("feedback-"):
+                feedback_configs.append({k: v for k, v in config.items() if k != "feedback_arm"})
             result = summarize(directory)
+            result["config_sha256"] = hashlib.sha256(config_bytes).hexdigest()
+            result["progress_sha256"] = hashlib.sha256(unique_log(directory, "progress.tsv").read_bytes()).hexdigest()
             if tuple(result["task_names"]) != CW10_TASKS:
                 raise ValueError(f"Unexpected task order: {directory}")
             learner_path = directory / "learner_mode.txt"
@@ -177,6 +201,8 @@ def main():
             results[arm][seed] = result
         if len(matched_runtime_modes) != 1:
             raise ValueError(f"SAC comparisons use unmatched learner modes for seed {seed}")
+        if feedback_configs[0] != feedback_configs[1]:
+            raise ValueError(f"Feedback comparisons differ beyond freezing for seed {seed}")
         core_audit[seed] = audit_core(directories["feedback-update"], directories["feedback-frozen"], 10)
     if len(runtime_modes_across_seeds) != 1:
         raise ValueError("SAC comparisons use unmatched learner modes across seeds")
