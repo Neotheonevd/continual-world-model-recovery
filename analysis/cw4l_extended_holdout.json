@@ -1,0 +1,2558 @@
+{
+  "scenario_seed": 20261261,
+  "horizon": 200,
+  "scenarios_per_task": 128,
+  "results": {
+    "faucet-close-v1": {
+      "actors": {
+        "pm": {
+          "run": "CW4L-perfect-memory-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "f219dbe2a5bf4fcdec01942814c9cc2cdce36a1a32c8f4d2a179b6e2f74ae7f1",
+          "training_seed": 127,
+          "feedback": false
+        },
+        "update": {
+          "run": "CW4L-feedback-update-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "8e3b3a32d2a336ae5aed3867c8196727b7aec0455c64e2e7852064ceec60d847",
+          "training_seed": 127,
+          "feedback": true
+        },
+        "frozen": {
+          "run": "CW4L-feedback-frozen-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "6f48be9033ffb2f358fa27a01ad452a39f9548891e54c4cdb50c70a86bf35a34",
+          "training_seed": 127,
+          "feedback": true
+        }
+      },
+      "episodes": [
+        {
+          "scene_seed": 1824865686,
+          "reset_sha256": "9824236d09995383554d94e6aa22370eff1f6d5d3bba0bc9ed8f1f6a378205bf",
+          "first_success": {
+            "pm": 106,
+            "update": 87,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1864769547,
+          "reset_sha256": "fa667387deca0f924dfb162356d0505fe59126104e7972dd3f6d9d47bc806173",
+          "first_success": {
+            "pm": 122,
+            "update": 87,
+            "frozen": 100
+          }
+        },
+        {
+          "scene_seed": 286792975,
+          "reset_sha256": "5bd8748baf32fa2324ffddf55f7b103011ab4b8ac17f5cd92dff02d3dc145e4a",
+          "first_success": {
+            "pm": null,
+            "update": 92,
+            "frozen": 158
+          }
+        },
+        {
+          "scene_seed": 87223688,
+          "reset_sha256": "42f7f1a937204a6e4e2ea2d88db690447df153ee08b211a7259dd64deb83976d",
+          "first_success": {
+            "pm": 89,
+            "update": 86,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1061682979,
+          "reset_sha256": "1cbb3d9e1e5ea26d1d0a3fee2becb473b56c8ad30e3fa3b98b921a2039c37750",
+          "first_success": {
+            "pm": null,
+            "update": 86,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 477205151,
+          "reset_sha256": "a129936671d89b49ba0cfcc2208bdb8057b136114bfcdf3e2a6a04f9f6cbd078",
+          "first_success": {
+            "pm": 119,
+            "update": 88,
+            "frozen": 92
+          }
+        },
+        {
+          "scene_seed": 1803048191,
+          "reset_sha256": "bcb3435c5a9870a2a10ce21ce516d18ab4678288d56c0097e116226c988bf8da",
+          "first_success": {
+            "pm": 112,
+            "update": 88,
+            "frozen": 96
+          }
+        },
+        {
+          "scene_seed": 1865199587,
+          "reset_sha256": "eedf59e7614f3788303fea25a7bc8db12fd9e4780ca4ad26fa5620e7b2a77f28",
+          "first_success": {
+            "pm": 99,
+            "update": 93,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 668883251,
+          "reset_sha256": "ded8346c7978da039861aeb8fbc47a8ba48713a0ea4f69bddf0364f90632df16",
+          "first_success": {
+            "pm": 118,
+            "update": 89,
+            "frozen": 95
+          }
+        },
+        {
+          "scene_seed": 404048120,
+          "reset_sha256": "78a13c05602ba3328cba36a2642fe7b1103e766849b79c56e39723912d51e540",
+          "first_success": {
+            "pm": 136,
+            "update": 87,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 68719286,
+          "reset_sha256": "6f6699f5fbaf0691151d8c18610ba0cc2265ad3205f9a8f31cc480637ad76566",
+          "first_success": {
+            "pm": 115,
+            "update": 87,
+            "frozen": 100
+          }
+        },
+        {
+          "scene_seed": 405772390,
+          "reset_sha256": "d16bbb92160026766828b92b882bb1653b28b282d352b0e281cc791cceb826d9",
+          "first_success": {
+            "pm": 112,
+            "update": 112,
+            "frozen": 90
+          }
+        },
+        {
+          "scene_seed": 530009738,
+          "reset_sha256": "27bd3b1e6593429d64448ed6863cc234197896b2edd16e2bec062e26586207a9",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 109
+          }
+        },
+        {
+          "scene_seed": 790911517,
+          "reset_sha256": "d94db669db8e683c8f3a445d926b3f452cef9450b82caddc963ae6d2ea5ca64c",
+          "first_success": {
+            "pm": null,
+            "update": 85,
+            "frozen": 108
+          }
+        },
+        {
+          "scene_seed": 113482436,
+          "reset_sha256": "874af3812ad02c59a3e3bffe6a514b642dead3fca5e293bea29f697afe24dbd6",
+          "first_success": {
+            "pm": 138,
+            "update": 126,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1428891771,
+          "reset_sha256": "e5715a2a0761f56e2febfc20dee5398b45dc1d872ea4215160a9747f362e89b9",
+          "first_success": {
+            "pm": 101,
+            "update": 86,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 715825850,
+          "reset_sha256": "bf97bfe7af4c3a993c059cea45de46c13cbf1c504849f32210bca78832fd849b",
+          "first_success": {
+            "pm": 94,
+            "update": 93,
+            "frozen": 101
+          }
+        },
+        {
+          "scene_seed": 187834184,
+          "reset_sha256": "1db30ac543d81fc131f27b0a7b96ab3d1891c51f48e6824c1dd0790a178eac78",
+          "first_success": {
+            "pm": null,
+            "update": 127,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 775830122,
+          "reset_sha256": "e39f3f894d9818e7f30739fc4be41ccb01de46e75b961e9dd4d6c0c7def8b16e",
+          "first_success": {
+            "pm": 100,
+            "update": 87,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 1798837006,
+          "reset_sha256": "9454c06589acc86b0e5d0956c5c44556db14bc834ef602d66edfc108ef23a461",
+          "first_success": {
+            "pm": 98,
+            "update": 96,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1891862504,
+          "reset_sha256": "74c6d60efba49010c5e95b4bb12db1b0831ff0677beec4c8529a833820d02bb3",
+          "first_success": {
+            "pm": 92,
+            "update": 88,
+            "frozen": 107
+          }
+        },
+        {
+          "scene_seed": 1808771055,
+          "reset_sha256": "3e68b27f3e67d64d439cef7c127870e419fc3a4369cb8b48a55dd2ff30062d13",
+          "first_success": {
+            "pm": 96,
+            "update": 88,
+            "frozen": 101
+          }
+        },
+        {
+          "scene_seed": 1196020095,
+          "reset_sha256": "676c130bd375bef4480e0b28baafd2b7a11c617d200e7e7b7ebbf12dbb70fbbc",
+          "first_success": {
+            "pm": 103,
+            "update": 86,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1633974386,
+          "reset_sha256": "04487dc98fcd9182ded5ecfaef522ed105256ae619cd97da0da587aad9e5e7ba",
+          "first_success": {
+            "pm": 94,
+            "update": 87,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 1913034546,
+          "reset_sha256": "1b202084cd42a1de0b5cd3839a7456c4996c8f84a0336cdb8f6cdd520b56697b",
+          "first_success": {
+            "pm": 118,
+            "update": 88,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 1455470067,
+          "reset_sha256": "83ba50e7337a0379018787ede7745ae8bad9bb1980bf144d8e5b998ab4f8bfad",
+          "first_success": {
+            "pm": 104,
+            "update": 90,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 100881177,
+          "reset_sha256": "2784b534c6ac4b42b60968b3a2321d3f7fc0462dbb651f13039bf7bdae26fac9",
+          "first_success": {
+            "pm": 168,
+            "update": 90,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 832667856,
+          "reset_sha256": "82e2984ef5f0018ed10bddda168873ee6df3a3454a40e91b224f6d968b52d88a",
+          "first_success": {
+            "pm": 121,
+            "update": 90,
+            "frozen": 91
+          }
+        },
+        {
+          "scene_seed": 1346973803,
+          "reset_sha256": "736033d7b1b6e679883002e56dc17a26e2b881f8b7c1685a0c1dcd3903717b97",
+          "first_success": {
+            "pm": 182,
+            "update": null,
+            "frozen": 110
+          }
+        },
+        {
+          "scene_seed": 1848141103,
+          "reset_sha256": "6e061f90c71ac699afe008d1c36ce539e3597e38db5c2e92be6e5d8b87eb100a",
+          "first_success": {
+            "pm": 114,
+            "update": 95,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 54234028,
+          "reset_sha256": "30312b00ab1cda91c061dc3f10296a0cd1eb931ec8556b557150b888305740b5",
+          "first_success": {
+            "pm": 120,
+            "update": 89,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 479706486,
+          "reset_sha256": "646ec812ac7cfe3b0754262ce29c4c29c0e190352f86cf76cae36d2a3494dab3",
+          "first_success": {
+            "pm": 117,
+            "update": 89,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 1577978871,
+          "reset_sha256": "22c0089d342702bff8e720ec7db9f7301aebdef4abc04eadcb58387c9e02fcab",
+          "first_success": {
+            "pm": 131,
+            "update": 87,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 2062438582,
+          "reset_sha256": "8d0c95858fdddfd704b980c5d3eb16c8447ee12466f79497e5aaf382a3b7bbf5",
+          "first_success": {
+            "pm": 158,
+            "update": 90,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 241154969,
+          "reset_sha256": "fb9caa16efec4272175467114b2fd443fa2d5de22774df832f1575bfa9765f02",
+          "first_success": {
+            "pm": 124,
+            "update": 91,
+            "frozen": 95
+          }
+        },
+        {
+          "scene_seed": 1350308487,
+          "reset_sha256": "47ee1a84b531f678df78aa2aa30c228995ead8827d2ddcb79651f8a70604fbf1",
+          "first_success": {
+            "pm": null,
+            "update": 88,
+            "frozen": 91
+          }
+        },
+        {
+          "scene_seed": 16106351,
+          "reset_sha256": "4dfdf9daacf65a90d65cd74f2d9a57f31bf073e56a5b717029c130d65dda5209",
+          "first_success": {
+            "pm": null,
+            "update": 85,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 1299264268,
+          "reset_sha256": "e656bec92d84e106bf1677c462e08a274b99c97d0a1774b3931707e7d542b74b",
+          "first_success": {
+            "pm": 100,
+            "update": 92,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1594095030,
+          "reset_sha256": "80bb326bf0bd21035752632e649e15df29872c4bf1e4a3aaa2798b4378368c8a",
+          "first_success": {
+            "pm": 97,
+            "update": 88,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 906475548,
+          "reset_sha256": "4c52d3b47c657a0da61657ba5dd7dd989fb504722035a4351c3bacc0b767cea2",
+          "first_success": {
+            "pm": 123,
+            "update": 88,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 1526612192,
+          "reset_sha256": "e0b6d7ef5915760fc6770ca35365b850e587d3b949ed399ecc7130370dea5e26",
+          "first_success": {
+            "pm": null,
+            "update": 113,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 172461997,
+          "reset_sha256": "46e643a5cce51365b04ee98d011c6352c51cc725dceff563abb1905b8e71f1df",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": 107
+          }
+        },
+        {
+          "scene_seed": 306905315,
+          "reset_sha256": "ad634bc60605fcebdacb078dfc5cb18347342efef9889bc418d80db63c10b58d",
+          "first_success": {
+            "pm": 114,
+            "update": 89,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 429744349,
+          "reset_sha256": "8aef998745aa36ffa6f439fd43532d6a0c8591f7a52add4aee8c605e0b46b92b",
+          "first_success": {
+            "pm": 94,
+            "update": 88,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 1412507130,
+          "reset_sha256": "f7e0bb895f4b396537b6a40d5b4709b830c06c775de63c7873bbfda6fefd35b5",
+          "first_success": {
+            "pm": null,
+            "update": 86,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 1982743393,
+          "reset_sha256": "d9d5d1a4ad5b1bad59ab5aba9e7227b42b5847c0493e3f5609d5cbb5bee9c7bf",
+          "first_success": {
+            "pm": 98,
+            "update": 88,
+            "frozen": 101
+          }
+        },
+        {
+          "scene_seed": 134235060,
+          "reset_sha256": "10c5a37315d1d73c12d6be43d3a38095665b3523a7bcfb2994c66d1b425031d3",
+          "first_success": {
+            "pm": 104,
+            "update": 98,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 1446231826,
+          "reset_sha256": "e0c43d74ab5b70f0bc4659e4e8326246d6f338e69cd79bc14c57747ae1e60786",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 561534992,
+          "reset_sha256": "a66dcf1700e99e419eaa6140e4525dccfb0576bd4469b393f5d8f1c0b63f2e59",
+          "first_success": {
+            "pm": null,
+            "update": 93,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 436498546,
+          "reset_sha256": "7695e0a7af860175c214b0b30644ce0b6635cd326f9d0304c45fc76082bcf6a6",
+          "first_success": {
+            "pm": 117,
+            "update": 88,
+            "frozen": 96
+          }
+        },
+        {
+          "scene_seed": 557540400,
+          "reset_sha256": "e3bb8254128f3706b2dc82bfc7ab36e3fea975cdfeba05786ab010eb0f8069d6",
+          "first_success": {
+            "pm": 97,
+            "update": 88,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 2118395557,
+          "reset_sha256": "e68b23dd0a60c50ed2a7a4182bf0a0a8ba7ee8cbf5d707c9109561ea2ffb60c8",
+          "first_success": {
+            "pm": 93,
+            "update": 91,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 1060386817,
+          "reset_sha256": "b910662af323b433840a9738cd0a8b85c1b7ededc4f638aed8482f33a0cdc45e",
+          "first_success": {
+            "pm": 119,
+            "update": 99,
+            "frozen": 90
+          }
+        },
+        {
+          "scene_seed": 1513349571,
+          "reset_sha256": "a7593e3bcd7f1387a524ecdbb1abbcef198fa17eec38ad6bad96a8c649a3133f",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1394125256,
+          "reset_sha256": "d15877ba4f2d0aa62eb2fe89d6bc49001548511d2f47c68f6e163f3d4ee057e6",
+          "first_success": {
+            "pm": 121,
+            "update": 87,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 172633843,
+          "reset_sha256": "25601497ae143ebd10ff00eb31b6f9aa024441cd91128ddbe8fa835393a9de52",
+          "first_success": {
+            "pm": 135,
+            "update": 89,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 8306742,
+          "reset_sha256": "85946c84f05ae0be052c30f7347703d1636a157b98ce3cd2f3226a45b5875758",
+          "first_success": {
+            "pm": 99,
+            "update": 87,
+            "frozen": 101
+          }
+        },
+        {
+          "scene_seed": 1360906477,
+          "reset_sha256": "07ea5a8f568fbf36415dbe3f7c7fd9cf8ad685554a2161202c24eae6c2c7947e",
+          "first_success": {
+            "pm": null,
+            "update": 93,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 1177524635,
+          "reset_sha256": "d91d82e67500a1c88db2c981a095cd7ac3f63939d4a0d750cd00138ceadd9bc4",
+          "first_success": {
+            "pm": null,
+            "update": 88,
+            "frozen": 101
+          }
+        },
+        {
+          "scene_seed": 1030781558,
+          "reset_sha256": "cb1b0d02b369382fcd6cbdedb151a9c350ae779242527b34a659430d6b68f86b",
+          "first_success": {
+            "pm": 118,
+            "update": 87,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1510710441,
+          "reset_sha256": "ef306ad010fe5b25225421ba8af971fdf2a57acf584ea3d899a54ca774fe06eb",
+          "first_success": {
+            "pm": null,
+            "update": 93,
+            "frozen": 109
+          }
+        },
+        {
+          "scene_seed": 1157619914,
+          "reset_sha256": "da0c6107814a95e94107019c0b276af43f290f54c32290a412d056ee41a42a32",
+          "first_success": {
+            "pm": 118,
+            "update": 91,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1320228931,
+          "reset_sha256": "ecfd25fa092d8e5ac62b6c8c9c4a27dde4a1b60567c8a1eb175178fe875be372",
+          "first_success": {
+            "pm": 116,
+            "update": 85,
+            "frozen": 100
+          }
+        },
+        {
+          "scene_seed": 517621642,
+          "reset_sha256": "ddc0ba2c3fa00aae5caec1535b47b2d3234a86ebdc0374694cd3807835a5124c",
+          "first_success": {
+            "pm": 107,
+            "update": 87,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 814077102,
+          "reset_sha256": "87ce01a6ed3fdeb6ef08e024eb10a509f904825fe061e9d4000b6d5a3624e119",
+          "first_success": {
+            "pm": 123,
+            "update": 88,
+            "frozen": 89
+          }
+        },
+        {
+          "scene_seed": 1918667136,
+          "reset_sha256": "34c558b77f605c5c54a52f2ce16c1d859e1f955441b28c016138ea90dca14c7e",
+          "first_success": {
+            "pm": null,
+            "update": 92,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 1565623285,
+          "reset_sha256": "db34fa775dcd666f0047ad18cc63863fe023146214c396c3399bfd55ac28bfdc",
+          "first_success": {
+            "pm": null,
+            "update": 98,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1054672367,
+          "reset_sha256": "a726851535d9ee77a5bd8a668af52bedb655a1fffa8e8267f52bff9d27482504",
+          "first_success": {
+            "pm": 96,
+            "update": 92,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1173187036,
+          "reset_sha256": "0f1c8223737fcf2422539306cad964f3d5013a57fd7a5b2ce2881561f70acca6",
+          "first_success": {
+            "pm": 125,
+            "update": 97,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 1132945964,
+          "reset_sha256": "658807af20911b918ed7056dc2fa49a830ea3bffdc61229688ce3277750a221f",
+          "first_success": {
+            "pm": null,
+            "update": 100,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 22736511,
+          "reset_sha256": "7976146be5acf0d0d13bfcccf6d5489a28474586b078af61eda96a3b4a613498",
+          "first_success": {
+            "pm": 122,
+            "update": 88,
+            "frozen": 92
+          }
+        },
+        {
+          "scene_seed": 1451977549,
+          "reset_sha256": "94f7d56eaceb4082757aeb1ece395196b9bf8e457fe891e73d7c06dfd99b5930",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1421199506,
+          "reset_sha256": "09e7b34acddf7013225afcaedcfd813f8dd4707f99abad68693bb106481718be",
+          "first_success": {
+            "pm": 120,
+            "update": 89,
+            "frozen": 88
+          }
+        },
+        {
+          "scene_seed": 1383389068,
+          "reset_sha256": "4a6a5f8f4fcd428c9400b8ff8ffa308bd08d537d9912aed7485674b0186bf5c4",
+          "first_success": {
+            "pm": null,
+            "update": 87,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 1817022982,
+          "reset_sha256": "e46fb4d8e5bf14a7447202bb3b4e3f57757197e9a7c5c1113d6f1d352f7092bc",
+          "first_success": {
+            "pm": 105,
+            "update": 98,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 577100506,
+          "reset_sha256": "ec6db8747eca852cf45355de0a1709292aa62852448222e053e5a3af29b60323",
+          "first_success": {
+            "pm": 123,
+            "update": 115,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 202873174,
+          "reset_sha256": "c169f4ec39b5d9e24b8f81055eedca64b0b49988e663522e9c2338ff5a42029a",
+          "first_success": {
+            "pm": 102,
+            "update": 88,
+            "frozen": 95
+          }
+        },
+        {
+          "scene_seed": 1816768946,
+          "reset_sha256": "a0be301619ae0ea003e2a93a32045d4039b4a4dfd30f0c88521100ccaca97eb6",
+          "first_success": {
+            "pm": 98,
+            "update": 86,
+            "frozen": 96
+          }
+        },
+        {
+          "scene_seed": 959270336,
+          "reset_sha256": "f545c7f4eb8fca6e66047fd082735c37f23af86dc2b7b15fbccdf224b75227bf",
+          "first_success": {
+            "pm": null,
+            "update": 87,
+            "frozen": 108
+          }
+        },
+        {
+          "scene_seed": 429381264,
+          "reset_sha256": "b18b699e9013a2950717c97b30f3d6eaa08b0790d2040a0bcd6254f69a6e8599",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1141540925,
+          "reset_sha256": "18a6f57b85c86e8b21d4b4f9663d7034c2665761590d1b4cf2550104a64861d4",
+          "first_success": {
+            "pm": 93,
+            "update": 89,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 1365202190,
+          "reset_sha256": "5c156c6dda9063b63bb0a06d1d88eab5f53e5b7a1506fde792e44bd16cb7cfb1",
+          "first_success": {
+            "pm": null,
+            "update": 91,
+            "frozen": 111
+          }
+        },
+        {
+          "scene_seed": 585597989,
+          "reset_sha256": "420643873325cce2b99cfe4d83ca50f14153cff6ddc67ebf7c38d1f80f80951a",
+          "first_success": {
+            "pm": 116,
+            "update": 86,
+            "frozen": 96
+          }
+        },
+        {
+          "scene_seed": 523539135,
+          "reset_sha256": "e60eb5e9db8ecff8f1962a05cd152cd03152dfc3cfe81c9b477d0da31621132d",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 106
+          }
+        },
+        {
+          "scene_seed": 509874580,
+          "reset_sha256": "6aa61b9212cad671ab43b63f453525c3bd27c0ff8ba6ac1ab076f73c39d8bde6",
+          "first_success": {
+            "pm": 130,
+            "update": 88,
+            "frozen": 91
+          }
+        },
+        {
+          "scene_seed": 2146410928,
+          "reset_sha256": "a0879904837ed4d81b2c276880619aad25d69aef08e6f84cfebc0b5d5e7347eb",
+          "first_success": {
+            "pm": 131,
+            "update": 90,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 521094063,
+          "reset_sha256": "9eaafa8f30b13c49af0663d243b0e8f16c1b39beed0684b08219425e63891c8f",
+          "first_success": {
+            "pm": 128,
+            "update": 90,
+            "frozen": 89
+          }
+        },
+        {
+          "scene_seed": 81479164,
+          "reset_sha256": "fbc8e26539b36f052e5274f7a21f2310b1f05dca45a0d76c813bc290998dbfcc",
+          "first_success": {
+            "pm": null,
+            "update": 83,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 965568255,
+          "reset_sha256": "76d3ee03c80a62938a9e90a2c0e2f1db6cf887280083b0832329b329ded45147",
+          "first_success": {
+            "pm": 90,
+            "update": 89,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 492567529,
+          "reset_sha256": "7f040d0e933fc60eb9c6827805385355555655ff6ebca7a33d418664527a6898",
+          "first_success": {
+            "pm": 108,
+            "update": 90,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 1252061586,
+          "reset_sha256": "7d221b2d989b7400c76a3d4621529afd26090bbd0688e8a5bdf11fabb338185b",
+          "first_success": {
+            "pm": 109,
+            "update": 95,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 332616097,
+          "reset_sha256": "b3c6e832ad2074f1c78b208dec28c4589ae39c2a06337879b0038439a91827ee",
+          "first_success": {
+            "pm": 100,
+            "update": 87,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1625103599,
+          "reset_sha256": "b76d38783e36ea7f24d23c7a8ae52b98b4ca4d593101ed5e3ca54929574997ae",
+          "first_success": {
+            "pm": 102,
+            "update": 93,
+            "frozen": 100
+          }
+        },
+        {
+          "scene_seed": 1674131029,
+          "reset_sha256": "da81309557087d34b2361c6e2a55f9752ffb9ab00d5ded15ace3b06e2173f12d",
+          "first_success": {
+            "pm": 94,
+            "update": 90,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1668106995,
+          "reset_sha256": "8d5ee3d3bbdaa773750e5f7cc3b874d8064a53ec1820a599b03824d0409317c2",
+          "first_success": {
+            "pm": null,
+            "update": 87,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 1619608488,
+          "reset_sha256": "fc0e38842fb0572f4040f9c90ae59bbc8d4b26396bdb13d9d46be42046772e02",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 97
+          }
+        },
+        {
+          "scene_seed": 243509869,
+          "reset_sha256": "cf331969d6cb197d319203d8a57ea8bb82a8120526b6cc145fad0320af55ca5e",
+          "first_success": {
+            "pm": 119,
+            "update": 91,
+            "frozen": 91
+          }
+        },
+        {
+          "scene_seed": 1794621505,
+          "reset_sha256": "d894569080e2594125a9c8c69785c7ef7808a8e162f56810b9c798eea222ab09",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1809311478,
+          "reset_sha256": "873978771e6613a34866af7f6ada196856988fc284a10d24b385f442cfb91169",
+          "first_success": {
+            "pm": 140,
+            "update": 90,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 642950832,
+          "reset_sha256": "557a7edd6aea12d202ab5f4dc28ab1f428211605edb3e012cda75614bfb0b983",
+          "first_success": {
+            "pm": null,
+            "update": 99,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 272925523,
+          "reset_sha256": "b7eef79917f176a8bc0929821e7a7e70c0a8796585b650b07d268124d5aef53e",
+          "first_success": {
+            "pm": 108,
+            "update": 86,
+            "frozen": 99
+          }
+        },
+        {
+          "scene_seed": 542403062,
+          "reset_sha256": "281962e3e48af626d002f1667e7b330862e5888e9af6686bc08f357df3471479",
+          "first_success": {
+            "pm": null,
+            "update": 92,
+            "frozen": 107
+          }
+        },
+        {
+          "scene_seed": 1395693010,
+          "reset_sha256": "9ef5b18f1ee2e8346492ce245d9ef1b1d26179c86200bbd683cf2fd9a306928e",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1495575365,
+          "reset_sha256": "dd0784bcfaf9472fde737e4030fb73cc3e7ddd7ee98ad3732c9f2b15489f0be3",
+          "first_success": {
+            "pm": 96,
+            "update": 96,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 190141615,
+          "reset_sha256": "a720a811ea11d7b8dd538f24df2e04316d6af6ac08ad4ccf75c981fb35e9544c",
+          "first_success": {
+            "pm": 91,
+            "update": 91,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 990059179,
+          "reset_sha256": "723da5ac4be7885c01a791dfb4ccd79b10e3bfefcac6a2a3d9e5911df315223e",
+          "first_success": {
+            "pm": 154,
+            "update": 92,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 1135879419,
+          "reset_sha256": "fbbf19db1ad0708a4bee25390765840c532018837cb91884d5106e5bbb1fb179",
+          "first_success": {
+            "pm": 181,
+            "update": 90,
+            "frozen": 107
+          }
+        },
+        {
+          "scene_seed": 1875798510,
+          "reset_sha256": "d93d2e6c49f2698da34dd401dd441883405942f8c1b340bd052a19c2ef0c0e6d",
+          "first_success": {
+            "pm": 114,
+            "update": 88,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 742891979,
+          "reset_sha256": "f39862cad3b2a5e3ae07ca86360149300c5428c78b28b06b30c82d0122d43ae6",
+          "first_success": {
+            "pm": 199,
+            "update": 88,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 1330446959,
+          "reset_sha256": "683e98fd2831184af11e993e33fc5765320dfa32cda6f2f0cff9fb1ad86d58a3",
+          "first_success": {
+            "pm": 97,
+            "update": 88,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1703402478,
+          "reset_sha256": "dbc4852d078591bfe963827617fb436a005b1a12bca828edfc413c394231eb25",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 911438184,
+          "reset_sha256": "b8c3160dc41728f5ee8dd703efaed3c66297d600fca6b65272dde15fbd044d27",
+          "first_success": {
+            "pm": 96,
+            "update": 89,
+            "frozen": 96
+          }
+        },
+        {
+          "scene_seed": 1648291294,
+          "reset_sha256": "2e0d57de2d00d437d526723622c1743374c721d7b4a965f929a666849ad36c90",
+          "first_success": {
+            "pm": 105,
+            "update": 88,
+            "frozen": 94
+          }
+        },
+        {
+          "scene_seed": 826523262,
+          "reset_sha256": "60fc5fde1bc2e42b5dd7208f43f6d756fc27a23719f69e8139d0f562fd8d05d2",
+          "first_success": {
+            "pm": null,
+            "update": 86,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 334520324,
+          "reset_sha256": "611c36e3ef3a7f7b983cf0120425c748a50e582bde17f341733b2079801d333b",
+          "first_success": {
+            "pm": 104,
+            "update": 87,
+            "frozen": 105
+          }
+        },
+        {
+          "scene_seed": 689320941,
+          "reset_sha256": "1f87ac966d4edce33c22b30a618711c925aec5c6d0e23cc2c5f576661bbd56bd",
+          "first_success": {
+            "pm": 144,
+            "update": 87,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1723536884,
+          "reset_sha256": "ffe5ee68ba73da8958d94bb7ad39da29e48e6a7db2ce815afb08bbb1956b4733",
+          "first_success": {
+            "pm": null,
+            "update": 95,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 1232556315,
+          "reset_sha256": "58dbcb3bbb485159bc7ec8bfcde452982234a51ec485f35900521552b0fcc8ba",
+          "first_success": {
+            "pm": null,
+            "update": 92,
+            "frozen": 98
+          }
+        },
+        {
+          "scene_seed": 1845977201,
+          "reset_sha256": "ba95a09e0e04343f609c408817a07140a3fde3cd4e3f448037e811d51a432744",
+          "first_success": {
+            "pm": 100,
+            "update": 86,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 87074280,
+          "reset_sha256": "7b9428de35ee7d89f518bd200635aa92aedbb1a23d2234a78a750d11d0741e80",
+          "first_success": {
+            "pm": 116,
+            "update": 91,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1240002556,
+          "reset_sha256": "f570ab36cf94020c67eec178907c96c822cfa380e07a8f44c12ff7410ab5f5d5",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": 103
+          }
+        },
+        {
+          "scene_seed": 435656479,
+          "reset_sha256": "71bb5831bd389947df3f40a3409e0adf02611ff148de1ad9048150192b63dc79",
+          "first_success": {
+            "pm": null,
+            "update": 86,
+            "frozen": 106
+          }
+        },
+        {
+          "scene_seed": 1163586396,
+          "reset_sha256": "980e716444fc2020f1b4558cadd28fc5d02e6c29873a70fbc9426372055f6a41",
+          "first_success": {
+            "pm": 99,
+            "update": 92,
+            "frozen": 102
+          }
+        },
+        {
+          "scene_seed": 397971216,
+          "reset_sha256": "1f8f99893aba965ca75cec6e8d692b4a890f102dc14ebfedfb83385b3b0c9ccd",
+          "first_success": {
+            "pm": null,
+            "update": 89,
+            "frozen": 104
+          }
+        },
+        {
+          "scene_seed": 1774956154,
+          "reset_sha256": "34e920a185a56f5a8f3b2c5be9258812b7cc10b571026c855cca6385a3e29d5e",
+          "first_success": {
+            "pm": 117,
+            "update": 88,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1681125417,
+          "reset_sha256": "dbd6fcab6199bf0ff2b914ddae4081f99cf246b8b338cf509282e5bd77213670",
+          "first_success": {
+            "pm": null,
+            "update": 94,
+            "frozen": 106
+          }
+        },
+        {
+          "scene_seed": 698238365,
+          "reset_sha256": "5623da84c26bcc8d7dc6e6fd0b887d22ea7a1d0a30d12eaacb3a5ff352d4eb14",
+          "first_success": {
+            "pm": 115,
+            "update": 88,
+            "frozen": 93
+          }
+        },
+        {
+          "scene_seed": 1873369235,
+          "reset_sha256": "a96040b80d8f0bafa9f6435a6795a1b577ef63b5ef38abbc09755e326d90fea6",
+          "first_success": {
+            "pm": 100,
+            "update": 86,
+            "frozen": 98
+          }
+        }
+      ],
+      "summary": {
+        "100": {
+          "arms": {
+            "pm": {
+              "successes": 28,
+              "capped_mean_time": 99.921875
+            },
+            "update": {
+              "successes": 122,
+              "capped_mean_time": 90.1015625
+            },
+            "frozen": {
+              "successes": 68,
+              "capped_mean_time": 98.125
+            }
+          },
+          "paired": {
+            "update_vs_frozen": {
+              "success_difference": 0.421875,
+              "success_difference_95": [
+                0.328125,
+                0.515625
+              ],
+              "left_only": 57,
+              "right_only": 3,
+              "mean_time_saved": 8.0234375,
+              "mean_time_saved_95": [
+                7.0466796875,
+                8.90625
+              ]
+            },
+            "update_vs_pm": {
+              "success_difference": 0.734375,
+              "success_difference_95": [
+                0.65625,
+                0.8125
+              ],
+              "left_only": 94,
+              "right_only": 0,
+              "mean_time_saved": 9.8203125,
+              "mean_time_saved_95": [
+                9.03125,
+                10.59375
+              ]
+            }
+          }
+        },
+        "200": {
+          "arms": {
+            "pm": {
+              "successes": 88,
+              "capped_mean_time": 141.5703125
+            },
+            "update": {
+              "successes": 127,
+              "capped_mean_time": 91.5703125
+            },
+            "frozen": {
+              "successes": 126,
+              "capped_mean_time": 101.5859375
+            }
+          },
+          "paired": {
+            "update_vs_frozen": {
+              "success_difference": 0.0078125,
+              "success_difference_95": [
+                -0.015625,
+                0.0390625
+              ],
+              "left_only": 2,
+              "right_only": 1,
+              "mean_time_saved": 10.015625,
+              "mean_time_saved_95": [
+                7.43671875,
+                12.695507812499999
+              ]
+            },
+            "update_vs_pm": {
+              "success_difference": 0.3046875,
+              "success_difference_95": [
+                0.21875,
+                0.390625
+              ],
+              "left_only": 40,
+              "right_only": 1,
+              "mean_time_saved": 50.0,
+              "mean_time_saved_95": [
+                42.4912109375,
+                57.859765624999994
+              ]
+            }
+          }
+        }
+      },
+      "environment_steps": 76800,
+      "reset_protocol": "restore_original_faucet_pose"
+    },
+    "push-back-v1": {
+      "actors": {
+        "pm": {
+          "run": "CW4L-perfect-memory-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "f219dbe2a5bf4fcdec01942814c9cc2cdce36a1a32c8f4d2a179b6e2f74ae7f1",
+          "training_seed": 127,
+          "feedback": false
+        },
+        "update": {
+          "run": "CW4L-feedback-update-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "8e3b3a32d2a336ae5aed3867c8196727b7aec0455c64e2e7852064ceec60d847",
+          "training_seed": 127,
+          "feedback": true
+        },
+        "frozen": {
+          "run": "CW4L-feedback-frozen-s127",
+          "checkpoint": "checkpoints/actor",
+          "sha256": "6f48be9033ffb2f358fa27a01ad452a39f9548891e54c4cdb50c70a86bf35a34",
+          "training_seed": 127,
+          "feedback": true
+        }
+      },
+      "episodes": [
+        {
+          "scene_seed": 1675544003,
+          "reset_sha256": "27b286109dbc546135739be1c5dab6b3359ba4e1aedd1e4e304e48d4c29909a8",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 505455021,
+          "reset_sha256": "1266b8290496c7634ea016f6330397d8ae3f4ab187167a328cd966829d2ab8fe",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1921150926,
+          "reset_sha256": "2deb224571cd47cb70add270b492f0b3f825d80c646585fcefb4fd37c4064c87",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1385434161,
+          "reset_sha256": "6c25e33d34a820f6a3d27c481c8fede74dd1a72be81115d04f4cf76035ebfbf7",
+          "first_success": {
+            "pm": null,
+            "update": 58,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1607119703,
+          "reset_sha256": "2915b843866ed207fae604275285d1afb03225a06eb9db33be648ca4d16b3746",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 7669623,
+          "reset_sha256": "aa4ff5c8bddf77705e605547993874061c3a67906f4f245cb262473791864717",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 138141635,
+          "reset_sha256": "4d2028114b27bf4d4e90368b835274888bd4cc9fa5364e722e34dd9fa795f4be",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 172739375,
+          "reset_sha256": "8882f0fb20eadd24552e6ef6a2f8e4e93890abdbcf2fc29b95683a11b89134bb",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1563668416,
+          "reset_sha256": "ca9d8ffe40d2bc25bec5ac1d621ce2e72ed0a04384cb90d23c841bb564c2cf68",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 301590636,
+          "reset_sha256": "7bf4e744860f1734453e6508d116cba3954cfc40085c8498eb9f92ca0d4a062c",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 598188436,
+          "reset_sha256": "4b8948397656936b7a7e1489de46ec414e64d4c5378fbedaa69b2436fc2f4f14",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 564620579,
+          "reset_sha256": "66cb98f8e5c1d0876286bc8d103f932a2d43f258250b34e67a3bc8f8b464c6e0",
+          "first_success": {
+            "pm": null,
+            "update": 90,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 212634383,
+          "reset_sha256": "a949d51781775c2f96e0095a3b3c483e390a4d5aadcb1710107d19667df25f44",
+          "first_success": {
+            "pm": null,
+            "update": 52,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1972735294,
+          "reset_sha256": "5d45641c01ae4539657b89fdb6124fae309bdbe65db7a33534bea7049a990983",
+          "first_success": {
+            "pm": null,
+            "update": 53,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1538698888,
+          "reset_sha256": "81caa3d8a3a01eb7d8e0598be9e0f810efbe275e84a306b38a3431f897d18d17",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1048404490,
+          "reset_sha256": "666468bff0f256a1c47d2634fcb99e9d0873f959c688b2e0f91f65c9e6b69dcc",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2017212174,
+          "reset_sha256": "da9b0344497b0b5f33a50a3aa06eda57456f1b1100a4935d4d403707bf310012",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 494521091,
+          "reset_sha256": "f1690d8b8e3bf10e260d95152898fa7fbc655bf835409233193f9f4b82785341",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 812028063,
+          "reset_sha256": "3d1888d33d853feec466649fbb6def5ed841e1f0f27941337727b568bf903f65",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2096295934,
+          "reset_sha256": "58d2eb7757ad82d70083198458105330e412132308ff5e0f5c845b20b4d8fad1",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1449444628,
+          "reset_sha256": "7e2c4e9ab6e79446fe022e5b8d580d50a9a607c309c3a7b2e448aea4ca975293",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1543373624,
+          "reset_sha256": "2eb1a416f83502d15295f586dbc9de95c357af395c894922517b998abe9dc2ed",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1024057851,
+          "reset_sha256": "5122732d3d43d593368323745fb17b35f5e576166b0d827c4ce0f8dc6463890b",
+          "first_success": {
+            "pm": null,
+            "update": 51,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1598301343,
+          "reset_sha256": "928bf5a2bc8e6d63b36f3e2fbbcc05c0ec9b2ab3db16015bd38d88193d829d59",
+          "first_success": {
+            "pm": null,
+            "update": 55,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 255384931,
+          "reset_sha256": "74294f0d2cd005305f570396002cdcf07bacf9d1538e91d037e5d9287be9461f",
+          "first_success": {
+            "pm": null,
+            "update": 52,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 44909147,
+          "reset_sha256": "0249d1bf7af755d987892fb0cc7e8942dccd543f91da20bbb78f7c2c73fc21e6",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2112280905,
+          "reset_sha256": "d55437dfb907aad257f8b334d244f1d32be6ec948354be9eb2c27d539ef0cff7",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1277999306,
+          "reset_sha256": "1ab864261b9826d79a37defde97c79303e53ddad5e0757fb3a725c4e6ab21543",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 727290374,
+          "reset_sha256": "b2912cd7d65bf35beec6f407b66ed8f0bba0aabf024d1ee06f3b9d3d949d6213",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1985983845,
+          "reset_sha256": "bc1ccd285703327589e928c02c564150131837ac9c8c7dd51f0d2eeacf3f1600",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1588441298,
+          "reset_sha256": "289d48534c7f7bf523e5b05f0e9e051308627309a4f7a0bf3211d6fc120e72e6",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1685804561,
+          "reset_sha256": "c2914894ae1134f7105d5087ace448c3fdc6ab9deb125982f840a12d584fd40a",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 372562704,
+          "reset_sha256": "168603999fdfe50364d6ccc77f1f9f53536138a5e6aaed9e9b2ae6f98c09b4d0",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 192834731,
+          "reset_sha256": "6751dd3843d3645767e1c8223b1690742c906130b80ff487bb67feeae0ace5bd",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1935807529,
+          "reset_sha256": "c4b2caff8d7295ae75152adf71e4375b727f65802aee27856fb323a3b589c9db",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 132355019,
+          "reset_sha256": "3f377d409b1593a62455376e4a2a6b1065535ee035a591749cee1d2f7fbad705",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 913180544,
+          "reset_sha256": "086fb5be1b93766bda47196ea94bb3398568aa92a000a239ad17ffdf38ab18c6",
+          "first_success": {
+            "pm": null,
+            "update": 59,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2063503447,
+          "reset_sha256": "894b1dbc54f50229c78bb63befb72679fd359140fff6536cb13149bfde6f4c75",
+          "first_success": {
+            "pm": null,
+            "update": 38,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1965118190,
+          "reset_sha256": "920fe854a4e18da4d8146765663abd8c3d04c52555bb78aa7e16a3ffbba184b9",
+          "first_success": {
+            "pm": null,
+            "update": 55,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1823355498,
+          "reset_sha256": "34fb775a2fa6f5399143adc2e2dfee46a0967d4ecb1ea038717806fe51302d24",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 877506954,
+          "reset_sha256": "f81ad5ca6ca17df4de0ddabf4d2acb5a39f244907ba6aea86a242357e8c8607b",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 657457006,
+          "reset_sha256": "2390cd42a2dd4540f73fedf6fc620c2da64c1fa124182afe485f34bc34285a0c",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 293571863,
+          "reset_sha256": "4c7dc8ac5564d85e24054e11d4d63596757612a4bb8971ebac95e04527ab54d8",
+          "first_success": {
+            "pm": null,
+            "update": 48,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 946635257,
+          "reset_sha256": "b2b6a26b2ee1c0e94923fdd757876bfe1fc2ac83e1985dd12c5d654aad92a9d2",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1816291499,
+          "reset_sha256": "d27f75e7b0b94597cf7c5be889401e5748b8110922fc654df46be7d5257b915a",
+          "first_success": {
+            "pm": null,
+            "update": 51,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1431166470,
+          "reset_sha256": "d7f4b812c0cfc7aba07f9c58022db74f7ebb6dea4acb4aa054763168c8ab4eb9",
+          "first_success": {
+            "pm": null,
+            "update": 50,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1609831465,
+          "reset_sha256": "fce469274f7908d4fe21caebacfe10252f59a52e1c1f304fae3b12374ed74b99",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 881962639,
+          "reset_sha256": "540bab7424994e1c40b56ca84a3587407ba947ced5e0dc3ab02d0a7f37ae826d",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1273191293,
+          "reset_sha256": "15f942944467eac93b3f93d11472ec0772e5a7b066d1b847215db355ae970efb",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1434444458,
+          "reset_sha256": "f754ddbf67c0948474bd5f7c7ae6dda446d1450df640d54eeb42acd435aa5cd9",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 512338889,
+          "reset_sha256": "0bcfba7b727706fdfc1a1ae0b98579a4b76aa2ba6f52e8448e02fafae140bc88",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 187069331,
+          "reset_sha256": "0785c3a57b81a5040c7cfa0183af591df971da94dfa97d7f8f64fbd611d787c7",
+          "first_success": {
+            "pm": null,
+            "update": 48,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 983640706,
+          "reset_sha256": "9f8fb6333377f863a70d2507ec25181f556e1275dcfdafa7bb0c986e24449ff3",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 10864151,
+          "reset_sha256": "bfbc77e3e422290f07246554f164be2d836b23a8ce49e70ff39841bed4f96680",
+          "first_success": {
+            "pm": null,
+            "update": 54,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 455732365,
+          "reset_sha256": "cc6e45903732d1f26d84ddcbeaca92e7427d5c572fdb43a7d82a706f004861dc",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1218525423,
+          "reset_sha256": "db2374ee8a2746ab5e21d5016438eb5cadd9e1e38d2b630254dbe9c7012115dc",
+          "first_success": {
+            "pm": null,
+            "update": null,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 413612238,
+          "reset_sha256": "34780bc897562acc6727c567963445c60f84edddcf8982d5683d12251056787d",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 519544178,
+          "reset_sha256": "55b915cd995a960e090f96d1068ce70d43c197eead374abf30a12027eaf43839",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1304461077,
+          "reset_sha256": "f11555d14a0308798d6318ae936655f36b75765a255fd8cb550a3755a10b8907",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 939943648,
+          "reset_sha256": "cac75c7a95da30a2d0c1c21195fb16c9186208773eb7dcd00f4bca5ef3418dd0",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1827113894,
+          "reset_sha256": "386c2910bd958983cc7630a506a4905534dadf6ebbbf59c88ce5c7df3a830c28",
+          "first_success": {
+            "pm": null,
+            "update": 50,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 23055949,
+          "reset_sha256": "c4ede2f64843257f6942888e0067100fc24a6dd2bcf2da0b5f872688656da908",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1209699221,
+          "reset_sha256": "690335efa29ab173e1d5d539a5260686cbe0098521d88ec38a0b2a171c7e3008",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2046215061,
+          "reset_sha256": "844f3f9697e878dd7e3f2b2e025d0a4617cca79c08b71b1da86ae68940322a79",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2139700856,
+          "reset_sha256": "b3c6e9bb32102416f590d9ff344acf50439aaaaa7d80a0c031ff6ef6bc75dd7a",
+          "first_success": {
+            "pm": null,
+            "update": 51,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 37683964,
+          "reset_sha256": "f3523575a40b0b9cc9ddec78c0b733b02bfaa2448babb4e95dd1573e3f8b8644",
+          "first_success": {
+            "pm": null,
+            "update": 48,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 635743047,
+          "reset_sha256": "6a0192607ac4a0a0b721498d0850e5189ecb391e85480d306db7c0e6c00a604a",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2142185497,
+          "reset_sha256": "d69067eb96dbe2ba653aaa4d231af57c2b90dc9cc97f8c22dd6844d835714dac",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1942303402,
+          "reset_sha256": "7d68d2baaa79ab3840645a9e7c2c481a6f7c04ac8a5b902d9ff307f7eb425ab8",
+          "first_success": {
+            "pm": null,
+            "update": 50,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1958809741,
+          "reset_sha256": "dea77d7ffe491a5d1a5a12283b602917ccdc035f7e991cef476bbbbea72058b4",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1086092667,
+          "reset_sha256": "50e15c8423ef1c572c02ac62e34091c7716bfd960c06455a2e7c327e3c6c9e28",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 495003756,
+          "reset_sha256": "df281c2fd2dfaf74baf707280e7cf05f0c13e56c15c279e01ba8efc4bd1147fe",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 318677682,
+          "reset_sha256": "f05e3e939d3ddae6b04a3a75a649d5dfaf9cf43a21caa86c22735bfcd7b383cc",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 83833796,
+          "reset_sha256": "8d78066d0ae1baeeb31460a159ccef837fa21437c4454b8c1dacc04a52354fc7",
+          "first_success": {
+            "pm": null,
+            "update": 47,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 359285745,
+          "reset_sha256": "8e5ef3069eed63fe0be1511f83dab30dc7aae72d75d7f4f20127c0788e4a1c2d",
+          "first_success": {
+            "pm": null,
+            "update": 53,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1564160279,
+          "reset_sha256": "7e7b1224b310e1e70ed653b369c853b522bd4a3173775da9acd3f96ffaf5b7ba",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1430480818,
+          "reset_sha256": "0f7b4cf4ef66c5c05b63a083666db2e7acdba16f6ccc15da60325889ac9a4151",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1156444075,
+          "reset_sha256": "2e19786b8923e350b6dc6891b09c7598d9926b802803f5d5fcc016ed87263133",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 744717986,
+          "reset_sha256": "77e552cbe1af8a6e7b5d2bb48bfeab86919cf79c1f600a219d64208b1b09ad6e",
+          "first_success": {
+            "pm": null,
+            "update": 60,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1109505145,
+          "reset_sha256": "c5d63512da4be20b465282783a0554c0367bd570992f5da9d36e05463bac9e12",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1111397889,
+          "reset_sha256": "c443c02a23f8475b7d8bf631d88fe779fb85220350893bb962493083f325dca9",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1963371291,
+          "reset_sha256": "b693ecf79e88dcd5d96e14ba51c8436f7f437c361d3d67532ad199687132cf9e",
+          "first_success": {
+            "pm": null,
+            "update": 48,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 752591388,
+          "reset_sha256": "0d043491ddfdb2b3b00ea61dbb5209f07cfd22d6d831d4b2cebf3a6a71b336a2",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1441697899,
+          "reset_sha256": "9a94be490565ede066e2a7bc0b54ca580fa1a1aadbf90ecc3f82868fb720fd02",
+          "first_success": {
+            "pm": null,
+            "update": 61,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2043784929,
+          "reset_sha256": "0c03683537d3dd44b2d7fad867ea6051fc8901340550bd974091c762f6462de5",
+          "first_success": {
+            "pm": null,
+            "update": 49,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 973126480,
+          "reset_sha256": "ccb4809b1ef53c9ff6daacfe5d0b84aada3cdb06169e6b9b062d426178b38d73",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1757399393,
+          "reset_sha256": "42d5288b3dbb583fa2d3928a4a82523b27f1e41bd00b4a952095e06f416f01ba",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1394635566,
+          "reset_sha256": "d4348792a2e5f29d774b608f09053dc01ae3a7ac49f294aa7db45b159b04f8e8",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1940915147,
+          "reset_sha256": "514eaaed8aed517ff6bdf4f4eb4598d93cba772929f9d01dbd34097f016135e0",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 246304629,
+          "reset_sha256": "de9abec04be15de195e3102207b61db081d9253283b44fd46d6e1e6a1e4fda72",
+          "first_success": {
+            "pm": null,
+            "update": 51,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 632155306,
+          "reset_sha256": "11c2c3f633f76a46a75cd5c8c6e60e97079b0cfb38b0aeb8658a976e5f3eb544",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1744782453,
+          "reset_sha256": "d5e1b4cdbb84ea6a34af363ecdcd79e82a8fd409bea12439bac54a037c0330a2",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 155694125,
+          "reset_sha256": "4c2f5f669f4defc90cc37e6f57cfcfc00b62b5e510575a51585601a73b18d587",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1911459162,
+          "reset_sha256": "85681edb112da7e7149d8ef94e4046413a97a8bd557485f307b6a08097a6ebfa",
+          "first_success": {
+            "pm": null,
+            "update": 40,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1409252260,
+          "reset_sha256": "e16c08487aebd0200c33ceac87c96978e53bf7fff3d6892657b49c1f299e4153",
+          "first_success": {
+            "pm": null,
+            "update": 50,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1780017148,
+          "reset_sha256": "b4e6ef9c7886787828aa13ee7c0b61c292b24d6148e671f038a12768bfeac4f2",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1485178621,
+          "reset_sha256": "66d00af899019f8f49fb2ba8615cbecd87888a68240db7b0261e89a26c2149b3",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 583383272,
+          "reset_sha256": "e19d34c228e319cf1402f28a85debb0b139db85e547523d34ed168663bdb949d",
+          "first_success": {
+            "pm": null,
+            "update": 53,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 165865914,
+          "reset_sha256": "80e80451b4a5a87e18866e773db36c8384f879a7e5da6ace1d86001436047ec5",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1165997016,
+          "reset_sha256": "a4799ad477283b796f1027cc70e575e197beacaae92c77eacba3eaae9855e2a2",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2010075687,
+          "reset_sha256": "884e699100921e4b763281c6ad44829b03608f8e59514c0a2c41efb66a80eb37",
+          "first_success": {
+            "pm": null,
+            "update": 60,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 891594278,
+          "reset_sha256": "8beee057759b8aac2c4398498136d889c2fb791bf72e79f0e3f2585940f6e2e4",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1040676375,
+          "reset_sha256": "325ba39343ea5dd11086a96d679f86c184c0fc187fbc87707aef14df2110340c",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1847696575,
+          "reset_sha256": "a21ce81eb32f1f1b374ac25f4d738ccdc5158eb973a09bb5198903fc211b6137",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 269254004,
+          "reset_sha256": "1f4c27cd045efb97556aa7c757caf5000e4ba0fba122bb48bf85ff5d745749f4",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1077640866,
+          "reset_sha256": "ff67922ce603ce2e1d9532546e4d8725d6a2ab3387b2c72f360a8ad1977dcc98",
+          "first_success": {
+            "pm": null,
+            "update": 38,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1864103746,
+          "reset_sha256": "11de6642c81d694ccf5e5329acd7722126f5da4fe4bded1197c76b4de099e1fe",
+          "first_success": {
+            "pm": null,
+            "update": 42,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 783508235,
+          "reset_sha256": "a7e17b579d51edf9fb939febb7704aee6f3210cab4b66702ba3df050e70be4fa",
+          "first_success": {
+            "pm": null,
+            "update": 48,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 826606472,
+          "reset_sha256": "49bdbb2d2cc58c24eebd7b024db63edc7e802b30f96b5e0c6fba10859558815d",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1513476083,
+          "reset_sha256": "078dfb6b1756d8ee37d84cab4b2724f4e03b2c80a47b55fac3f47395aefa3ae4",
+          "first_success": {
+            "pm": null,
+            "update": 49,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1746742339,
+          "reset_sha256": "b5e884b619e42b028744130cad0ab9708edf4bb8c897aa786ec726e3c457a1ef",
+          "first_success": {
+            "pm": null,
+            "update": 35,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 213586029,
+          "reset_sha256": "a36e19cebfab75eb791e2e794ad97d25af1690a40f10e0a18b93d555cbdf23a7",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1806376995,
+          "reset_sha256": "0f206f9d29351164696a34543d2c08a965a02dc951eed03db37a6685654319da",
+          "first_success": {
+            "pm": null,
+            "update": 54,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1408160860,
+          "reset_sha256": "b424ff7aa5c934d6172976c6775912520ecbf0e0a804900c984bb249e8ba3f44",
+          "first_success": {
+            "pm": null,
+            "update": 39,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 901398951,
+          "reset_sha256": "809f7f5f4ee1186420a63cebea10a24ca94f1176da3c95767a98fbb352fc7259",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 305228876,
+          "reset_sha256": "3fa42eb95fa377e53ce1fc1345b2c08cbfe6b183a9195588f135c18e435a8082",
+          "first_success": {
+            "pm": null,
+            "update": 49,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 2145387980,
+          "reset_sha256": "9183b6e85758007c5287eb3486d63c341f468447bc213edbb2b2eb638bef8920",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 245683492,
+          "reset_sha256": "e1c8d332a205cd6f8758ce545c9646bbc700ea57376d351ea9f404d47aa1b61f",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1164092308,
+          "reset_sha256": "3fb74a199be64d2057de5e83b64211a6e0fade6c6de22825f524a52536cfb04a",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 670094020,
+          "reset_sha256": "3778347e0c2a087d57897bcfc25f9e834c15421f88a7b6d60fd8f83d52ef640c",
+          "first_success": {
+            "pm": null,
+            "update": 50,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 314815694,
+          "reset_sha256": "7c82256e4d9a6d3f1d26131f61af7446eba76647cc350a9c8a555eb8a4779683",
+          "first_success": {
+            "pm": null,
+            "update": 45,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 246421909,
+          "reset_sha256": "5e9b59bee6b64e413f6d5d664e5004dad7e6eb079cbc463095fd0c75161e70d9",
+          "first_success": {
+            "pm": null,
+            "update": 46,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 78385901,
+          "reset_sha256": "cb7228b7612d6317a374d0da4e2206c70d3a64307c91ab132eefe31cdacdb091",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 329222445,
+          "reset_sha256": "8f2dc3f3350114ef2064e0c91560ce12acad85d2b207f6eefe66442c1aef23ad",
+          "first_success": {
+            "pm": null,
+            "update": 58,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 917933295,
+          "reset_sha256": "c57a3ee2955308c0a90f017ae52045957b98e6d8361985b6ca3a3ec9ba837f68",
+          "first_success": {
+            "pm": null,
+            "update": 44,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1625020746,
+          "reset_sha256": "7fe7edd742750b0b4f8790aff861871d65389f4fbcb135a6645486013f0e693b",
+          "first_success": {
+            "pm": null,
+            "update": 55,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 290009205,
+          "reset_sha256": "c502c605c03a49796911333de14442ad1eb1a9666ff974f28df9bd42af1f0e96",
+          "first_success": {
+            "pm": null,
+            "update": 43,
+            "frozen": null
+          }
+        },
+        {
+          "scene_seed": 1780678750,
+          "reset_sha256": "21a3ce99cb1afa7a5f31a30fc7665da1140316305be76abebcf50faebc062198",
+          "first_success": {
+            "pm": null,
+            "update": 41,
+            "frozen": null
+          }
+        }
+      ],
+      "summary": {
+        "100": {
+          "arms": {
+            "pm": {
+              "successes": 0,
+              "capped_mean_time": 101.0
+            },
+            "update": {
+              "successes": 127,
+              "capped_mean_time": 46.046875
+            },
+            "frozen": {
+              "successes": 0,
+              "capped_mean_time": 101.0
+            }
+          },
+          "paired": {
+            "update_vs_frozen": {
+              "success_difference": 0.9921875,
+              "success_difference_95": [
+                0.9765625,
+                1.0
+              ],
+              "left_only": 127,
+              "right_only": 0,
+              "mean_time_saved": 54.953125,
+              "mean_time_saved_95": [
+                53.4060546875,
+                56.2658203125
+              ]
+            },
+            "update_vs_pm": {
+              "success_difference": 0.9921875,
+              "success_difference_95": [
+                0.9765625,
+                1.0
+              ],
+              "left_only": 127,
+              "right_only": 0,
+              "mean_time_saved": 54.953125,
+              "mean_time_saved_95": [
+                53.4060546875,
+                56.2658203125
+              ]
+            }
+          }
+        },
+        "200": {
+          "arms": {
+            "pm": {
+              "successes": 0,
+              "capped_mean_time": 201.0
+            },
+            "update": {
+              "successes": 127,
+              "capped_mean_time": 46.828125
+            },
+            "frozen": {
+              "successes": 0,
+              "capped_mean_time": 201.0
+            }
+          },
+          "paired": {
+            "update_vs_frozen": {
+              "success_difference": 0.9921875,
+              "success_difference_95": [
+                0.9765625,
+                1.0
+              ],
+              "left_only": 127,
+              "right_only": 0,
+              "mean_time_saved": 154.171875,
+              "mean_time_saved_95": [
+                151.10078125,
+                156.2423828125
+              ]
+            },
+            "update_vs_pm": {
+              "success_difference": 0.9921875,
+              "success_difference_95": [
+                0.9765625,
+                1.0
+              ],
+              "left_only": 127,
+              "right_only": 0,
+              "mean_time_saved": 154.171875,
+              "mean_time_saved_95": [
+                151.10078125,
+                156.2423828125
+              ]
+            }
+          }
+        }
+      },
+      "environment_steps": 76800,
+      "reset_protocol": "seeded_upstream_reset"
+    }
+  },
+  "fingerprint_scheme": "cw_physics_v2"
+}
