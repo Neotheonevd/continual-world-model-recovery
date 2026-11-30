@@ -1,4 +1,4 @@
-# 持续控制中的闭环恢复损失
+# 持续控制中的可恢复性基准与更新算法
 
 本项目研究持续学习更新如何改变闭环控制中的恢复机会。通过配对接管定位更新后失败的阶段，并在具备物理证书或可穷举的任务中识别首次不可恢复的时点。
 
@@ -15,7 +15,7 @@
 - [打开中文论文 PDF](paper/paper-zh.pdf) · [LaTeX 源码](paper/paper-zh.tex)
 - [打开英文论文 PDF](paper/paper-en.pdf) · [LaTeX 源码](paper/paper-en.tex)
 
-两版采用 ICML 2027 匿名双栏样式。正文按引言、相关工作、恢复度量、干预方法、实验和讨论组织。图 1 将原始 PushT 配对回放与独立 Hammer 接管曲线并列，附录保留适配器标定实验的算法图。 [编译方法](paper/README.md) · [ICML 2027 格式示例](https://media.icml.cc/Conferences/ICML2027/styles/example_paper.pdf)
+两版采用 ICML 2027 匿名双栏样式，正文分设可恢复性基准与恢复约束更新算法两节。图 1 并列展示五类冻结场景、配对接管、参数修正与 Hammer 计数。终局对照图报告延后投影的旧域保留收益与新域成功率代价。 [编译方法](paper/README.md) · [ICML 2027 格式示例](https://media.icml.cc/Conferences/ICML2027/styles/example_paper.pdf)
 
 [图 1 动机图](paper/figures/motivation.pdf) · [适配器标定图](analysis/visual_method_paper.pdf) · [图像来源](analysis/method_replay/PROVENANCE.md)
 

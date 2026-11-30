@@ -2,7 +2,7 @@
 
 两版共享参考文献、模板和图表数据。当前采用 ICML 工作版式，投稿会议待定。中文版使用 XeLaTeX、CTeX 和 Fandol 字体。
 
-两版正文采用相同的结构和主要实验数据。图 1 将同一 PushT 试次的配对接管和独立 Hammer 接管曲线并列。附录提供推导、复现细节和适配器标定的算法图。
+两版正文按可恢复性基准与恢复约束更新算法展开。图 1 用五类冻结场景、配对接管、参数修正和独立 Hammer 结果介绍两部分贡献。附录提供推导、复现细节和探索性适配器标定图。
 
 - [中文 PDF](paper-zh.pdf) · [LaTeX](paper-zh.tex)
 - [English PDF](paper-en.pdf) · [LaTeX](paper-en.tex)
@@ -20,7 +20,7 @@ tectonic --outdir . paper-zh.tex
 
 PushT 的矢量图使用 `python analysis/pusht_figure.py --chinese-font <支持简体中文的字体文件>` 生成。
 
-运行 `python analysis/pusht_story_figure.py` 生成两版共用的图 1。画面来自 `analysis/pusht_story/`，可根据该目录的 `record.json` 用 `src/pusht_story.py` 重放。右侧曲线读取 `analysis/cw3_before_after_takeover.json` 中的配对成功计数。
+安装 MuJoCo 和 Matplotlib 后运行 `python analysis/pusht_story_figure.py` 生成总览与终局对照图。总览上方由 `analysis/benchmark_overview_scenes.py` 对 `benchmark/v1/` 中每类任务的冻结状态作示意渲染。PushT 接管结果来自 `analysis/pusht_story/record.json`，Hammer 接管计数及终局区间来自 `analysis/cw3_before_after_takeover.json` 与 `analysis/cw3_late_projection_holdout.json`。
 
 持续 PushT 先运行 `python analysis/summarize_pusht.py`，再用 `python analysis/pusht_continual_figure.py --chinese-font <字体文件>` 生成配对接管和保持图。
 
