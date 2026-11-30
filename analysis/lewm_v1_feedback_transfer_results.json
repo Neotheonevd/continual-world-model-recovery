@@ -1,0 +1,312 @@
+{
+  "pusht_development": {
+    "scenes": 48,
+    "seeds": [
+      7513,
+      7523
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 90,
+          "new": 83
+        },
+        "evidence_transitions": {
+          "old": 18144,
+          "new": 18144
+        },
+        "search_transitions": {
+          "old": 3686400,
+          "new": 3686400
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 90,
+          "new": 86
+        },
+        "evidence_transitions": {
+          "old": 18144,
+          "new": 18144
+        },
+        "search_transitions": {
+          "old": 3686400,
+          "new": 3686400
+        }
+      },
+      "mir": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 58,
+          "new": 63
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 3723840,
+          "new": 3723840
+        }
+      },
+      "slow_er": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 82,
+          "new": 62
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 3723840,
+          "new": 3723840
+        }
+      }
+    },
+    "paired": {
+      "frozen_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.0,
+          "interval95": [
+            -0.0625,
+            0.0625
+          ],
+          "paired_wins": 2,
+          "paired_losses": 2
+        },
+        "new": {
+          "estimate": -0.03125,
+          "interval95": [
+            -0.125,
+            0.052083333333333336
+          ],
+          "paired_wins": 4,
+          "paired_losses": 7
+        }
+      },
+      "mir": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.3333333333333333,
+          "interval95": [
+            0.14583333333333334,
+            0.5208333333333334
+          ],
+          "paired_wins": 32,
+          "paired_losses": 0
+        },
+        "new": {
+          "estimate": 0.20833333333333334,
+          "interval95": [
+            0.041666666666666664,
+            0.375
+          ],
+          "paired_wins": 23,
+          "paired_losses": 3
+        }
+      },
+      "slow_er": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.08333333333333333,
+          "interval95": [
+            -0.020833333333333332,
+            0.1875
+          ],
+          "paired_wins": 11,
+          "paired_losses": 3
+        },
+        "new": {
+          "estimate": 0.21875,
+          "interval95": [
+            0.07291666666666667,
+            0.3541666666666667
+          ],
+          "paired_wins": 25,
+          "paired_losses": 4
+        }
+      }
+    }
+  },
+  "reacher_development": {
+    "scenes": 48,
+    "seeds": [
+      7513,
+      7523
+    ],
+    "methods": {
+      "adapted_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 72,
+          "new": 75
+        },
+        "evidence_transitions": {
+          "old": 18144,
+          "new": 17976
+        },
+        "search_transitions": {
+          "old": 3686400,
+          "new": 3678720
+        }
+      },
+      "er": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 38,
+          "new": 56
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 3723840,
+          "new": 3723840
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 72,
+          "new": 72
+        },
+        "evidence_transitions": {
+          "old": 18144,
+          "new": 18144
+        },
+        "search_transitions": {
+          "old": 3686400,
+          "new": 3686400
+        }
+      },
+      "mir": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "success": {
+          "old": 32,
+          "new": 43
+        },
+        "evidence_transitions": {
+          "old": 0,
+          "new": 0
+        },
+        "search_transitions": {
+          "old": 3723840,
+          "new": 3723840
+        }
+      }
+    },
+    "paired": {
+      "er": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.3541666666666667,
+          "interval95": [
+            0.1875,
+            0.5208333333333334
+          ],
+          "paired_wins": 43,
+          "paired_losses": 9
+        },
+        "new": {
+          "estimate": 0.19791666666666666,
+          "interval95": [
+            0.041666666666666664,
+            0.3541666666666667
+          ],
+          "paired_wins": 31,
+          "paired_losses": 12
+        }
+      },
+      "frozen_context": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.0,
+          "interval95": [
+            -0.14583333333333334,
+            0.14583333333333334
+          ],
+          "paired_wins": 14,
+          "paired_losses": 14
+        },
+        "new": {
+          "estimate": 0.03125,
+          "interval95": [
+            -0.14583333333333334,
+            0.20833333333333334
+          ],
+          "paired_wins": 17,
+          "paired_losses": 14
+        }
+      },
+      "mir": {
+        "seeds": [
+          7513,
+          7523
+        ],
+        "old": {
+          "estimate": 0.4166666666666667,
+          "interval95": [
+            0.22916666666666666,
+            0.5833333333333334
+          ],
+          "paired_wins": 45,
+          "paired_losses": 5
+        },
+        "new": {
+          "estimate": 0.3333333333333333,
+          "interval95": [
+            0.16666666666666666,
+            0.5
+          ],
+          "paired_wins": 40,
+          "paired_losses": 8
+        }
+      }
+    }
+  }
+}

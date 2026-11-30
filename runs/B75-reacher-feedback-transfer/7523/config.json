@@ -1,0 +1,29 @@
+{
+  "name": "B75-reacher-feedback-transfer",
+  "task": "reacher",
+  "seed": 7523,
+  "seeds": [
+    7513,
+    7523
+  ],
+  "data": "bench/v1",
+  "bundle": "bench/lewm",
+  "published_action_stats": "bench/lewm/calibrated-update/reacher-stats.npz",
+  "device": "cuda",
+  "parallel": 8,
+  "samples": 96,
+  "rounds": 10,
+  "updates": 96,
+  "batch": 16,
+  "lr": 0.0003,
+  "arms": [
+    "er",
+    "mir",
+    "frozen_context",
+    "adapted_context"
+  ],
+  "method_holdout": false,
+  "match_context_cost": true,
+  "manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176",
+  "action_scaler_sha256": "12b99168e8966100848863582882d5dffe30081e2f52d4aae400651fdbfbab7f"
+}

@@ -170,7 +170,9 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--task", choices=tuple(PROFILES), required=True)
     parser.add_argument("--data", type=Path, default=Path("bench/v1"))
-    parser.add_argument("--holdout", type=Path, default=Path("bench/lewm/author-holdout"))
+    evaluation = parser.add_mutually_exclusive_group()
+    evaluation.add_argument("--holdout", type=Path, default=Path("bench/lewm/author-holdout"))
+    evaluation.add_argument("--v1-validation", action="store_true", help="Use the manifest-checked v1 validation split")
     parser.add_argument("--bundle", type=Path, default=Path("bench/lewm"))
     parser.add_argument("--published-action-stats", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=25111)
@@ -186,11 +188,20 @@ def main():
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     manifest = args.data / "MANIFEST.json"
-    train = json.loads(manifest.read_bytes())["tasks"][args.task]["splits"]["train"]
-    original = json.loads((args.holdout / f"{args.task}.json").read_bytes())
+    splits = json.loads(manifest.read_bytes())["tasks"][args.task]["splits"]
+    train = splits["train"]
     training = read(args.data / train["file"], train["sha256"])
-    validation = read(args.holdout / f"{args.task}.npz", original["dataset_sha256"])
-    if set(training["episode"]) & set(validation["episode"]) or list(validation["episode"]) != original["kept_episode"]:
+    if args.v1_validation:
+        val = splits["validation"]
+        evaluation_sha = val["sha256"]
+        validation = read(args.data / val["file"], evaluation_sha)
+    else:
+        original = json.loads((args.holdout / f"{args.task}.json").read_bytes())
+        evaluation_sha = original["dataset_sha256"]
+        validation = read(args.holdout / f"{args.task}.npz", evaluation_sha)
+        if list(validation["episode"]) != original["kept_episode"]:
+            raise ValueError("Holdout did not reproduce the recorded episode order")
+    if set(training["episode"]) & set(validation["episode"]):
         raise ValueError("Invalid train/holdout partition")
     if args.smoke_scenes is not None:
         count = len(validation["episode"])
@@ -204,12 +215,13 @@ def main():
 
     root = Path("runs") / args.name
     root.mkdir(parents=True, exist_ok=False)
-    (root / "plan.md").write_bytes(Path("configs/lewm_physical_update.md").read_bytes())
+    plan = "lewm_v1_physical_transfer.md" if args.v1_validation else "lewm_physical_update.md"
+    (root / "plan.md").write_bytes((Path("configs") / plan).read_bytes())
     details = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
     sources = (Path(__file__).name, "build_benchmark_v1.py", "lewm_visited_timing.py", *visual.SOURCES)
     write_json(root / "config.json", {**details, "episode": validation["episode"].tolist(),
                                      "source": {name: timing.digest(Path(__file__).with_name(name)) for name in sources},
-                                     "manifest_sha256": timing.digest(manifest), "holdout_sha256": original["dataset_sha256"],
+                                     "manifest_sha256": timing.digest(manifest), "holdout_sha256": evaluation_sha,
                                      "scaler_sha256": timing.digest(args.published_action_stats),
                                      "model_sha256": timing.digest(args.bundle / args.task / "weights.pt")})
     base = sv.load_model(args.bundle, args.task, args.device)
