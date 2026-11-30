@@ -9,7 +9,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from cw_metrics import unique_log
+from cw_metrics import CW10_TASKS, unique_log
 
 
 def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_projection=False, checkpoint_location=None):
@@ -29,8 +29,9 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_pro
         config = json.loads(checkpoint.joinpath("config.json").read_text(encoding="utf-8"))
         audit = [json.loads(row) for row in checkpoint.joinpath("actor_core.jsonl").read_text().splitlines()]
         switch = config["steps_per_task"]
+        tasks = config.get("task_list") or (CW10_TASKS if config.get("tasks") == "CW10" else ())
         if (config.get("feedback_arm") != "update" or config.get("core_step_scale", 1) != 1 or "anchor_mode" in config
-                or state["step"] != int(generation.split("-", 1)[0]) or len(config["task_list"]) < 2
+                or state["step"] != int(generation.split("-", 1)[0]) or len(tasks) < 2
                 or not state["actor_core_trainable"]):
             raise ValueError("The source must use unprotected, trainable feedback")
 
@@ -40,7 +41,7 @@ def fork(source, child, scale, freeze, anchor_mode, anchor_data, anchor_step_pro
         if checkpoint_location is not None:
             origin = json.loads(source.joinpath("fork.json").read_bytes())
             saved_curve = checkpoint.joinpath("progress.tsv").read_bytes()
-            if (freeze or not switch < state["step"] < 2 * switch or len(config["task_list"]) != 2
+            if (freeze or not switch < state["step"] < 2 * switch or len(tasks) != 2
                     or state["step"] % config["log_every"] or origin["shared_steps"] != switch
                     or not source.joinpath("status.txt").is_file()
                     or json.loads(unique_log(source, "config.json").read_bytes()) != config

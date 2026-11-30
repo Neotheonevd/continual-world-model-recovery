@@ -1,0 +1,56 @@
+{
+  "observed_utc": "2026-11-30T13:28:37.823473+00:00",
+  "seed": 0,
+  "task_sequence": [
+    "hammer-v1",
+    "push-wall-v1",
+    "faucet-close-v1",
+    "push-back-v1",
+    "stick-pull-v1",
+    "handle-press-side-v1",
+    "push-v1",
+    "shelf-place-v1",
+    "window-close-v1",
+    "peg-unplug-side-v1"
+  ],
+  "runs": {
+    "perfect-memory": {
+      "name": "CW10r-grouped-perfect-memory-s0",
+      "checkpoint": "1120000-af14af2dce3a4433a35b309a69131735",
+      "step": 1120000,
+      "evaluation_points": 56,
+      "learner": "xla",
+      "update_block": 50,
+      "cadence": 20000,
+      "compiler": {
+        "XLA_FLAGS": "--xla_gpu_autotune_level=0 --xla_gpu_deterministic_ops=true",
+        "TF_DETERMINISTIC_OPS": "1"
+      },
+      "config_sha256": "148e179e10ad204bd5adbea89c9b5a6482041942872589065b87b5205612dbf4",
+      "progress_sha256": "f693b49092c25648f04d83115adc5db817dbcf44dd49bdaadc724a01d5b95879",
+      "gpu_samples": 21,
+      "first_gpu_sample": "2026-11-30T13:25:06.711614+00:00",
+      "latest_gpu_sample": "2026-11-30T13:28:28.500667+00:00",
+      "sampled_gpu_max_mib": 562
+    },
+    "feedback-prefix": {
+      "name": "CW10r-grouped-feedback-prefix-s0",
+      "checkpoint": "20000-05eb90e3ebe643c8bd576b42d5908395",
+      "step": 20000,
+      "evaluation_points": 1,
+      "learner": "xla",
+      "update_block": 50,
+      "cadence": 20000,
+      "compiler": {
+        "XLA_FLAGS": "--xla_gpu_autotune_level=0 --xla_gpu_deterministic_ops=true",
+        "TF_DETERMINISTIC_OPS": "1"
+      },
+      "config_sha256": "067b5b07228430fcf7e4d659c67aa0e50e3b1cdd4adec64117f31abf6b29c8e1",
+      "progress_sha256": "2d71c75ca353d2cd1cddd2200c5149f4b690ea9e35fc6c29ced88e0641267992",
+      "gpu_samples": 21,
+      "first_gpu_sample": "2026-11-30T13:25:06.711614+00:00",
+      "latest_gpu_sample": "2026-11-30T13:28:28.500667+00:00",
+      "sampled_gpu_max_mib": 562
+    }
+  }
+}
