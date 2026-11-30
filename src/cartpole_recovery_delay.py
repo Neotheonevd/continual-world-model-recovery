@@ -15,7 +15,7 @@ from torch import nn
 from torch.nn import functional as F
 
 import cartpole_set_distillation as base
-from recovery_projection import project_conditional_risk, project_risk
+from recovery_projection import correct_step, project_conditional_risk, project_risk
 from run import write_json
 
 
@@ -103,12 +103,31 @@ def collect(env, rollin, continuation, args, seed, *, full=False):
 def repair(actor, fresh, mem, reference, args, seed, method):
     generator = torch.Generator(device=args.device).manual_seed(seed)
     optimizer = torch.optim.AdamW(actor.parameters(), lr=.001)
+    replay_projection = method.startswith("step_") and method.endswith("_replay")
+    step_method = method.removesuffix("_replay")
+    step_projection = step_method in ("step_recovery", "step_recovery_joint", "step_terminal_joint")
+    parameters = tuple(actor.parameters())
+    if step_projection:
+        step_stats = torch.zeros(3, device=args.device)
     for _ in range(args.updates-args.preview):
         picks = torch.randint(len(fresh[0]), (48,), device=args.device, generator=generator)
         sample = torch.randint(len(mem[0]), (48,), device=args.device, generator=generator)
         loss = F.cross_entropy(actor(fresh[0][picks]), fresh[1][picks])
         logits = actor(mem[0][sample])
-        if method in ("terminal_projection", "recovery_projection", "conditional_projection"):
+        if step_projection:
+            column = 1 if step_method == "step_terminal_joint" else 3
+            risk = (logits.softmax(-1) * mem[1][sample, :, column]).sum(-1).mean()
+            risk_grad = torch.nn.utils.parameters_to_vector(
+                torch.autograd.grad(risk, parameters, retain_graph=replay_projection))
+            previous = torch.nn.utils.parameters_to_vector(parameters).detach()
+            if replay_projection:
+                fresh_grad = torch.nn.utils.parameters_to_vector(
+                    torch.autograd.grad(loss, parameters, retain_graph=True))
+                with torch.no_grad():
+                    costs = mem[1][sample, :, 1]
+                    probabilities = (reference(mem[0][sample]) - args.tilt * costs).softmax(-1)
+                loss = loss + args.weight * F.kl_div(logits.log_softmax(-1), probabilities, reduction="batchmean")
+        elif method in ("terminal_projection", "recovery_projection", "conditional_projection"):
             with torch.no_grad():
                 old_logits = reference(mem[0][sample])
                 if method == "conditional_projection":
@@ -150,6 +169,23 @@ def repair(actor, fresh, mem, reference, args, seed, method):
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
+        if step_projection:
+            with torch.no_grad():
+                step = torch.nn.utils.parameters_to_vector(parameters) - previous
+                if not replay_projection:
+                    fresh_grad = None
+                    if step_method.endswith("_joint"):
+                        fresh_grad = torch.nn.utils.parameters_to_vector([p.grad for p in parameters])
+                corrected = correct_step(step, risk_grad, .25, fresh_grad)
+                step_stats.add_(torch.stack((
+                    (torch.dot(step, risk_grad) > 0).float(),
+                    (corrected != step).any().float(),
+                    (torch.dot(corrected, risk_grad) > 1e-8).float(),
+                )))
+                for p, updated in zip(parameters, (previous + corrected).split([p.numel() for p in parameters])):
+                    p.copy_(updated.reshape_as(p))
+    if step_projection:
+        return dict(zip(("risky_proposals", "corrected", "residual_increases"), step_stats.int().tolist()))
 
 
 def matched_rollin_controls(preview, reference):

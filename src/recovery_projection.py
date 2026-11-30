@@ -6,6 +6,27 @@ import torch
 
 
 @torch.no_grad()
+def correct_step(step, risk_grad, budget_fraction, fresh_grad=None):
+    """Minimize correction norm subject to first-order risk and optional fresh-loss bounds."""
+    increase = torch.dot(risk_grad, step)
+    direction = risk_grad
+    if fresh_grad is not None:
+        # A negative alignment would make the direct correction increase fresh loss.
+        alignment = torch.dot(risk_grad, fresh_grad).clamp_max(0)
+        fresh_norm_sq = torch.dot(fresh_grad, fresh_grad)
+        direction = risk_grad - alignment / fresh_norm_sq.clamp_min(1e-20) * fresh_grad
+    direction_norm = torch.linalg.vector_norm(direction)
+    slope = torch.dot(risk_grad, direction)
+    feasible = (direction_norm > 1e-9) & (slope > 1e-18)
+    rate = torch.minimum(
+        increase.clamp_min(0) / slope.clamp_min(1e-18),
+        budget_fraction * torch.linalg.vector_norm(step) / direction_norm.clamp_min(1e-9),
+    )
+    correction = torch.where(feasible, rate, 0) * direction
+    return step - correction
+
+
+@torch.no_grad()
 def project_risk(logits, old_probabilities, costs, iterations=18, tolerance=1e-6, allowed=None):
     """Return the information projection of the current policy at each decision."""
     if allowed is None:

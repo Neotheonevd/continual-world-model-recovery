@@ -1,0 +1,17 @@
+{
+  "name": "B73-cartpole-joint-projection",
+  "task": "cartpole",
+  "device": "cpu",
+  "decision_audit": false,
+  "conditional_timing": false,
+  "projection_audit": true,
+  "conditional_projection": false,
+  "joint_projection": true,
+  "seeds": [
+    7313,
+    7321,
+    7331
+  ],
+  "seed": 7321,
+  "benchmark_manifest_sha256": "02eb146ec204db089ea03467d5701ea3edd7ac4b46ac9d2385b2a09e0a92c176"
+}

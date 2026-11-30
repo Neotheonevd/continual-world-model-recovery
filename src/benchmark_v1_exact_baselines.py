@@ -236,6 +236,16 @@ def run_trial(task,args,seed,sets):
                                ("distill", "terminal_projection", "recovery_projection"))
             if args.conditional_projection:
                 experiments.append(("conditional_projection", "conditional_projection", timing_memory))
+            if args.joint_projection:
+                controls = ("ft", "uniform_distill", "prediction_terminal_tilt", "distill")
+                experiments = [trial for trial in experiments if trial[0] in controls]
+                if args.replay_projection:
+                    prediction_memory = next(mem for tag,_,mem in experiments if tag == "prediction_terminal_tilt")
+                    experiments.extend((method, method, prediction_memory) for method in
+                                       ("step_recovery_joint_replay", "step_terminal_joint_replay"))
+                else:
+                    experiments.extend((method, method, timing_memory) for method in
+                                       ("step_recovery", "step_recovery_joint", "step_terminal_joint"))
         if args.decision_audit:
             timing_memory = next(mem for tag,_,mem in experiments if tag=="timing_terminal_tilt")
             experiments.extend((f"timing_{method}_margin",method,timing_memory)
@@ -243,9 +253,15 @@ def run_trial(task,args,seed,sets):
             if args.conditional_timing:
                 experiments.append(("timing_conditional_recovery_tilt","conditional_recovery_tilt",timing_memory))
         fits = {"frozen":teacher,"preview":preview}
+        training = {}
+        starting_actor = teacher if args.joint_projection else preview
+        if args.joint_projection:
+            original.preview = 0
         for tag,method,replay in experiments:
-            model = deepcopy(preview)
-            repair(model,b,replay,teacher,original,seed+131,method)
+            model = deepcopy(starting_actor)
+            started = time.perf_counter()
+            counts = repair(model,b,replay,teacher,original,seed+131,method)
+            training[tag] = {"seconds":time.perf_counter()-started, **(counts or {})}
             fits[tag] = model
         results = {}
         validation_only = args.decision_audit or args.projection_audit
@@ -263,6 +279,8 @@ def run_trial(task,args,seed,sets):
                 finally:
                     env.close()
         result = {"adapted_profile":last,"data_forks":len(pool[0]),"allocations":evidence,"data":results}
+        if args.joint_projection:
+            result["training"] = training
         if args.projection_audit:
             result["stochastic_longest"] = {}
             data = sets["validation"]
@@ -300,8 +318,16 @@ def main():
     p.add_argument("--conditional-timing",action="store_true",help="Add outcome-mass-preserving timing supervision")
     p.add_argument("--projection-audit",action="store_true",help="Compare risk projections using only frozen validation")
     p.add_argument("--conditional-projection",action="store_true",help="Preserve the endpoint probability in the repair")
+    p.add_argument("--joint-projection",action="store_true",help="Compare Adam-step corrections on validation only")
+    p.add_argument("--replay-projection",action="store_true",help="Apply joint corrections to matched prediction replay")
     p.add_argument("--seeds",nargs="+",type=int,default=(6011,6029,6037))
     args = p.parse_args()
+    if args.replay_projection:
+        args.joint_projection = True
+    if args.joint_projection:
+        if args.conditional_projection:
+            p.error("Choose one projection study")
+        args.projection_audit = True
     if args.conditional_timing and not args.decision_audit:
         p.error("Conditional timing is currently a validation-only decision audit")
     if args.projection_audit and args.decision_audit:
@@ -331,6 +357,10 @@ def main():
     plan = "benchmark_v1_exact_baselines"
     if args.conditional_timing:
         plan = "benchmark_v1_conditional_timing"
+    elif args.replay_projection:
+        plan = "benchmark_v1_replay_step_projection"
+    elif args.joint_projection:
+        plan = "benchmark_v1_joint_projection"
     elif args.conditional_projection:
         plan = "benchmark_v1_conditional_projection"
     elif args.projection_audit:
