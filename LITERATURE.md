@@ -1,5 +1,7 @@
 # 文献地图
 
+2026-12-19 的 C12-R2 补充快速查新核对了 [DCEM (ICML 2020)](https://proceedings.mlr.press/v119/amos20a.html)、[Sample-efficient CEM](https://arxiv.org/abs/2008.06389) 与 [Decision-Metric Alignment in Latent World Models](https://arxiv.org/abs/2608.18746) 的官方摘要和页面。相关工作已分别涉及对规划器求导、采样结构和 CEM 搜索中的排序间隔。本轮研究针对持续更新导致的离散规划搜索分支和任务级可恢复性；更完整的全文对照仍需进行。 [讨论与推导](CARTPOLE-SEARCH-THEORY.md#5-相关方法与查新范围)。
+
 2026-11-29，核对原文摘要和方法。RMA 已从动作和状态历史推断潜在动力学，Adaptive World Models 已把变化条件作为额外的潜在变量。CAWM 用世界模型预测误差检测变化点，并清除过时回放以加快适应。这些工作分别对应本项目的历史条件化与变化检测对照。E20 的动作坐标条件化用于检查同一观测下的动作歧义。时点机制的证据来自固定搜索预算的配对干预及其独立复验。 [RMA](https://arxiv.org/abs/2107.04034) · [Adaptive World Models](https://openreview.net/pdf/29b7d46eda215371cdd94010d36ef41835076cda.pdf) · [CAWM](https://arxiv.org/abs/2609.18950)
 
 核查日期 2026-11-28。范围为类脑选择性回放、固定预算的持续学习、世界模型数据选择，以及预测准确度与规划效用的关系。下表标注核实层次。除列出的可见代码入口外，提交和许可证未核实。本轮不对跨论文指标排序。

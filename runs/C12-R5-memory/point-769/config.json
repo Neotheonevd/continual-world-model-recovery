@@ -1,0 +1,44 @@
+{
+  "family": "point",
+  "seed": 769,
+  "test": 64,
+  "dev": 32,
+  "probe_steps": 24,
+  "capacity": 8,
+  "future_cues": [
+    -0.6,
+    -0.15,
+    0.3,
+    0.78,
+    0.88
+  ],
+  "future_goals": [
+    [
+      -0.38,
+      0.38
+    ],
+    [
+      -0.38,
+      -0.38
+    ],
+    [
+      0.38,
+      -0.38
+    ],
+    [
+      0.38,
+      0.38
+    ],
+    [
+      0.0,
+      0.5
+    ]
+  ],
+  "methods": [
+    "random",
+    "near",
+    "harm",
+    "critical"
+  ],
+  "threads": 1
+}

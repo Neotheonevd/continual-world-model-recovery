@@ -1,0 +1,833 @@
+{
+  "seed": 541,
+  "stage": 2,
+  "delta_norm": 0.021138275042176247,
+  "regions": [
+    {
+      "cue": -0.65,
+      "starts": 2731,
+      "frontier": 151,
+      "enumerated": 185,
+      "common_old_viable": 151,
+      "cem": {
+        "old_viable": 151,
+        "covered": 62,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 149,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 2,
+            "elite_error": 0,
+            "bank_changed": 2,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 149,
+            "residual1_max": 0.0006377696990966797,
+            "residual2_max": 0.0020347237586975098
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 9,
+            "elite_error": 1,
+            "bank_changed": 9,
+            "bank_error": 1,
+            "action_error": 0,
+            "certified": 137,
+            "residual1_max": 0.007184147834777832,
+            "residual2_max": 0.015228033065795898
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 34,
+            "elite_error": 7,
+            "bank_changed": 34,
+            "bank_error": 7,
+            "action_error": 0,
+            "certified": 62,
+            "residual1_max": 0.07848012447357178,
+            "residual2_max": 0.14165282249450684
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 151,
+        "covered": 151,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 151,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 4,
+            "elite_error": 1,
+            "bank_changed": 4,
+            "bank_error": 1,
+            "action_error": 0,
+            "certified": 143,
+            "residual1_max": 0.0017541050910949707,
+            "residual2_max": 0.001698613166809082
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 10,
+            "elite_error": 2,
+            "bank_changed": 10,
+            "bank_error": 2,
+            "action_error": 0,
+            "certified": 125,
+            "residual1_max": 0.008318781852722168,
+            "residual2_max": 0.009078621864318848
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 151
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 35,
+            "elite_error": 18,
+            "bank_changed": 35,
+            "bank_error": 18,
+            "action_error": 0,
+            "certified": 48,
+            "residual1_max": 0.14107543230056763,
+            "residual2_max": 0.08878380060195923
+          }
+        }
+      }
+    },
+    {
+      "cue": -0.28,
+      "starts": 2731,
+      "frontier": 139,
+      "enumerated": 153,
+      "common_old_viable": 139,
+      "cem": {
+        "old_viable": 139,
+        "covered": 46,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 139,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 139,
+            "residual1_max": 0.0003566741943359375,
+            "residual2_max": 0.0011150836944580078
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 5,
+            "elite_error": 2,
+            "bank_changed": 5,
+            "bank_error": 2,
+            "action_error": 0,
+            "certified": 120,
+            "residual1_max": 0.00665205717086792,
+            "residual2_max": 0.009585857391357422
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 30,
+            "elite_error": 13,
+            "bank_changed": 30,
+            "bank_error": 13,
+            "action_error": 0,
+            "certified": 56,
+            "residual1_max": 0.09865570068359375,
+            "residual2_max": 0.14926230907440186
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 139,
+        "covered": 139,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 138,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 5,
+            "elite_error": 0,
+            "bank_changed": 5,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 136,
+            "residual1_max": 0.0008734464645385742,
+            "residual2_max": 0.001724541187286377
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 9,
+            "elite_error": 1,
+            "bank_changed": 9,
+            "bank_error": 1,
+            "action_error": 0,
+            "certified": 109,
+            "residual1_max": 0.006903171539306641,
+            "residual2_max": 0.019925475120544434
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 139
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 35,
+            "elite_error": 21,
+            "bank_changed": 35,
+            "bank_error": 21,
+            "action_error": 0,
+            "certified": 40,
+            "residual1_max": 0.09865570068359375,
+            "residual2_max": 0.14295333623886108
+          }
+        }
+      }
+    },
+    {
+      "cue": 0.05,
+      "starts": 2730,
+      "frontier": 162,
+      "enumerated": 183,
+      "common_old_viable": 162,
+      "cem": {
+        "old_viable": 162,
+        "covered": 66,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 161,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 2,
+            "elite_error": 0,
+            "bank_changed": 2,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 160,
+            "residual1_max": 0.0013890266418457031,
+            "residual2_max": 0.0017188787460327148
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 7,
+            "elite_error": 1,
+            "bank_changed": 7,
+            "bank_error": 1,
+            "action_error": 0,
+            "certified": 139,
+            "residual1_max": 0.010160624980926514,
+            "residual2_max": 0.013798534870147705
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 34,
+            "elite_error": 20,
+            "bank_changed": 34,
+            "bank_error": 20,
+            "action_error": 0,
+            "certified": 62,
+            "residual1_max": 0.13426846265792847,
+            "residual2_max": 0.12724173069000244
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 162,
+        "covered": 162,
+        "levels": {
+          "0.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 160,
+            "residual1_max": 0.0,
+            "residual2_max": 0.0
+          },
+          "0.0625": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 3,
+            "elite_error": 0,
+            "bank_changed": 3,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 156,
+            "residual1_max": 0.0013890266418457031,
+            "residual2_max": 0.0014820098876953125
+          },
+          "0.25": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 9,
+            "elite_error": 0,
+            "bank_changed": 9,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 132,
+            "residual1_max": 0.010800778865814209,
+            "residual2_max": 0.011312246322631836
+          },
+          "1.0": {
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 162
+            },
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 35,
+            "elite_error": 36,
+            "bank_changed": 35,
+            "bank_error": 36,
+            "action_error": 0,
+            "certified": 41,
+            "residual1_max": 0.13916015625,
+            "residual2_max": 0.16037559509277344
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 15.23218629999974
+}

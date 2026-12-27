@@ -1,0 +1,35 @@
+{
+  "command": [
+    "src/cartpole_critical.py",
+    "--seeds",
+    "499",
+    "509",
+    "523",
+    "547"
+  ],
+  "sources": {
+    "cartpole_critical.py": "10affe4f9c0298d5f9a2f9a8cb249fdceafdb1ab082a40939646b6429ab66bc7",
+    "critical_margin.py": "8eeddf86c17fb8fa962cfc957c3d027ee849621a0a4a398687191e98aceb4c44",
+    "cartpole.py": "b21a0f3e06ccb168403b964d814ee8d5bba4e99edd3b183c63b95483204e0da6",
+    "balance.py": "4e1508d69ae64e670563c2816680f4e87e1f83869d351297a661c077d7a9bef3",
+    "audit_reachability.py": "c04fadbee38c721893f2b2ff21734e78ccce80e92ba1962aa64bc9109b017dfd",
+    "visual_data.py": "52b856e5ddd4fa8a3a21e8fae2dd53bfee1d56c151a6b879e98c65eed5abf2f1",
+    "audit_recovery.py": "34ca844dba236a95091d401799bc158616bdbe8dfceb81008d67b9a87cc9f57a",
+    "visual_pilot.py": "47e203ae37083a2d9fb63be7bbeb66bf7591ebc54d1620b9a93cff6130ca6d11",
+    "visual_continual.py": "905262be067c52c3620e08277a41b66d6821bd7d3059764248b53f80c39a1de8",
+    "continual.py": "3af7a71850e3a3b13c1cf0ddd0277df0bd13c526738536ce3ce680aa40a58212",
+    "protection.py": "d836031e190511d83b3dfed2a502e9ebf5faedcbe27060a38876fe9fc88540ec",
+    "propagation.py": "351a057dad1d484ab937b80289fc23f024739d7ece6fc52c9add326d87a72ac6",
+    "adaptation.py": "ecfd370598b41cd247b2cb16d32e79a6a24bfa6965eac1796a88de11c2367e49",
+    "run.py": "f33b8ab17bdd67ee85522247cf02465ac1731f31982efa1c14f25d42ee6ce13f"
+  },
+  "status": "ok",
+  "torch": "2.14.0+cpu",
+  "gymnasium": "1.2.3",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "hardware": "CPU",
+  "python": "3.12.10",
+  "started": "2026-12-18T12:39:52.825857+00:00",
+  "ended": "2026-12-18T12:41:50.391047+00:00"
+}

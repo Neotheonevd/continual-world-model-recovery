@@ -1,0 +1,27 @@
+{
+  "seed": 709,
+  "family": "cartpole",
+  "dev": 12,
+  "val": 32,
+  "test": 64,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    0
+  ],
+  "cues": [
+    -0.8,
+    -0.35,
+    0.05,
+    0.6,
+    0.95
+  ],
+  "width": 64,
+  "initial_steps": 144,
+  "blocks": 2,
+  "block_steps": 24,
+  "threads": 1
+}

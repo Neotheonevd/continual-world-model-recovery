@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import gymnasium as gym
-import mujoco
 import numpy as np
 import torch
 from torch.func import functional_call, jacrev
@@ -199,6 +198,8 @@ def control(net, params, family, regimes, seed, device):
 
 
 def verify():
+    import mujoco
+
     a, b = create(), create()
     rng = np.random.default_rng(577)
     try:

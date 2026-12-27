@@ -1,0 +1,296 @@
+{
+  "seed": 541,
+  "stage": 2,
+  "fit": {
+    "n": 144,
+    "old_success": 141,
+    "rows": 2605,
+    "harmful": 3,
+    "missing": 779,
+    "ties": 0
+  },
+  "delta_norm": 0.021138275042176247,
+  "matched_scale": 1.0,
+  "solver": {
+    "gap": 0.0,
+    "active": 0,
+    "rows": 3,
+    "value": 0.0,
+    "harmful_selected": 3,
+    "selected": 3,
+    "slope_error": 2.2351741790771484e-07,
+    "relative_norm": 1.0
+  },
+  "all_solver": {
+    "gap": 1.8607184214899118e-13,
+    "active": 2,
+    "rows": 3,
+    "value": 1.2380742979626698e-06,
+    "harmful_selected": 0,
+    "selected": 3,
+    "slope_error": 1.1175870895385742e-07,
+    "relative_norm": 0.997221052646637
+  },
+  "methods": {
+    "hold": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 0,
+          "success": 93,
+          "switched": 0
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 0,
+          "gained": 0,
+          "success": 95,
+          "switched": 0
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 0,
+          "gained": 0,
+          "success": 96,
+          "switched": 0
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 0,
+        "gained": 0,
+        "success": 142,
+        "switched": 0
+      },
+      "new_mse": 0.0037667693104594946,
+      "val_mse": 0.0037552251014858484,
+      "norm": 0.0,
+      "test_seconds": 4.229719099999784
+    },
+    "full": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 1,
+          "success": 94,
+          "switched": 93
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 1,
+          "gained": 0,
+          "success": 94,
+          "switched": 95
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 1,
+          "gained": 0,
+          "success": 95,
+          "switched": 95
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 1,
+        "gained": 0,
+        "success": 141,
+        "switched": 142
+      },
+      "new_mse": 0.002919701160863042,
+      "val_mse": 0.0029124219436198473,
+      "norm": 0.021138275042176247,
+      "test_seconds": 4.321148199999698
+    },
+    "critical": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 1,
+          "success": 94,
+          "switched": 93
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 1,
+          "gained": 0,
+          "success": 94,
+          "switched": 95
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 1,
+          "gained": 0,
+          "success": 95,
+          "switched": 95
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 1,
+        "gained": 0,
+        "success": 141,
+        "switched": 142
+      },
+      "new_mse": 0.002919701160863042,
+      "val_mse": 0.0029124219436198473,
+      "norm": 0.021138275042176247,
+      "test_seconds": 4.1233257000003505
+    },
+    "scale_mse": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 1,
+          "success": 94,
+          "switched": 93
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 1,
+          "gained": 0,
+          "success": 94,
+          "switched": 95
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 1,
+          "gained": 0,
+          "success": 95,
+          "switched": 95
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 1,
+        "gained": 0,
+        "success": 141,
+        "switched": 142
+      },
+      "new_mse": 0.002919701160863042,
+      "val_mse": 0.0029124219436198473,
+      "norm": 0.021138275042176247,
+      "test_seconds": 4.276605899999595
+    },
+    "all_actions": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 0,
+          "success": 93,
+          "switched": 78
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 0,
+          "gained": 0,
+          "success": 95,
+          "switched": 85
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 0,
+          "gained": 0,
+          "success": 96,
+          "switched": 79
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 3,
+        "gained": 0,
+        "success": 139,
+        "switched": 137
+      },
+      "new_mse": 0.002924578497186303,
+      "val_mse": 0.0029175872914493084,
+      "norm": 0.02107953280210495,
+      "test_seconds": 4.234210200000234
+    },
+    "viability": {
+      "old": [
+        {
+          "cue": -0.65,
+          "n": 96,
+          "old_success": 93,
+          "lost": 0,
+          "gained": 0,
+          "success": 93,
+          "switched": 83
+        },
+        {
+          "cue": -0.28,
+          "n": 96,
+          "old_success": 95,
+          "lost": 0,
+          "gained": 0,
+          "success": 95,
+          "switched": 85
+        },
+        {
+          "cue": 0.05,
+          "n": 96,
+          "old_success": 96,
+          "lost": 0,
+          "gained": 0,
+          "success": 96,
+          "switched": 89
+        }
+      ],
+      "new": {
+        "n": 144,
+        "old_success": 142,
+        "lost": 0,
+        "gained": 0,
+        "success": 142,
+        "switched": 138
+      },
+      "new_mse": 0.0029229905921965837,
+      "val_mse": 0.0029158529359847307,
+      "norm": 0.02108778804540634,
+      "test_seconds": 4.252414800000224
+    }
+  },
+  "fit_seconds": 14.541422200000852,
+  "seconds": 44.115426299999854
+}

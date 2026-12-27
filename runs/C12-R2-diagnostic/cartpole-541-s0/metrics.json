@@ -1,0 +1,55 @@
+{
+  "seed": 541,
+  "stage": 0,
+  "starts": 8192,
+  "frontier": 447,
+  "enumerated": 530,
+  "old_viable": 445,
+  "true_harm": 0,
+  "fixed_alert_budget": 0,
+  "bank_linear_error": 23,
+  "bank_mid_error": 8,
+  "methods": {
+    "fixed": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 445,
+      "matched_hits": 0,
+      "action_error": 0
+    },
+    "linear_search": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 445,
+      "matched_hits": 0,
+      "action_error": 0
+    },
+    "exact_first": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 445,
+      "matched_hits": 0,
+      "action_error": 0
+    },
+    "exact_last": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 445,
+      "matched_hits": 0,
+      "action_error": 0
+    },
+    "midpoint": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 445,
+      "matched_hits": 0,
+      "action_error": 0
+    }
+  },
+  "seconds": 10.504328899999564
+}

@@ -1,0 +1,24 @@
+{
+  "seed": 761,
+  "family": "cartpole",
+  "dev": 12,
+  "val": 32,
+  "test": 64,
+  "phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    0
+  ],
+  "methods": [
+    "replay",
+    "balanced_shrink",
+    "balanced_old",
+    "balanced_signed"
+  ],
+  "threads": 1,
+  "initial_steps": 144,
+  "block_steps": 24
+}

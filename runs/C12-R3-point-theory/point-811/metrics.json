@@ -1,0 +1,72 @@
+{
+  "seed": 811,
+  "delta_norm": 0.17035241425037384,
+  "coefficient": {
+    "n": 64,
+    "old_success": 58,
+    "bands": {
+      "0.003": {
+        "rows": 42,
+        "harm": 10,
+        "coefficient": 1.7597783951024555
+      },
+      "0.01": {
+        "rows": 152,
+        "harm": 25,
+        "coefficient": 1.090227004847136
+      },
+      "0.03": {
+        "rows": 365,
+        "harm": 70,
+        "coefficient": 1.4036821533294246
+      }
+    }
+  },
+  "test": {
+    "n": 128,
+    "old_success": 111,
+    "archive_rows": 4864,
+    "levels": {
+      "0.0625": {
+        "failed": 4,
+        "S": 5,
+        "switched": 25,
+        "linear_first": 25,
+        "first_exact": 24,
+        "single": 5,
+        "repairs": 1,
+        "later": 0,
+        "mismatch": 1,
+        "predicted_rows": 33,
+        "labelled": 1084
+      },
+      "0.25": {
+        "failed": 10,
+        "S": 23,
+        "switched": 73,
+        "linear_first": 76,
+        "first_exact": 67,
+        "single": 8,
+        "repairs": 4,
+        "later": 6,
+        "mismatch": 10,
+        "predicted_rows": 193,
+        "labelled": 1084
+      },
+      "1.0": {
+        "failed": 20,
+        "S": 170,
+        "switched": 95,
+        "linear_first": 107,
+        "first_exact": 57,
+        "single": 15,
+        "repairs": 7,
+        "later": 12,
+        "mismatch": 19,
+        "predicted_rows": 1066,
+        "labelled": 1084
+      }
+    }
+  },
+  "seconds": 30.70957610000005
+}

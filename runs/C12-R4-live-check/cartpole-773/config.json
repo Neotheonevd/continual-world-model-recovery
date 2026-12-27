@@ -1,0 +1,7 @@
+{
+  "family": "cartpole",
+  "seed": 773,
+  "test": 96,
+  "source": "runs\\C12-R4-signed\\cartpole-773",
+  "threads": 1
+}

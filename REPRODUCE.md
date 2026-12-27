@@ -1,5 +1,17 @@
 # 复现实验
 
+最新五任务训练、关键决策记忆、冻结模型复验及离线演示见 [研究交接](CRITICAL-MEMORY-HANDOFF.md) 和 [R3/R4 命令](CRITICAL-R3-R4-RESULTS.md#8-复现)。从仓库根目录执行以下命令可直接使用现有模型和记录。
+
+~~~bash
+python src/summarize_critical_continual.py --out reproduced-r34.json
+python src/summarize_critical_memory.py --out reproduced-r5.json
+python src/critical_live_demo.py runs/C12-R4-signed/cartpole-757 --method balanced_signed --scene-seed 100013 --trials 32
+~~~
+
+CartPole 第二轮自适应搜索、后续分支和实际控制匹配见 [C12-R2 完整实验结果及命令](CARTPOLE-SEARCH-RESULTS.md#7-复现)。
+
+CartPole 临界间隔与闭环遗忘实验（C12 第一个训练分支）可从 [实验报告](CARTPOLE-CRITICAL-RESULTS.md) 查阅算法、结果及逐项复现命令。实验入口为 `src/cartpole_critical.py`，12 步物理边界复核入口为 `src/cartpole_critical_frontier.py`。
+
 每个运行目录包含预登记方案、有效配置、原始结果、记录的环境以及执行时的 Python 源码。analysis/check_records.py 读取元数据并与运行根目录中的源码检查 SHA-256。主实验使用 Python 3.12、PyTorch 2.8.0+cu128、NumPy 2.3.2，两种标准物理任务还需 Gymnasium 1.2.3、MuJoCo 3.3.7 和 imageio 2.37.0。所有数据由模拟产生，种子写入配置。输出应放在未含相同实验 ID 的项目副本中。
 
 按存档版本复现，在含 runs/、configs/ 和 analysis/ 的项目目录执行。支持 --runs 的脚本可以重定向输出。持续训练和部分后续脚本使用固定 ID，应在项目新副本运行。

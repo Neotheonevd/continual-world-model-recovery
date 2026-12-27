@@ -1,0 +1,390 @@
+{
+  "old_viable": 685,
+  "eligible": 249,
+  "slopes_positive": 110,
+  "levels": {
+    "0.0": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.015625": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.03125": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.0625": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.125": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.25": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "0.5": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    },
+    "1.0": {
+      "fixed": 0,
+      "cem": 0,
+      "missing_cem": 0,
+      "two_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "two_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "gap_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_fixed": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "all_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      },
+      "fixed_cem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 249
+      }
+    }
+  },
+  "seed": 541,
+  "starts": 12288,
+  "enumerated": 801,
+  "frontier": 685,
+  "horizon": 12,
+  "delta_norm": 0.023935120552778244,
+  "seconds": 7.053024700000606
+}

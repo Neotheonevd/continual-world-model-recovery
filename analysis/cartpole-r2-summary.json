@@ -1,0 +1,4647 @@
+{
+  "seeds": [
+    491,
+    499,
+    503,
+    509,
+    521,
+    523,
+    541,
+    547
+  ],
+  "search": {
+    "all": {
+      "starts": 196608,
+      "frontier": 10518,
+      "common": 9986,
+      "cem": {
+        "old_viable": 10068,
+        "covered": 4030,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 10029,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10068,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10068,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10068,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 18,
+            "common_actual": 10,
+            "uncovered_actual": 1,
+            "uncovered_detected": 1,
+            "elite_changed": 442,
+            "elite_error": 69,
+            "bank_changed": 442,
+            "bank_error": 69,
+            "action_error": 8,
+            "certified": 9118,
+            "two_winners": {
+              "tp": 9,
+              "fp": 4,
+              "fn": 9,
+              "tn": 10046,
+              "precision": 0.6923076923076923,
+              "recall": 0.5,
+              "f1": 0.5806451612903226
+            },
+            "fixed_all": {
+              "tp": 9,
+              "fp": 3,
+              "fn": 9,
+              "tn": 10047,
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6
+            },
+            "search_linear": {
+              "tp": 15,
+              "fp": 5,
+              "fn": 3,
+              "tn": 10045,
+              "precision": 0.75,
+              "recall": 0.8333333333333334,
+              "f1": 0.7894736842105263
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.2114583333333333,
+                0.05,
+                0.4177083333333333
+              ],
+              "fixed_all": [
+                0.221875,
+                0.05,
+                0.4375
+              ],
+              "search_linear": [
+                0.43609022556390975,
+                0.125,
+                0.7471804511278195
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.21421522556390976,
+              0.03125,
+              0.46875
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.04131917904344995,
+              -0.04032258064516129,
+              0.10897334805235767
+            ]
+          },
+          "0.25": {
+            "actual": 59,
+            "common_actual": 42,
+            "uncovered_actual": 18,
+            "uncovered_detected": 15,
+            "elite_changed": 1353,
+            "elite_error": 647,
+            "bank_changed": 1353,
+            "bank_error": 647,
+            "action_error": 36,
+            "certified": 7073,
+            "two_winners": {
+              "tp": 27,
+              "fp": 13,
+              "fn": 32,
+              "tn": 9996,
+              "precision": 0.675,
+              "recall": 0.4576271186440678,
+              "f1": 0.5454545454545454
+            },
+            "fixed_all": {
+              "tp": 26,
+              "fp": 14,
+              "fn": 33,
+              "tn": 9995,
+              "precision": 0.65,
+              "recall": 0.4406779661016949,
+              "f1": 0.5252525252525253
+            },
+            "search_linear": {
+              "tp": 53,
+              "fp": 30,
+              "fn": 6,
+              "tn": 9979,
+              "precision": 0.6385542168674698,
+              "recall": 0.8983050847457628,
+              "f1": 0.7464788732394366
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.2992368532862699,
+                0.08064516129032258,
+                0.5135225675719842
+              ],
+              "fixed_all": [
+                0.3005952380952381,
+                0.08333333333333333,
+                0.5148809523809523
+              ],
+              "search_linear": [
+                0.49451683826683823,
+                0.2048611111111111,
+                0.7732330544830545
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.19392160017160015,
+              -0.004987129987129968,
+              0.4613095238095238
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.1388426267103798,
+              0.022341376228775692,
+              0.2765240382353075
+            ]
+          },
+          "1.0": {
+            "actual": 261,
+            "common_actual": 228,
+            "uncovered_actual": 161,
+            "uncovered_detected": 60,
+            "elite_changed": 3149,
+            "elite_error": 2288,
+            "bank_changed": 3149,
+            "bank_error": 2288,
+            "action_error": 234,
+            "certified": 2840,
+            "two_winners": {
+              "tp": 79,
+              "fp": 122,
+              "fn": 182,
+              "tn": 9685,
+              "precision": 0.39303482587064675,
+              "recall": 0.30268199233716475,
+              "f1": 0.341991341991342
+            },
+            "fixed_all": {
+              "tp": 56,
+              "fp": 31,
+              "fn": 205,
+              "tn": 9776,
+              "precision": 0.6436781609195402,
+              "recall": 0.21455938697318008,
+              "f1": 0.3218390804597701
+            },
+            "search_linear": {
+              "tp": 122,
+              "fp": 95,
+              "fn": 139,
+              "tn": 9712,
+              "precision": 0.5622119815668203,
+              "recall": 0.4674329501915709,
+              "f1": 0.5104602510460251
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.3315558005337481,
+                0.18665276329509906,
+                0.4831478102189781
+              ],
+              "fixed_all": [
+                0.48677884615384615,
+                0.28119276556776557,
+                0.6966002747252746
+              ],
+              "search_linear": [
+                0.5417058157003539,
+                0.35063379602853284,
+                0.7138934964406662
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.054926969546507776,
+              -0.10995768829503001,
+              0.2005964316633383
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.14571077967693608,
+              0.0196078431372549,
+              0.28852806365130157
+            ]
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 10018,
+        "covered": 10018,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 9951,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10018,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10018,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 10018,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 23,
+            "common_actual": 14,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 450,
+            "elite_error": 97,
+            "bank_changed": 450,
+            "bank_error": 97,
+            "action_error": 5,
+            "certified": 8758,
+            "two_winners": {
+              "tp": 13,
+              "fp": 1,
+              "fn": 10,
+              "tn": 9994,
+              "precision": 0.9285714285714286,
+              "recall": 0.5652173913043478,
+              "f1": 0.7027027027027027
+            },
+            "fixed_all": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 11,
+              "tn": 9995,
+              "precision": 1.0,
+              "recall": 0.5217391304347826,
+              "f1": 0.6857142857142857
+            },
+            "search_linear": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 5,
+              "tn": 9995,
+              "precision": 1.0,
+              "recall": 0.782608695652174,
+              "f1": 0.8780487804878049
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.36293859649122806,
+                0.09210526315789473,
+                0.6337719298245614
+              ],
+              "fixed_all": [
+                0.34210526315789475,
+                0.09210526315789473,
+                0.618421052631579
+              ],
+              "search_linear": [
+                0.5261363636363636,
+                0.225,
+                0.8136363636363637
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.1840311004784689,
+              0.0215311004784689,
+              0.43403110047846893
+            ]
+          },
+          "0.25": {
+            "actual": 68,
+            "common_actual": 55,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 1406,
+            "elite_error": 808,
+            "bank_changed": 1406,
+            "bank_error": 808,
+            "action_error": 45,
+            "certified": 6272,
+            "two_winners": {
+              "tp": 52,
+              "fp": 23,
+              "fn": 16,
+              "tn": 9927,
+              "precision": 0.6933333333333334,
+              "recall": 0.7647058823529411,
+              "f1": 0.7272727272727273
+            },
+            "fixed_all": {
+              "tp": 49,
+              "fp": 31,
+              "fn": 19,
+              "tn": 9919,
+              "precision": 0.6125,
+              "recall": 0.7205882352941176,
+              "f1": 0.6621621621621622
+            },
+            "search_linear": {
+              "tp": 52,
+              "fp": 29,
+              "fn": 16,
+              "tn": 9921,
+              "precision": 0.6419753086419753,
+              "recall": 0.7647058823529411,
+              "f1": 0.697986577181208
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.46943150128843236,
+                0.1915492957746479,
+                0.6998292606516275
+              ],
+              "fixed_all": [
+                0.49489760619897605,
+                0.2657309395323094,
+                0.6848709699737097
+              ],
+              "search_linear": [
+                0.5588774478993357,
+                0.3063063063063063,
+                0.7795196016810244
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.06397984170035968,
+              -0.01797385620915032,
+              0.19556025369978858
+            ]
+          },
+          "1.0": {
+            "actual": 257,
+            "common_actual": 242,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 3246,
+            "elite_error": 2608,
+            "bank_changed": 3246,
+            "bank_error": 2608,
+            "action_error": 317,
+            "certified": 2172,
+            "two_winners": {
+              "tp": 232,
+              "fp": 372,
+              "fn": 25,
+              "tn": 9389,
+              "precision": 0.3841059602649007,
+              "recall": 0.9027237354085603,
+              "f1": 0.5389082462253194
+            },
+            "fixed_all": {
+              "tp": 164,
+              "fp": 365,
+              "fn": 93,
+              "tn": 9396,
+              "precision": 0.31001890359168244,
+              "recall": 0.6381322957198443,
+              "f1": 0.4173027989821883
+            },
+            "search_linear": {
+              "tp": 94,
+              "fp": 154,
+              "fn": 163,
+              "tn": 9607,
+              "precision": 0.3790322580645161,
+              "recall": 0.3657587548638132,
+              "f1": 0.3722772277227723
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.35711919032641837,
+                0.1462113312478276,
+                0.5646588728661008
+              ],
+              "fixed_all": [
+                0.3498456917978459,
+                0.15339961336647337,
+                0.5555492267329467
+              ],
+              "search_linear": [
+                0.353954991087344,
+                0.16774891774891776,
+                0.545063025210084
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.004109299289498124,
+              -0.04247149564050971,
+              0.05333333333333332
+            ]
+          }
+        }
+      }
+    },
+    "0": {
+      "starts": 65536,
+      "frontier": 3506,
+      "common": 3089,
+      "cem": {
+        "old_viable": 3143,
+        "covered": 1316,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3132,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3143,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3143,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3143,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 12,
+            "common_actual": 6,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 206,
+            "elite_error": 33,
+            "bank_changed": 206,
+            "bank_error": 33,
+            "action_error": 4,
+            "certified": 2755,
+            "two_winners": {
+              "tp": 6,
+              "fp": 2,
+              "fn": 6,
+              "tn": 3129,
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6
+            },
+            "fixed_all": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 7,
+              "tn": 3130,
+              "precision": 0.8333333333333334,
+              "recall": 0.4166666666666667,
+              "f1": 0.5555555555555556
+            },
+            "search_linear": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 3,
+              "tn": 3130,
+              "precision": 0.9,
+              "recall": 0.75,
+              "f1": 0.8181818181818182
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.15416666666666667,
+                0.0,
+                0.36250000000000004
+              ],
+              "fixed_all": [
+                0.14090909090909093,
+                0.0,
+                0.33181818181818185
+              ],
+              "search_linear": [
+                0.44805194805194803,
+                0.125,
+                0.7711038961038961
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.30714285714285716,
+              0.057142857142857134,
+              0.625
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.12376540940617112,
+              0.0,
+              0.30849447344558
+            ]
+          },
+          "0.25": {
+            "actual": 35,
+            "common_actual": 24,
+            "uncovered_actual": 7,
+            "uncovered_detected": 7,
+            "elite_changed": 551,
+            "elite_error": 248,
+            "bank_changed": 551,
+            "bank_error": 248,
+            "action_error": 11,
+            "certified": 1927,
+            "two_winners": {
+              "tp": 19,
+              "fp": 4,
+              "fn": 16,
+              "tn": 3104,
+              "precision": 0.8260869565217391,
+              "recall": 0.5428571428571428,
+              "f1": 0.6551724137931034
+            },
+            "fixed_all": {
+              "tp": 18,
+              "fp": 3,
+              "fn": 17,
+              "tn": 3105,
+              "precision": 0.8571428571428571,
+              "recall": 0.5142857142857142,
+              "f1": 0.6428571428571429
+            },
+            "search_linear": {
+              "tp": 32,
+              "fp": 8,
+              "fn": 3,
+              "tn": 3100,
+              "precision": 0.8,
+              "recall": 0.9142857142857143,
+              "f1": 0.8533333333333334
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.3342490842490843,
+                0.08333333333333333,
+                0.5723443223443223
+              ],
+              "fixed_all": [
+                0.32692307692307687,
+                0.08333333333333333,
+                0.5705128205128205
+              ],
+              "search_linear": [
+                0.53998778998779,
+                0.23076923076923078,
+                0.8183760683760684
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.21306471306471308,
+              0.03571428571428571,
+              0.4630647130647131
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.3096467451664461,
+              -0.06980574709782346,
+              0.9354384196922618
+            ]
+          },
+          "1.0": {
+            "actual": 135,
+            "common_actual": 116,
+            "uncovered_actual": 83,
+            "uncovered_detected": 23,
+            "elite_changed": 1207,
+            "elite_error": 872,
+            "bank_changed": 1207,
+            "bank_error": 872,
+            "action_error": 96,
+            "certified": 514,
+            "two_winners": {
+              "tp": 44,
+              "fp": 68,
+              "fn": 91,
+              "tn": 2940,
+              "precision": 0.39285714285714285,
+              "recall": 0.32592592592592595,
+              "f1": 0.3562753036437247
+            },
+            "fixed_all": {
+              "tp": 36,
+              "fp": 13,
+              "fn": 99,
+              "tn": 2995,
+              "precision": 0.7346938775510204,
+              "recall": 0.26666666666666666,
+              "f1": 0.391304347826087
+            },
+            "search_linear": {
+              "tp": 61,
+              "fp": 22,
+              "fn": 74,
+              "tn": 2986,
+              "precision": 0.7349397590361446,
+              "recall": 0.45185185185185184,
+              "f1": 0.5596330275229358
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.23316187130589938,
+                0.040983606557377046,
+                0.4456618713058994
+              ],
+              "fixed_all": [
+                0.23697000351864883,
+                0.061224489795918366,
+                0.4433277621393385
+              ],
+              "search_linear": [
+                0.32721167543681134,
+                0.1,
+                0.6026833735500189
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.09024167191816251,
+              0.02447250086475268,
+              0.15667826196250073
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.38053815585139694,
+              0.03109452736318408,
+              0.899569297719909
+            ]
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 3106,
+        "covered": 3106,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3084,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3106,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3106,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3106,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 15,
+            "common_actual": 10,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 187,
+            "elite_error": 37,
+            "bank_changed": 187,
+            "bank_error": 37,
+            "action_error": 3,
+            "certified": 2648,
+            "two_winners": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 6,
+              "tn": 3090,
+              "precision": 0.9,
+              "recall": 0.6,
+              "f1": 0.72
+            },
+            "fixed_all": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 8,
+              "tn": 3091,
+              "precision": 1.0,
+              "recall": 0.4666666666666667,
+              "f1": 0.6363636363636364
+            },
+            "search_linear": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 3,
+              "tn": 3091,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.325,
+                0.1,
+                0.65
+              ],
+              "fixed_all": [
+                0.29166666666666663,
+                0.08333333333333333,
+                0.5833333333333333
+              ],
+              "search_linear": [
+                0.5303030303030303,
+                0.22727272727272727,
+                0.8106060606060606
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.23863636363636362,
+              0.030303030303030304,
+              0.5
+            ]
+          },
+          "0.25": {
+            "actual": 35,
+            "common_actual": 31,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 566,
+            "elite_error": 301,
+            "bank_changed": 566,
+            "bank_error": 301,
+            "action_error": 17,
+            "certified": 1696,
+            "two_winners": {
+              "tp": 26,
+              "fp": 13,
+              "fn": 9,
+              "tn": 3058,
+              "precision": 0.6666666666666666,
+              "recall": 0.7428571428571429,
+              "f1": 0.7027027027027027
+            },
+            "fixed_all": {
+              "tp": 27,
+              "fp": 13,
+              "fn": 8,
+              "tn": 3058,
+              "precision": 0.675,
+              "recall": 0.7714285714285715,
+              "f1": 0.72
+            },
+            "search_linear": {
+              "tp": 29,
+              "fp": 11,
+              "fn": 6,
+              "tn": 3060,
+              "precision": 0.725,
+              "recall": 0.8285714285714286,
+              "f1": 0.7733333333333333
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.3517909356725146,
+                0.09375,
+                0.6017909356725146
+              ],
+              "fixed_all": [
+                0.34557748538011696,
+                0.09375,
+                0.5922880116959064
+              ],
+              "search_linear": [
+                0.47573529411764703,
+                0.2,
+                0.7375183823529396
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.13015780873753013,
+              -0.014460784313725467,
+              0.3875
+            ]
+          },
+          "1.0": {
+            "actual": 131,
+            "common_actual": 126,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 1198,
+            "elite_error": 938,
+            "bank_changed": 1198,
+            "bank_error": 938,
+            "action_error": 115,
+            "certified": 395,
+            "two_winners": {
+              "tp": 118,
+              "fp": 135,
+              "fn": 13,
+              "tn": 2840,
+              "precision": 0.466403162055336,
+              "recall": 0.9007633587786259,
+              "f1": 0.6145833333333334
+            },
+            "fixed_all": {
+              "tp": 97,
+              "fp": 87,
+              "fn": 34,
+              "tn": 2888,
+              "precision": 0.5271739130434783,
+              "recall": 0.7404580152671756,
+              "f1": 0.6158730158730159
+            },
+            "search_linear": {
+              "tp": 50,
+              "fp": 34,
+              "fn": 81,
+              "tn": 2941,
+              "precision": 0.5952380952380952,
+              "recall": 0.3816793893129771,
+              "f1": 0.46511627906976744
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.33048909578289454,
+                0.09263392857142858,
+                0.5706852908689248
+              ],
+              "fixed_all": [
+                0.31795949297327086,
+                0.08552631578947369,
+                0.5625
+              ],
+              "search_linear": [
+                0.27732558139534885,
+                0.08333333333333333,
+                0.5023255813953489
+              ]
+            },
+            "f1_delta_search_fixed": [
+              -0.04063391157792203,
+              -0.1113754189442924,
+              -0.0010964912280701788
+            ]
+          }
+        }
+      }
+    },
+    "1": {
+      "starts": 65536,
+      "frontier": 3519,
+      "common": 3469,
+      "cem": {
+        "old_viable": 3484,
+        "covered": 1360,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3471,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3484,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3484,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3484,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 3,
+            "common_actual": 2,
+            "uncovered_actual": 1,
+            "uncovered_detected": 1,
+            "elite_changed": 118,
+            "elite_error": 17,
+            "bank_changed": 118,
+            "bank_error": 17,
+            "action_error": 2,
+            "certified": 3193,
+            "two_winners": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 3,
+              "tn": 3480,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 1,
+              "fp": 1,
+              "fn": 2,
+              "tn": 3480,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1": 0.4
+            },
+            "search_linear": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 0,
+              "tn": 3479,
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.75
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0625,
+                0.0,
+                0.1875
+              ],
+              "search_linear": [
+                0.20833333333333331,
+                0.0,
+                0.49999999999999994
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.14583333333333331,
+              0.0,
+              0.3958333333333333
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              -0.029002320185614848,
+              -0.08700696055684454,
+              0.0
+            ]
+          },
+          "0.25": {
+            "actual": 14,
+            "common_actual": 11,
+            "uncovered_actual": 8,
+            "uncovered_detected": 5,
+            "elite_changed": 408,
+            "elite_error": 207,
+            "bank_changed": 408,
+            "bank_error": 207,
+            "action_error": 13,
+            "certified": 2544,
+            "two_winners": {
+              "tp": 1,
+              "fp": 4,
+              "fn": 13,
+              "tn": 3466,
+              "precision": 0.2,
+              "recall": 0.07142857142857142,
+              "f1": 0.10526315789473684
+            },
+            "fixed_all": {
+              "tp": 2,
+              "fp": 4,
+              "fn": 12,
+              "tn": 3466,
+              "precision": 0.3333333333333333,
+              "recall": 0.14285714285714285,
+              "f1": 0.2
+            },
+            "search_linear": {
+              "tp": 11,
+              "fp": 10,
+              "fn": 3,
+              "tn": 3460,
+              "precision": 0.5238095238095238,
+              "recall": 0.7857142857142857,
+              "f1": 0.6285714285714286
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.019230769230769232,
+                0.0,
+                0.057692307692307696
+              ],
+              "fixed_all": [
+                0.038461538461538464,
+                0.0,
+                0.11538461538461539
+              ],
+              "search_linear": [
+                0.275,
+                0.075,
+                0.55
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.23653846153846153,
+              0.036538461538461534,
+              0.5115384615384615
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              -0.028151572542530964,
+              -0.11639559888928325,
+              0.05947392090926745
+            ]
+          },
+          "1.0": {
+            "actual": 72,
+            "common_actual": 65,
+            "uncovered_actual": 51,
+            "uncovered_detected": 23,
+            "elite_changed": 1029,
+            "elite_error": 742,
+            "bank_changed": 1029,
+            "bank_error": 742,
+            "action_error": 65,
+            "certified": 1086,
+            "two_winners": {
+              "tp": 13,
+              "fp": 34,
+              "fn": 59,
+              "tn": 3378,
+              "precision": 0.2765957446808511,
+              "recall": 0.18055555555555555,
+              "f1": 0.2184873949579832
+            },
+            "fixed_all": {
+              "tp": 6,
+              "fp": 8,
+              "fn": 66,
+              "tn": 3404,
+              "precision": 0.42857142857142855,
+              "recall": 0.08333333333333333,
+              "f1": 0.13953488372093023
+            },
+            "search_linear": {
+              "tp": 33,
+              "fp": 26,
+              "fn": 39,
+              "tn": 3386,
+              "precision": 0.559322033898305,
+              "recall": 0.4583333333333333,
+              "f1": 0.5038167938931297
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.09044937015503876,
+                0.005813953488372093,
+                0.21093749999999997
+              ],
+              "fixed_all": [
+                0.07659574468085106,
+                0.0,
+                0.1797872340425532
+              ],
+              "search_linear": [
+                0.3277777777777777,
+                0.08333333333333333,
+                0.5861111111111111
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.2511820330969267,
+              0.05,
+              0.5011820330969268
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.20451056860148303,
+              -0.02704356338717572,
+              0.4665613480779358
+            ]
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 3478,
+        "covered": 3478,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3459,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3478,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3478,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3478,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 3,
+            "common_actual": 1,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 147,
+            "elite_error": 35,
+            "bank_changed": 147,
+            "bank_error": 35,
+            "action_error": 1,
+            "certified": 3054,
+            "two_winners": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2,
+              "tn": 3475,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "fixed_all": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 2,
+              "tn": 3475,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "search_linear": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 3475,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0625,
+                0.0,
+                0.1875
+              ],
+              "fixed_all": [
+                0.0625,
+                0.0,
+                0.1875
+              ],
+              "search_linear": [
+                0.1,
+                0.0,
+                0.30000000000000004
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.037500000000000006,
+              0.0,
+              0.11250000000000002
+            ]
+          },
+          "0.25": {
+            "actual": 15,
+            "common_actual": 10,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 455,
+            "elite_error": 259,
+            "bank_changed": 455,
+            "bank_error": 259,
+            "action_error": 14,
+            "certified": 2246,
+            "two_winners": {
+              "tp": 12,
+              "fp": 6,
+              "fn": 3,
+              "tn": 3457,
+              "precision": 0.6666666666666666,
+              "recall": 0.8,
+              "f1": 0.7272727272727273
+            },
+            "fixed_all": {
+              "tp": 12,
+              "fp": 12,
+              "fn": 3,
+              "tn": 3451,
+              "precision": 0.5,
+              "recall": 0.8,
+              "f1": 0.6153846153846154
+            },
+            "search_linear": {
+              "tp": 12,
+              "fp": 11,
+              "fn": 3,
+              "tn": 3452,
+              "precision": 0.5217391304347826,
+              "recall": 0.8,
+              "f1": 0.631578947368421
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.19166666666666665,
+                0.0,
+                0.4541666666666666
+              ],
+              "fixed_all": [
+                0.17845117845117844,
+                0.0,
+                0.4217171717171717
+              ],
+              "search_linear": [
+                0.18981481481481483,
+                0.0,
+                0.4444444444444444
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.011363636363636367,
+              0.0,
+              0.0340909090909091
+            ]
+          },
+          "1.0": {
+            "actual": 77,
+            "common_actual": 72,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 1062,
+            "elite_error": 871,
+            "bank_changed": 1062,
+            "bank_error": 871,
+            "action_error": 102,
+            "certified": 831,
+            "two_winners": {
+              "tp": 71,
+              "fp": 139,
+              "fn": 6,
+              "tn": 3262,
+              "precision": 0.3380952380952381,
+              "recall": 0.922077922077922,
+              "f1": 0.49477351916376305
+            },
+            "fixed_all": {
+              "tp": 41,
+              "fp": 149,
+              "fn": 36,
+              "tn": 3252,
+              "precision": 0.21578947368421053,
+              "recall": 0.5324675324675324,
+              "f1": 0.30711610486891383
+            },
+            "search_linear": {
+              "tp": 26,
+              "fp": 51,
+              "fn": 51,
+              "tn": 3350,
+              "precision": 0.33766233766233766,
+              "recall": 0.33766233766233766,
+              "f1": 0.33766233766233766
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.23129525820999808,
+                0.059248554913294796,
+                0.46259051641999616
+              ],
+              "fixed_all": [
+                0.24260710553814002,
+                0.06551724137931035,
+                0.4494252873563218
+              ],
+              "search_linear": [
+                0.24561130693206162,
+                0.07547169811320754,
+                0.4534867648075195
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0030042013939216225,
+              -0.01633790737564323,
+              0.025350511557408098
+            ]
+          }
+        }
+      }
+    },
+    "2": {
+      "starts": 65536,
+      "frontier": 3493,
+      "common": 3428,
+      "cem": {
+        "old_viable": 3441,
+        "covered": 1354,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3426,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3441,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3441,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3441,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 3,
+            "common_actual": 2,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 118,
+            "elite_error": 19,
+            "bank_changed": 118,
+            "bank_error": 19,
+            "action_error": 2,
+            "certified": 3170,
+            "two_winners": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0,
+              "tn": 3437,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            "fixed_all": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 0,
+              "tn": 3437,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            "search_linear": {
+              "tp": 3,
+              "fp": 2,
+              "fn": 0,
+              "tn": 3436,
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.75
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.125,
+                0.0,
+                0.375
+              ],
+              "fixed_all": [
+                0.125,
+                0.0,
+                0.375
+              ],
+              "search_linear": [
+                0.125,
+                0.0,
+                0.375
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.02938675470188075,
+              -0.09566326530612246,
+              0.1838235294117647
+            ]
+          },
+          "0.25": {
+            "actual": 10,
+            "common_actual": 7,
+            "uncovered_actual": 3,
+            "uncovered_detected": 3,
+            "elite_changed": 394,
+            "elite_error": 192,
+            "bank_changed": 394,
+            "bank_error": 192,
+            "action_error": 12,
+            "certified": 2602,
+            "two_winners": {
+              "tp": 7,
+              "fp": 5,
+              "fn": 3,
+              "tn": 3426,
+              "precision": 0.5833333333333334,
+              "recall": 0.7,
+              "f1": 0.6363636363636364
+            },
+            "fixed_all": {
+              "tp": 6,
+              "fp": 7,
+              "fn": 4,
+              "tn": 3424,
+              "precision": 0.46153846153846156,
+              "recall": 0.6,
+              "f1": 0.5217391304347826
+            },
+            "search_linear": {
+              "tp": 10,
+              "fp": 12,
+              "fn": 0,
+              "tn": 3419,
+              "precision": 0.45454545454545453,
+              "recall": 1.0,
+              "f1": 0.625
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.1607142857142857,
+                0.0,
+                0.375
+              ],
+              "fixed_all": [
+                0.13636363636363635,
+                0.0,
+                0.3181818181818182
+              ],
+              "search_linear": [
+                0.171875,
+                0.0,
+                0.421875
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.03551136363636363,
+              0.0,
+              0.10369318181818181
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              0.21397939706856195,
+              0.0,
+              0.46407943708456834
+            ]
+          },
+          "1.0": {
+            "actual": 54,
+            "common_actual": 47,
+            "uncovered_actual": 27,
+            "uncovered_detected": 14,
+            "elite_changed": 913,
+            "elite_error": 674,
+            "bank_changed": 913,
+            "bank_error": 674,
+            "action_error": 73,
+            "certified": 1240,
+            "two_winners": {
+              "tp": 22,
+              "fp": 20,
+              "fn": 32,
+              "tn": 3367,
+              "precision": 0.5238095238095238,
+              "recall": 0.4074074074074074,
+              "f1": 0.4583333333333333
+            },
+            "fixed_all": {
+              "tp": 14,
+              "fp": 10,
+              "fn": 40,
+              "tn": 3377,
+              "precision": 0.5833333333333334,
+              "recall": 0.25925925925925924,
+              "f1": 0.358974358974359
+            },
+            "search_linear": {
+              "tp": 28,
+              "fp": 47,
+              "fn": 26,
+              "tn": 3340,
+              "precision": 0.37333333333333335,
+              "recall": 0.5185185185185185,
+              "f1": 0.43410852713178294
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.2585955710955711,
+                0.0673076923076923,
+                0.4471153846153846
+              ],
+              "fixed_all": [
+                0.41346153846153844,
+                0.16025641025641024,
+                0.7051282051282051
+              ],
+              "search_linear": [
+                0.36398809523809517,
+                0.15000000000000002,
+                0.6104166666666666
+              ]
+            },
+            "f1_delta_search_fixed": [
+              -0.04947344322344322,
+              -0.15989010989010988,
+              0.045329670329670314
+            ],
+            "strat_minus_cem_common_risk_pp": [
+              -0.09181738733229142,
+              -0.4300776914539401,
+              0.12514439738159416
+            ]
+          }
+        }
+      },
+      "stratified": {
+        "old_viable": 3434,
+        "covered": 3434,
+        "levels": {
+          "0.0": {
+            "actual": 0,
+            "common_actual": 0,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 0,
+            "elite_error": 0,
+            "bank_changed": 0,
+            "bank_error": 0,
+            "action_error": 0,
+            "certified": 3408,
+            "two_winners": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3434,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "fixed_all": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3434,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "search_linear": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 3434,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed_all": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "search_linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.0625": {
+            "actual": 5,
+            "common_actual": 3,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 116,
+            "elite_error": 25,
+            "bank_changed": 116,
+            "bank_error": 25,
+            "action_error": 1,
+            "certified": 3056,
+            "two_winners": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 3429,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "fixed_all": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1,
+              "tn": 3429,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888
+            },
+            "search_linear": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1,
+              "tn": 3429,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.225,
+                0.0,
+                0.525
+              ],
+              "fixed_all": [
+                0.25,
+                0.0,
+                0.625
+              ],
+              "search_linear": [
+                0.25,
+                0.0,
+                0.625
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "0.25": {
+            "actual": 18,
+            "common_actual": 14,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 385,
+            "elite_error": 248,
+            "bank_changed": 385,
+            "bank_error": 248,
+            "action_error": 14,
+            "certified": 2330,
+            "two_winners": {
+              "tp": 14,
+              "fp": 4,
+              "fn": 4,
+              "tn": 3412,
+              "precision": 0.7777777777777778,
+              "recall": 0.7777777777777778,
+              "f1": 0.7777777777777778
+            },
+            "fixed_all": {
+              "tp": 10,
+              "fp": 6,
+              "fn": 8,
+              "tn": 3410,
+              "precision": 0.625,
+              "recall": 0.5555555555555556,
+              "f1": 0.5882352941176471
+            },
+            "search_linear": {
+              "tp": 11,
+              "fp": 7,
+              "fn": 7,
+              "tn": 3409,
+              "precision": 0.6111111111111112,
+              "recall": 0.6111111111111112,
+              "f1": 0.6111111111111112
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.44627192982456143,
+                0.125,
+                0.7675438596491229
+              ],
+              "fixed_all": [
+                0.5,
+                0.1964285714285714,
+                0.8035714285714286
+              ],
+              "search_linear": [
+                0.5152714932126696,
+                0.21323529411764708,
+                0.8173076923076923
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.015271493212669691,
+              0.0,
+              0.035875888817065306
+            ]
+          },
+          "1.0": {
+            "actual": 49,
+            "common_actual": 44,
+            "uncovered_actual": 0,
+            "uncovered_detected": 0,
+            "elite_changed": 986,
+            "elite_error": 799,
+            "bank_changed": 986,
+            "bank_error": 799,
+            "action_error": 100,
+            "certified": 946,
+            "two_winners": {
+              "tp": 43,
+              "fp": 98,
+              "fn": 6,
+              "tn": 3287,
+              "precision": 0.3049645390070922,
+              "recall": 0.8775510204081632,
+              "f1": 0.45263157894736844
+            },
+            "fixed_all": {
+              "tp": 26,
+              "fp": 129,
+              "fn": 23,
+              "tn": 3256,
+              "precision": 0.16774193548387098,
+              "recall": 0.5306122448979592,
+              "f1": 0.2549019607843137
+            },
+            "search_linear": {
+              "tp": 18,
+              "fp": 69,
+              "fn": 31,
+              "tn": 3316,
+              "precision": 0.20689655172413793,
+              "recall": 0.3673469387755102,
+              "f1": 0.2647058823529412
+            },
+            "f1_seed": {
+              "two_winners": [
+                0.2905736495511446,
+                0.11696253844003354,
+                0.46513605442176864
+              ],
+              "fixed_all": [
+                0.238577791377669,
+                0.06701346389228886,
+                0.438577791377669
+              ],
+              "search_linear": [
+                0.25286016949152545,
+                0.075,
+                0.45233050847457634
+              ]
+            },
+            "f1_delta_search_fixed": [
+              0.014282378113856443,
+              -0.023254171593745897,
+              0.06018881086239446
+            ]
+          }
+        }
+      }
+    }
+  },
+  "stages": {
+    "all": {
+      "cells": 16,
+      "methods": {
+        "hold": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 0,
+          "gained": 0,
+          "success": 4222,
+          "new_n": 2304,
+          "new_success": 1804,
+          "risk": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total_failure": [
+            8.37673611111111,
+            4.644097222222221,
+            13.346354166666666
+          ],
+          "new_pct": [
+            78.29861111111111,
+            55.77256944444444,
+            94.74826388888889
+          ],
+          "mse": [
+            0.003700877510709688,
+            0.003293446821771795,
+            0.0041528312576701865
+          ],
+          "val_mse": [
+            0.003659697584225796,
+            0.0032526425919058967,
+            0.004111300615477376
+          ],
+          "norm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "retained_mse_pct": 0.0
+        },
+        "full": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 232,
+          "gained": 31,
+          "success": 4021,
+          "new_n": 2304,
+          "new_success": 1991,
+          "risk": [
+            5.993911801037763,
+            1.6020195223903806,
+            11.912059636131566
+          ],
+          "total_failure": [
+            12.738715277777779,
+            6.098090277777778,
+            22.11371527777778
+          ],
+          "new_pct": [
+            86.41493055555556,
+            74.30555555555557,
+            96.22395833333334
+          ],
+          "mse": [
+            0.0027959419385297224,
+            0.0024777644583082294,
+            0.003138159227091819
+          ],
+          "val_mse": [
+            0.0027614537539193407,
+            0.0024411168706137687,
+            0.003104689298197627
+          ],
+          "norm": [
+            0.022222884348593652,
+            0.020917543675750494,
+            0.023672272101975977
+          ],
+          "retained_mse_pct": 100.0
+        },
+        "critical": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 49,
+          "gained": 41,
+          "success": 4214,
+          "new_n": 2304,
+          "new_success": 1874,
+          "risk": [
+            1.1654260574624156,
+            0.776275889638061,
+            1.574283217714118
+          ],
+          "total_failure": [
+            8.550347222222221,
+            5.056423611111111,
+            13.06423611111111
+          ],
+          "new_pct": [
+            81.33680555555556,
+            62.369791666666664,
+            95.78993055555556
+          ],
+          "mse": [
+            0.0028174760373076424,
+            0.002485172444721684,
+            0.0031720057304482907
+          ],
+          "val_mse": [
+            0.002782487412332557,
+            0.002450838146614842,
+            0.0031388612256705523
+          ],
+          "norm": [
+            0.021902304608374834,
+            0.020681362017057836,
+            0.02319104364141822
+          ],
+          "retained_mse_pct": 97.62037216350718
+        },
+        "scale_mse": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 214,
+          "gained": 31,
+          "success": 4039,
+          "new_n": 2304,
+          "new_success": 1958,
+          "risk": [
+            5.489623566549232,
+            1.5761670116005946,
+            10.565210445687125
+          ],
+          "total_failure": [
+            12.348090277777779,
+            6.076388888888888,
+            21.028645833333332
+          ],
+          "new_pct": [
+            84.98263888888889,
+            70.78993055555556,
+            96.13715277777777
+          ],
+          "mse": [
+            0.0028179390938021243,
+            0.0024841782713338036,
+            0.003173833800246939
+          ],
+          "val_mse": [
+            0.0027831885818159208,
+            0.0024496444093529135,
+            0.0031421368184965104
+          ],
+          "norm": [
+            0.021665978129021823,
+            0.020547181632719003,
+            0.02286943153012544
+          ],
+          "retained_mse_pct": 97.56920205717947
+        },
+        "all_actions": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 33,
+          "gained": 43,
+          "success": 4232,
+          "new_n": 2304,
+          "new_success": 1806,
+          "risk": [
+            0.8130801424731284,
+            0.3898164103660539,
+            1.2837138178108107
+          ],
+          "total_failure": [
+            8.159722222222221,
+            4.709201388888889,
+            12.955729166666666
+          ],
+          "new_pct": [
+            78.38541666666666,
+            56.38020833333333,
+            94.70486111111111
+          ],
+          "mse": [
+            0.0028641995741054416,
+            0.0025194836052833125,
+            0.0032395784655818716
+          ],
+          "val_mse": [
+            0.0028290089539950714,
+            0.0024819878162816167,
+            0.003203740416211076
+          ],
+          "norm": [
+            0.02129579335451126,
+            0.02034518274012953,
+            0.022303229197859764
+          ],
+          "retained_mse_pct": 92.45718284548276
+        },
+        "viability": {
+          "n": 4608,
+          "old": 4222,
+          "lost": 45,
+          "gained": 21,
+          "success": 4198,
+          "new_n": 2304,
+          "new_success": 1814,
+          "risk": [
+            1.1004258539801206,
+            0.698747449634721,
+            1.5359122308348974
+          ],
+          "total_failure": [
+            8.897569444444445,
+            5.056423611111111,
+            13.953993055555555
+          ],
+          "new_pct": [
+            78.73263888888889,
+            56.076388888888886,
+            95.52951388888889
+          ],
+          "mse": [
+            0.0028168653952889144,
+            0.0024855200899764895,
+            0.003170647847582586
+          ],
+          "val_mse": [
+            0.002781764749670401,
+            0.0024509724607924,
+            0.0031364935566671193
+          ],
+          "norm": [
+            0.022072409046813846,
+            0.020725117065012455,
+            0.023532994906418025
+          ],
+          "retained_mse_pct": 97.68785122361938
+        }
+      },
+      "paired": {
+        "scale_mse": {
+          "risk": [
+            -4.324197509086816,
+            -9.324889522439568,
+            -0.5923832701425791
+          ],
+          "total_failure": [
+            -3.7977430555555562,
+            -8.203125,
+            -0.4340277777777781
+          ],
+          "new_pct": [
+            -3.645833333333334,
+            -9.244791666666668,
+            -0.26041666666666785
+          ],
+          "mse": [
+            -4.630564944818616e-07,
+            -2.783948730211705e-06,
+            1.815918949432671e-06
+          ]
+        },
+        "full": {
+          "risk": [
+            -4.828485743575348,
+            -10.724252542348939,
+            -0.6074961012910021
+          ],
+          "total_failure": [
+            -4.188368055555556,
+            -9.266493055555555,
+            -0.45572916666666696
+          ],
+          "new_pct": [
+            -5.078125,
+            -13.237847222222221,
+            -0.34722222222222143
+          ],
+          "mse": [
+            2.1534098777920008e-05,
+            3.5309363738633693e-06,
+            4.7015089148771904e-05
+          ]
+        },
+        "all_actions": {
+          "risk": [
+            0.35234591498928713,
+            -0.16715248870255228,
+            0.8066387473463499
+          ],
+          "total_failure": [
+            0.3906249999999997,
+            -0.23871527777777862,
+            1.019965277777778
+          ],
+          "new_pct": [
+            2.9513888888888915,
+            0.7812500000000044,
+            6.206597222222225
+          ],
+          "mse": [
+            -4.672353679779917e-05,
+            -7.490378629881889e-05,
+            -2.1530312369577686e-05
+          ]
+        },
+        "viability": {
+          "risk": [
+            0.06500020348229493,
+            -0.44425682978164877,
+            0.5558279856839625
+          ],
+          "total_failure": [
+            -0.34722222222222243,
+            -1.0416666666666665,
+            0.2604166666666664
+          ],
+          "new_pct": [
+            2.604166666666667,
+            0.21701388888889017,
+            6.510416666666666
+          ],
+          "mse": [
+            6.106420187279582e-07,
+            -2.81914253719151e-06,
+            5.058813258074224e-06
+          ]
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 491,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 88.88888888888889,
+              "mse": 0.003036533365957439
+            },
+            "full": {
+              "risk": 2.6167194601294588,
+              "new_pct": 94.79166666666666,
+              "mse": 0.0021456165704876184
+            },
+            "critical": {
+              "risk": 1.490841481889547,
+              "new_pct": 92.36111111111111,
+              "mse": 0.002154564135707915
+            },
+            "scale_mse": {
+              "risk": 2.42804021484644,
+              "new_pct": 94.09722222222223,
+              "mse": 0.0021550997626036406
+            },
+            "all_actions": {
+              "risk": 0.5598402423908553,
+              "new_pct": 88.88888888888889,
+              "mse": 0.0021985453786328435
+            },
+            "viability": {
+              "risk": 1.4846439884313456,
+              "new_pct": 92.01388888888889,
+              "mse": 0.0021508054342120886
+            }
+          }
+        },
+        {
+          "seed": 499,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 58.33333333333333,
+              "mse": 0.0035842955112457275
+            },
+            "full": {
+              "risk": 11.805317078754578,
+              "new_pct": 64.23611111111111,
+              "mse": 0.002772390958853066
+            },
+            "critical": {
+              "risk": 2.3194253663003663,
+              "new_pct": 59.72222222222222,
+              "mse": 0.002814809209667146
+            },
+            "scale_mse": {
+              "risk": 11.634329212454212,
+              "new_pct": 63.541666666666664,
+              "mse": 0.0028189262375235558
+            },
+            "all_actions": {
+              "risk": 1.5625,
+              "new_pct": 56.25,
+              "mse": 0.0028257574886083603
+            },
+            "viability": {
+              "risk": 0.9522378663003663,
+              "new_pct": 57.29166666666667,
+              "mse": 0.002820212743245065
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 86.80555555555556,
+              "mse": 0.0046718663070350885
+            },
+            "full": {
+              "risk": 1.9457904300423987,
+              "new_pct": 89.58333333333333,
+              "mse": 0.0035059343790635467
+            },
+            "critical": {
+              "risk": 1.3597819503331314,
+              "new_pct": 88.88888888888889,
+              "mse": 0.0035132472403347492
+            },
+            "scale_mse": {
+              "risk": 1.9457904300423987,
+              "new_pct": 89.58333333333333,
+              "mse": 0.0035192117793485522
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 88.54166666666666,
+              "mse": 0.0036348471185192466
+            },
+            "viability": {
+              "risk": 1.556632344033919,
+              "new_pct": 86.80555555555556,
+              "mse": 0.003515766467899084
+            }
+          }
+        },
+        {
+          "seed": 509,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 97.56944444444444,
+              "mse": 0.002997831325046718
+            },
+            "full": {
+              "risk": 0.7564707564707565,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0023060007952153683
+            },
+            "critical": {
+              "risk": 0.19305019305019305,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0023080470273271203
+            },
+            "scale_mse": {
+              "risk": 0.7564707564707565,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0023060007952153683
+            },
+            "all_actions": {
+              "risk": 0.37037037037037035,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0023113411152735353
+            },
+            "viability": {
+              "risk": 0.37823537823537823,
+              "new_pct": 98.26388888888889,
+              "mse": 0.0023086394648998976
+            }
+          }
+        },
+        {
+          "seed": 521,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 6.25,
+              "mse": 0.004694921663030982
+            },
+            "full": {
+              "risk": 24.860903504401264,
+              "new_pct": 54.16666666666667,
+              "mse": 0.003518365090712905
+            },
+            "critical": {
+              "risk": 0.9041272213917955,
+              "new_pct": 21.52777777777778,
+              "mse": 0.0036224975483492017
+            },
+            "scale_mse": {
+              "risk": 21.1862647400764,
+              "new_pct": 44.09722222222222,
+              "mse": 0.0036250464618206024
+            },
+            "all_actions": {
+              "risk": 2.0179372197309418,
+              "new_pct": 7.986111111111112,
+              "mse": 0.003711288212798536
+            },
+            "viability": {
+              "risk": 2.2639511709018434,
+              "new_pct": 5.902777777777778,
+              "mse": 0.0036086649633944035
+            }
+          }
+        },
+        {
+          "seed": 523,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 93.75,
+              "mse": 0.003533991053700447
+            },
+            "full": {
+              "risk": 3.5894688504515537,
+              "new_pct": 95.83333333333333,
+              "mse": 0.0026470761513337493
+            },
+            "critical": {
+              "risk": 0.8941782744017552,
+              "new_pct": 95.13888888888889,
+              "mse": 0.0026517052901908755
+            },
+            "scale_mse": {
+              "risk": 3.5894688504515537,
+              "new_pct": 95.83333333333333,
+              "mse": 0.0026470761513337493
+            },
+            "all_actions": {
+              "risk": 0.5319148936170213,
+              "new_pct": 94.44444444444444,
+              "mse": 0.0026932498440146446
+            },
+            "viability": {
+              "risk": 0.7143221592938416,
+              "new_pct": 94.44444444444444,
+              "mse": 0.0026559443213045597
+            }
+          }
+        },
+        {
+          "seed": 541,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 97.56944444444444,
+              "mse": 0.0038021954242140055
+            },
+            "full": {
+              "risk": 0.5300486191168362,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0029829262057319283
+            },
+            "critical": {
+              "risk": 0.8859205052378326,
+              "new_pct": 96.875,
+              "mse": 0.002983497572131455
+            },
+            "scale_mse": {
+              "risk": 0.5300486191168362,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0029829262057319283
+            },
+            "all_actions": {
+              "risk": 0.35587188612099646,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0029925397830083966
+            },
+            "viability": {
+              "risk": 0.35587188612099646,
+              "new_pct": 97.56944444444444,
+              "mse": 0.002985485829412937
+            }
+          }
+        },
+        {
+          "seed": 547,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 97.22222222222223,
+              "mse": 0.003285385435447097
+            },
+            "full": {
+              "risk": 1.8465757089352595,
+              "new_pct": 97.56944444444446,
+              "mse": 0.0024892253568395972
+            },
+            "critical": {
+              "risk": 1.2760834670947032,
+              "new_pct": 97.56944444444446,
+              "mse": 0.0024914402747526765
+            },
+            "scale_mse": {
+              "risk": 1.8465757089352595,
+              "new_pct": 97.56944444444446,
+              "mse": 0.0024892253568395972
+            },
+            "all_actions": {
+              "risk": 1.1062065275548423,
+              "new_pct": 97.22222222222223,
+              "mse": 0.00254602765198797
+            },
+            "viability": {
+              "risk": 1.0975120385232744,
+              "new_pct": 97.56944444444446,
+              "mse": 0.0024894039379432797
+            }
+          }
+        }
+      ],
+      "solver_max_gap": 9.56246031055575e-09,
+      "all_solver_max_gap": 8.220919743058042e-09,
+      "harmful_rows": 592,
+      "label_selected": 592,
+      "all_selected": 592,
+      "all_harmful_selected": 3,
+      "seconds": 783.2221307000009,
+      "fit_seconds": 260.4246688000012,
+      "mse_match_val_abs": 3.076449502259493e-06
+    },
+    "1": {
+      "cells": 8,
+      "methods": {
+        "hold": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 0,
+          "gained": 0,
+          "success": 2104,
+          "new_n": 1152,
+          "new_success": 887,
+          "risk": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total_failure": [
+            8.680555555555555,
+            4.947916666666666,
+            13.28125
+          ],
+          "new_pct": [
+            76.99652777777777,
+            53.90625,
+            93.92361111111111
+          ],
+          "mse": [
+            0.0037506519292946905,
+            0.0033430846451665275,
+            0.0042060390987899154
+          ],
+          "val_mse": [
+            0.0037082417693454772,
+            0.0033036356639058796,
+            0.004146873689023778
+          ],
+          "norm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "retained_mse_pct": 0.0
+        },
+        "full": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 104,
+          "gained": 20,
+          "success": 2020,
+          "new_n": 1152,
+          "new_success": 963,
+          "risk": [
+            5.32289730614073,
+            1.453630975163601,
+            10.805327137250464
+          ],
+          "total_failure": [
+            12.32638888888889,
+            6.163194444444445,
+            21.13715277777778
+          ],
+          "new_pct": [
+            83.59375,
+            67.79513888888889,
+            95.83333333333333
+          ],
+          "mse": [
+            0.002881222579162568,
+            0.0025470040854997933,
+            0.0032420087372884154
+          ],
+          "val_mse": [
+            0.002847959054633975,
+            0.002514917985536158,
+            0.003203648724593222
+          ],
+          "norm": [
+            0.021835815394297242,
+            0.020656755252275616,
+            0.023115364834666252
+          ],
+          "retained_mse_pct": 100.0
+        },
+        "critical": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 22,
+          "gained": 26,
+          "success": 2108,
+          "new_n": 1152,
+          "new_success": 901,
+          "risk": [
+            1.0540398044617068,
+            0.7670780491074393,
+            1.3597065395337773
+          ],
+          "total_failure": [
+            8.506944444444445,
+            4.991319444444445,
+            12.71701388888889
+          ],
+          "new_pct": [
+            78.21180555555556,
+            55.20833333333333,
+            95.13888888888889
+          ],
+          "mse": [
+            0.002902368811191991,
+            0.0025604302063584328,
+            0.0032717682188376784
+          ],
+          "val_mse": [
+            0.002868694078642875,
+            0.0025287089265475515,
+            0.0032299212056386747
+          ],
+          "norm": [
+            0.021521554561331868,
+            0.020442847587401048,
+            0.022765446919947863
+          ],
+          "retained_mse_pct": 97.56780329233081
+        },
+        "scale_mse": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 97,
+          "gained": 20,
+          "success": 2027,
+          "new_n": 1152,
+          "new_success": 943,
+          "risk": [
+            4.959937156608112,
+            1.4201459117625892,
+            9.991173424200468
+          ],
+          "total_failure": [
+            12.022569444444443,
+            6.119791666666666,
+            20.486111111111107
+          ],
+          "new_pct": [
+            81.85763888888889,
+            63.36805555555556,
+            95.57291666666667
+          ],
+          "mse": [
+            0.0029006254335399717,
+            0.002558897918788716,
+            0.0032704819459468126
+          ],
+          "val_mse": [
+            0.002867014642106369,
+            0.0025268379431508947,
+            0.003228970393683994
+          ],
+          "norm": [
+            0.021335322875529528,
+            0.020332769257947803,
+            0.02258306578733027
+          ],
+          "retained_mse_pct": 97.76832305299386
+        },
+        "all_actions": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 20,
+          "gained": 15,
+          "success": 2099,
+          "new_n": 1152,
+          "new_success": 883,
+          "risk": [
+            1.0080365401117455,
+            0.28301886792452835,
+            1.9823243726457083
+          ],
+          "total_failure": [
+            8.897569444444445,
+            5.078125,
+            13.932291666666668
+          ],
+          "new_pct": [
+            76.64930555555554,
+            52.775607638888886,
+            94.44444444444443
+          ],
+          "mse": [
+            0.002933682408183813,
+            0.0025757047711522318,
+            0.003327075421111658
+          ],
+          "val_mse": [
+            0.00289865504601039,
+            0.0025422892889764626,
+            0.0032779991743154824
+          ],
+          "norm": [
+            0.02111086994409561,
+            0.020252119516953826,
+            0.022070862585678697
+          ],
+          "retained_mse_pct": 93.96617689369778
+        },
+        "viability": {
+          "n": 2304,
+          "old": 2104,
+          "lost": 25,
+          "gained": 10,
+          "success": 2089,
+          "new_n": 1152,
+          "new_success": 893,
+          "risk": [
+            1.2358138524377957,
+            0.7431118736477551,
+            1.8560351740527397
+          ],
+          "total_failure": [
+            9.331597222222221,
+            5.295138888888889,
+            14.409722222222221
+          ],
+          "new_pct": [
+            77.51736111111111,
+            53.81944444444444,
+            94.70486111111111
+          ],
+          "mse": [
+            0.002899604820413515,
+            0.0025580058107152583,
+            0.0032685615587979555
+          ],
+          "val_mse": [
+            0.00286577912629582,
+            0.0025262802955694497,
+            0.003226063650799915
+          ],
+          "norm": [
+            0.021684946957975626,
+            0.02049630305264145,
+            0.022980064619332552
+          ],
+          "retained_mse_pct": 97.88571190423309
+        }
+      },
+      "paired": {
+        "scale_mse": {
+          "risk": [
+            -3.9058973521464058,
+            -8.830588880515252,
+            -0.44045535161893606
+          ],
+          "total_failure": [
+            -3.515624999999999,
+            -8.029513888888886,
+            -0.26041666666666674
+          ],
+          "new_pct": [
+            -3.645833333333334,
+            -8.246527777777779,
+            -0.3472222222222232
+          ],
+          "mse": [
+            1.7433776520192623e-06,
+            5.293986760079861e-07,
+            2.9656512197107077e-06
+          ]
+        },
+        "full": {
+          "risk": [
+            -4.268857501679023,
+            -9.642204625166976,
+            -0.48445556565651365
+          ],
+          "total_failure": [
+            -3.8194444444444438,
+            -8.680555555555554,
+            -0.3038194444444444
+          ],
+          "new_pct": [
+            -5.381944444444445,
+            -12.934027777777777,
+            -0.43402777777777857
+          ],
+          "mse": [
+            2.1146232029423118e-05,
+            3.419303538976237e-06,
+            4.576993524096906e-05
+          ]
+        },
+        "all_actions": {
+          "risk": [
+            0.04600326434996127,
+            -0.8610153253291346,
+            0.728196766754472
+          ],
+          "total_failure": [
+            -0.3906249999999999,
+            -1.5190972222222219,
+            0.6510416666666665
+          ],
+          "new_pct": [
+            1.5625000000000038,
+            0.34722222222222343,
+            2.864583333333336
+          ],
+          "mse": [
+            -3.1313596991822124e-05,
+            -5.44992508366704e-05,
+            -1.0817544534802437e-05
+          ]
+        },
+        "viability": {
+          "risk": [
+            -0.18177404797608893,
+            -0.6773743525703863,
+            0.18062176861612833
+          ],
+          "total_failure": [
+            -0.8246527777777775,
+            -1.8663194444444438,
+            0.04340277777777779
+          ],
+          "new_pct": [
+            0.6944444444444435,
+            0.0,
+            1.4756944444444433
+          ],
+          "mse": [
+            2.763990778476e-06,
+            -2.2662861738353968e-06,
+            9.207698167301709e-06
+          ]
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 491,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 83.33333333333333,
+              "mse": 0.003089576493948698
+            },
+            "full": {
+              "risk": 3.7735849056603774,
+              "new_pct": 93.05555555555556,
+              "mse": 0.002234535990282893
+            },
+            "critical": {
+              "risk": 1.8867924528301887,
+              "new_pct": 87.5,
+              "mse": 0.002252296544611454
+            },
+            "scale_mse": {
+              "risk": 3.3962264150943398,
+              "new_pct": 91.66666666666667,
+              "mse": 0.0022535023745149374
+            },
+            "all_actions": {
+              "risk": 0.7547169811320755,
+              "new_pct": 84.02777777777777,
+              "mse": 0.0022561249788850546
+            },
+            "viability": {
+              "risk": 1.509433962264151,
+              "new_pct": 87.5,
+              "mse": 0.002242141403257847
+            }
+          }
+        },
+        {
+          "seed": 499,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 56.25,
+              "mse": 0.0036229374818503857
+            },
+            "full": {
+              "risk": 9.157509157509157,
+              "new_pct": 63.19444444444444,
+              "mse": 0.0028142842929810286
+            },
+            "critical": {
+              "risk": 0.7326007326007326,
+              "new_pct": 56.25,
+              "mse": 0.002854685764759779
+            },
+            "scale_mse": {
+              "risk": 8.424908424908425,
+              "new_pct": 62.5,
+              "mse": 0.0028513381257653236
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 53.47222222222222,
+              "mse": 0.0028657540678977966
+            },
+            "viability": {
+              "risk": 0.7326007326007326,
+              "new_pct": 55.55555555555556,
+              "mse": 0.002857414772734046
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 86.11111111111111,
+              "mse": 0.0048302230425179005
+            },
+            "full": {
+              "risk": 1.968503937007874,
+              "new_pct": 90.27777777777777,
+              "mse": 0.0037194383330643177
+            },
+            "critical": {
+              "risk": 1.1811023622047243,
+              "new_pct": 89.58333333333333,
+              "mse": 0.0037198481149971485
+            },
+            "scale_mse": {
+              "risk": 1.968503937007874,
+              "new_pct": 90.27777777777777,
+              "mse": 0.0037194383330643177
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 90.27777777777777,
+              "mse": 0.0038030040450394154
+            },
+            "viability": {
+              "risk": 1.5748031496062993,
+              "new_pct": 87.5,
+              "mse": 0.003725147806107998
+            }
+          }
+        },
+        {
+          "seed": 509,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0030013849027454853
+            },
+            "full": {
+              "risk": 0.7722007722007722,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0023282926995307207
+            },
+            "critical": {
+              "risk": 0.3861003861003861,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0023301488254219294
+            },
+            "scale_mse": {
+              "risk": 0.7722007722007722,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0023282926995307207
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 95.83333333333333,
+              "mse": 0.0023346582893282175
+            },
+            "viability": {
+              "risk": 0.3861003861003861,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002331638475880027
+            }
+          }
+        },
+        {
+          "seed": 521,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 4.166666666666667,
+              "mse": 0.004649878013879061
+            },
+            "full": {
+              "risk": 22.869955156950674,
+              "new_pct": 34.72222222222222,
+              "mse": 0.0035717645660042763
+            },
+            "critical": {
+              "risk": 1.345291479820628,
+              "new_pct": 4.861111111111111,
+              "mse": 0.0036713923327624798
+            },
+            "scale_mse": {
+              "risk": 21.076233183856502,
+              "new_pct": 22.916666666666668,
+              "mse": 0.003670967184007168
+            },
+            "all_actions": {
+              "risk": 4.0358744394618835,
+              "new_pct": 0.6944444444444444,
+              "mse": 0.003753302851691842
+            },
+            "viability": {
+              "risk": 3.1390134529147984,
+              "new_pct": 2.0833333333333335,
+              "mse": 0.0036500096321105957
+            }
+          }
+        },
+        {
+          "seed": 523,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0035702751483768225
+            },
+            "full": {
+              "risk": 1.0638297872340425,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0027045176830142736
+            },
+            "critical": {
+              "risk": 0.7092198581560284,
+              "new_pct": 95.83333333333333,
+              "mse": 0.002708285581320524
+            },
+            "scale_mse": {
+              "risk": 1.0638297872340425,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0027045176830142736
+            },
+            "all_actions": {
+              "risk": 1.0638297872340425,
+              "new_pct": 95.83333333333333,
+              "mse": 0.0027490039356052876
+            },
+            "viability": {
+              "risk": 0.7092198581560284,
+              "new_pct": 95.83333333333333,
+              "mse": 0.002711352426558733
+            }
+          }
+        },
+        {
+          "seed": 541,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0038376215379685163
+            },
+            "full": {
+              "risk": 0.35587188612099646,
+              "new_pct": 96.52777777777777,
+              "mse": 0.003046151250600815
+            },
+            "critical": {
+              "risk": 1.0676156583629892,
+              "new_pct": 95.83333333333333,
+              "mse": 0.003047293983399868
+            },
+            "scale_mse": {
+              "risk": 0.35587188612099646,
+              "new_pct": 96.52777777777777,
+              "mse": 0.003046151250600815
+            },
+            "all_actions": {
+              "risk": 0.7117437722419929,
+              "new_pct": 96.52777777777777,
+              "mse": 0.00306050106883049
+            },
+            "viability": {
+              "risk": 0.7117437722419929,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0030479810666292906
+            }
+          }
+        },
+        {
+          "seed": 547,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 96.52777777777777,
+              "mse": 0.003403318813070655
+            },
+            "full": {
+              "risk": 2.6217228464419478,
+              "new_pct": 97.22222222222223,
+              "mse": 0.002630795817822218
+            },
+            "critical": {
+              "risk": 1.1235955056179776,
+              "new_pct": 97.22222222222223,
+              "mse": 0.002634999342262745
+            },
+            "scale_mse": {
+              "risk": 2.6217228464419478,
+              "new_pct": 97.22222222222223,
+              "mse": 0.002630795817822218
+            },
+            "all_actions": {
+              "risk": 1.4981273408239701,
+              "new_pct": 96.52777777777777,
+              "mse": 0.002647110028192401
+            },
+            "viability": {
+              "risk": 1.1235955056179776,
+              "new_pct": 97.22222222222223,
+              "mse": 0.002631152980029583
+            }
+          }
+        }
+      ],
+      "solver_max_gap": 9.56246031055575e-09,
+      "all_solver_max_gap": 3.8831379955614085e-09,
+      "harmful_rows": 320,
+      "label_selected": 320,
+      "all_selected": 320,
+      "all_harmful_selected": 2,
+      "seconds": 337.81646479999927,
+      "fit_seconds": 110.78831569999966,
+      "mse_match_val_abs": 1.818494638428092e-06
+    },
+    "2": {
+      "cells": 8,
+      "methods": {
+        "hold": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 0,
+          "gained": 0,
+          "success": 2118,
+          "new_n": 1152,
+          "new_success": 917,
+          "risk": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "total_failure": [
+            8.072916666666666,
+            3.90625,
+            13.541666666666666
+          ],
+          "new_pct": [
+            79.60069444444444,
+            57.54991319444444,
+            95.74652777777777
+          ],
+          "mse": [
+            0.0036511030921246856,
+            0.0032477736531291157,
+            0.004099510988453403
+          ],
+          "val_mse": [
+            0.003611153399106115,
+            0.003199029201641679,
+            0.004081347753526643
+          ],
+          "norm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "retained_mse_pct": 0.0
+        },
+        "full": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 128,
+          "gained": 11,
+          "success": 2001,
+          "new_n": 1152,
+          "new_success": 1028,
+          "risk": [
+            6.664926295934796,
+            1.4905963803103124,
+            13.213835382014901
+          ],
+          "total_failure": [
+            13.151041666666666,
+            5.425347222222221,
+            23.307291666666664
+          ],
+          "new_pct": [
+            89.23611111111111,
+            80.38194444444444,
+            96.70138888888889
+          ],
+          "mse": [
+            0.002710661297896877,
+            0.0024023285535804463,
+            0.003035906386503483
+          ],
+          "val_mse": [
+            0.0026749484532047063,
+            0.0023657052654016296,
+            0.0030095442358287964
+          ],
+          "norm": [
+            0.022609953302890062,
+            0.02109896973706782,
+            0.02431485615670681
+          ],
+          "retained_mse_pct": 100.0
+        },
+        "critical": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 27,
+          "gained": 15,
+          "success": 2106,
+          "new_n": 1152,
+          "new_success": 973,
+          "risk": [
+            1.2768123104631242,
+            0.6349636279213744,
+            2.116513496594511
+          ],
+          "total_failure": [
+            8.59375,
+            4.470486111111111,
+            13.628472222222221
+          ],
+          "new_pct": [
+            84.46180555555556,
+            68.75,
+            96.70138888888889
+          ],
+          "mse": [
+            0.002732583263423294,
+            0.0024103318282868713,
+            0.00307726471000933
+          ],
+          "val_mse": [
+            0.0026962807460222393,
+            0.0023729644890408963,
+            0.003045781226683174
+          ],
+          "norm": [
+            0.0222830546554178,
+            0.0208735391497612,
+            0.023778873728588223
+          ],
+          "retained_mse_pct": 97.66897157687288
+        },
+        "scale_mse": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 117,
+          "gained": 11,
+          "success": 2012,
+          "new_n": 1152,
+          "new_success": 1015,
+          "risk": [
+            6.0193099764903515,
+            1.4905963803103124,
+            11.400669642857142
+          ],
+          "total_failure": [
+            12.673611111111112,
+            5.425347222222221,
+            22.005208333333336
+          ],
+          "new_pct": [
+            88.10763888888889,
+            77.43055555555556,
+            96.70138888888889
+          ],
+          "mse": [
+            0.002735252754064277,
+            0.0024105927150230855,
+            0.0030832840129733086
+          ],
+          "val_mse": [
+            0.0026993625215254724,
+            0.002372692776407348,
+            0.00305266271752771
+          ],
+          "norm": [
+            0.02199663338251412,
+            0.020684155670460315,
+            0.023286943690618497
+          ],
+          "retained_mse_pct": 97.38511662089712
+        },
+        "all_actions": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 13,
+          "gained": 28,
+          "success": 2133,
+          "new_n": 1152,
+          "new_success": 923,
+          "risk": [
+            0.6181237448345113,
+            0.09124087591240876,
+            1.3980220281543274
+          ],
+          "total_failure": [
+            7.421875,
+            3.602430555555556,
+            12.239583333333332
+          ],
+          "new_pct": [
+            80.12152777777779,
+            59.72222222222223,
+            95.48611111111111
+          ],
+          "mse": [
+            0.00279471674002707,
+            0.0024610075568489266,
+            0.0031573293963447213
+          ],
+          "val_mse": [
+            0.0027593628619797528,
+            0.002423488751082914,
+            0.0031311477214330803
+          ],
+          "norm": [
+            0.02148071676492691,
+            0.020400707423686982,
+            0.022725681029260158
+          ],
+          "retained_mse_pct": 91.06213243115056
+        },
+        "viability": {
+          "n": 2304,
+          "old": 2118,
+          "lost": 20,
+          "gained": 11,
+          "success": 2109,
+          "new_n": 1152,
+          "new_success": 921,
+          "risk": [
+            0.9650378555224456,
+            0.5888969568175838,
+            1.301534140408456
+          ],
+          "total_failure": [
+            8.463541666666668,
+            4.427083333333334,
+            13.628472222222221
+          ],
+          "new_pct": [
+            79.94791666666666,
+            58.07074652777778,
+            96.35416666666666
+          ],
+          "mse": [
+            0.002734125970164314,
+            0.0024116446438711137,
+            0.003076261787646217
+          ],
+          "val_mse": [
+            0.0026977503730449826,
+            0.0023750828113406897,
+            0.003046286502649308
+          ],
+          "norm": [
+            0.022459871135652065,
+            0.020908452669391408,
+            0.024189843621570613
+          ],
+          "retained_mse_pct": 97.50493093656011
+        }
+      },
+      "paired": {
+        "scale_mse": {
+          "risk": [
+            -4.742497666027228,
+            -9.99547385650342,
+            -0.5144157195366188
+          ],
+          "total_failure": [
+            -4.079861111111111,
+            -8.637152777777779,
+            -0.3472222222222223
+          ],
+          "new_pct": [
+            -3.6458333333333304,
+            -10.416666666666664,
+            5.329070518200751e-15
+          ],
+          "mse": [
+            -2.6694906409829855e-06,
+            -7.081340299919248e-06,
+            1.3147073332220316e-06
+          ]
+        },
+        "full": {
+          "risk": [
+            -5.388113985471672,
+            -11.93971894942837,
+            -0.5144157195366188
+          ],
+          "total_failure": [
+            -4.557291666666666,
+            -9.982638888888888,
+            -0.3472222222222223
+          ],
+          "new_pct": [
+            -4.774305555555554,
+            -13.628472222222223,
+            3.552713678800501e-15
+          ],
+          "mse": [
+            2.1921965526416898e-05,
+            2.3949534806888552e-06,
+            4.8784888349473476e-05
+          ]
+        },
+        "all_actions": {
+          "risk": [
+            0.658688565628613,
+            0.18869726695169686,
+            1.0344505183141317
+          ],
+          "total_failure": [
+            1.171875,
+            0.3472222222222221,
+            2.170138888888889
+          ],
+          "new_pct": [
+            4.340277777777779,
+            0.9548611111111125,
+            9.895833333333334
+          ],
+          "mse": [
+            -6.213347660377622e-05,
+            -9.894836694002151e-05,
+            -2.674601273611188e-05
+          ]
+        },
+        "viability": {
+          "risk": [
+            0.3117744549406787,
+            -0.3035710118036957,
+            1.088542484464809
+          ],
+          "total_failure": [
+            0.13020833333333304,
+            -0.43402777777777823,
+            0.8680555555555554
+          ],
+          "new_pct": [
+            4.513888888888889,
+            0.3472222222222232,
+            11.545138888888891
+          ],
+          "mse": [
+            -1.5427067410200834e-06,
+            -4.313238605391234e-06,
+            1.3619697710964804e-06
+          ]
+        }
+      },
+      "by_seed": [
+        {
+          "seed": 491,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 94.44444444444444,
+              "mse": 0.00298349023796618
+            },
+            "full": {
+              "risk": 1.4598540145985401,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0020566971506923437
+            },
+            "critical": {
+              "risk": 1.094890510948905,
+              "new_pct": 97.22222222222223,
+              "mse": 0.0020568317268043756
+            },
+            "scale_mse": {
+              "risk": 1.4598540145985401,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0020566971506923437
+            },
+            "all_actions": {
+              "risk": 0.36496350364963503,
+              "new_pct": 93.75,
+              "mse": 0.0021409657783806324
+            },
+            "viability": {
+              "risk": 1.4598540145985401,
+              "new_pct": 96.52777777777777,
+              "mse": 0.0020594694651663303
+            }
+          }
+        },
+        {
+          "seed": 499,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 60.416666666666664,
+              "mse": 0.0035456535406410694
+            },
+            "full": {
+              "risk": 14.453125,
+              "new_pct": 65.27777777777777,
+              "mse": 0.0027304976247251034
+            },
+            "critical": {
+              "risk": 3.90625,
+              "new_pct": 63.19444444444444,
+              "mse": 0.0027749326545745134
+            },
+            "scale_mse": {
+              "risk": 14.84375,
+              "new_pct": 64.58333333333333,
+              "mse": 0.002786514349281788
+            },
+            "all_actions": {
+              "risk": 3.125,
+              "new_pct": 59.02777777777778,
+              "mse": 0.002785760909318924
+            },
+            "viability": {
+              "risk": 1.171875,
+              "new_pct": 59.02777777777778,
+              "mse": 0.0027830107137560844
+            }
+          }
+        },
+        {
+          "seed": 503,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 87.5,
+              "mse": 0.004513509571552277
+            },
+            "full": {
+              "risk": 1.9230769230769231,
+              "new_pct": 88.88888888888889,
+              "mse": 0.0032924304250627756
+            },
+            "critical": {
+              "risk": 1.5384615384615385,
+              "new_pct": 88.19444444444444,
+              "mse": 0.00330664636567235
+            },
+            "scale_mse": {
+              "risk": 1.9230769230769231,
+              "new_pct": 88.88888888888889,
+              "mse": 0.0033189852256327868
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 86.80555555555556,
+              "mse": 0.003466690191999078
+            },
+            "viability": {
+              "risk": 1.5384615384615385,
+              "new_pct": 86.11111111111111,
+              "mse": 0.0033063851296901703
+            }
+          }
+        },
+        {
+          "seed": 509,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 98.61111111111111,
+              "mse": 0.002994277747347951
+            },
+            "full": {
+              "risk": 0.7407407407407407,
+              "new_pct": 98.61111111111111,
+              "mse": 0.002283708890900016
+            },
+            "critical": {
+              "risk": 0.0,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0022859452292323112
+            },
+            "scale_mse": {
+              "risk": 0.7407407407407407,
+              "new_pct": 98.61111111111111,
+              "mse": 0.002283708890900016
+            },
+            "all_actions": {
+              "risk": 0.7407407407407407,
+              "new_pct": 98.61111111111111,
+              "mse": 0.002288023941218853
+            },
+            "viability": {
+              "risk": 0.37037037037037035,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0022856404539197683
+            }
+          }
+        },
+        {
+          "seed": 521,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 8.333333333333334,
+              "mse": 0.004739965312182903
+            },
+            "full": {
+              "risk": 26.85185185185185,
+              "new_pct": 73.61111111111111,
+              "mse": 0.0034649656154215336
+            },
+            "critical": {
+              "risk": 0.46296296296296297,
+              "new_pct": 38.19444444444444,
+              "mse": 0.0035736027639359236
+            },
+            "scale_mse": {
+              "risk": 21.296296296296298,
+              "new_pct": 65.27777777777777,
+              "mse": 0.003579125739634037
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 15.277777777777779,
+              "mse": 0.0036692735739052296
+            },
+            "viability": {
+              "risk": 1.3888888888888888,
+              "new_pct": 9.722222222222221,
+              "mse": 0.003567320294678211
+            }
+          }
+        },
+        {
+          "seed": 523,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 90.97222222222223,
+              "mse": 0.0034977069590240717
+            },
+            "full": {
+              "risk": 6.115107913669065,
+              "new_pct": 95.13888888888889,
+              "mse": 0.002589634619653225
+            },
+            "critical": {
+              "risk": 1.079136690647482,
+              "new_pct": 94.44444444444444,
+              "mse": 0.002595124999061227
+            },
+            "scale_mse": {
+              "risk": 6.115107913669065,
+              "new_pct": 95.13888888888889,
+              "mse": 0.002589634619653225
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 93.05555555555556,
+              "mse": 0.0026374957524240017
+            },
+            "viability": {
+              "risk": 0.7194244604316546,
+              "new_pct": 93.05555555555556,
+              "mse": 0.0026005362160503864
+            }
+          }
+        },
+        {
+          "seed": 541,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0037667693104594946
+            },
+            "full": {
+              "risk": 0.704225352112676,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002919701160863042
+            },
+            "critical": {
+              "risk": 0.704225352112676,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002919701160863042
+            },
+            "scale_mse": {
+              "risk": 0.704225352112676,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002919701160863042
+            },
+            "all_actions": {
+              "risk": 0.0,
+              "new_pct": 96.52777777777777,
+              "mse": 0.002924578497186303
+            },
+            "viability": {
+              "risk": 0.0,
+              "new_pct": 98.61111111111111,
+              "mse": 0.0029229905921965837
+            }
+          }
+        },
+        {
+          "seed": 547,
+          "methods": {
+            "hold": {
+              "risk": 0.0,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0031674520578235388
+            },
+            "full": {
+              "risk": 1.0714285714285714,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0023476548958569765
+            },
+            "critical": {
+              "risk": 1.4285714285714286,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002347881207242608
+            },
+            "scale_mse": {
+              "risk": 1.0714285714285714,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0023476548958569765
+            },
+            "all_actions": {
+              "risk": 0.7142857142857143,
+              "new_pct": 97.91666666666667,
+              "mse": 0.002444945275783539
+            },
+            "viability": {
+              "risk": 1.0714285714285714,
+              "new_pct": 97.91666666666667,
+              "mse": 0.0023476548958569765
+            }
+          }
+        }
+      ],
+      "solver_max_gap": 8.67982176941257e-09,
+      "all_solver_max_gap": 8.220919743058042e-09,
+      "harmful_rows": 272,
+      "label_selected": 272,
+      "all_selected": 272,
+      "all_harmful_selected": 1,
+      "seconds": 445.4056659000016,
+      "fit_seconds": 149.63635310000154,
+      "mse_match_val_abs": 5.087204044684768e-06
+    }
+  },
+  "diagnostic": {
+    "starts": 65536,
+    "frontier": 3561,
+    "old_viable": 3196,
+    "true_harm": 145,
+    "fixed_alert_budget": 48,
+    "bank_linear_error": 869,
+    "bank_mid_error": 490,
+    "methods": {
+      "fixed": {
+        "tp": 27,
+        "fp": 21,
+        "fn": 118,
+        "tn": 3030,
+        "precision": 0.5625,
+        "recall": 0.18620689655172415,
+        "f1": 0.27979274611398963,
+        "matched_hits": 27,
+        "action_error": 139,
+        "seed_f1": [
+          0.1833500222518914,
+          0.030373831775700934,
+          0.3667000445037828
+        ],
+        "f1_minus_linear": [
+          -0.0973893573118062,
+          -0.19261158403573456,
+          -0.029442508710801393
+        ]
+      },
+      "linear_search": {
+        "tp": 58,
+        "fp": 20,
+        "fn": 87,
+        "tn": 3031,
+        "precision": 0.7435897435897436,
+        "recall": 0.4,
+        "f1": 0.5201793721973094,
+        "matched_hits": 36,
+        "action_error": 107,
+        "seed_f1": [
+          0.2807393795636976,
+          0.07317073170731707,
+          0.5035435310147836
+        ],
+        "f1_minus_linear": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exact_first": {
+        "tp": 112,
+        "fp": 10,
+        "fn": 33,
+        "tn": 3041,
+        "precision": 0.9180327868852459,
+        "recall": 0.7724137931034483,
+        "f1": 0.8389513108614233,
+        "matched_hits": 45,
+        "action_error": 43,
+        "seed_f1": [
+          0.4963050372446346,
+          0.21607142857142858,
+          0.7652610812006786
+        ],
+        "f1_minus_linear": [
+          0.21556565768093694,
+          0.06482558139534886,
+          0.3868376476497505
+        ]
+      },
+      "exact_last": {
+        "tp": 120,
+        "fp": 17,
+        "fn": 25,
+        "tn": 3034,
+        "precision": 0.8759124087591241,
+        "recall": 0.8275862068965517,
+        "f1": 0.851063829787234,
+        "matched_hits": 41,
+        "action_error": 42,
+        "seed_f1": [
+          0.5503781847133759,
+          0.225,
+          0.8160031847133757
+        ],
+        "f1_minus_linear": [
+          0.2696388051496782,
+          0.060537790697674454,
+          0.5272044573643411
+        ]
+      },
+      "midpoint": {
+        "tp": 110,
+        "fp": 17,
+        "fn": 35,
+        "tn": 3034,
+        "precision": 0.8661417322834646,
+        "recall": 0.7586206896551724,
+        "f1": 0.8088235294117647,
+        "matched_hits": 46,
+        "action_error": 52,
+        "seed_f1": [
+          0.5416070581860055,
+          0.22214285714285714,
+          0.8107769423558897
+        ],
+        "f1_minus_linear": [
+          0.2608676786223079,
+          0.07197900379718561,
+          0.5068848660137024
+        ]
+      }
+    }
+  },
+  "per_run_seconds": {
+    "search": 187.48339399999804,
+    "stages": 783.2221307000009,
+    "diagnostic": 72.41416609999942,
+    "control_match": 607.0835975999998
+  },
+  "control_match": {
+    "seeds": [
+      491,
+      499,
+      503,
+      509,
+      521,
+      523,
+      541,
+      547
+    ],
+    "methods": {
+      "hold": {
+        "risk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "old_failure": [
+          7.552083333333333,
+          4.123263888888889,
+          12.413194444444446
+        ],
+        "new_pct": [
+          78.84114583333334,
+          56.31510416666667,
+          95.96354166666667
+        ],
+        "mse": [
+          0.0036511030921246856,
+          0.0032477736531291157,
+          0.004099510988453403
+        ],
+        "n": 2304,
+        "n_old": 2130,
+        "lost": 0,
+        "new_success": 1211,
+        "new_n": 1536
+      },
+      "full": {
+        "risk": [
+          4.971159024646225,
+          1.8646271313411529,
+          8.79608677037443
+        ],
+        "old_failure": [
+          11.197916666666666,
+          5.208333333333334,
+          18.92361111111111
+        ],
+        "new_pct": [
+          89.12760416666667,
+          79.42708333333333,
+          96.80989583333334
+        ],
+        "mse": [
+          0.002710661297896877,
+          0.0024023285535804463,
+          0.003035906386503483
+        ],
+        "n": 2304,
+        "n_old": 2130,
+        "lost": 99,
+        "new_success": 1369,
+        "new_n": 1536
+      },
+      "critical": {
+        "risk": [
+          0.88976742249658,
+          0.5451299471299998,
+          1.1998570172577077
+        ],
+        "old_failure": [
+          7.465277777777778,
+          4.340277777777779,
+          11.848958333333332
+        ],
+        "new_pct": [
+          83.91927083333334,
+          68.03385416666666,
+          96.6796875
+        ],
+        "mse": [
+          0.002732583263423294,
+          0.0024103318282868713,
+          0.00307726471000933
+        ],
+        "n": 2304,
+        "n_old": 2130,
+        "lost": 19,
+        "new_success": 1289,
+        "new_n": 1536
+      },
+      "scale_new": {
+        "risk": [
+          2.256047255035515,
+          0.5954661826897365,
+          4.217209982989288
+        ],
+        "old_failure": [
+          9.027777777777777,
+          4.296875,
+          15.190972222222221
+        ],
+        "new_pct": [
+          83.3984375,
+          66.86197916666666,
+          96.41927083333333
+        ],
+        "mse": [
+          0.00316962314536795,
+          0.0028475212944613303,
+          0.003518612953484989
+        ],
+        "n": 2304,
+        "n_old": 2130,
+        "lost": 45,
+        "new_success": 1281,
+        "new_n": 1536
+      },
+      "scale_mse": {
+        "risk": [
+          4.979457562356526,
+          1.8646271313411529,
+          8.861163701853926
+        ],
+        "old_failure": [
+          11.197916666666666,
+          5.208333333333334,
+          19.010416666666664
+        ],
+        "new_pct": [
+          87.56510416666667,
+          76.43229166666666,
+          96.80989583333334
+        ],
+        "mse": [
+          0.002735252754064277,
+          0.0024105927150230855,
+          0.0030832840129733086
+        ],
+        "n": 2304,
+        "n_old": 2130,
+        "lost": 99,
+        "new_success": 1345,
+        "new_n": 1536
+      }
+    },
+    "paired": {
+      "scale_new": {
+        "risk": [
+          -1.3662798325389347,
+          -3.3067520830509234,
+          0.3547463204357467
+        ],
+        "old_failure": [
+          -1.5624999999999996,
+          -3.5590277777777772,
+          0.217013888888889
+        ],
+        "new_pct": [
+          0.5208333333333321,
+          -3.552713678800501e-15,
+          1.2369791666666643
+        ],
+        "mse": [
+          -0.00043703988194465637,
+          -0.0006029370706528425,
+          -0.00029024819377809763
+        ]
+      },
+      "scale_mse": {
+        "risk": [
+          -4.089690139859946,
+          -8.007261587124187,
+          -0.9119146749584969
+        ],
+        "old_failure": [
+          -3.7326388888888884,
+          -7.3784722222222205,
+          -0.78125
+        ],
+        "new_pct": [
+          -3.6458333333333357,
+          -10.156250000000004,
+          -0.06510416666666782
+        ],
+        "mse": [
+          -2.6694906409829855e-06,
+          -7.081340299919248e-06,
+          1.3147073332220316e-06
+        ]
+      },
+      "full": {
+        "risk": [
+          -4.081391602149644,
+          -7.901077577766339,
+          -0.9119146749584969
+        ],
+        "old_failure": [
+          -3.7326388888888884,
+          -7.291666666666666,
+          -0.78125
+        ],
+        "new_pct": [
+          -5.208333333333336,
+          -14.843750000000004,
+          -0.06510416666666782
+        ],
+        "mse": [
+          2.1921965526416898e-05,
+          2.3949534806888552e-06,
+          4.8784888349473476e-05
+        ]
+      }
+    },
+    "by_seed": [
+      {
+        "seed": 491,
+        "scale": 0.375,
+        "val_target": 184,
+        "val_matched": 183,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 97.91666666666667,
+            "lost": 0,
+            "new_success": 188
+          },
+          "full": {
+            "risk": 1.0830324909747293,
+            "new_pct": 96.875,
+            "lost": 3,
+            "new_success": 186
+          },
+          "critical": {
+            "risk": 0.7220216606498195,
+            "new_pct": 97.39583333333333,
+            "lost": 2,
+            "new_success": 187
+          },
+          "scale_new": {
+            "risk": 0.0,
+            "new_pct": 97.39583333333333,
+            "lost": 0,
+            "new_success": 187
+          },
+          "scale_mse": {
+            "risk": 1.0830324909747293,
+            "new_pct": 96.875,
+            "lost": 3,
+            "new_success": 186
+          }
+        }
+      },
+      {
+        "seed": 499,
+        "scale": 0.625,
+        "val_target": 122,
+        "val_matched": 121,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 56.25,
+            "lost": 0,
+            "new_success": 108
+          },
+          "full": {
+            "risk": 11.96911196911197,
+            "new_pct": 60.416666666666664,
+            "lost": 31,
+            "new_success": 116
+          },
+          "critical": {
+            "risk": 1.1583011583011582,
+            "new_pct": 59.375,
+            "lost": 3,
+            "new_success": 114
+          },
+          "scale_new": {
+            "risk": 6.94980694980695,
+            "new_pct": 58.854166666666664,
+            "lost": 18,
+            "new_success": 113
+          },
+          "scale_mse": {
+            "risk": 11.583011583011583,
+            "new_pct": 60.416666666666664,
+            "lost": 30,
+            "new_success": 116
+          }
+        }
+      },
+      {
+        "seed": 503,
+        "scale": 0.8125,
+        "val_target": 169,
+        "val_matched": 169,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 82.8125,
+            "lost": 0,
+            "new_success": 159
+          },
+          "full": {
+            "risk": 2.985074626865672,
+            "new_pct": 88.54166666666667,
+            "lost": 8,
+            "new_success": 170
+          },
+          "critical": {
+            "risk": 0.0,
+            "new_pct": 86.45833333333333,
+            "lost": 0,
+            "new_success": 166
+          },
+          "scale_new": {
+            "risk": 1.1194029850746268,
+            "new_pct": 86.97916666666667,
+            "lost": 3,
+            "new_success": 167
+          },
+          "scale_mse": {
+            "risk": 2.985074626865672,
+            "new_pct": 88.54166666666667,
+            "lost": 8,
+            "new_success": 170
+          }
+        }
+      },
+      {
+        "seed": 509,
+        "scale": 0.0,
+        "val_target": 185,
+        "val_matched": 185,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 95.83333333333333,
+            "lost": 0,
+            "new_success": 184
+          },
+          "full": {
+            "risk": 2.18978102189781,
+            "new_pct": 96.35416666666667,
+            "lost": 6,
+            "new_success": 185
+          },
+          "critical": {
+            "risk": 1.094890510948905,
+            "new_pct": 95.83333333333333,
+            "lost": 3,
+            "new_success": 184
+          },
+          "scale_new": {
+            "risk": 0.0,
+            "new_pct": 95.83333333333333,
+            "lost": 0,
+            "new_success": 184
+          },
+          "scale_mse": {
+            "risk": 2.18978102189781,
+            "new_pct": 96.35416666666667,
+            "lost": 6,
+            "new_success": 185
+          }
+        }
+      },
+      {
+        "seed": 521,
+        "scale": 0.5625,
+        "val_target": 61,
+        "val_matched": 63,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 7.291666666666667,
+            "lost": 0,
+            "new_success": 14
+          },
+          "full": {
+            "risk": 15.384615384615385,
+            "new_pct": 77.08333333333333,
+            "lost": 34,
+            "new_success": 148
+          },
+          "critical": {
+            "risk": 0.9049773755656109,
+            "new_pct": 38.541666666666664,
+            "lost": 2,
+            "new_success": 74
+          },
+          "scale_new": {
+            "risk": 6.334841628959276,
+            "new_pct": 35.9375,
+            "lost": 14,
+            "new_success": 69
+          },
+          "scale_mse": {
+            "risk": 15.83710407239819,
+            "new_pct": 64.58333333333333,
+            "lost": 35,
+            "new_success": 124
+          }
+        }
+      },
+      {
+        "seed": 523,
+        "scale": 0.625,
+        "val_target": 179,
+        "val_matched": 179,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 93.75,
+            "lost": 0,
+            "new_success": 180
+          },
+          "full": {
+            "risk": 3.2846715328467155,
+            "new_pct": 95.83333333333333,
+            "lost": 9,
+            "new_success": 184
+          },
+          "critical": {
+            "risk": 0.36496350364963503,
+            "new_pct": 95.83333333333333,
+            "lost": 1,
+            "new_success": 184
+          },
+          "scale_new": {
+            "risk": 2.18978102189781,
+            "new_pct": 95.3125,
+            "lost": 6,
+            "new_success": 183
+          },
+          "scale_mse": {
+            "risk": 3.2846715328467155,
+            "new_pct": 95.83333333333333,
+            "lost": 9,
+            "new_success": 184
+          }
+        }
+      },
+      {
+        "seed": 541,
+        "scale": 0.0,
+        "val_target": 191,
+        "val_matched": 191,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 98.4375,
+            "lost": 0,
+            "new_success": 189
+          },
+          "full": {
+            "risk": 1.4184397163120568,
+            "new_pct": 99.47916666666667,
+            "lost": 4,
+            "new_success": 191
+          },
+          "critical": {
+            "risk": 1.4184397163120568,
+            "new_pct": 99.47916666666667,
+            "lost": 4,
+            "new_success": 191
+          },
+          "scale_new": {
+            "risk": 0.0,
+            "new_pct": 98.4375,
+            "lost": 0,
+            "new_success": 189
+          },
+          "scale_mse": {
+            "risk": 1.4184397163120568,
+            "new_pct": 99.47916666666667,
+            "lost": 4,
+            "new_success": 191
+          }
+        }
+      },
+      {
+        "seed": 547,
+        "scale": 0.6875,
+        "val_target": 190,
+        "val_matched": 189,
+        "val_n": 192,
+        "outcomes": {
+          "hold": {
+            "risk": 0.0,
+            "new_pct": 98.4375,
+            "lost": 0,
+            "new_success": 189
+          },
+          "full": {
+            "risk": 1.4545454545454546,
+            "new_pct": 98.4375,
+            "lost": 4,
+            "new_success": 189
+          },
+          "critical": {
+            "risk": 1.4545454545454546,
+            "new_pct": 98.4375,
+            "lost": 4,
+            "new_success": 189
+          },
+          "scale_new": {
+            "risk": 1.4545454545454546,
+            "new_pct": 98.4375,
+            "lost": 4,
+            "new_success": 189
+          },
+          "scale_mse": {
+            "risk": 1.4545454545454546,
+            "new_pct": 98.4375,
+            "lost": 4,
+            "new_success": 189
+          }
+        }
+      }
+    ]
+  }
+}
